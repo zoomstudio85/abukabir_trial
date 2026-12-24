@@ -230,6 +230,18 @@
     <button class="tab-btn" onclick="openPanel('p-ratings', this); loadRatings()">⭐ تقييمات السائقين</button>
     <button class="tab-btn" onclick="openPanel('p-adreq', this)">📥 طلبات الإعلان <span id="adreq-badge" class="adreq-badge" style="display:none;"></span></button>
     <button class="tab-btn" onclick="openPanel('p-drvreq', this); loadDrvRequests()">🛺 طلبات السواقين <span id="drvreq-badge" class="adreq-badge" style="display:none;"></span></button>
+    <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 تحكم المزايا</button>
+  </div>
+
+  <div id="p-features" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🎛 تحكم كامل في مزايا المنصة</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">شغّل أو اقفل أي ميزة من هنا، والتغيير بيطبق على العملاء والسواقين والمحلات فوراً. المزايا اللي لسه بتتبني مكتوب جنبها «قريباً» ومفاتيحها جاهزة من دلوقتي.</p>
+    <div id="features-list">جاري التحميل...</div>
+    <div id="features-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">إدارة المحلات والدليل وحسابات المحلات وعدد المندوبين المسموح وسجل توصيلات المحلات موجودة في تبويب «البانر الإعلاني والراعي» تحت قسم دليل الأنشطة.</p>
+    <button class="btn btn-sm" onclick="document.querySelectorAll('.tab-btn')[5].click()">🏪 روح لإدارة المحلات والدليل</button>
   </div>
 
   <!-- تبويب الرادار التفاعلي والتوجيه الصوتي لسائق محدد -->
@@ -737,7 +749,8 @@
     <label>السواق الافتراضي (اختياري)</label><input type="text" id="dir-new-drv" placeholder="@tk_ahmed01" />
     <label>نظام الحساب</label><select id="dir-new-bill"><option value="per_order">لكل طلب</option><option value="monthly">اشتراك شهري</option></select>
     <label>الاشتراك الشهري (ج)</label><input type="number" id="dir-new-fee" min="0" placeholder="0" />
-    <button class="btn" onclick="addDirectoryItem()">➕ إضافة للدليل</button>
+    <label>🛵 عدد مندوبين المحل المسموح يضيفهم بنفسه (0 = مش مفعّل)</label><input type="number" id="dir-new-climit" min="0" max="200" placeholder="0" />
+    <button class="btn" id="dir-save-btn" onclick="addDirectoryItem()">➕ إضافة للدليل</button> <button class="btn btn-sm" id="dir-cancel-edit" style="display:none;" onclick="cancelDirEdit()">إلغاء التعديل</button>
     <div id="dir-admin-msg" style="margin-top:8px;color:var(--ok);font-weight:700;font-size:.84rem;"></div>
     <h4 style="margin-top:16px;">الأنشطة المضافة</h4>
     <input type="text" id="admin-dir-q" placeholder="🔍 ابحث في الأنشطة" oninput="clearTimeout(window.__dq);window.__dq=setTimeout(renderAdminDirectory,300)" style="margin-bottom:8px;" />
@@ -910,6 +923,43 @@ function speakFallback(text) {
   } catch (e) {}
 }
 
+const FEATURE_DEFS = [
+  ["street_now", "🚶 زر «أنا في الشارع» للعميل", true],
+  ["wallet_hay", "👛 محفظة الحي ونقاط الخصم", true],
+  ["on_the_way", "🛵 «شغلانة في السكة» للسواق", true],
+  ["voice_menu", "🎤 المنيو الصوتي للمحلات", true],
+  ["official_shop", "🏆 محل الحي الرسمي", true],
+  ["activity_orders", "🏥 طلبات الأنشطة: عيادة وصيدلية ومكتبة وورشة", true],
+  ["abukabir_day", "🎉 يوم أبو كبير الأسبوعي", true],
+  ["honor_board", "🏅 لوحة شرف البلد", true],
+  ["ride_along", "🍔 اطلب وانت راكب", false],
+  ["shop_couriers", "🛵 فريق دليفري المحل", false],
+  ["menu_photo", "📖 صورة المنيو", false]
+];
+let featureState = {};
+async function loadFeatures() {
+  try {
+    const s = await apiGet("settings");
+    featureState = s.features || {};
+  } catch (e) { featureState = {}; }
+  document.getElementById("features-list").innerHTML = FEATURE_DEFS.map(([key, label, soon]) => {
+    const on = featureState[key] !== false;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);">
+      <div style="font-weight:800;">${label} ${soon ? '<span style="color:var(--muted);font-size:.75rem;">(قريباً — المفتاح جاهز)</span>' : ""}</div>
+      <button class="btn btn-sm" onclick="toggleFeature('${key}')">${on ? "🟢 شغالة" : "🔴 مقفولة"}</button>
+    </div>`;
+  }).join("");
+}
+async function toggleFeature(key) {
+  featureState[key] = featureState[key] === false ? true : false;
+  const msg = document.getElementById("features-msg");
+  try {
+    const r = await adminApi("save_settings", { key: "features", value: featureState });
+    if (!r.ok) throw new Error(r.error || "تعذر الحفظ");
+    msg.style.color = "var(--ok)"; msg.textContent = "✅ اتحفظ التحكم في المزايا";
+    loadFeatures();
+  } catch (e) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (e.message || "مفيش اتصال"); }
+}
 async function apiPost(action, payload) {
   const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
   return await res.json();
@@ -978,6 +1028,7 @@ async function reloadSettings() {
 }
 const DIR_KEY = "abukabir_directory_v7";
 let adminDirItems = [];
+let dirEditingId = "", dirEditingActive = true;
 async function renderAdminDirectory() {
   try {
     const qEl = document.getElementById("admin-dir-q");
@@ -989,9 +1040,11 @@ async function renderAdminDirectory() {
     <div style="background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <div>
         <div style="font-weight:800;color:var(--brand);">${esc(d.name)} <span style="font-size:.74rem;color:var(--muted);">(${esc(d.cat)})</span></div>
-        <div style="font-size:.78rem;color:#cbd5e1;">📍 ${esc(d.place)} • 📞 ${esc(d.phone)}${d.whatsapp ? " • 💬 " + esc(d.whatsapp) : ""} • ${esc(d.offer)}${d.delivery ? " • 🛵" : ""}${d.counter ? " • 🔳" : ""} • ${d.billingMode === "monthly" ? "شهري " + esc(d.monthlyFee) + " ج" : "لكل طلب"}${d.defaultDriver ? " • " + esc(d.defaultDriver) : ""}${d.active ? "" : " • ⛔ موقوف"}</div>
+        <div style="font-size:.78rem;color:#cbd5e1;">📍 ${esc(d.place)} • 📞 ${esc(d.phone)}${d.whatsapp ? " • 💬 " + esc(d.whatsapp) : ""} • ${esc(d.offer)}${d.delivery ? " • 🛵" : ""}${d.counter ? " • 🔳" : ""} • ${d.billingMode === "monthly" ? "شهري " + esc(d.monthlyFee) + " ج" : "لكل طلب"}${d.defaultDriver ? " • " + esc(d.defaultDriver) : ""}${d.active ? "" : " • ⛔ موقوف"} • 🛵 مندوبين مسموح: ${d.courierLimit || 0}${d.courierLimitRequest ? " • 🔔 طالب زيادة لـ " + d.courierLimitRequest : ""}</div>
       </div>
       <span style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="btn btn-sm" onclick="editDirectoryItem(${i})">✏️ تعديل</button>
+        <button class="btn btn-sm" onclick="toggleDirectoryActive(${i})">${d.active ? "⛔ إيقاف" : "▶️ تفعيل"}</button>
         <button class="btn btn-sm" onclick="setMerchantPassword(${i})" title="إنشاء/تعيين كلمة سر حساب المحل في shop.html">🔑 حساب المحل</button>
         <button class="btn btn-sm btn-warn" onclick="deleteDirectoryItem(${i})">حذف</button>
       </span>
@@ -1008,9 +1061,9 @@ async function loadMerchantOrders() {
 }
 async function addDirectoryItem() {
   const g = id => document.getElementById(id).value.trim();
-  const item = { name: g("dir-new-name"), cat: g("dir-new-cat") || "أخرى", place: g("dir-new-place"), phone: g("dir-new-phone"), whatsapp: g("dir-new-wa"), offer: g("dir-new-offer"),
+  const item = { id: dirEditingId || undefined, active: dirEditingId ? dirEditingActive : true, name: g("dir-new-name"), cat: g("dir-new-cat") || "أخرى", place: g("dir-new-place"), phone: g("dir-new-phone"), whatsapp: g("dir-new-wa"), offer: g("dir-new-offer"),
     delivery: document.getElementById("dir-new-delivery").checked, counter: document.getElementById("dir-new-counter").checked,
-    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee") };
+    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit") };
   const msg = document.getElementById("dir-admin-msg");
   msg.style.color = "var(--ok)";
   if (!item.name || !item.place) { alert("اكتب اسم النشاط وعنوانه على الأقل."); return; }
@@ -1018,9 +1071,40 @@ async function addDirectoryItem() {
     const r = await adminApi("admin_directory_save", item);
     if (!r.ok) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (r.error || "تعذر الحفظ"); return; }
   } catch (e) { msg.style.color = "#f87171"; msg.textContent = "⚠ مفيش اتصال"; return; }
-  ["dir-new-name", "dir-new-cat", "dir-new-place", "dir-new-phone", "dir-new-wa", "dir-new-offer", "dir-new-pid", "dir-new-drv", "dir-new-fee"].forEach(id => { document.getElementById(id).value = ""; });
+  ["dir-new-name", "dir-new-cat", "dir-new-place", "dir-new-phone", "dir-new-wa", "dir-new-offer", "dir-new-pid", "dir-new-drv", "dir-new-fee", "dir-new-climit"].forEach(id => { document.getElementById(id).value = ""; });
   ["dir-new-delivery", "dir-new-counter"].forEach(id => { document.getElementById(id).checked = false; });
-  msg.textContent = "✅ تمت الإضافة وهتظهر عند العملاء.";
+  msg.textContent = dirEditingId ? "✅ تم حفظ التعديل." : "✅ تمت الإضافة وهتظهر عند العملاء.";
+  cancelDirEdit();
+  renderAdminDirectory();
+}
+function editDirectoryItem(idx) {
+  const d = adminDirItems[idx]; if (!d) return;
+  dirEditingId = d.id; dirEditingActive = d.active !== false;
+  const set = (id, v) => { document.getElementById(id).value = v || ""; };
+  set("dir-new-name", d.name); set("dir-new-cat", d.cat); set("dir-new-place", d.place);
+  set("dir-new-phone", d.phone); set("dir-new-wa", d.whatsapp); set("dir-new-offer", d.offer);
+  set("dir-new-pid", d.placeId); set("dir-new-drv", d.defaultDriver);
+  document.getElementById("dir-new-bill").value = d.billingMode || "per_order";
+  set("dir-new-fee", d.monthlyFee || "");
+  set("dir-new-climit", d.courierLimit || 0);
+  document.getElementById("dir-new-delivery").checked = !!d.delivery;
+  document.getElementById("dir-new-counter").checked = !!d.counter;
+  document.getElementById("dir-save-btn").textContent = "💾 حفظ تعديل «" + d.name + "»";
+  document.getElementById("dir-cancel-edit").style.display = "";
+  document.getElementById("dir-new-name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function cancelDirEdit() {
+  dirEditingId = ""; dirEditingActive = true;
+  const b = document.getElementById("dir-save-btn"); if (b) b.textContent = "➕ إضافة للدليل";
+  const c = document.getElementById("dir-cancel-edit"); if (c) c.style.display = "none";
+}
+async function toggleDirectoryActive(idx) {
+  const d = adminDirItems[idx]; if (!d) return;
+  if (!confirm((d.active ? "إيقاف" : "تفعيل") + " «" + d.name + "» في الدليل؟")) return;
+  try {
+    const r = await adminApi("admin_directory_save", Object.assign({}, d, { active: !d.active }));
+    if (!r.ok) { alert(r.error || "تعذر الحفظ"); return; }
+  } catch (e) { alert("مفيش اتصال"); return; }
   renderAdminDirectory();
 }
 async function setMerchantPassword(idx) {

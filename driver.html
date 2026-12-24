@@ -189,6 +189,14 @@
   .qr-box { background: #fff; color: #0f172a; border-radius: 18px; padding: 16px; width: 100%; max-width: 360px; text-align: center; }
   .qr-box img { width: 100%; image-rendering: pixelated; } .qr-box .nm { font-weight: 900; font-size: 1.1rem; } .qr-box .hint { font-size: .8rem; color: #475569; margin: 6px 0; word-break: break-all; }
   .qr-box button { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #0f172a; color: #fff; font-weight: 900; cursor: pointer; font-family: inherit; margin-top: 6px; }
+  .drv-tabs { position:fixed; bottom:0; left:0; right:0; background:var(--card,#111827); border-top:1.5px solid var(--border); display:none; z-index:60; }
+  .drv-tabs button { flex:1; background:none; border:none; padding:11px 4px 13px; font-family:inherit; font-weight:900; font-size:.84rem; color:var(--muted); cursor:pointer; }
+  .drv-tabs button.active { color:var(--brand); }
+  body { padding-bottom:78px; }
+  .dstat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .dstat { background:#0f172a; border:1px solid var(--border); border-radius:14px; padding:14px; text-align:center; }
+  .dstat b { display:block; font-size:1.35rem; color:var(--brand); }
+  .dstat span { font-size:.78rem; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -250,6 +258,16 @@
       <div style="font-weight:900;color:#fde68a;margin-bottom:6px;">📢 توجيه مباشر من الإدارة ليك:</div>
       <div id="admin-dispatch-text" style="font-size:.9rem;margin-bottom:8px;"></div>
       <div id="admin-dispatch-voice"></div>
+    </div>
+
+    <div class="card" id="stats-card" style="display:none;">
+      <div style="font-weight:900;color:var(--brand);font-size:1.05rem;margin-bottom:12px;">📊 إحصائياتي يا أسطى</div>
+      <div id="driver-stats"><div style="text-align:center;color:var(--muted);padding:14px;">جاري تحميل إحصائياتك...</div></div>
+    </div>
+    <div class="card" id="account-card" style="display:none;">
+      <div style="font-weight:900;color:var(--brand);font-size:1.05rem;margin-bottom:12px;">👤 حسابي</div>
+      <div id="driver-account" style="line-height:2;font-size:.95rem;"></div>
+      <button type="button" class="btn btn-brand" onclick="showDriverQr()">🔳 QR بتاعي</button>
     </div>
 
     <!-- 1. وضع الانتظار: يعرض الطلبات المفتوحة فقط لتقديم سعر عليها -->
@@ -492,6 +510,44 @@ async function sendJoinRequest() {
   } catch (e) { msg.textContent = "⚠ مفيش اتصال، جرّب تاني"; }
 }
 
+let driverTab = "orders";
+function switchDriverTab(tab) {
+  driverTab = tab;
+  const inc = document.getElementById("incoming-card"), trip = document.getElementById("active-trip-card");
+  document.getElementById("stats-card").style.display = tab === "stats" ? "block" : "none";
+  document.getElementById("account-card").style.display = tab === "account" ? "block" : "none";
+  if (tab === "orders") { inc.style.display = ""; if (!trip.dataset.active) trip.style.display = "none"; }
+  if (tab === "trip") { inc.style.display = trip.dataset.active ? "none" : ""; trip.scrollIntoView({ behavior: "smooth" }); }
+  if (tab === "stats" || tab === "account") { inc.style.display = "none"; if (!trip.dataset.active) trip.style.display = "none"; }
+  document.querySelectorAll("#drv-tabs button").forEach(b => b.classList.toggle("active", b.dataset.dtab === tab));
+  if (tab === "stats" || tab === "account") loadDriverStats();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+async function loadDriverStats() {
+  try {
+    const d = await apiPost("driver_stats", { token: driverToken });
+    if (!d.ok) throw new Error(d.error || "");
+    const a = d.stats, box = (v, l) => `<div class="dstat"><b>${v}</b><span>${l}</span></div>`;
+    const need = Math.max(0, (d.badge.minTrips || 0) - d.trips);
+    document.getElementById("driver-stats").innerHTML = `
+      <div style="font-weight:900;margin-bottom:10px;">أهلاً يا ${esc(d.name)} ${d.trusted ? "⭐ أسطى معتمد" : ""}</div>
+      <div class="dstat-grid">
+        ${box(a.today.trips, "رحلات النهاردة")}${box(a.today.fares + " ج", "دخل النهاردة")}
+        ${box(a.week.trips, "رحلات الأسبوع")}${box(a.week.fares + " ج", "دخل الأسبوع")}
+        ${box(a.month.trips, "رحلات الشهر")}${box(a.month.fares + " ج", "دخل الشهر")}
+        ${box("⭐ " + d.rating, "تقييمك")}${box(d.trips, "إجمالي رحلاتك")}
+        ${box(a.lessons, "🎒 رحلات دروس")}${box(a.deliveries, "🛵 توصيلات")}
+        ${box(d.avgAcceptSec ? d.avgAcceptSec + " ث" : "—", "سرعة قبولك للطلب")}
+      </div>
+      <div style="margin-top:12px;font-weight:800;color:var(--brand);">${d.trusted
+        ? "⭐ انت أسطى معتمد — رحلات الدروس بتجيلك أول واحد، حافظ على تقييمك فوق " + d.badge.minAvg
+        : "🎯 فاضلك " + need + " رحلة وتقييم " + d.badge.minAvg + "+ عشان تبقى «أسطى معتمد» وتجيلك رحلات الدروس"}</div>`;
+    document.getElementById("driver-account").innerHTML =
+      `👤 ${esc(d.name)}<br>🛺 المركبة: ${esc(d.vehicle)}<br>⭐ التقييم: ${esc(d.rating)} • الرحلات: ${esc(d.trips)}<br>${d.trusted ? "⭐ أسطى معتمد" : "لسه مش معتمد للدروس"}`;
+  } catch (e) {
+    document.getElementById("driver-stats").innerHTML = `<div style="text-align:center;color:var(--muted);padding:14px;">⚠ تعذر تحميل الإحصائيات — جرّب تاني</div>`;
+  }
+}
 async function apiPost(action, payload) {
   const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
   return await res.json();
@@ -560,6 +616,7 @@ function startDriverSession(found) {
   currentDriver = found;
   document.getElementById("login-card").style.display = "none";
   document.getElementById("work-area").style.display = "block";
+  document.getElementById("drv-tabs").style.display = "flex";
   document.getElementById("fab-mic-btn").style.display = "flex";
   document.getElementById("logout-btn").style.display = "inline";
   document.getElementById("drv-badge-info").textContent = `${found.name} • ${found.vehicle} (${found.user})`;
@@ -582,6 +639,7 @@ function forceLogout(msg) {
   driverToken = ""; currentDriver = null; activeOrder = null; lastOpenSig = ""; lastActiveId = "";
   try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
   document.getElementById("work-area").style.display = "none";
+  document.getElementById("drv-tabs").style.display = "none";
   document.getElementById("fab-mic-btn").style.display = "none";
   document.getElementById("logout-btn").style.display = "none";
   document.getElementById("login-card").style.display = "block";
@@ -955,8 +1013,9 @@ async function fetchOrders(manual) {
   }
 
   activeOrder = null;
-  document.getElementById("active-trip-card").style.display = "none";
-  document.getElementById("incoming-card").style.display = "block";
+  const tc = document.getElementById("active-trip-card");
+  tc.style.display = "none"; tc.dataset.active = "";
+  document.getElementById("incoming-card").style.display = (driverTab === "stats" || driverTab === "account") ? "none" : "block";
 
   const pending = orders.filter(o => o.Status === "pending_offers").reverse();
   const offers = pending.filter(o => o.Mode === "direct");
@@ -1097,7 +1156,7 @@ async function submitDriverBid(orderId) {
 
 function renderActiveTrip(o) {
   const card = document.getElementById("active-trip-card");
-  card.style.display = "block";
+  card.style.display = "block"; card.dataset.active = "1";
   showOrderOnMap(o);
   document.getElementById("release-btn").style.display = ["assigned", "arrived"].includes(o.Status) ? "block" : "none";
   /* العميل سأل عن تغيير الطريق: تنبيه عالي + ٣ ردود بضغطة */
@@ -1255,5 +1314,11 @@ if ("serviceWorker" in navigator) {
     <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="document.getElementById('qr-modal').classList.remove('open')">إغلاق</button>
   </div>
 </div>
+<nav class="drv-tabs" id="drv-tabs">
+  <button type="button" data-dtab="orders" class="active" onclick="switchDriverTab('orders')">📥 الطلبات</button>
+  <button type="button" data-dtab="trip" onclick="switchDriverTab('trip')">🎯 رحلتي</button>
+  <button type="button" data-dtab="stats" onclick="switchDriverTab('stats')">📊 إحصائياتي</button>
+  <button type="button" data-dtab="account" onclick="switchDriverTab('account')">👤 حسابي</button>
+</nav>
 </body>
 </html>

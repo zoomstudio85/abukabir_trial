@@ -2495,6 +2495,19 @@ async function initCounterMode() {
   const mic = document.getElementById("mic-dropoff-btn");
   setTimeout(() => { mic.scrollIntoView({ block: "center" }); mic.focus(); }, 400);
 }
+function viewMenuPhoto(url, name) {
+  let ov = document.getElementById("menu-photo-overlay");
+  if (!ov) {
+    ov = document.createElement("div"); ov.id = "menu-photo-overlay";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px;";
+    ov.innerHTML = '<div id="mp-title" style="color:#fff;font-weight:900;font-size:1.05rem;"></div><img id="mp-img" alt="صورة المنيو" style="max-width:100%;max-height:78vh;border-radius:14px;background:#fff;" /><button type="button" class="btn-secondary" onclick="document.getElementById(\'menu-photo-overlay\').style.display=\'none\'">✖ إغلاق</button>';
+    ov.addEventListener("click", e => { if (e.target === ov) ov.style.display = "none"; });
+    document.body.appendChild(ov);
+  }
+  document.getElementById("mp-title").textContent = "📖 منيو " + (name || "المحل") + " — للتصفح";
+  document.getElementById("mp-img").src = url;
+  ov.style.display = "flex";
+}
 function dirCard(d) {
   return `<div class="dir-item">
       <div style="font-weight:800;">${esc(d.name)} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
@@ -2504,6 +2517,7 @@ function dirCard(d) {
         ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
         <button type="button" class="btn-secondary" data-place="${esc(d.place)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمكان</button>
         ${d.delivery && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openMerchantOrder(this.dataset.pid, this.dataset.name)">🛵 اطلب مندوب</button>` : ""}
+        ${d.menuPhoto ? `<button type="button" class="btn-secondary" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)">📖 صورة المنيو</button>` : ""}
         ${d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openShopOrder(this.dataset.pid, this.dataset.name)">${d.hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل"}</button>` : ""}
       </div>
     </div>`;

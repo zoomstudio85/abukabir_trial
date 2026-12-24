@@ -1190,7 +1190,7 @@ async function resumeActiveTrip() {
     const data = await apiPost("read_order", { orderId: id, orderToken: tokenFor(id) });
     if (!data.ok) { localStorage.removeItem(CUR_KEY); return; }
     const o = data.order;
-    if (["cancelled", "expired"].includes(o.Status) || (o.Status === "completed" && o.Rating)) { localStorage.removeItem(CUR_KEY); return; }
+    if (["cancelled", "expired", "completed"].includes(o.Status)) { localStorage.removeItem(CUR_KEY); return; }
     currentOrderId = id;
     switchTab("tab-trip");   /* العميل يرجع على رحلته مباشرة، تحت الراعي */
     startTripMonitor(placeText(o.Pickup, o.PickupVoiceAudio, o.PickupLat), placeText(o.Dropoff, o.DropoffVoiceAudio, "", true), "");
@@ -2196,7 +2196,7 @@ async function pollOrderState() {
   if (isCompleted && window.__loyaltyFor !== order.ID) { window.__loyaltyFor = order.ID; setTimeout(loadLoyalty, 1500); }
   document.getElementById("new-trip-btn").style.display = isCompleted ? "block" : "none";
   document.getElementById("share-parent-btn").style.display = ["assigned", "arrived", "in_progress"].includes(st) ? "inline-flex" : "none";
-  if (isCompleted && order.Rating) { try { localStorage.removeItem(CUR_KEY); } catch (e) {} }
+  if (isCompleted) { try { localStorage.removeItem(CUR_KEY); } catch (e) {} }
   document.getElementById("manual-rate-btn").style.display = (isCompleted && !order.Rating) ? "inline-flex" : "none";
 
   /* نافذة نهاية الرحلة التلقائية مع تقييم وملاحظة */

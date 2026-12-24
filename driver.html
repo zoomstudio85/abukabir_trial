@@ -1143,6 +1143,7 @@ async function submitDriverBid(orderId) {
     const data = await apiPost(((window.__ordersById || {})[orderId]?.Bids?.[0]?.status === "counter_customer") ? "respond_counter_driver" : "submit_bid", { token: driverToken, orderId, offerPrice, note: customNote });
     if (!data.ok) {
       alert(data.error || "تعذر إرسال العرض");
+      fetchOrders(false); /* الطلب اتقفل: نشيله من القائمة فوراً */
       if (data.code === "auth" || data.code === "frozen") forceLogout(data.error);
       else { lastOpenSig = ""; fetchOrders(false); }
       return;

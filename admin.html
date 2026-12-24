@@ -217,6 +217,7 @@
     </button>
   </div>
 
+  <input id="admin-tab-search" placeholder="🔎 دور على تبويب في الأدمن..." oninput="filterAdminTabs(this.value)" style="width:100%;margin-bottom:8px;" />
   <div class="tabs">
     <button class="tab-btn active" onclick="openPanel('p-radar', this)">📡 الرادار الحي والتوجيه الصوتي</button>
     <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط أخبار وإعلانات أبوكبير</button>
@@ -244,6 +245,20 @@
     <label>نسبة خصم المشاوير %</label><input type="number" id="abday-disc" min="0" max="50" placeholder="10" />
     <label>نص الإعلان للعملاء</label><input type="text" id="abday-text" placeholder="مثال: عروض محلات البلد وخصم على المشاوير طول اليوم" />
     <button class="btn btn-sm" onclick="saveAbukabirDay()">💾 حفظ يوم أبو كبير</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h3 style="margin-top:0;color:var(--brand);">🔊 صوت البلد</h3>
+    <label>نص الرسالة</label><input type="text" id="vt-text" placeholder="مثال: افتتاح محل جديد في شارع السوق" />
+    <label>رابط التسجيل الصوتي (اختياري)</label><input type="url" id="vt-url" placeholder="https://..." />
+    <button class="btn btn-sm" onclick="saveVoiceTown()">💾 حفظ صوت البلد</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h3 style="margin-top:0;color:var(--brand);">🎁 مسابقات المعلنين (الساحة والبطولة والخريطة)</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">شغّل أو اقفل كل مسابقة من مفاتيح المزايا فوق، واكتب هنا صاحب الجائزة ونصها عشان تظهر للعملاء باسم المعلن.</p>
+    <label>صاحب جائزة المسابقة (المعلن)</label><input type="text" id="comp-sponsor" placeholder="مثال: سوبر ماركت النور" />
+    <label>جائزة بطولة البلد الأسبوعية</label><input type="text" id="comp-prize" placeholder="مثال: 500 جنيه لأعلى سواق + يوم إعلان مجاني لأعلى محل" />
+    <label>جائزة ساحة البلد</label><input type="text" id="comp-arena-prize" placeholder="مثال: خصم 20% لأهل الحي الكسبان" />
+    <label>تاريخ نهاية البطولة</label><input type="date" id="comp-ends" />
+    <label>ملحوظة خريطة البلد الحية</label><input type="text" id="comp-map-note" placeholder="مثال: المحلات المفتوحة دلوقتي حوالينك" />
+    <button class="btn btn-sm" onclick="saveCompetitions()">💾 حفظ بيانات المسابقات</button>
     <div id="features-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
@@ -939,6 +954,9 @@ const FEATURE_DEFS = [
   ["voice_menu", "🎤 المنيو الصوتي للمحلات", true],
   ["official_shop", "🏆 محل الحي الرسمي", true],
   ["fun_pack", "🎡 حزمة المتعة (عجلة الحظ وعرض الساعة الهادية)", true],
+  ["arena", "🏟️ ساحة البلد الحية", true],
+  ["championship", "🏆 بطولة البلد الأسبوعية", true],
+  ["live_map", "🗺️ خريطة البلد الحية", true],
   ["activity_orders", "🏥 طلبات الأنشطة: عيادة وصيدلية ومكتبة وورشة", true],
   ["abukabir_day", "🎉 يوم أبو كبير الأسبوعي", true],
   ["honor_board", "🏅 لوحة شرف البلد", true],
@@ -959,6 +977,19 @@ async function loadFeatures() {
       <button class="btn btn-sm" onclick="toggleFeature('${key}')">${on ? "🟢 شغالة" : "🔴 مقفولة"}</button>
     </div>`;
   }).join("");
+}
+function filterAdminTabs(q) {
+  q = String(q || "").trim();
+  document.querySelectorAll(".tab-btn").forEach(b => { b.style.display = !q || b.textContent.includes(q) ? "" : "none"; });
+}
+async function saveCompetitions() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "competitions", value: { sponsor: g("comp-sponsor"), prize: g("comp-prize"), arenaPrize: g("comp-arena-prize"), endsAt: g("comp-ends"), mapNote: g("comp-map-note") } });
+  document.getElementById("features-msg").textContent = r.ok ? "✅ بيانات المسابقات اتحفظت وظهرت في تبويب البلد" : "⚠ " + (r.error || "حصل خطأ");
+}
+async function saveVoiceTown() {
+  const r = await adminApi("save_settings", { key: "voice_town", value: { text: document.getElementById("vt-text").value, url: document.getElementById("vt-url").value } });
+  document.getElementById("features-msg").textContent = r.ok ? "✅ صوت البلد اتحفظ وظهر في تبويب البلد" : "⚠ " + (r.error || "حصل خطأ");
 }
 async function saveAbukabirDay() {
   const msg = document.getElementById("features-msg");

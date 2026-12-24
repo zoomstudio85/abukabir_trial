@@ -460,10 +460,6 @@
 
       <button type="button" class="btn-primary" style="width:100%;margin-bottom:12px;background:#16a34a;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
       <div id="abukabir-day-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:12px;font-weight:900;text-align:center;"></div>
-      <div class="card" id="honor-card" style="display:none;">
-        <div class="section-title"><span>🏅 لوحة شرف البلد</span></div>
-        <div id="honor-board" style="line-height:2;font-size:.92rem;"></div>
-      </div>
       <label>اسم العميل (اختياري)</label>
       <input type="text" id="name-input" placeholder="مثال: أحمد / ولي أمر" />
 
@@ -611,8 +607,31 @@
   </section>
 
   <section id="tab-pay" class="tab-panel">
+    <div class="card" id="voice-town-card" style="display:none;">
+      <div class="section-title"><span>🔊 صوت البلد</span></div>
+      <div id="voice-town-text" style="font-weight:800;margin-bottom:8px;"></div>
+      <audio id="voice-town-audio" controls style="width:100%;"></audio>
+    </div>
+          <div class="card" id="arena-card" style="display:none;">
+      <div class="section-title"><span>🏟️ ساحة البلد الحية</span></div>
+      <div id="arena-body" style="line-height:2;font-size:.92rem;"></div>
+    </div>
+    <div class="card" id="champ-card" style="display:none;">
+      <div class="section-title"><span>🏆 بطولة البلد الأسبوعية</span></div>
+      <div id="champ-body" style="line-height:2;font-size:.92rem;"></div>
+    </div>
+    <div class="card" id="livemap-card" style="display:none;">
+      <div class="section-title"><span>🗺️ خريطة البلد الحية</span></div>
+      <div id="livemap-note" style="font-weight:800;margin-bottom:8px;"></div>
+      <div id="live-map" style="height:320px;border-radius:14px;overflow:hidden;"></div>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:6px;">🟢 محل مفتوح وبيستقبل طلبات • 🎁 عرض ساعة هادية شغال</div>
+    </div>
+    <div class="card" id="honor-card" style="display:none;">
+        <div class="section-title"><span>🏆 لوحة شرف البلد</span></div>
+        <div id="honor-board" style="line-height:2;font-size:.92rem;"></div>
+      </div>
     <div class="card">
-      <div class="section-title">طريقة الدفع</div>
+      <div class="section-title">💳 الدفع (اختياري — الافتراضي كاش)</div>
       <label><input type="radio" name="paymethod" value="نقدي (كاش)" checked onchange="updatePaymentSummary()" /> 💵 نقدي (كاش) للسائق</label>
       <label><input type="radio" name="paymethod" value="محفظة إلكترونية" onchange="updatePaymentSummary()" /> 📱 محفظة إلكترونية (فودافون / أورانج كاش)</label>
       <label><input type="radio" name="paymethod" value="إنستاباي (InstaPay)" onchange="updatePaymentSummary()" /> ⚡ إنستاباي (InstaPay)</label>
@@ -701,6 +720,7 @@
       <button type="button" class="btn-secondary" style="padding:5px 10px;" onclick="closeModal('shop-order-modal')">✕ إغلاق</button>
     </div>
     <div id="so-ridealong-note" style="display:none;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:9px 12px;font-size:.83rem;font-weight:800;margin-bottom:10px;">🍔 طلب «اطلب وانت راكب» مرتبط برحلتك الحالية — المحل هيجهزه على ما توصل.</div>
+    <img id="so-menu-photo" alt="صورة المنيو" style="display:none;width:100%;border-radius:14px;margin-bottom:10px;" />
     <div id="so-menu-box" style="display:none;"></div>
     <div id="so-cart-summary" style="display:none;"></div>
     <label id="so-items-label">طلبك (الأصناف والكميات)</label>
@@ -833,7 +853,7 @@
     <span class="nav-ico">🗺️</span><span>الرحلة</span>
   </button>
   <button type="button" class="nav-btn" data-tab="tab-pay" onclick="switchTab('tab-pay')">
-    <span class="nav-ico">💳</span><span>الدفع</span>
+    <span class="nav-ico">🏆</span><span>البلد</span>
   </button>
   <button type="button" class="nav-btn" data-tab="tab-city" onclick="switchTab('tab-city')">
     <span class="nav-ico">🏙️</span><span>المدينة</span>
@@ -1077,6 +1097,14 @@ async function loadSettings() {
     if (s.abukabir_day && (!s.features || s.features.abukabir_day !== false) && new Date().getDay() === Number(s.abukabir_day.day)) {
       const bn = document.getElementById("abukabir-day-banner");
       if (bn) { bn.style.display = "block"; bn.textContent = "🎉 النهاردة يوم أبو كبير! " + (s.abukabir_day.text || "") + (s.abukabir_day.discountPct ? " خصم " + s.abukabir_day.discountPct + "% على المشاوير وعروض من محلات البلد" : " عروض من محلات البلد"); }
+    }
+    window.__features = s.features || {}; window.__competitions = s.competitions || {};
+    renderCompetitions();
+    if (s.voice_town && (s.voice_town.text || s.voice_town.url)) {
+      const vc = document.getElementById("voice-town-card");
+      if (vc) { vc.style.display = "block"; document.getElementById("voice-town-text").textContent = s.voice_town.text || "";
+        const va = document.getElementById("voice-town-audio");
+        if (s.voice_town.url) { va.src = s.voice_town.url; va.style.display = "block"; } else va.style.display = "none"; }
     }
     if (Array.isArray(s.directory)) { saveStore(DIR_KEY, s.directory); if (!window.__dirLoaded) renderDirectory(); }
     if (Array.isArray(s.ad_packages) && s.ad_packages.length) fillAdPackages(s.ad_packages);
@@ -2548,6 +2576,17 @@ async function loadHonorBoard() {
       line("🏘️ تحدي الحي — أنشط مناطق", b.hoods, x => `🏘️ ${esc(x.name)} — ${esc(x.count)} نقطة`) +
       `<div style="margin-top:8px;background:#fffbeb;border-radius:12px;padding:10px;font-weight:900;">🎉 عداد البلد الحي: النهاردة ${esc(b.todayTrips || 0)} مشوار و${esc(b.todayShop || 0)} طلب محل في أبو كبير</div>
        <button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="spinWheel()">🎡 عجلة حظ أبو كبير — لف مرة كل أسبوع</button>`;
+    const c = window.__competitions || {};
+    const myHood = (() => { try { return localStorage.getItem("myHood") || ""; } catch (e) { return ""; } })();
+    const maxHood = Math.max(1, ...((b.hoods || []).map(x => x.count)));
+    document.getElementById("arena-body").innerHTML =
+      `<div style="font-weight:900;">🎉 عداد البلد الحي: النهاردة ${esc(b.todayTrips || 0)} مشوار و${esc(b.todayShop || 0)} طلب محل</div>` +
+      (c.arenaPrize ? `<div>🎁 جائزة الساحة: <b>${esc(c.arenaPrize)}</b>${c.sponsor ? " مقدمة من " + esc(c.sponsor) : ""}</div>` : "") +
+      ((b.hoods || []).length ? `<div style="margin-top:6px;"><b>🏘️ تحدي الأحياء</b></div>` + b.hoods.map(x =>
+        `<div style="margin:6px 0;"><div style="display:flex;justify-content:space-between;"><span>${x.name === myHood ? "⭐ " : ""}${esc(x.name)}</span><span>${esc(x.count)} نقطة</span></div>
+         <div style="background:#e5e7eb;border-radius:999px;height:12px;overflow:hidden;"><div style="background:linear-gradient(90deg,#f59e0b,#16a34a);height:100%;width:${Math.round(x.count / maxHood * 100)}%;"></div></div>
+         ${x.name !== myHood ? `<button type="button" class="btn-secondary" style="margin-top:4px;" data-hood="${esc(x.name)}" onclick="supportHood(this.dataset.hood)">🏘️ ده حيي — ادعمه</button>` : ""}</div>`).join("") : "") +
+      `<button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="spinWheel()">🎡 عجلة حظ أبو كبير — لف مرة كل أسبوع</button>`;
     document.getElementById("honor-card").style.display = "block";
   } catch (e) {}
 }
@@ -2570,6 +2609,43 @@ function nearestShops() {
     document.getElementById("directory-list").innerHTML = dirItems.map(dirCard).join("");
     alert("📍 رتبنا المحلات من الأقرب ليك");
   }, () => alert("محتاجين إذن الموقع عشان نرتب الأقرب"));
+}
+function renderCompetitions() {
+  const f = window.__features || {}, c = window.__competitions || {};
+  const champ = document.getElementById("champ-card");
+  if (champ) {
+    champ.style.display = f.championship === false ? "none" : "block";
+    const ends = c.endsAt ? new Date(c.endsAt) : null;
+    const days = ends && !isNaN(ends) ? Math.max(0, Math.ceil((ends - Date.now()) / 86400000)) : null;
+    document.getElementById("champ-body").innerHTML =
+      (c.sponsor ? `<div>🎁 المسابقة مقدمة من: <b>${esc(c.sponsor)}</b></div>` : "") +
+      (c.prize ? `<div>🏆 الجائزة: <b>${esc(c.prize)}</b></div>` : "<div>تنافسوا يا أهل البلد، وأعلى سواق ومحل وحي في الأسبوع يكسبوا 🏆</div>") +
+      (days !== null ? `<div>⏳ فاضل <b>${days}</b> يوم على نهاية البطولة</div>` : "");
+  }
+  const lm = document.getElementById("livemap-card");
+  if (lm) { lm.style.display = f.live_map === false ? "none" : "block";
+    document.getElementById("livemap-note").textContent = c.mapNote || "شوف محلات البلد المفتوحة دلوقتي على الخريطة";
+    if (f.live_map !== false) setTimeout(initLiveMap, 300); }
+  const ar = document.getElementById("arena-card");
+  if (ar) ar.style.display = f.arena === false ? "none" : "block";
+}
+async function initLiveMap() {
+  const el = document.getElementById("live-map");
+  if (!el || el.dataset.done || typeof L === "undefined") return;
+  el.dataset.done = "1";
+  const map = L.map(el).setView([30.73, 31.85], 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+  try {
+    const d = await apiPost("directory_list", { q: "", cat: "", page: 0 });
+    (d.items || []).filter(x => x.lat && x.lng).forEach(x => {
+      L.marker([x.lat, x.lng]).addTo(map).bindPopup(`<b>${esc(x.name)}</b><br>${x.shopAccepting ? "🟢 مفتوح وبيستقبل طلبات" : "🔴 مقفول"}${x.quietOffer ? "<br>🎁 " + esc(x.quietOffer) : ""}<br>${esc(x.place)}`);
+    });
+  } catch (e) {}
+}
+function supportHood(name) {
+  try { localStorage.setItem("myHood", name); } catch (e) {}
+  alert("🏘️ حيك بقى: " + name + "\nكل طلب منك ومن أهل حيك بيجمع نقاط للحي في الساحة");
+  loadHonorBoard();
 }
 function catIcon(c) {
   c = String(c || "");
@@ -2604,7 +2680,6 @@ function dirCard(d) {
       ${d.quietOffer ? `<div style="background:#fef3c7;border:1px dashed #f59e0b;border-radius:10px;padding:8px;margin-top:6px;font-weight:900;">🎁 عرض الساعة الهادية: ${esc(d.quietOffer)}</div>` : ""}
       ${d._dist && d._dist < 1e9 ? `<div style="font-size:.8rem;margin-top:3px;font-weight:900;color:#0369a1;">📍 على بعد ${d._dist < 1000 ? d._dist + " متر" : (d._dist / 1000).toFixed(1) + " كم"} منك</div>` : ""}
       <div style="font-size:.8rem;margin-top:3px;font-weight:800;">${d.hasShop ? (d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>' : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>') : ""}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>
-      ${d.menuPhoto ? `<img src="${esc(d.menuPhoto)}" alt="صورة منيو ${esc(d.name)}" loading="lazy" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px;cursor:pointer;" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)" />` : ""}
       <div class="dir-actions">
         ${safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
         ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
@@ -2612,7 +2687,7 @@ function dirCard(d) {
         ${d.delivery && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openMerchantOrder(this.dataset.pid, this.dataset.name)">🛵 اطلب مندوب</button>` : ""}
         ${/عياد|صيدل|مكتب|ورش/.test(d.cat || "") && d.shopAccepting && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openShopOrder(this.dataset.pid, this.dataset.name)">${/عياد/.test(d.cat) ? "🏥 احجز ووصّلني" : /صيدل/.test(d.cat) ? "💊 ابعت الروشتة" : /مكتب/.test(d.cat) ? "📚 اطلب أدواتك" : "🔧 استلم ورجّع"}</button>` : ""}
         ${d.menuPhoto ? `<button type="button" class="btn-secondary" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)">📖 صورة المنيو</button>` : ""}
-        ${d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openShopOrder(this.dataset.pid, this.dataset.name)">${d.hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل"}</button>` : ""}
+        ${d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {photo:this.dataset.photo})">${d.hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل"}</button>` : ""}
       </div>
     </div>`;
 }
@@ -2747,6 +2822,8 @@ function openShopOrder(pid, name, opts) {
   document.getElementById("so-voice-status").textContent = "";
   const btn = document.getElementById("so-send");
   btn.disabled = false; btn.textContent = "✅ إرسال الطلب للمحل";
+  const mp = document.getElementById("so-menu-photo");
+  if (opts.photo) { mp.src = opts.photo; mp.style.display = "block"; } else { mp.removeAttribute("src"); mp.style.display = "none"; }
   document.getElementById("shop-order-modal").classList.add("open");
   loadShopMenu(pid);
 }

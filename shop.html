@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#f59e0b" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="محل أبوكبير" />
+<title>أبوكبير أسهل بكتير — مساحة عمل المحل</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
+    --brand: #f59e0b; --brand-dark: #d97706; --ok: #10b981; --warn: #ef4444;
+    --info: #0284c7; --border: #e2e8f0; --radius: 16px;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 40px; }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 14px rgba(15,23,42,.15);
+  }
+  .brand-title { font-weight: 800; font-size: 1.02rem; display: flex; align-items: center; gap: 8px; }
+  .brand-badge { background: var(--brand); color: #0f172a; font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .btn-hdr {
+    background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 10px; padding: 6px 10px; font-size: .76rem; font-weight: 800; cursor: pointer;
+  }
+  .container { max-width: 580px; margin: 0 auto; padding: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .section-title { font-size: .95rem; font-weight: 800; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  label { display: block; font-size: .82rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+    border-radius: 12px; font-size: .9rem; margin-bottom: 10px; background: #fff; font-family: inherit;
+  }
+  .btn-primary {
+    width: 100%; background: var(--brand); color: #0f172a; border: none; border-radius: 14px;
+    padding: 13px; font-size: .98rem; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--brand-dark); color: #fff; }
+  .btn-secondary {
+    background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 12px; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .pill { font-size: .72rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; display: inline-block; }
+  .pill-ok { background: #d1fae5; color: #065f46; }
+  .pill-warn { background: #fef3c7; color: #92400e; }
+  .pill-info { background: #e0f2fe; color: #0369a1; }
+  .pill-bad { background: #fee2e2; color: #991b1b; }
+  .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .toggle-btn {
+    flex: 1; min-width: 150px; border: 2px solid var(--border); background: #fff; border-radius: 14px;
+    padding: 12px; font-weight: 900; font-size: .92rem; cursor: pointer; font-family: inherit; color: var(--muted);
+  }
+  .toggle-btn.on { border-color: var(--ok); background: #ecfdf5; color: #065f46; }
+  .toggle-btn.off { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .stat-num { font-size: 1.25rem; font-weight: 900; color: var(--brand-dark); }
+  .stat-lbl { font-size: .72rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .shop-order { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .shop-order.is-new { border-color: var(--brand); background: #fffbeb; box-shadow: 0 0 0 3px rgba(245,158,11,.22); }
+  .shop-order.is-ridealong { border-color: var(--ok); background: #ecfdf5; }
+  .so-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .so-items { font-weight: 800; line-height: 1.7; white-space: pre-wrap; }
+  .so-meta { font-size: .8rem; color: #475569; line-height: 1.7; }
+  .so-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .so-actions select, .so-actions input { width: auto; margin: 0; padding: 8px 10px; font-size: .82rem; }
+  .btn-status { border: none; border-radius: 10px; padding: 9px 13px; font-size: .82rem; font-weight: 900; cursor: pointer; font-family: inherit; }
+  .btn-status.prep { background: var(--info); color: #fff; }
+  .btn-status.dispatch { background: var(--ok); color: #052e16; }
+  .btn-status.done { background: #065f46; color: #fff; }
+  .btn-status.cancel { background: #fee2e2; color: #991b1b; }
+  .vn-btn { background: #fbbf24; color: #0f172a; border: 3px solid #f59e0b; border-radius: 999px; padding: 9px 18px; font-size: .95rem; font-weight: 900; cursor: pointer; margin-top: 6px; font-family: inherit; box-shadow: 0 3px 0 #b45309; }
+  .empty { padding: 16px; text-align: center; color: var(--muted); font-size: .88rem; }
+  .menu-cat { font-size: .95rem; font-weight: 900; color: #065f46; margin: 14px 0 8px; }
+  .menu-row { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; background: #fff; }
+  .menu-row.unavailable { opacity: .55; background: #f8fafc; }
+  .menu-row img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+  .menu-row .mi-main { flex: 1; min-width: 0; }
+  .menu-row .mi-name { font-weight: 900; }
+  .menu-row .mi-desc { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+  .menu-row .mi-price { font-weight: 900; color: #065f46; white-space: nowrap; }
+  .menu-actions { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+  .btn-avail { border: 2px solid var(--ok); background: #ecfdf5; color: #065f46; border-radius: 10px; padding: 8px 12px; font-size: .8rem; font-weight: 900; cursor: pointer; font-family: inherit; }
+  .btn-avail.off { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .cart-lines { background: #fffbeb; border: 1.5px solid var(--brand); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: .88rem; line-height: 1.9; }
+  .cart-lines .cs-line { display: flex; justify-content: space-between; gap: 8px; }
+  .cart-lines .cs-total { display: flex; justify-content: space-between; gap: 8px; font-weight: 900; border-top: 1.5px dashed var(--brand); margin-top: 5px; padding-top: 5px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-title">🏪 مساحة عمل المحل <span class="brand-badge">أبوكبير أسهل بكتير</span></div>
+  <button type="button" class="btn-hdr" id="logout-btn" style="display:none;" onclick="logout()">تسجيل خروج</button>
+</header>
+
+<div class="container">
+
+  <!-- تسجيل الدخول -->
+  <section id="login-card" class="card">
+    <div class="section-title"><span>🔐 دخول صاحب المحل</span></div>
+    <p style="font-size:.84rem;color:var(--muted);margin:0 0 12px;line-height:1.7;">
+      ادخل برقم موبايل المحل وكلمة السر اللي استلمتها من إدارة التطبيق، عشان تستقبل طلبات العملاء وطلبات «اطلب وانت راكب» وتديرها من مكان واحد.
+    </p>
+    <label>رقم موبايل المحل</label>
+    <input type="tel" id="login-phone" placeholder="010xxxxxxxx" autocomplete="username" />
+    <label>كلمة السر</label>
+    <input type="password" id="login-pw" placeholder="كلمة سر المحل" autocomplete="current-password"
+      onkeydown="if(event.key==='Enter')merchantLogin()" />
+    <div id="login-msg" style="font-size:.86rem;font-weight:800;margin:6px 0 10px;"></div>
+    <button type="button" class="btn-primary" id="login-btn" onclick="merchantLogin()">🚀 دخول لوحة المحل</button>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="dashboard" style="display:none;">
+
+    <div class="card">
+      <div class="section-title"><span id="shop-name">🏪 المحل</span><span class="pill pill-info" id="shop-cat"></span></div>
+      <div class="so-meta" id="shop-meta"></div>
+      <div class="toggle-row" style="margin-top:12px;">
+        <button type="button" class="toggle-btn" id="toggle-open" onclick="toggleMerchant('open')">…</button>
+        <button type="button" class="toggle-btn" id="toggle-accepting" onclick="toggleMerchant('accepting')">…</button>
+      </div>
+      <label>مواعيد العمل (بتظهر للعميل)</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="shop-hours" placeholder="مثال: يومياً من ٩ صباحاً لـ ١٢ بالليل" style="margin:0;flex:1;" />
+        <button type="button" class="btn-secondary" onclick="saveHours()">💾 حفظ</button>
+      </div>
+      <div id="update-msg" style="font-size:.82rem;font-weight:800;margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span>📊 أرقام محلك</span></div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">طلبات النهاردة</div></div>
+        <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">طلبات الشهر</div></div>
+        <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">قيمة مبيعات الشهر</div></div>
+        <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">اتسلمت الشهر ده</div></div>
+        <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">🍔 اطلب وانت راكب</div></div>
+        <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">مشاهدات / ضغطات الإعلان</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span>🍔 منيو المحل بالأسعار</span><span class="pill pill-ok" id="menu-count" style="display:none;"></span></div>
+      <p style="font-size:.84rem;color:var(--muted);margin:0 0 12px;line-height:1.7;">
+        حط أصنافك وأسعارها هنا، والعميل هيطلب بسلة وإجمالي واضح قبل ما يبعت — من الدليل ومن «اطلب وانت راكب». الصنف اللي خلص اقفله بضغطة «متاح» من غير ما تمسحه.
+      </p>
+      <div id="menu-list"><div class="empty">جاري تحميل المنيو...</div></div>
+      <div style="border-top:1.5px dashed var(--border);margin:14px 0 12px;"></div>
+      <div class="section-title"><span id="menu-form-title">➕ إضافة صنف جديد</span></div>
+      <input type="hidden" id="mi-id" />
+      <div class="form-grid">
+        <div><label>اسم الصنف *</label><input type="text" id="mi-name" placeholder="مثال: كشري وسط" maxlength="80" /></div>
+        <div><label>السعر بالجنيه *</label><input type="number" id="mi-price" placeholder="مثال: 45" min="0" step="0.5" /></div>
+        <div><label>القسم</label><input type="text" id="mi-category" placeholder="مثال: أطباق رئيسية" maxlength="40" list="mi-cats" /><datalist id="mi-cats"></datalist></div>
+        <div><label>ترتيب الظهور (اختياري)</label><input type="number" id="mi-sort" placeholder="0" /></div>
+      </div>
+      <label>وصف قصير (اختياري)</label>
+      <input type="text" id="mi-desc" placeholder="مثال: كشري بالصلصة والدقة، حجم يشبع" maxlength="200" />
+      <label>رابط صورة الصنف https (اختياري)</label>
+      <input type="url" id="mi-photo" placeholder="https://..." />
+      <div id="menu-msg" style="font-size:.86rem;font-weight:800;margin:6px 0 10px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="mi-save" style="flex:1;" onclick="saveMenuItem()">💾 حفظ الصنف</button>
+        <button type="button" class="btn-secondary" id="mi-cancel" style="display:none;" onclick="resetMenuForm()">إلغاء التعديل</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>🧾 طلبات العملاء</span>
+        <span class="pill pill-warn" id="new-count" style="display:none;"></span>
+      </div>
+      <div id="orders-list"><div class="empty">جاري تحميل الطلبات...</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span>🔳 رابط وQR صفحة محلك</span></div>
+      <p style="font-size:.84rem;color:var(--muted);margin:0 0 10px;line-height:1.7;">
+        اطبع الكود وحطه على الباب أو الكاشير أو الأكياس، العميل يمسحه يوصل لطلب مشوار من عند محلك على طول.
+      </p>
+      <div id="shop-qr-box" style="width:220px;height:220px;margin:10px auto;">⏳</div>
+      <div id="shop-link" style="font-size:.78rem;word-break:break-all;text-align:center;color:#475569;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" class="btn-secondary" onclick="copyShopLink()">📋 نسخ الرابط</button>
+        <button type="button" class="btn-secondary" onclick="downloadShopQr()">⬇ تنزيل صورة QR</button>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
+const SESSION_KEY = "abukabir_merchant_session_v1";
+let merchantToken = "", merchant = null, pollTimer = null, knownOrderIds = null, menuItems = [];
+function fmtMoney(n) { const x = Math.round((Number(n) || 0) * 100) / 100; return (x % 1 ? x.toFixed(2) : String(x)) + " ج"; }
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function safeUrl(u) { u = String(u || ""); return /^(https:\/\/|blob:)/.test(u) ? u : ""; }
+function normalizeDigits(s) { return String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, ""); }
+function netMsg(e) { return (e instanceof TypeError) ? "تعذر الاتصال بالإنترنت" : (e && e.message ? e.message : "حصل خطأ"); }
+async function apiPost(action, payload) {
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+  return await res.json();
+}
+
+const STATUS_LABEL = {
+  new: "🆕 جديد", preparing: "👨‍🍳 بيتحضر", out_for_delivery: "🛵 خرج مع المندوب",
+  delivered: "✅ اتسلم", cancelled: "✖ ملغي"
+};
+const STATUS_PILL = { new: "pill-warn", preparing: "pill-info", out_for_delivery: "pill-info", delivered: "pill-ok", cancelled: "pill-bad" };
+
+async function merchantLogin() {
+  const phone = normalizeDigits(document.getElementById("login-phone").value);
+  const pw = document.getElementById("login-pw").value;
+  const msg = document.getElementById("login-msg"), btn = document.getElementById("login-btn");
+  msg.style.color = "#b91c1c";
+  if (!/^01[0125][0-9]{8}$/.test(phone)) { msg.textContent = "اكتب رقم موبايل صحيح"; return; }
+  if (!pw) { msg.textContent = "اكتب كلمة السر"; return; }
+  btn.disabled = true; msg.style.color = "var(--muted)"; msg.textContent = "⏳ جاري الدخول...";
+  try {
+    const data = await apiPost("merchant_login", { phone, password: pw });
+    if (!data.ok) throw new Error(data.error || "تعذر الدخول");
+    merchantToken = data.token; merchant = data.merchant;
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token: merchantToken })); } catch (e) {}
+    enterDashboard();
+  } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "⚠ " + netMsg(e); }
+  btn.disabled = false;
+}
+function logout() {
+  merchantToken = ""; merchant = null; knownOrderIds = null;
+  clearInterval(pollTimer);
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login-card").style.display = "block";
+  document.getElementById("logout-btn").style.display = "none";
+}
+async function restoreSession() {
+  let s = null;
+  try { s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (e) {}
+  if (!s || !s.token) return;
+  try {
+    const data = await apiPost("merchant_me", { token: s.token });
+    if (!data.ok) return;
+    merchantToken = s.token; merchant = data.merchant;
+    enterDashboard();
+  } catch (e) {}
+}
+function enterDashboard() {
+  document.getElementById("login-card").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("logout-btn").style.display = "inline-flex";
+  renderMerchant();
+  renderShopQr();
+  loadMenu();
+  loadOrders(true);
+  loadStats();
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { if (!document.hidden) { loadOrders(false); loadStats(); } }, 8000);
+}
+function renderMerchant() {
+  if (!merchant) return;
+  document.getElementById("shop-name").textContent = "🏪 " + (merchant.name || "المحل");
+  document.getElementById("shop-cat").textContent = merchant.cat || "";
+  document.getElementById("shop-meta").innerHTML =
+    `📍 ${esc(merchant.place)}<br>📞 ${esc(merchant.phone)}${merchant.delivery ? " • 🛵 توصيل متاح" : " • ⚠ التوصيل مش مفعّل من الإدارة"}`;
+  const o = document.getElementById("toggle-open"), a = document.getElementById("toggle-accepting");
+  o.className = "toggle-btn " + (merchant.open ? "on" : "off");
+  o.textContent = merchant.open ? "🟢 المحل مفتوح" : "🔴 المحل مقفول";
+  a.className = "toggle-btn " + (merchant.accepting ? "on" : "off");
+  a.textContent = merchant.accepting ? "✅ بيستقبل طلبات" : "⛔ موقف استقبال الطلبات";
+  const h = document.getElementById("shop-hours");
+  if (document.activeElement !== h) h.value = merchant.hours || "";
+}
+async function toggleMerchant(field) {
+  if (!merchant) return;
+  const payload = { token: merchantToken };
+  payload[field] = !merchant[field];
+  try {
+    const data = await apiPost("merchant_update", payload);
+    if (!data.ok) throw new Error(data.error || "تعذر التحديث");
+    merchant = data.merchant; renderMerchant();
+  } catch (e) { alert(netMsg(e)); }
+}
+async function saveHours() {
+  const msg = document.getElementById("update-msg");
+  try {
+    const data = await apiPost("merchant_update", { token: merchantToken, hours: document.getElementById("shop-hours").value.trim() });
+    if (!data.ok) throw new Error(data.error || "تعذر الحفظ");
+    merchant = data.merchant; renderMerchant();
+    msg.style.color = "var(--ok)"; msg.textContent = "✅ اتحفظت المواعيد وهتظهر للعملاء.";
+  } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "⚠ " + netMsg(e); }
+}
+
+/* ===== المنيو بالأسعار ===== */
+async function loadMenu() {
+  try {
+    const data = await apiPost("merchant_menu_list", { token: merchantToken });
+    if (!data.ok) throw new Error(data.error || "تعذر تحميل المنيو");
+    menuItems = data.items || [];
+    renderMenu();
+  } catch (e) {
+    document.getElementById("menu-list").innerHTML = `<div class="empty">⚠ ${esc(netMsg(e))}</div>`;
+  }
+}
+function renderMenu() {
+  const box = document.getElementById("menu-list");
+  const cnt = document.getElementById("menu-count");
+  const avail = menuItems.filter(x => x.available).length;
+  cnt.style.display = menuItems.length ? "inline-block" : "none";
+  cnt.textContent = avail + " صنف متاح للعملاء";
+  document.getElementById("mi-cats").innerHTML =
+    [...new Set(menuItems.map(x => x.category))].map(c => `<option value="${esc(c)}">`).join("");
+  if (!menuItems.length) {
+    box.innerHTML = `<div class="empty">لسه مفيش منيو — ضيف أول صنف بسعره من النموذج اللي تحت، وهيظهر للعملاء على طول 🍔</div>`;
+    return;
+  }
+  const cats = [];
+  menuItems.forEach(x => { if (!cats.includes(x.category)) cats.push(x.category); });
+  box.innerHTML = cats.map(cat => `
+    <div class="menu-cat">🍽 ${esc(cat)}</div>
+    ${menuItems.filter(x => x.category === cat).map(it => `
+      <div class="menu-row${it.available ? "" : " unavailable"}">
+        ${/^https:\/\//.test(it.photoUrl || "") ? `<img src="${esc(it.photoUrl)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
+        <div class="mi-main">
+          <div class="mi-name">${esc(it.name)} ${it.available ? "" : '<span class="pill pill-bad">مش متاح</span>'}</div>
+          ${it.desc ? `<div class="mi-desc">${esc(it.desc)}</div>` : ""}
+          <div class="mi-price">${fmtMoney(it.price)}</div>
+        </div>
+        <div class="menu-actions">
+          <button type="button" class="btn-avail${it.available ? "" : " off"}" onclick="toggleMenuItem('${esc(it.id)}')">${it.available ? "✅ متاح" : "⛔ مقفول"}</button>
+          <button type="button" class="btn-secondary" onclick="editMenuItem('${esc(it.id)}')">✏ تعديل</button>
+          <button type="button" class="btn-secondary" onclick="deleteMenuItem('${esc(it.id)}')">🗑 حذف</button>
+        </div>
+      </div>`).join("")}`).join("");
+}
+function resetMenuForm() {
+  ["mi-id", "mi-name", "mi-price", "mi-category", "mi-sort", "mi-desc", "mi-photo"]
+    .forEach(id => { document.getElementById(id).value = ""; });
+  document.getElementById("menu-form-title").textContent = "➕ إضافة صنف جديد";
+  document.getElementById("mi-cancel").style.display = "none";
+  document.getElementById("menu-msg").textContent = "";
+}
+function editMenuItem(id) {
+  const it = menuItems.find(x => x.id === id);
+  if (!it) return;
+  document.getElementById("mi-id").value = it.id;
+  document.getElementById("mi-name").value = it.name;
+  document.getElementById("mi-price").value = it.price;
+  document.getElementById("mi-category").value = it.category;
+  document.getElementById("mi-sort").value = it.sort || "";
+  document.getElementById("mi-desc").value = it.desc || "";
+  document.getElementById("mi-photo").value = it.photoUrl || "";
+  document.getElementById("menu-form-title").textContent = "✏ تعديل: " + it.name;
+  document.getElementById("mi-cancel").style.display = "inline-flex";
+  document.getElementById("mi-name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function saveMenuItem() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById("menu-msg"), btn = document.getElementById("mi-save");
+  msg.style.color = "#b91c1c";
+  if (!v("mi-name")) { msg.textContent = "اكتب اسم الصنف"; return; }
+  if (v("mi-price") === "" || !(Number(v("mi-price")) >= 0)) { msg.textContent = "اكتب سعر صحيح للصنف"; return; }
+  btn.disabled = true; msg.style.color = "var(--muted)"; msg.textContent = "⏳ جاري الحفظ...";
+  try {
+    const data = await apiPost("merchant_menu_save", {
+      token: merchantToken, id: v("mi-id"), name: v("mi-name"), price: Number(v("mi-price")),
+      category: v("mi-category"), sort: Number(v("mi-sort")) || 0, desc: v("mi-desc"), photoUrl: v("mi-photo")
+    });
+    if (!data.ok) throw new Error(data.error || "تعذر الحفظ");
+    resetMenuForm();
+    msg.style.color = "var(--ok)"; msg.textContent = "✅ اتحفظ الصنف وهيظهر للعملاء في المنيو.";
+    loadMenu();
+  } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "⚠ " + netMsg(e); }
+  btn.disabled = false;
+}
+async function toggleMenuItem(id) {
+  try {
+    const data = await apiPost("merchant_menu_toggle", { token: merchantToken, id });
+    if (!data.ok) throw new Error(data.error || "تعذر التحديث");
+    loadMenu();
+  } catch (e) { alert(netMsg(e)); }
+}
+async function deleteMenuItem(id) {
+  const it = menuItems.find(x => x.id === id);
+  if (!confirm("حذف صنف «" + (it ? it.name : id) + "» من المنيو نهائياً؟ لو خلصان مؤقتاً اقفله بزر «متاح» بدل الحذف.")) return;
+  try {
+    const data = await apiPost("merchant_menu_delete", { token: merchantToken, id });
+    if (!data.ok) throw new Error(data.error || "تعذر الحذف");
+    if (document.getElementById("mi-id").value === id) resetMenuForm();
+    loadMenu();
+  } catch (e) { alert(netMsg(e)); }
+}
+
+function beep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC(), osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.frequency.value = 880; g.gain.value = 0.12;
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.35);
+  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } catch (e) {}
+}
+async function loadOrders(first) {
+  try {
+    const data = await apiPost("merchant_orders", { token: merchantToken });
+    if (!data.ok) { if (data.code === "auth") logout(); return; }
+    merchant = data.merchant; renderMerchant();
+    const orders = data.orders || [];
+    const ids = new Set(orders.map(o => o.id));
+    if (knownOrderIds && orders.some(o => o.status === "new" && !knownOrderIds.has(o.id))) beep();
+    knownOrderIds = ids;
+    const newCount = orders.filter(o => o.status === "new").length;
+    const nc = document.getElementById("new-count");
+    nc.style.display = newCount ? "inline-block" : "none";
+    nc.textContent = newCount + " طلب جديد مستنيك";
+    document.getElementById("orders-list").innerHTML = orders.length
+      ? orders.map(orderCard).join("")
+      : `<div class="empty">لسه مفيش طلبات — أول ما عميل يطلب من محلك هيظهر هنا على طول 🧾</div>`;
+  } catch (e) {
+    if (first) document.getElementById("orders-list").innerHTML = `<div class="empty">⚠ تعذر تحميل الطلبات — اتأكد من النت وجرّب تاني.</div>`;
+  }
+}
+function orderCard(o) {
+  const closed = o.status === "delivered" || o.status === "cancelled";
+  return `<div class="shop-order${o.status === "new" ? " is-new" : ""}${o.rideAlong && !closed ? " is-ridealong" : ""}">
+    <div class="so-head">
+      <b>${esc(o.id)}</b>
+      <span>
+        ${o.rideAlong ? '<span class="pill pill-ok">🍔 اطلب وانت راكب</span>' : ""}
+        <span class="pill ${STATUS_PILL[o.status] || "pill-info"}">${esc(STATUS_LABEL[o.status] || o.status)}</span>
+      </span>
+    </div>
+    ${Array.isArray(o.cart) && o.cart.length ? `<div class="cart-lines">
+      <div style="font-weight:900;">🛒 سلة الطلب</div>
+      ${o.cart.map(ln => `<div class="cs-line"><span>${esc(ln.name)} × ${esc(ln.qty)}</span><span>${fmtMoney(ln.lineTotal)}</span></div>`).join("")}
+      <div class="cs-line"><span>المجموع</span><span>${fmtMoney(o.subtotal)}</span></div>
+      ${Number(o.deliveryFee) ? `<div class="cs-line"><span>🛵 رسوم التوصيل</span><span>${fmtMoney(o.deliveryFee)}</span></div>` : ""}
+      <div class="cs-total"><span>الإجمالي عند الاستلام</span><span>${fmtMoney(o.total)}</span></div>
+    </div>` : ""}
+    ${o.items ? `<div class="so-items">${esc(o.items)}</div>` : ""}
+    ${safeUrl(o.itemsAudio) ? `<button type="button" class="vn-btn" data-src="${esc(o.itemsAudio)}" onclick="playShopVoice(this)">🔊 اسمع طلب العميل</button>` : ""}
+    <div class="so-meta">
+      👤 ${esc(o.clientName || "عميل")} • <a href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a><br>
+      📍 ${esc(o.address)}<br>
+      🕐 ${esc(o.date)}${o.etaText ? " • ⏱ " + esc(o.etaText) : ""}${o.linkedTripId ? " • 🛺 رحلة " + esc(o.linkedTripId) : ""}
+      ${o.note ? "<br>📝 " + esc(o.note) : ""}
+      ${o.deliveryOrderId ? "<br>🛵 طلب التوصيل: " + esc(o.deliveryOrderId) : ""}
+      ${o.total !== "" && !(Array.isArray(o.cart) && o.cart.length) ? "<br>💰 قيمة الطلب: " + esc(o.total) + " ج" : ""}
+    </div>
+    ${closed ? "" : `<div class="so-actions">
+      ${o.status === "new" ? `<button type="button" class="btn-status prep" onclick="setOrderStatus('${esc(o.id)}','preparing')">👨‍🍳 بدأ التحضير</button>` : ""}
+      ${!o.deliveryOrderId ? `
+        <select id="veh-${esc(o.id)}"><option value="موتوسيكل">موتوسيكل</option><option value="تروسيكل">تروسيكل</option></select>
+        <button type="button" class="btn-status dispatch" onclick="dispatchOrder('${esc(o.id)}')">🛵 إرسال مندوب</button>` : ""}
+      ${Array.isArray(o.cart) && o.cart.length ? "" : `<input type="number" id="total-${esc(o.id)}" placeholder="قيمة الطلب ج" min="0" value="${o.total === "" ? "" : esc(o.total)}" style="width:120px;" />`}
+      <button type="button" class="btn-status done" onclick="setOrderStatus('${esc(o.id)}','delivered')">✅ اتسلم</button>
+      ${o.status !== "out_for_delivery" ? `<button type="button" class="btn-status cancel" onclick="if(confirm('إلغاء الطلب ${esc(o.id)}؟'))setOrderStatus('${esc(o.id)}','cancelled')">✖ إلغاء</button>` : ""}
+    </div>`}
+  </div>`;
+}
+async function setOrderStatus(id, status) {
+  const totalEl = document.getElementById("total-" + id);
+  const payload = { token: merchantToken, orderId: id, status };
+  if (totalEl && totalEl.value !== "") payload.total = Number(totalEl.value);
+  try {
+    const data = await apiPost("merchant_order_status", payload);
+    if (!data.ok) throw new Error(data.error || "تعذر تحديث الحالة");
+    loadOrders(false); loadStats();
+  } catch (e) { alert(netMsg(e)); }
+}
+async function dispatchOrder(id) {
+  const vehEl = document.getElementById("veh-" + id);
+  try {
+    const data = await apiPost("merchant_dispatch", { token: merchantToken, orderId: id, vehicle: vehEl ? vehEl.value : "موتوسيكل" });
+    if (!data.ok) throw new Error(data.error || "تعذر إرسال المندوب");
+    alert(data.already ? "المندوب اتبعت قبل كده — طلب التوصيل " + data.deliveryOrderId
+      : "🛵 اتبعت طلب التوصيل " + data.deliveryOrderId + (data.price ? " — الأجرة " + data.price : "") + "، وأقرب سواق هيقبله.");
+    loadOrders(false);
+  } catch (e) { alert(netMsg(e)); }
+}
+let shopAudio = null;
+async function playShopVoice(btn) {
+  try {
+    if (shopAudio) shopAudio.pause();
+    let src = btn.dataset.src;
+    if (src.indexOf("action=media") >= 0) {
+      const j = await (await fetch(src)).json();
+      if (!j.ok) throw new Error("media");
+      const bin = atob(j.data), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      src = URL.createObjectURL(new Blob([bytes], { type: j.mime || "audio/wav" }));
+    }
+    shopAudio = new Audio(src);
+    await shopAudio.play();
+  } catch (e) { alert("تعذر تشغيل الصوت"); }
+}
+async function loadStats() {
+  try {
+    const data = await apiPost("merchant_stats", { token: merchantToken });
+    if (!data.ok) return;
+    const s = data.stats;
+    const cells = [
+      [s.todayOrders, "طلبات النهاردة"], [s.monthOrders, "طلبات الشهر"],
+      [s.monthValue + " ج", "قيمة مبيعات الشهر"], [s.monthDelivered, "اتسلمت الشهر ده"],
+      [s.rideAlongMonth, "🍔 اطلب وانت راكب"], [s.views + " / " + s.clicks, "مشاهدات / ضغطات الإعلان"],
+      [s.topItem ? s.topItem.name + " ×" + s.topItem.qty : "—", "🏆 أكتر صنف اتباع الشهر ده"], [s.monthCartOrders || 0, "🛒 طلبات بالمنيو الشهر ده"]
+    ];
+    document.getElementById("stats-grid").innerHTML = cells.map(c =>
+      `<div class="stat-box"><div class="stat-num">${esc(c[0])}</div><div class="stat-lbl">${esc(c[1])}</div></div>`).join("");
+  } catch (e) {}
+}
+function shopLink() {
+  const base = new URL("index.html", location.href).href.split("?")[0];
+  return base + "?place=" + encodeURIComponent(merchant.placeId) + "&mode=counter";
+}
+function renderShopQr() {
+  const link = shopLink();
+  document.getElementById("shop-link").textContent = link;
+  const draw = () => { const box = document.getElementById("shop-qr-box"); box.innerHTML = ""; new QRCode(box, { text: link, width: 220, height: 220 }); };
+  if (window.QRCode) return draw();
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  s.onload = draw;
+  s.onerror = () => { document.getElementById("shop-qr-box").textContent = link; s.remove(); };
+  document.head.appendChild(s);
+}
+function copyShopLink() {
+  const link = shopLink();
+  if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => alert("✅ اتنسخ رابط محلك"));
+  else prompt("انسخ رابط محلك:", link);
+}
+function downloadShopQr() {
+  const c = document.querySelector("#shop-qr-box canvas");
+  if (!c) { alert("استنى الكود يحمل الأول"); return; }
+  const l = document.createElement("a");
+  l.href = c.toDataURL("image/png");
+  l.download = "abukabir-shop-" + merchant.placeId + "-qr.png";
+  l.click();
+}
+restoreSession();
+</script>
+</body>
+</html>

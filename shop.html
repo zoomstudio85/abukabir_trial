@@ -191,7 +191,12 @@
       <div id="menu-photo-msg" style="font-size:.86rem;font-weight:800;margin-top:8px;"></div>
     </div>
 
-    <div class="card">
+        <div class="card"><div class="section-title"><span>🎁 عرض الساعة الهادية</span></div>
+      <p style="font-size:.84rem;color:var(--muted);line-height:1.7;">الشغل هادي؟ فعّل عرض ساعة واحدة يظهر فوراً للعملاء في الدليل.</p>
+      <input id="quiet-text" placeholder="مثال: خصم 20% على كل الطلبات لمدة ساعة" style="width:100%;margin-bottom:8px;" />
+      <div style="display:flex;gap:8px;"><button type="button" class="btn-primary" style="flex:1;" onclick="quietOffer(true)">🎁 فعّل العرض ساعة</button>
+      <button type="button" class="btn-secondary" style="flex:1;" onclick="quietOffer(false)">إيقاف</button></div></div>
+<div class="card">
       <div class="section-title"><span>🍔 منيو المحل بالأسعار</span><span class="pill pill-ok" id="menu-count" style="display:none;"></span></div>
       <p style="font-size:.84rem;color:var(--muted);margin:0 0 12px;line-height:1.7;">
         حط أصنافك وأسعارها هنا، والعميل هيطلب بسلة وإجمالي واضح قبل ما يبعت — من الدليل ومن «اطلب وانت راكب». الصنف اللي خلص اقفله بضغطة «متاح» من غير ما تمسحه.

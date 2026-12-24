@@ -757,6 +757,7 @@
     <label>نظام الحساب</label><select id="dir-new-bill"><option value="per_order">لكل طلب</option><option value="monthly">اشتراك شهري</option></select>
     <label>الاشتراك الشهري (ج)</label><input type="number" id="dir-new-fee" min="0" placeholder="0" />
     <label style="display:block;margin:6px 0;"><input type="checkbox" id="dir-new-official" style="width:auto;" /> 🏆 محل الحي الرسمي</label>
+    <div style="display:flex;gap:8px;"><input id="dir-new-lat" placeholder="خط العرض Lat (للأقرب ليك)" inputmode="decimal" /><input id="dir-new-lng" placeholder="خط الطول Lng" inputmode="decimal" /></div>
     <label>🛵 عدد مندوبين المحل المسموح يضيفهم بنفسه (0 = مش مفعّل)</label><input type="number" id="dir-new-climit" min="0" max="200" placeholder="0" />
     <button class="btn" id="dir-save-btn" onclick="addDirectoryItem()">➕ إضافة للدليل</button> <button class="btn btn-sm" id="dir-cancel-edit" style="display:none;" onclick="cancelDirEdit()">إلغاء التعديل</button>
     <div id="dir-admin-msg" style="margin-top:8px;color:var(--ok);font-weight:700;font-size:.84rem;"></div>
@@ -937,6 +938,7 @@ const FEATURE_DEFS = [
   ["on_the_way", "🛵 «شغلانة في السكة» للسواق", true],
   ["voice_menu", "🎤 المنيو الصوتي للمحلات", true],
   ["official_shop", "🏆 محل الحي الرسمي", true],
+  ["fun_pack", "🎡 حزمة المتعة (عجلة الحظ وعرض الساعة الهادية)", true],
   ["activity_orders", "🏥 طلبات الأنشطة: عيادة وصيدلية ومكتبة وورشة", true],
   ["abukabir_day", "🎉 يوم أبو كبير الأسبوعي", true],
   ["honor_board", "🏅 لوحة شرف البلد", true],
@@ -1082,7 +1084,7 @@ async function addDirectoryItem() {
   const g = id => document.getElementById(id).value.trim();
   const item = { id: dirEditingId || undefined, active: dirEditingId ? dirEditingActive : true, name: g("dir-new-name"), cat: g("dir-new-cat") || "أخرى", place: g("dir-new-place"), phone: g("dir-new-phone"), whatsapp: g("dir-new-wa"), offer: g("dir-new-offer"),
     delivery: document.getElementById("dir-new-delivery").checked, counter: document.getElementById("dir-new-counter").checked,
-    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit"), official: document.getElementById("dir-new-official").checked };
+    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit"), official: document.getElementById("dir-new-official").checked, lat: g("dir-new-lat"), lng: g("dir-new-lng") };
   const msg = document.getElementById("dir-admin-msg");
   msg.style.color = "var(--ok)";
   if (!item.name || !item.place) { alert("اكتب اسم النشاط وعنوانه على الأقل."); return; }

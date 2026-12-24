@@ -640,6 +640,11 @@
       <b>🏪 دليل أنشطة أبوكبير</b>
       <input type="text" id="dir-search" placeholder="ابحث عن مطعم، صيدلية، سنتر تعليمي، عيادة..." oninput="renderDirectory()" />
       </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn-secondary" id="dir-open-btn" onclick="toggleOpenNow()">🟢 المفتوح دلوقتي بس</button>
+        <button type="button" class="btn-secondary" onclick="surpriseShop()">🎲 اختار لي محل على ذوقك</button>
+        <button type="button" class="btn-secondary" onclick="nearestShops()">📍 الأقرب ليك</button>
+      </div>
       <div id="dir-chips" style="display:flex;gap:6px;overflow-x:auto;padding:8px 0;"></div>
       <div id="directory-list"></div>
 
@@ -1506,6 +1511,7 @@ function switchTab(tabId) {
   document.getElementById(tabId).classList.add("active");
   const navBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
   if (navBtn) navBtn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
   if (tabId === "tab-order") { ensureOrderMap(); loadNearDrivers(); }
   if (tabId === "tab-trip" && tripMap) setTimeout(() => tripMap.invalidateSize(), 150);
 }
@@ -1878,7 +1884,7 @@ function renderPresence() {
   if (!el || !presenceData) return;
   const n = (presenceData.byVehicle && presenceData.byVehicle[selectedVehicle]) || 0;
   el.className = "presence" + (n ? "" : " none");
-  el.textContent = n ? `🟢 ${n} سواقين متاحين دلوقتي` : "⚪ مفيش سواقين متصلين دلوقتي — ابعت الطلب وهيوصل أول سواق يفتح";
+  el.textContent = n ? `🟢 ${n === 1 ? "سواق واحد متاح" : n + " سواقين متاحين"} دلوقتي` : "⚪ مفيش سواقين متصلين دلوقتي — ابعت الطلب وهيوصل أول سواق يفتح";
 }
 function updateEstimatedPrice() {
   const price = getCalcPrice();
@@ -2538,14 +2544,67 @@ async function loadHonorBoard() {
     document.getElementById("honor-board").innerHTML =
       line("🛺 أسرع وأعلى سواقين", b.drivers, x => `⭐ ${esc(x.name)} — ${esc(x.rating)} (${esc(x.trips)} رحلة)${x.trusted ? " • أسطى معتمد" : ""}`) +
       line("🏪 أنشط محلات البلد", b.shops, x => `🏪 ${esc(x.name)} — ${esc(x.count)} طلب اتسلم`) +
-      line("🎒 أكتر عائلات الدروس", b.families, x => `🎒 ${esc(x.name)} — ${esc(x.count)} رحلة درس`);
+      line("🎒 أكتر عائلات الدروس", b.families, x => `🎒 ${esc(x.name)} — ${esc(x.count)} رحلة درس`) +
+      line("🏘️ تحدي الحي — أنشط مناطق", b.hoods, x => `🏘️ ${esc(x.name)} — ${esc(x.count)} نقطة`) +
+      `<div style="margin-top:8px;background:#fffbeb;border-radius:12px;padding:10px;font-weight:900;">🎉 عداد البلد الحي: النهاردة ${esc(b.todayTrips || 0)} مشوار و${esc(b.todayShop || 0)} طلب محل في أبو كبير</div>
+       <button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="spinWheel()">🎡 عجلة حظ أبو كبير — لف مرة كل أسبوع</button>`;
     document.getElementById("honor-card").style.display = "block";
   } catch (e) {}
+}
+async function spinWheel() {
+  const phone = (document.getElementById("client-phone") || {}).value || prompt("اكتب رقم موبايلك عشان الجائزة توصلك 🎡");
+  if (!phone) return;
+  try {
+    const d = await apiPost("wheel_spin", { phone });
+    alert(d.ok ? "🎡 " + d.prize + (d.credit ? "\nاتضاف رصيدك وتقدر تخصمه من مشوارك الجاي" : "") : (d.error || "حصل خطأ"));
+  } catch (e) { alert("حصل خطأ، جرّب تاني"); }
+}
+function nearestShops() {
+  if (!navigator.geolocation) { alert("جهازك مش داعم الموقع"); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude: la, longitude: lo } = pos.coords;
+    const dist = x => x.lat && x.lng ? Math.round(6371000 * 2 * Math.asin(Math.sqrt(Math.sin((x.lat - la) * Math.PI / 360) ** 2 + Math.cos(la * Math.PI / 180) * Math.cos(x.lat * Math.PI / 180) * Math.sin((x.lng - lo) * Math.PI / 360) ** 2))) : 1e9;
+    dirItems.forEach(x => x._dist = dist(x));
+    dirItems.sort((a, b) => a._dist - b._dist);
+    window.__nearest = true;
+    document.getElementById("directory-list").innerHTML = dirItems.map(dirCard).join("");
+    alert("📍 رتبنا المحلات من الأقرب ليك");
+  }, () => alert("محتاجين إذن الموقع عشان نرتب الأقرب"));
+}
+function catIcon(c) {
+  c = String(c || "");
+  if (/مطعم|أكل|كشري|بيتزا/.test(c)) return "🍔";
+  if (/صيدل/.test(c)) return "💊";
+  if (/عياد|طبي|أسنان/.test(c)) return "🏥";
+  if (/مكتب|تعليم|سنتر|درس/.test(c)) return "📚";
+  if (/سوبر|ماركت|بقال/.test(c)) return "🛒";
+  if (/ورش|صيان/.test(c)) return "🔧";
+  if (/طباع|ستوديو|تصوير/.test(c)) return "🖨️";
+  if (/حلويات|كافيه|قهوة/.test(c)) return "☕";
+  return "🏪";
+}
+function toggleOpenNow() {
+  window.__openNow = !window.__openNow;
+  document.getElementById("dir-open-btn").style.background = window.__openNow ? "#16a34a" : "";
+  document.getElementById("dir-open-btn").style.color = window.__openNow ? "#fff" : "";
+  renderDirectory();
+}
+function surpriseShop() {
+  const pool = (dirItems || []).filter(x => x.shopAccepting || x.delivery || x.phone);
+  if (!pool.length) { alert("الدليل لسه بيتملي — جرّب كمان شوية 🎲"); return; }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  alert("🎲 اخترنا لك: " + pick.name + "\n📍 " + pick.place + (pick.offer ? "\n🎁 " + pick.offer : ""));
+  const el = [...document.querySelectorAll(".dir-item")].find(x => x.textContent.includes(pick.name));
+  if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #f59e0b"; setTimeout(() => el.style.outline = "", 2500); }
 }
 function dirCard(d) {
   return `<div class="dir-item">
       <div style="font-weight:800;">${esc(d.name)} ${d.official ? '<span class="pill pill-ok">🏆 محل الحي الرسمي</span>' : ""} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
-      <div style="font-size:.8rem;color:#475569;margin-top:3px;">📍 ${esc(d.place)} • ${esc(d.offer)}</div>
+      <div style="font-size:.8rem;color:#475569;margin-top:3px;">${catIcon(d.cat)} 📍 ${esc(d.place)}${d.offer ? " • 🎁 " + esc(d.offer) : ""}</div>
+      ${d.quietOffer ? `<div style="background:#fef3c7;border:1px dashed #f59e0b;border-radius:10px;padding:8px;margin-top:6px;font-weight:900;">🎁 عرض الساعة الهادية: ${esc(d.quietOffer)}</div>` : ""}
+      ${d._dist && d._dist < 1e9 ? `<div style="font-size:.8rem;margin-top:3px;font-weight:900;color:#0369a1;">📍 على بعد ${d._dist < 1000 ? d._dist + " متر" : (d._dist / 1000).toFixed(1) + " كم"} منك</div>` : ""}
+      <div style="font-size:.8rem;margin-top:3px;font-weight:800;">${d.hasShop ? (d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>' : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>') : ""}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>
+      ${d.menuPhoto ? `<img src="${esc(d.menuPhoto)}" alt="صورة منيو ${esc(d.name)}" loading="lazy" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px;cursor:pointer;" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)" />` : ""}
       <div class="dir-actions">
         ${safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
         ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
@@ -2566,9 +2625,11 @@ async function loadDirectory(reset) {
     window.__dirLoaded = true;
     dirPage = d.page; dirItems = reset ? d.items : dirItems.concat(d.items);
     const chips = document.getElementById("dir-chips"), scroll = chips.scrollLeft;
-    chips.innerHTML = ["", ...(d.cats || [])].map(c => `<button type="button" class="btn-secondary" style="flex:0 0 auto;width:auto;border-radius:999px;${c === (window.__dirCat || "") ? "background:#f59e0b;color:#0f172a;" : ""}" data-c="${esc(c)}" onclick="window.__dirCat=this.dataset.c;renderDirectory()">${esc(c || "الكل")}</button>`).join("");
+    chips.innerHTML = ["", ...(d.cats || [])].map(c => `<button type="button" class="btn-secondary" style="flex:0 0 auto;width:auto;border-radius:999px;${c === (window.__dirCat || "") ? "background:#f59e0b;color:#0f172a;" : ""}" data-c="${esc(c)}" onclick="window.__dirCat=this.dataset.c;renderDirectory()">${catIcon(c)} ${esc(c || "الكل")}</button>`).join("");
     chips.scrollLeft = scroll;
-    box.innerHTML = dirItems.length ? dirItems.map(dirCard).join("") + (d.hasMore ? `<button type="button" class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadDirectory(false)">عرض المزيد</button>` : "")
+    let shown = dirItems.slice().sort((a, b) => (b.official - a.official) || (b.shopAccepting - a.shopAccepting) || (b.hasMenu - a.hasMenu));
+    if (window.__openNow) shown = shown.filter(x => x.shopAccepting || x.delivery);
+    box.innerHTML = shown.length ? shown.map(dirCard).join("") + (d.hasMore ? `<button type="button" class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadDirectory(false)">عرض المزيد</button>` : "")
       : `<div style="padding:14px;text-align:center;color:var(--muted);">${q || window.__dirCat ? "مفيش نتائج للبحث ده." : "الدليل هيتملي قريباً بأنشطة أبوكبير."}</div>`;
   } catch (e) { renderDirectoryLocal(); }
 }

@@ -544,6 +544,7 @@ async function loadDriverStats() {
     const need = Math.max(0, (d.badge.minTrips || 0) - d.trips);
     document.getElementById("driver-stats").innerHTML = `
       <div style="font-weight:900;margin-bottom:10px;">أهلاً يا ${esc(d.name)} ${d.trusted ? "⭐ أسطى معتمد" : ""}</div>
+      ${(d.badges||[]).length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">${d.badges.map(b=>`<span class="pill pill-warn" style="font-weight:900;">${esc(b)}</span>`).join("")}</div>` : ""}
       <div class="dstat-grid">
         ${box(a.today.trips, "رحلات النهاردة")}${box(a.today.fares + " ج", "دخل النهاردة")}
         ${box(a.week.trips, "رحلات الأسبوع")}${box(a.week.fares + " ج", "دخل الأسبوع")}

@@ -458,6 +458,12 @@
         </div>
       </div>
 
+      <button type="button" class="btn-primary" style="width:100%;margin-bottom:12px;background:#16a34a;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
+      <div id="abukabir-day-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:12px;font-weight:900;text-align:center;"></div>
+      <div class="card" id="honor-card" style="display:none;">
+        <div class="section-title"><span>🏅 لوحة شرف البلد</span></div>
+        <div id="honor-board" style="line-height:2;font-size:.92rem;"></div>
+      </div>
       <label>اسم العميل (اختياري)</label>
       <input type="text" id="name-input" placeholder="مثال: أحمد / ولي أمر" />
 
@@ -1063,6 +1069,10 @@ async function loadSettings() {
     if (Array.isArray(s.ads)) saveStore(STORAGE_KEYS.ads, s.ads);
     if (s.prompts) { saveStore(PROMPTS_KEY, s.prompts); Object.values(s.prompts).forEach(u => { if (u) voiceObjectUrl(u).catch(() => {}); }); }
     if (s.sponsor) saveStore(STORAGE_KEYS.sponsor, s.sponsor);
+    if (s.abukabir_day && (!s.features || s.features.abukabir_day !== false) && new Date().getDay() === Number(s.abukabir_day.day)) {
+      const bn = document.getElementById("abukabir-day-banner");
+      if (bn) { bn.style.display = "block"; bn.textContent = "🎉 النهاردة يوم أبو كبير! " + (s.abukabir_day.text || "") + (s.abukabir_day.discountPct ? " خصم " + s.abukabir_day.discountPct + "% على المشاوير وعروض من محلات البلد" : " عروض من محلات البلد"); }
+    }
     if (Array.isArray(s.directory)) { saveStore(DIR_KEY, s.directory); if (!window.__dirLoaded) renderDirectory(); }
     if (Array.isArray(s.ad_packages) && s.ad_packages.length) fillAdPackages(s.ad_packages);
     applyPricingLabels();
@@ -2508,15 +2518,40 @@ function viewMenuPhoto(url, name) {
   document.getElementById("mp-img").src = url;
   ov.style.display = "flex";
 }
+function streetNow() {
+  const fb = document.getElementById("order-feedback");
+  if (!navigator.geolocation) { fb.textContent = "⚠ الموقع مش متاح على جهازك — اكتب مكانك واضغط اطلب دلوقتي"; return; }
+  fb.textContent = "📍 بنحدد مكانك وبنجيب أقرب توكتوك فاضي...";
+  navigator.geolocation.getCurrentPosition(pos => {
+    try { useRealGPS(); } catch (e) {}
+    document.getElementById("pickup-input").value = "أنا في الشارع — موقعي الحالي";
+    document.getElementById("dropoff-input").value = "";
+    if (typeof skipDestination === "function") skipDestination();
+    submitOrder();
+  }, () => { fb.textContent = "⚠ اسمح بالموقع عشان نجيب أقرب توكتوك، أو اكتب مكانك واضغط اطلب دلوقتي"; }, { timeout: 8000 });
+}
+async function loadHonorBoard() {
+  try {
+    const d = await apiPost("honor_board", {});
+    if (!d.ok || !d.board) return;
+    const b = d.board, line = (t, arr, f) => arr && arr.length ? `<div><b>${t}</b><br>${arr.map(f).join("<br>")}</div>` : "";
+    document.getElementById("honor-board").innerHTML =
+      line("🛺 أسرع وأعلى سواقين", b.drivers, x => `⭐ ${esc(x.name)} — ${esc(x.rating)} (${esc(x.trips)} رحلة)${x.trusted ? " • أسطى معتمد" : ""}`) +
+      line("🏪 أنشط محلات البلد", b.shops, x => `🏪 ${esc(x.name)} — ${esc(x.count)} طلب اتسلم`) +
+      line("🎒 أكتر عائلات الدروس", b.families, x => `🎒 ${esc(x.name)} — ${esc(x.count)} رحلة درس`);
+    document.getElementById("honor-card").style.display = "block";
+  } catch (e) {}
+}
 function dirCard(d) {
   return `<div class="dir-item">
-      <div style="font-weight:800;">${esc(d.name)} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
+      <div style="font-weight:800;">${esc(d.name)} ${d.official ? '<span class="pill pill-ok">🏆 محل الحي الرسمي</span>' : ""} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
       <div style="font-size:.8rem;color:#475569;margin-top:3px;">📍 ${esc(d.place)} • ${esc(d.offer)}</div>
       <div class="dir-actions">
         ${safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
         ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
         <button type="button" class="btn-secondary" data-place="${esc(d.place)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمكان</button>
         ${d.delivery && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openMerchantOrder(this.dataset.pid, this.dataset.name)">🛵 اطلب مندوب</button>` : ""}
+        ${/عياد|صيدل|مكتب|ورش/.test(d.cat || "") && d.shopAccepting && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openShopOrder(this.dataset.pid, this.dataset.name)">${/عياد/.test(d.cat) ? "🏥 احجز ووصّلني" : /صيدل/.test(d.cat) ? "💊 ابعت الروشتة" : /مكتب/.test(d.cat) ? "📚 اطلب أدواتك" : "🔧 استلم ورجّع"}</button>` : ""}
         ${d.menuPhoto ? `<button type="button" class="btn-secondary" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)">📖 صورة المنيو</button>` : ""}
         ${d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openShopOrder(this.dataset.pid, this.dataset.name)">${d.hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل"}</button>` : ""}
       </div>
@@ -2787,6 +2822,7 @@ initCounterMode();
 syncDriversFromRemote();
 setInterval(loadNewsTicker, 30000);
 loadSettings();
+loadHonorBoard();
 setInterval(loadSettings, 60000);
 setInterval(syncDriversFromRemote, 60000);
 setInterval(adFlush, 15000);

@@ -237,6 +237,13 @@
     <h3 style="margin-top:0;color:var(--brand);">🎛 تحكم كامل في مزايا المنصة</h3>
     <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">شغّل أو اقفل أي ميزة من هنا، والتغيير بيطبق على العملاء والسواقين والمحلات فوراً. المزايا اللي لسه بتتبني مكتوب جنبها «قريباً» ومفاتيحها جاهزة من دلوقتي.</p>
     <div id="features-list">جاري التحميل...</div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h3 style="margin-top:0;color:var(--brand);">🎉 يوم أبو كبير الأسبوعي</h3>
+    <label>اليوم</label>
+    <select id="abday-day"><option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select>
+    <label>نسبة خصم المشاوير %</label><input type="number" id="abday-disc" min="0" max="50" placeholder="10" />
+    <label>نص الإعلان للعملاء</label><input type="text" id="abday-text" placeholder="مثال: عروض محلات البلد وخصم على المشاوير طول اليوم" />
+    <button class="btn btn-sm" onclick="saveAbukabirDay()">💾 حفظ يوم أبو كبير</button>
     <div id="features-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
@@ -749,6 +756,7 @@
     <label>السواق الافتراضي (اختياري)</label><input type="text" id="dir-new-drv" placeholder="@tk_ahmed01" />
     <label>نظام الحساب</label><select id="dir-new-bill"><option value="per_order">لكل طلب</option><option value="monthly">اشتراك شهري</option></select>
     <label>الاشتراك الشهري (ج)</label><input type="number" id="dir-new-fee" min="0" placeholder="0" />
+    <label style="display:block;margin:6px 0;"><input type="checkbox" id="dir-new-official" style="width:auto;" /> 🏆 محل الحي الرسمي</label>
     <label>🛵 عدد مندوبين المحل المسموح يضيفهم بنفسه (0 = مش مفعّل)</label><input type="number" id="dir-new-climit" min="0" max="200" placeholder="0" />
     <button class="btn" id="dir-save-btn" onclick="addDirectoryItem()">➕ إضافة للدليل</button> <button class="btn btn-sm" id="dir-cancel-edit" style="display:none;" onclick="cancelDirEdit()">إلغاء التعديل</button>
     <div id="dir-admin-msg" style="margin-top:8px;color:var(--ok);font-weight:700;font-size:.84rem;"></div>
@@ -950,6 +958,17 @@ async function loadFeatures() {
     </div>`;
   }).join("");
 }
+async function saveAbukabirDay() {
+  const msg = document.getElementById("features-msg");
+  try {
+    const r = await adminApi("save_settings", { key: "abukabir_day", value: {
+      day: Number(document.getElementById("abday-day").value),
+      discountPct: Number(document.getElementById("abday-disc").value || 0),
+      text: document.getElementById("abday-text").value.trim() } });
+    if (!r.ok) throw new Error(r.error || "تعذر الحفظ");
+    msg.style.color = "var(--ok)"; msg.textContent = "✅ اتحفظ يوم أبو كبير";
+  } catch (e) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (e.message || "مفيش اتصال"); }
+}
 async function toggleFeature(key) {
   featureState[key] = featureState[key] === false ? true : false;
   const msg = document.getElementById("features-msg");
@@ -1063,7 +1082,7 @@ async function addDirectoryItem() {
   const g = id => document.getElementById(id).value.trim();
   const item = { id: dirEditingId || undefined, active: dirEditingId ? dirEditingActive : true, name: g("dir-new-name"), cat: g("dir-new-cat") || "أخرى", place: g("dir-new-place"), phone: g("dir-new-phone"), whatsapp: g("dir-new-wa"), offer: g("dir-new-offer"),
     delivery: document.getElementById("dir-new-delivery").checked, counter: document.getElementById("dir-new-counter").checked,
-    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit") };
+    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit"), official: document.getElementById("dir-new-official").checked };
   const msg = document.getElementById("dir-admin-msg");
   msg.style.color = "var(--ok)";
   if (!item.name || !item.place) { alert("اكتب اسم النشاط وعنوانه على الأقل."); return; }
@@ -1087,6 +1106,7 @@ function editDirectoryItem(idx) {
   document.getElementById("dir-new-bill").value = d.billingMode || "per_order";
   set("dir-new-fee", d.monthlyFee || "");
   set("dir-new-climit", d.courierLimit || 0);
+  document.getElementById("dir-new-official").checked = !!d.official;
   document.getElementById("dir-new-delivery").checked = !!d.delivery;
   document.getElementById("dir-new-counter").checked = !!d.counter;
   document.getElementById("dir-save-btn").textContent = "💾 حفظ تعديل «" + d.name + "»";

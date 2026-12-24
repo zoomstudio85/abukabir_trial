@@ -262,6 +262,7 @@
 
     <div class="card" id="stats-card" style="display:none;">
       <div style="font-weight:900;color:var(--brand);font-size:1.05rem;margin-bottom:12px;">📊 إحصائياتي يا أسطى</div>
+      <button type="button" class="btn btn-brand" id="returning-btn" onclick="toggleReturning()">🛵 أنا راجع فاضي — هات شغلانة في السكة</button>
       <div id="driver-stats"><div style="text-align:center;color:var(--muted);padding:14px;">جاري تحميل إحصائياتك...</div></div>
     </div>
     <div class="card" id="account-card" style="display:none;">
@@ -522,6 +523,18 @@ function switchDriverTab(tab) {
   document.querySelectorAll("#drv-tabs button").forEach(b => b.classList.toggle("active", b.dataset.dtab === tab));
   if (tab === "stats" || tab === "account") loadDriverStats();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+let returningOn = false;
+async function toggleReturning() {
+  try {
+    const d = await apiPost("driver_returning", { token: driverToken, on: !returningOn });
+    if (!d.ok) throw new Error(d.error || "");
+    returningOn = d.returning;
+    document.getElementById("returning-btn").textContent = returningOn
+      ? "🟢 وضع الرجوع فاضي شغال — طلبات التوصيل في سكتك هتظهر لك أول واحد"
+      : "🛵 أنا راجع فاضي — هات شغلانة في السكة";
+    fetchOrders(false);
+  } catch (e) { alert(netMsg(e)); }
 }
 async function loadDriverStats() {
   try {

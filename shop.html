@@ -196,6 +196,7 @@
       <p style="font-size:.84rem;color:var(--muted);margin:0 0 12px;line-height:1.7;">
         حط أصنافك وأسعارها هنا، والعميل هيطلب بسلة وإجمالي واضح قبل ما يبعت — من الدليل ومن «اطلب وانت راكب». الصنف اللي خلص اقفله بضغطة «متاح» من غير ما تمسحه.
       </p>
+      <button type="button" class="btn-secondary" style="margin-bottom:10px;" onclick="voiceMenuItem()">🎤 منيو صوتي: قول اسم الصنف وسعره</button>
       <div id="menu-list"><div class="empty">جاري تحميل المنيو...</div></div>
       <div style="border-top:1.5px dashed var(--border);margin:14px 0 12px;"></div>
       <div class="section-title"><span id="menu-form-title">➕ إضافة صنف جديد</span></div>
@@ -593,6 +594,24 @@ async function requestCourierLimit() {
     if (!data.ok) throw new Error(data.error || "تعذر إرسال الطلب");
     alert("✅ وصل طلبك لإدارة المنصة، وهيزودوا العدد المسموح لمحلك بعد المراجعة.");
   } catch (e) { alert(netMsg(e)); }
+}
+function voiceMenuItem() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const msg = document.getElementById("menu-msg");
+  if (!SR) { msg.textContent = "⚠ المتصفح ده مش بيدعم الإملاء الصوتي — جرّب كروم على الموبايل"; return; }
+  const rec = new SR(); rec.lang = "ar-EG"; rec.interimResults = false;
+  msg.textContent = "🎤 سامعك... قول مثال: كشري وسط بخمسة وأربعين جنيه";
+  rec.onresult = e => {
+    const text = e.results[0][0].transcript;
+    const nums = text.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/\d+(\.\d+)?/g);
+    const price = nums ? nums[nums.length - 1] : "";
+    const name = text.replace(/ب?\s*\d+(\.\d+)?\s*(جنيه|ج)?/g, "").replace(/\s+/g, " ").trim();
+    if (name) document.getElementById("mi-name").value = name;
+    if (price) document.getElementById("mi-price").value = price;
+    msg.textContent = "✅ سمعت: " + text + " — راجع الاسم والسعر واضغط حفظ الصنف";
+  };
+  rec.onerror = () => { msg.textContent = "⚠ ما سمعتش كويس — جرّب تاني في مكان هادي"; };
+  rec.start();
 }
 async function loadOrders(first) {
   try {

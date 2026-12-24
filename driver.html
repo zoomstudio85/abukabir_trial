@@ -1140,7 +1140,8 @@ async function submitDriverBid(orderId) {
   }
 
   try {
-    const data = await apiPost(((window.__ordersById || {})[orderId]?.Bids?.[0]?.status === "counter_customer") ? "respond_counter_driver" : "submit_bid", { token: driverToken, orderId, offerPrice, note: customNote });
+    let data = await apiPost(((window.__ordersById || {})[orderId]?.Bids?.[0]?.status === "counter_customer") ? "respond_counter_driver" : "submit_bid", { token: driverToken, orderId, offerPrice, note: customNote });
+    if (!data.ok && data.code === "busy") { await new Promise(r => setTimeout(r, 2500)); data = await apiPost("submit_bid", { token: driverToken, orderId, offerPrice, note: customNote }); }
     if (!data.ok) {
       alert(data.error || "تعذر إرسال العرض");
       fetchOrders(false); /* الطلب اتقفل: نشيله من القائمة فوراً */

@@ -276,6 +276,10 @@
     <label style="display:block;margin:6px 0;"><input type="checkbox" id="fc-act-bookshop" checked style="width:auto;" /> 📚 مكتبات</label>
     <label style="display:block;margin:6px 0;"><input type="checkbox" id="fc-act-workshop" checked style="width:auto;" /> 🔧 ورش</label>
     <button class="btn btn-sm" onclick="saveFeatureControls()">💾 حفظ التحكم الفعلي</button>
+    <label>👀 عيون البلد: نقاط كل محل معتمد / حد يومي لكل عميل</label>
+    <div style="display:flex;gap:8px;"><input id="fc-oyoun-points" type="number" value="10" /><input id="fc-oyoun-daily" type="number" value="5" /></div>
+    <button class="btn btn-sm" onclick="loadOyoun()">👀 اقتراحات عيون البلد المعلقة</button>
+    <div id="oyoun-list"></div>
     <div id="features-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
@@ -1005,10 +1009,28 @@ async function saveFeatureControls() {
     streetVehicle: g("fc-street-vehicle"), streetFare: g("fc-street-fare"), streetRadiusM: g("fc-street-radius"),
     rideAlongMin: g("fc-ride-min"), rideAlongPrepMin: g("fc-ride-prep"), officialDays: g("fc-official-days"),
     walletPct: g("fc-wallet-pct"), wheel5: g("fc-wheel5"), wheel10: g("fc-wheel10"), wheel15: g("fc-wheel15"),
-    neighborhoods: g("fc-hoods"),
+    neighborhoods: g("fc-hoods"), oyounPoints: g("fc-oyoun-points"), oyounDaily: g("fc-oyoun-daily"),
     actClinic: document.getElementById("fc-act-clinic").checked, actPharmacy: document.getElementById("fc-act-pharmacy").checked,
     actBookshop: document.getElementById("fc-act-bookshop").checked, actWorkshop: document.getElementById("fc-act-workshop").checked } });
   document.getElementById("features-msg").textContent = r.ok ? "✅ التحكم الفعلي اتحفظ واتطبق" : "⚠ " + (r.error || "حصل خطأ");
+}
+async function loadOyoun() {
+  const r = await adminApi("admin_oyoun_list", {});
+  const box = document.getElementById("oyoun-list");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  box.innerHTML = r.items.length ? r.items.map(i =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      ${i.photo ? `<img src="${i.photo}" style="width:100%;border-radius:8px;" />` : "<p class=muted>من غير صورة</p>"}
+      <b>${i.name}</b> — ${i.cat || ""} ${i.duplicate ? "⚠ ممكن يكون مكرر" : ""}<br>
+      <span class="muted">${i.phone} · ${i.lat}, ${i.lng}</span><br>
+      <button class="btn btn-sm" onclick="decideOyoun('${i.id}',true)">✅ اعتماد وإضافة للدليل</button>
+      <button class="btn btn-sm" onclick="decideOyoun('${i.id}',false)">❌ رفض</button></div>`).join("")
+    : "مفيش اقتراحات معلقة.";
+}
+async function decideOyoun(id, approve) {
+  const r = await adminApi("admin_oyoun_decide", { id: id, approve: approve });
+  alert(r.ok ? (approve ? "✅ اتضاف للدليل والخريطة، والنقاط نزلت لصاحبه" : "اترفض") : (r.error || "خطأ"));
+  loadOyoun();
 }
 async function saveCompetitions() {
   const g = id => document.getElementById(id).value;

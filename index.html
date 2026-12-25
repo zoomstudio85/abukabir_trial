@@ -2618,7 +2618,7 @@ function submitOyoun() {
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
         r(cv.toDataURL("image/jpeg", 0.8));
       };
-      img.onerror = () => r("");
+      img.onerror = () => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.onerror = () => r(""); rd.readAsDataURL(f); };
       img.src = URL.createObjectURL(f);
     });
     const res = await apiPost("oyoun_submit", { phone: phone, name: name,

@@ -626,7 +626,16 @@
       <div id="live-map" style="height:320px;border-radius:14px;overflow:hidden;"></div>
       <div style="font-size:.82rem;color:var(--muted);margin-top:6px;">🟢 محل مفتوح وبيستقبل طلبات • 🎁 عرض ساعة هادية شغال</div>
     </div>
-    <div class="card" id="honor-card" style="display:none;">
+    <div class="card" style="text-align:center;">
+        <h3 style="margin:4px 0;">👀 عيون البلد</h3>
+        <p class="muted">صوّر محل وانت واقف قدامه، وموقعه هيتاخد لوحده. بعد الاعتماد يدخل الدليل والخريطة وتكسب نقاط محفظة الحي.</p>
+        <input id="oyoun-name" placeholder="اسم المحل" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+        <input id="oyoun-cat" placeholder="التصنيف (مطعم، صيدلية...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+        <input id="oyoun-photo" type="file" accept="image/*" capture="environment" style="width:100%;margin:6px 0;" />
+        <button class="btn-primary" style="width:100%;" onclick="submitOyoun()">📸 ابعت المحل</button>
+        <p id="oyoun-msg" class="muted"></p>
+      </div>
+      <div class="card" id="honor-card" style="display:none;">
         <div class="section-title"><span>🏆 لوحة شرف البلد</span></div>
         <div id="honor-board" style="line-height:2;font-size:.92rem;"></div>
       </div>
@@ -2589,6 +2598,22 @@ async function loadHonorBoard() {
       `<button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="spinWheel()">🎡 عجلة حظ أبو كبير — لف مرة كل أسبوع</button>`;
     document.getElementById("honor-card").style.display = "block";
   } catch (e) {}
+}
+function submitOyoun() {
+  const msg = document.getElementById("oyoun-msg");
+  const name = document.getElementById("oyoun-name").value.trim();
+  if (!name) { msg.textContent = "اكتب اسم المحل الأول"; return; }
+  const phone = (document.getElementById("client-phone") || {}).value || prompt("اكتب رقم موبايلك عشان النقاط توصلك 👀");
+  if (!phone) return;
+  msg.textContent = "بناخد موقعك...";
+  navigator.geolocation.getCurrentPosition(async pos => {
+    let photo = "";
+    const f = document.getElementById("oyoun-photo").files[0];
+    if (f) photo = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
+    const res = await apiPost("oyoun_submit", { phone: phone, name: name,
+      cat: document.getElementById("oyoun-cat").value.trim(), lat: pos.coords.latitude, lng: pos.coords.longitude, photo: photo });
+    msg.textContent = res.ok ? res.message : "⚠ " + (res.error || "حصل خطأ");
+  }, () => { msg.textContent = "محتاجين إذن الموقع عشان نثبت مكان المحل"; });
 }
 async function spinWheel() {
   const phone = (document.getElementById("client-phone") || {}).value || prompt("اكتب رقم موبايلك عشان الجائزة توصلك 🎡");

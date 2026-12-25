@@ -732,6 +732,7 @@
     <img id="so-menu-photo" alt="صورة المنيو" style="display:none;width:100%;border-radius:14px;margin-bottom:10px;" />
     <div id="so-menu-box" style="display:none;"></div>
     <div id="so-cart-summary" style="display:none;"></div>
+    <div id="so-activity"></div>
     <label id="so-items-label">طلبك (الأصناف والكميات)</label>
     <textarea id="so-items" rows="3" placeholder="مثال: ٢ كيلو طماطم، كيس رز ٥ كيلو، علبة لبن..."></textarea>
     <button type="button" class="btn-voice" id="so-voice-btn" onclick="toggleShopVoice()" style="margin-bottom:10px;">🎤 أو سجّل طلبك بصوتك</button>
@@ -2719,7 +2720,7 @@ function dirCard(d) {
         ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
         <button type="button" class="btn-secondary" data-place="${esc(d.place)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمكان</button>
         ${d.delivery && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openMerchantOrder(this.dataset.pid, this.dataset.name)">🛵 اطلب مندوب</button>` : ""}
-        ${/عياد|صيدل|مكتب|ورش/.test(d.cat || "") && d.shopAccepting && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openShopOrder(this.dataset.pid, this.dataset.name)">${/عياد/.test(d.cat) ? "🏥 احجز ووصّلني" : /صيدل/.test(d.cat) ? "💊 ابعت الروشتة" : /مكتب/.test(d.cat) ? "📚 اطلب أدواتك" : "🔧 استلم ورجّع"}</button>` : ""}
+        ${/عياد|صيدل|مكتب|ورش/.test(d.cat || "") && d.shopAccepting && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-cat="${esc(d.cat || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {cat:this.dataset.cat})">${/عياد/.test(d.cat) ? "🏥 احجز ووصّلني" : /صيدل/.test(d.cat) ? "💊 ابعت الروشتة" : /مكتب/.test(d.cat) ? "📚 اطلب أدواتك" : "🔧 استلم ورجّع"}</button>` : ""}
         ${d.menuPhoto ? `<button type="button" class="btn-secondary" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)">📖 صورة المنيو</button>` : ""}
         ${d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {photo:this.dataset.photo})">${d.hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل"}</button>` : ""}
       </div>
@@ -2858,6 +2859,14 @@ function openShopOrder(pid, name, opts) {
   btn.disabled = false; btn.textContent = "✅ إرسال الطلب للمحل";
   const mp = document.getElementById("so-menu-photo");
   if (opts.photo) { mp.src = opts.photo; mp.style.display = "block"; } else { mp.removeAttribute("src"); mp.style.display = "none"; }
+  const act = document.getElementById("so-activity");
+  const cat = opts.cat || "";
+  const F = (id, label, ph, type) => `<label>${label}</label><input type="${type || "text"}" id="${id}" placeholder="${ph}" />`;
+  if (/عياد/.test(cat)) act.innerHTML = F("act-when", "🏥 الموعد المطلوب", "", "datetime-local") + F("act-reason", "سبب الكشف", "مثال: كشف باطنة / متابعة");
+  else if (/صيدل/.test(cat)) act.innerHTML = F("act-rx", "💊 الروشتة أو الدوا المطلوب", "اكتب أسماء الأدوية أو صوّر الروشتة وابعتها واتساب للمحل") + F("act-urgent", "مستعجل؟", "عادي / مستعجل جداً");
+  else if (/مكتب/.test(cat)) act.innerHTML = F("act-grade", "📚 السنة الدراسية", "مثال: تالتة ابتدائي") + F("act-list", "قائمة الأدوات", "كراسات، أقلام، شنطة...");
+  else if (/ورش/.test(cat)) act.innerHTML = F("act-device", "🔧 الجهاز أو العربية", "مثال: غسالة / موتوسيكل") + F("act-fault", "العطل", "وصف المشكلة") + F("act-pickup", "استلام من البيت؟", "أيوه / هاجي الورشة");
+  else act.innerHTML = "";
   document.getElementById("shop-order-modal").classList.add("open");
   loadShopMenu(pid);
 }
@@ -2897,7 +2906,9 @@ async function sendShopOrder() {
     const data = await apiPost("shop_order", {
       placeId: shopOrderCtx.placeId, clientName: v("so-name"), phone,
       address: v("so-address"), items: v("so-items"), itemsAudio: shopVoiceData, cart,
-      note: v("so-note"), rideAlong: shopOrderCtx.rideAlong,
+      note: [v("so-note"), ...["act-when","act-reason","act-rx","act-urgent","act-grade","act-list","act-device","act-fault","act-pickup"]
+        .map(id => { const el = document.getElementById(id); return el && el.value.trim() ? el.previousElementSibling.textContent + ": " + el.value.trim() : ""; })
+        .filter(Boolean)].join(" | "), rideAlong: shopOrderCtx.rideAlong,
       linkedTripId: shopOrderCtx.linkedTripId, etaText: shopOrderCtx.etaText,
       cid: getCid(), ref: refCode()
     });

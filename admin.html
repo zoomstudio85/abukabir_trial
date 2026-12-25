@@ -218,20 +218,24 @@
   </div>
 
   <input id="admin-tab-search" placeholder="🔎 دور على تبويب في الأدمن..." oninput="filterAdminTabs(this.value)" style="width:100%;margin-bottom:8px;" />
-  <div class="tabs">
-    <button class="tab-btn active" onclick="openPanel('p-radar', this)">📡 الرادار الحي والتوجيه الصوتي</button>
-    <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط أخبار وإعلانات أبوكبير</button>
-    <button class="tab-btn" onclick="openPanel('p-drivers', this)">🛺 إدارة السائقين والـ CV</button>
-    <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التحكم في التسعيرة</button>
-    <button class="tab-btn" onclick="openPanel('p-orders', this)">📋 الطلبات الواردة والعروض</button>
-    <button class="tab-btn" onclick="openPanel('p-ads', this)">📢 البانر الإعلاني والراعي</button>
+  <div class="tabs" style="display:block;">
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:10px 0 6px;">🚦 التشغيل اليومي</div>
+    <button class="tab-btn active" onclick="openPanel('p-radar', this)">📡 الرادار الحي</button>
+    <button class="tab-btn" onclick="openPanel('p-orders', this)">📋 الطلبات والعروض</button>
     <button class="tab-btn" onclick="openPanel('p-dash', this); loadDashboard()">📊 لوحة الأرقام</button>
-    <button class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
-    <button class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🛺 السواقين</div>
+    <button class="tab-btn" onclick="openPanel('p-drivers', this)">إدارة السائقين والـ CV</button>
+    <button class="tab-btn" onclick="openPanel('p-drvreq', this); loadDrvRequests()">طلبات السواقين <span id="drvreq-badge" class="adreq-badge" style="display:none;"></span></button>
     <button class="tab-btn" onclick="openPanel('p-ratings', this); loadRatings()">⭐ تقييمات السائقين</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📢 الإعلانات والمحلات</div>
+    <button class="tab-btn" onclick="openPanel('p-ads', this)">البانر الإعلاني والراعي</button>
     <button class="tab-btn" onclick="openPanel('p-adreq', this)">📥 طلبات الإعلان <span id="adreq-badge" class="adreq-badge" style="display:none;"></span></button>
-    <button class="tab-btn" onclick="openPanel('p-drvreq', this); loadDrvRequests()">🛺 طلبات السواقين <span id="drvreq-badge" class="adreq-badge" style="display:none;"></span></button>
-    <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 تحكم المزايا</button>
+    <button class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
+    <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط الأخبار</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
+    <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 تحكم المزايا والمسابقات وعيون البلد</button>
+    <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
+    <button class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
   </div>
 
   <div id="p-features" class="panel">

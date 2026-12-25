@@ -259,6 +259,23 @@
     <label>تاريخ نهاية البطولة</label><input type="date" id="comp-ends" />
     <label>ملحوظة خريطة البلد الحية</label><input type="text" id="comp-map-note" placeholder="مثال: المحلات المفتوحة دلوقتي حوالينك" />
     <button class="btn btn-sm" onclick="saveCompetitions()">💾 حفظ بيانات المسابقات</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h3 style="margin-top:0;color:var(--brand);">🎛 التحكم الفعلي في المزايا</h3>
+    <label>🚶 أنا في الشارع: نوع المركبة</label><input id="fc-street-vehicle" value="توكتوك" />
+    <label>سعر ثابت للمشوار (0 = حسب التسعيرة)</label><input id="fc-street-fare" type="number" value="0" />
+    <label>نطاق البحث بالمتر</label><input id="fc-street-radius" type="number" value="3000" />
+    <label>🍔 اطلب وانت راكب: حد أدنى للطلب</label><input id="fc-ride-min" type="number" value="0" />
+    <label>وقت التجهيز بالدقائق</label><input id="fc-ride-prep" type="number" value="15" />
+    <label>🏆 مدة تعيين محل الحي الرسمي بالأيام</label><input id="fc-official-days" type="number" value="30" />
+    <label>👛 نسبة نقاط محفظة الحي %</label><input id="fc-wallet-pct" type="number" value="2" />
+    <label>🎡 عجلة الحظ: نسبة فوز 5 / 10 / 15 جنيه</label>
+    <div style="display:flex;gap:8px;"><input id="fc-wheel5" type="number" value="30" /><input id="fc-wheel10" type="number" value="15" /><input id="fc-wheel15" type="number" value="8" /></div>
+    <label>🏘️ أحياء البلد (كل حي في سطر)</label><textarea id="fc-hoods" rows="4" placeholder="حي السوق&#10;حي المزلقان&#10;حي المحطة"></textarea>
+    <label style="display:block;margin:6px 0;"><input type="checkbox" id="fc-act-clinic" checked style="width:auto;" /> 🏥 عيادات</label>
+    <label style="display:block;margin:6px 0;"><input type="checkbox" id="fc-act-pharmacy" checked style="width:auto;" /> 💊 صيدليات</label>
+    <label style="display:block;margin:6px 0;"><input type="checkbox" id="fc-act-bookshop" checked style="width:auto;" /> 📚 مكتبات</label>
+    <label style="display:block;margin:6px 0;"><input type="checkbox" id="fc-act-workshop" checked style="width:auto;" /> 🔧 ورش</label>
+    <button class="btn btn-sm" onclick="saveFeatureControls()">💾 حفظ التحكم الفعلي</button>
     <div id="features-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
@@ -981,6 +998,17 @@ async function loadFeatures() {
 function filterAdminTabs(q) {
   q = String(q || "").trim();
   document.querySelectorAll(".tab-btn").forEach(b => { b.style.display = !q || b.textContent.includes(q) ? "" : "none"; });
+}
+async function saveFeatureControls() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "feature_controls", value: {
+    streetVehicle: g("fc-street-vehicle"), streetFare: g("fc-street-fare"), streetRadiusM: g("fc-street-radius"),
+    rideAlongMin: g("fc-ride-min"), rideAlongPrepMin: g("fc-ride-prep"), officialDays: g("fc-official-days"),
+    walletPct: g("fc-wallet-pct"), wheel5: g("fc-wheel5"), wheel10: g("fc-wheel10"), wheel15: g("fc-wheel15"),
+    neighborhoods: g("fc-hoods"),
+    actClinic: document.getElementById("fc-act-clinic").checked, actPharmacy: document.getElementById("fc-act-pharmacy").checked,
+    actBookshop: document.getElementById("fc-act-bookshop").checked, actWorkshop: document.getElementById("fc-act-workshop").checked } });
+  document.getElementById("features-msg").textContent = r.ok ? "✅ التحكم الفعلي اتحفظ واتطبق" : "⚠ " + (r.error || "حصل خطأ");
 }
 async function saveCompetitions() {
   const g = id => document.getElementById(id).value;

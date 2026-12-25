@@ -2609,7 +2609,18 @@ function submitOyoun() {
   navigator.geolocation.getCurrentPosition(async pos => {
     let photo = "";
     const f = document.getElementById("oyoun-photo").files[0];
-    if (f) photo = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
+    if (f) photo = await new Promise(r => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        r(cv.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = () => r("");
+      img.src = URL.createObjectURL(f);
+    });
     const res = await apiPost("oyoun_submit", { phone: phone, name: name,
       cat: document.getElementById("oyoun-cat").value.trim(), lat: pos.coords.latitude, lng: pos.coords.longitude, photo: photo });
     msg.textContent = res.ok ? res.message : "⚠ " + (res.error || "حصل خطأ");

@@ -232,10 +232,54 @@
     <button class="tab-btn" onclick="openPanel('p-adreq', this)">📥 طلبات الإعلان <span id="adreq-badge" class="adreq-badge" style="display:none;"></span></button>
     <button class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
     <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط الأخبار</button>
+    <button class="tab-btn" onclick="openPanel('p-teachers', this); loadTeachers()">🎓 المدرسين وصفحة المدرس</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📻 راديو أبو كبير</div>
+    <button class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
     <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 تحكم المزايا والمسابقات وعيون البلد</button>
     <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
     <button class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
+  </div>
+
+  <div id="p-teachers" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🎓 المدرسين وصفحة المدرس</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">انت اللي تعمل حساب المدرس وتحدد كلمة سره وعدد المجموعات المسموح بيها، وتقدر توقف الحساب في أي وقت. المدرس اللي يسجل بنفسه من صفحة المدرس بيبدأ بحد مجموعتين لحد ما تزوده من هنا.</p>
+    <input type="hidden" id="tc-id" />
+    <label>اسم المدرس</label><input id="tc-name" placeholder="مثال: أستاذ محمد علي" />
+    <label>المادة</label><input id="tc-subject" placeholder="مثال: رياضيات" />
+    <label>مكان الدرس</label><input id="tc-place" placeholder="مثال: شارع السوق، جنب الجامع الكبير" />
+    <label>رقم موبايل المدرس (ده اسم الدخول)</label><input id="tc-phone" placeholder="010xxxxxxxx" />
+    <label>كلمة السر (سيبها فاضية في التعديل لو مش هتغيرها)</label><input id="tc-pass" type="text" placeholder="كلمة سر صفحة المدرس" />
+    <label>عدد المجموعات المسموح بيها</label><input id="tc-limit" type="number" min="1" max="50" value="2" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="tc-active" checked style="width:auto;" /> الحساب شغال</label>
+    <button class="btn btn-sm" onclick="saveTeacher()">💾 احفظ حساب المدرس</button>
+    <button class="btn btn-sm" onclick="resetTeacherForm()">➕ مدرس جديد</button>
+    <div id="teachers-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <div id="teachers-list">جاري التحميل...</div>
+  </div>
+
+  <div id="p-radio" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">📻 راديو أبو كبير · صوت أبو كبير</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">كل تحكم الراديو هنا: نشر الحلقات، شريط الرسائل زي شريط الأخبار (ضيف رسالة من عندك، عدّل رسالة عميل، اخفي أو اظهر)، واعتماد المفقودات والموجودات.</p>
+    <h4>🎙️ نشر حلقة جديدة</h4>
+    <label>عنوان الحلقة</label><input id="radio-title" placeholder="مثال: نشرة الصبح — الثلاثاء" />
+    <label>نص الحلقة</label><textarea id="radio-text" rows="4" placeholder="حالة الطريق، أسعار السوق، عروض النهاردة..."></textarea>
+    <label>ملف الحلقة الصوتي (ارفع من جهازك)</label><input id="radio-file" type="file" accept="audio/*" />
+    <label>أو رابط تسجيل صوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
+    <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
+    <button class="btn btn-sm" onclick="addRadio()">📻 انشر الحلقة</button>
+    <div id="radio-episodes"></div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h4>💬 شريط رسائل الراديو</h4>
+    <label>رسالة من الإدارة للشريط</label>
+    <input id="radio-admin-msg" placeholder="مثال: أهلاً بيكم في راديو أبو كبير — ابعتوا سلامكم" />
+    <button class="btn btn-sm" onclick="addAdminRadioMsg()">➕ ضيفها للشريط</button>
+    <button class="btn btn-sm" onclick="loadRadioPanel()">🔄 تحديث الرسائل والمفقودات</button>
+    <div id="radio-msgs"></div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h4>🔎 المفقودات والموجودات</h4>
+    <div id="lost-list"></div>
+    <div id="radio-panel-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
   </div>
 
   <div id="p-features" class="panel">
@@ -254,18 +298,6 @@
     <label>نص الرسالة</label><input type="text" id="vt-text" placeholder="مثال: افتتاح محل جديد في شارع السوق" />
     <label>رابط التسجيل الصوتي (اختياري)</label><input type="url" id="vt-url" placeholder="https://..." />
     <button class="btn btn-sm" onclick="saveVoiceTown()">💾 حفظ صوت البلد</button>
-    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
-    <h3 style="margin-top:0;color:var(--brand);">📻 راديو البلد</h3>
-    <label>عنوان الحلقة</label><input id="radio-title" placeholder="مثال: نشرة الصبح — الثلاثاء" />
-    <label>نص الحلقة</label><textarea id="radio-text" rows="4" placeholder="حالة الطريق، أسعار السوق، عروض النهاردة..."></textarea>
-    <label>ملف الحلقة الصوتي (ارفع من جهازك)</label><input id="radio-file" type="file" accept="audio/*" />
-    <label>أو رابط تسجيل صوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
-    <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
-    <button class="btn btn-sm" onclick="addRadio()">📻 انشر الحلقة</button>
-    <button class="btn btn-sm" onclick="loadLost()">🔎 مفقودات معلقة</button>
-    <button class="btn btn-sm" onclick="loadRadioMsgs()">💬 رسائل ومفقودات الراديو</button>
-    <div id="radio-msgs"></div>
-    <div id="lost-list"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🎁 مسابقات المعلنين (الساحة والبطولة والخريطة)</h3>
     <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">شغّل أو اقفل كل مسابقة من مفاتيح المزايا فوق، واكتب هنا صاحب الجائزة ونصها عشان تظهر للعملاء باسم المعلن.</p>
@@ -300,7 +332,7 @@
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
     <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">إدارة المحلات والدليل وحسابات المحلات وعدد المندوبين المسموح وسجل توصيلات المحلات موجودة في تبويب «البانر الإعلاني والراعي» تحت قسم دليل الأنشطة.</p>
-    <button class="btn btn-sm" onclick="document.querySelectorAll('.tab-btn')[5].click()">🏪 روح لإدارة المحلات والدليل</button>
+    <button class="btn btn-sm" onclick="[...document.querySelectorAll('.tab-btn')].find(b=>b.textContent.includes('البانر الإعلاني')).click()">🏪 روح لإدارة المحلات والدليل</button>
   </div>
 
   <!-- تبويب الرادار التفاعلي والتوجيه الصوتي لسائق محدد -->
@@ -1048,34 +1080,108 @@ async function decideOyoun(id, approve) {
   alert(r.ok ? (approve ? "✅ اتضاف للدليل والخريطة، والنقاط نزلت لصاحبه" : "اترفض") : (r.error || "خطأ"));
   loadOyoun();
 }
+function radioMsg(text, ok) {
+  const el = document.getElementById("radio-panel-msg");
+  if (el) { el.style.color = ok ? "var(--ok)" : "#f87171"; el.textContent = text; }
+}
 async function addRadio() {
   const g = id => document.getElementById(id).value;
   let audioData = "";
   const f = document.getElementById("radio-file").files[0];
   if (f) audioData = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
   const r = await adminApi("admin_radio_add", { title: g("radio-title"), text: g("radio-text"), audio: g("radio-audio"), audioData: audioData, sponsor: g("radio-sponsor") });
-  document.getElementById("features-msg").textContent = r.ok ? "✅ الحلقة اتنشرت في راديو البلد" : "⚠ " + (r.error || "حصل خطأ");
+  radioMsg(r.ok ? "✅ الحلقة اتنشرت في راديو أبو كبير" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
 }
-async function loadLost() {
-  const r = await adminApi("admin_lost_list", {});
-  const box = document.getElementById("lost-list");
-  box.innerHTML = r.ok && r.items.length ? r.items.map(i =>
-    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
-      ${i.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${i.text}<br><span class="muted">${i.phone}</span><br>
-      <button class="btn btn-sm" onclick="decideLost('${i.id}',true)">نشر</button>
-      <button class="btn btn-sm" onclick="decideLost('${i.id}',false)">رفض</button></div>`).join("")
-    : "مفيش مفقودات معلقة.";
-}
-async function decideLost(id, approve) { await adminApi("admin_lost_decide", { id: id, approve: approve }); loadLost(); }
-async function loadRadioMsgs() {
+async function loadRadioPanel() {
   const r = await adminApi("admin_radio_msgs", {});
   const box = document.getElementById("radio-msgs");
+  const lostBox = document.getElementById("lost-list");
+  const epBox = document.getElementById("radio-episodes");
   if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
-  box.innerHTML = "<b>💬 رسائل الراديو</b>" + (r.messages.length ? r.messages.map(m =>
-    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">${m.text}<br><span class="muted">${m.phone}</span></div>`).join("") : "<p class=muted>مفيش رسائل لسه.</p>") +
-    "<b>🔎 المفقودات والموجودات</b>" + (r.lost.length ? r.lost.map(i =>
+  epBox.innerHTML = r.episodes && r.episodes.length
+    ? "<b>🎙️ آخر الحلقات المنشورة</b>" + r.episodes.map(e =>
+      `<div style="border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin:6px 0;">${e.title}${e.sponsor ? " · برعاية " + e.sponsor : ""}</div>`).join("")
+    : "<p class=muted>لسه مفيش حلقات منشورة.</p>";
+  box.innerHTML = r.messages.length ? r.messages.map(m => {
+    const shown = m.status !== "hidden";
+    return `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${shown ? "" : "opacity:.55;"}">
+      <input id="rmsg-${m.id}" value="${String(m.text || "").replace(/"/g, "&quot;")}" />
+      <span class="muted">${m.phone === "admin" ? "من الإدارة" : m.phone} · ${shown ? "🟢 ظاهرة في الشريط" : "🔴 مخفية"}</span><br>
+      <button class="btn btn-sm" onclick="saveRadioMsg('${m.id}')">💾 احفظ النص</button>
+      <button class="btn btn-sm" onclick="toggleRadioMsg('${m.id}', ${shown ? "false" : "true"})">${shown ? "🙈 اخفيها" : "👁️ اظهرها"}</button></div>`;
+  }).join("") : "<p class=muted>مفيش رسائل في الشريط لسه، ضيف أول رسالة من عندك فوق.</p>";
+  lostBox.innerHTML = r.lost.length ? r.lost.map(i =>
     `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
-      ${i.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${i.text} — ${i.status}<br><span class="muted">${i.phone}</span></div>`).join("") : "<p class=muted>مفيش مفقودات لسه.</p>");
+      ${i.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${i.text}<br>
+      <span class="muted">${i.phone} · الحالة: ${i.status === "approved" ? "منشورة" : i.status === "rejected" ? "مرفوضة" : "مستنية اعتمادك"}</span><br>
+      ${i.status !== "approved" ? `<button class="btn btn-sm" onclick="decideLost('${i.id}',true)">✅ نشر</button>` : ""}
+      ${i.status !== "rejected" ? `<button class="btn btn-sm" onclick="decideLost('${i.id}',false)">❌ رفض/إخفاء</button>` : ""}</div>`).join("")
+    : "<p class=muted>مفيش مفقودات أو موجودات لسه.</p>";
+}
+async function addAdminRadioMsg() {
+  const el = document.getElementById("radio-admin-msg");
+  const r = await adminApi("admin_radio_msg_add", { text: el.value.trim() });
+  radioMsg(r.ok ? "✅ رسالتك نزلت في شريط الراديو" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { el.value = ""; loadRadioPanel(); }
+}
+async function saveRadioMsg(id) {
+  const text = document.getElementById("rmsg-" + id).value.trim();
+  const r = await adminApi("admin_radio_msg_update", { id: id, text: text });
+  radioMsg(r.ok ? "✅ نص الرسالة اتعدّل في الشريط" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
+}
+async function toggleRadioMsg(id, show) {
+  const r = await adminApi("admin_radio_msg_update", { id: id, status: show ? "approved" : "hidden" });
+  radioMsg(r.ok ? (show ? "✅ الرسالة ظهرت في الشريط" : "🙈 الرسالة اتخفت من الشريط") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
+}
+async function decideLost(id, approve) {
+  const r = await adminApi("admin_lost_decide", { id: id, approve: approve });
+  radioMsg(r.ok ? (approve ? "✅ اتنشرت في راديو البلد" : "اترفضت/اتخفت") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  loadRadioPanel();
+}
+let teachersCache = [];
+async function loadTeachers() {
+  const r = await adminApi("admin_teachers_list", {});
+  const box = document.getElementById("teachers-list");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  teachersCache = r.teachers || [];
+  box.innerHTML = teachersCache.length ? teachersCache.map(t =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${t.active ? "" : "opacity:.55;"}">
+      <b>🎓 ${t.name}</b> — ${t.subject || ""}<br>
+      <span class="muted">${t.phone}${t.place ? " · " + t.place : ""}<br>
+      المجموعات: ${t.groups} من ${t.groupLimit} · الطلاب: ${t.students} · ${t.active ? "🟢 الحساب شغال" : "🔴 الحساب موقوف"}</span><br>
+      <button class="btn btn-sm" onclick="editTeacher('${t.id}')">✏️ تعديل / حد المجموعات / كلمة السر</button></div>`).join("")
+    : "<p class=muted>لسه مفيش مدرسين، اعمل أول حساب مدرس من فوق.</p>";
+}
+function resetTeacherForm() {
+  ["tc-id","tc-name","tc-subject","tc-place","tc-phone","tc-pass"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("tc-limit").value = 2;
+  document.getElementById("tc-active").checked = true;
+}
+function editTeacher(id) {
+  const t = teachersCache.find(x => String(x.id) === String(id)); if (!t) return;
+  document.getElementById("tc-id").value = t.id;
+  document.getElementById("tc-name").value = t.name || "";
+  document.getElementById("tc-subject").value = t.subject || "";
+  document.getElementById("tc-place").value = t.place || "";
+  document.getElementById("tc-phone").value = t.phone || "";
+  document.getElementById("tc-pass").value = "";
+  document.getElementById("tc-limit").value = t.groupLimit || 2;
+  document.getElementById("tc-active").checked = !!t.active;
+  document.getElementById("tc-name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function saveTeacher() {
+  const g = id => document.getElementById(id).value.trim();
+  const r = await adminApi("admin_teacher_save", { id: g("tc-id"), name: g("tc-name"), subject: g("tc-subject"),
+    place: g("tc-place"), phone: g("tc-phone"), password: g("tc-pass"),
+    groupLimit: Number(document.getElementById("tc-limit").value || 2),
+    active: document.getElementById("tc-active").checked });
+  const msg = document.getElementById("teachers-msg");
+  msg.style.color = r.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ");
+  if (r.ok) { resetTeacherForm(); loadTeachers(); }
 }
 async function saveCompetitions() {
   const g = id => document.getElementById(id).value;

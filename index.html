@@ -618,45 +618,51 @@
       <div id="lesson-today"></div>
       <div id="teacher-notes"></div>
       <div id="lesson-plans" style="display:none;"></div>
+      <b id="ls-form-title">➕ ضيف درس جديد</b>
+      <input id="ls-phone" type="tel" placeholder="رقم موبايل ولي الأمر (جدولك بيتحفظ بيه)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" onchange="lsSavePhone(this.value);loadLessons();" />
       <input id="ls-child" placeholder="اسم الولد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-subject" placeholder="المادة (رياضيات، إنجليزي...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-teacher" placeholder="المدرس ومكان الدرس" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
-      <input id="ls-days" placeholder="الأيام (الاتنين والخميس)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <div class="muted" style="margin:6px 0 2px;">أيام الدرس (دوس على الأيام):</div>
+      <div id="ls-days-btns" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;"></div>
       <input id="ls-time" type="time" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-pickup" placeholder="مكان الركوب (البيت)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-driver" placeholder="السواق المفضل (اسمه أو رقمه)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-parent2" placeholder="رقم الأم أو الأب التاني للتأكيدات (اختياري)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-pin" inputmode="numeric" maxlength="4" placeholder="رقم سري 4 أرقام لتأكيد الركوب" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
-      <button class="btn-primary" style="width:100%;" onclick="addLesson()">🎒 سجّل الدرس</button>
+      <button class="btn-primary" id="ls-save-btn" style="width:100%;" onclick="addLesson()">🎒 سجّل الدرس</button>
+      <button class="btn-secondary" id="ls-cancel-edit" style="width:100%;display:none;" onclick="cancelLessonEdit()">إلغاء التعديل</button>
       <p id="ls-msg" class="muted"></p>
       </div>
     </div>
-    <div class="card" id="radio-card" style="background:linear-gradient(135deg,#0f2a4a,#1d4e79);color:#fff;">
-      <div class="section-title"><span>📻 راديو أبو كبير · صوت أبو كبير</span></div>
-      <div style="overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 0;margin:8px 0;">
+    <div class="card" id="radio-card" style="background:linear-gradient(135deg,#0f2a4a,#1d4e79);color:#fff;padding:12px 14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="radio-play" onclick="toggleRadioPlay()" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:0;background:#f59e0b;color:#fff;font-size:1.35rem;cursor:pointer;">▶</button>
+        <div style="flex:1;min-width:0;">
+          <b>📻 راديو أبو كبير · صوت أبو كبير</b>
+          <div id="radio-now" style="font-size:.85rem;opacity:.9;">نشرة راديو أبو كبير</div>
+          <div id="radio-live" style="font-size:.75rem;opacity:.8;">🔴 دوس تشغيل واسمع آخر حلقة</div>
+        </div>
+      </div>
+      <div style="overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 0;margin:8px 0 4px;font-size:.85rem;">
         <div id="radio-ticker" style="display:inline-block;padding-left:100%;animation:radioScroll 30s linear infinite;">📻 أهلاً بيك في راديو البلد</div>
       </div>
       <style>@keyframes radioScroll{from{transform:translateX(0)}to{transform:translateX(100%)}}</style>
-      <div style="display:flex;align-items:center;gap:12px;margin:10px 0;">
-        <button id="radio-play" onclick="toggleRadioPlay()" style="width:64px;height:64px;border-radius:50%;border:0;background:#f59e0b;color:#fff;font-size:1.8rem;cursor:pointer;">▶</button>
-        <div>
-          <b id="radio-now">نشرة راديو أبو كبير</b>
-          <div id="radio-live" style="font-size:.82rem;opacity:.85;">🔴 البث المباشر في مواعيده من الأدمن · دوس تشغيل واسمع آخر حلقة</div>
-        </div>
-      </div>
       <div id="radio-body"></div>
-      <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
-      <b>🔎 ضايع منك حاجة أو لقيت حاجة؟</b>
-      <select id="lost-kind" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;">
-        <option value="lost">ضاعت مني حاجة</option><option value="found">لقيت حاجة</option></select>
-      <input id="lost-text" placeholder="وصف الحاجة والمكان" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
-      <button class="btn-secondary" style="width:100%;" onclick="submitLost()">ابعت لراديو البلد</button>
-      <p id="lost-msg" class="muted"></p>
-      <hr style="border:0;border-top:1px solid rgba(255,255,255,.25);margin:12px 0;" />
-      <b>💬 ابعت رسالة لراديو البلد</b>
-      <input id="radio-msg" placeholder="سلامك أو إهداءك أو خبرك للبلد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;" />
-      <button class="btn-primary" style="width:100%;" onclick="submitRadioMsg()">📻 ابعت الرسالة</button>
-      <p id="radio-msg-status" class="muted"></p>
+      <div class="section-title" onclick="toggleCard('radio-extra',this)" style="cursor:pointer;font-size:.95rem;margin-top:8px;"><span>🔎 مفقودات ورسائل للراديو</span><span>◀</span></div>
+      <div id="radio-extra" style="display:none;">
+        <b>🔎 ضايع منك حاجة أو لقيت حاجة؟</b>
+        <select id="lost-kind" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;">
+          <option value="lost">ضاعت مني حاجة</option><option value="found">لقيت حاجة</option></select>
+        <input id="lost-text" placeholder="وصف الحاجة والمكان" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+        <button class="btn-secondary" style="width:100%;" onclick="submitLost()">ابعت لراديو البلد</button>
+        <p id="lost-msg" class="muted"></p>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.25);margin:12px 0;" />
+        <b>💬 ابعت رسالة لراديو البلد</b>
+        <input id="radio-msg" placeholder="سلامك أو إهداءك أو خبرك للبلد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;" />
+        <button class="btn-primary" style="width:100%;" onclick="submitRadioMsg()">📻 ابعت الرسالة</button>
+        <p id="radio-msg-status" class="muted"></p>
+      </div>
     </div>
     <div class="card" id="voice-town-card" style="display:none;">
       <div class="section-title"><span>🔊 صوت البلد</span></div>
@@ -784,6 +790,7 @@
       <span id="so-title">🏪 اطلب من المحل</span>
       <button type="button" class="btn-secondary" style="padding:5px 10px;" onclick="closeModal('shop-order-modal')">✕ إغلاق</button>
     </div>
+    <div id="so-desc" style="display:none;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:9px 12px;font-size:.85rem;font-weight:700;margin-bottom:10px;"></div>
     <div id="so-ridealong-note" style="display:none;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:9px 12px;font-size:.83rem;font-weight:800;margin-bottom:10px;">🍔 طلب «اطلب وانت راكب» مرتبط برحلتك الحالية — المحل هيجهزه على ما توصل.</div>
     <img id="so-menu-photo" alt="صورة المنيو" style="display:none;width:100%;border-radius:14px;margin-bottom:10px;" />
     <div id="so-menu-box" style="display:none;"></div>
@@ -792,12 +799,13 @@
     <label id="so-items-label">طلبك (الأصناف والكميات)</label>
     <textarea id="so-items" rows="3" placeholder="مثال: ٢ كيلو طماطم، كيس رز ٥ كيلو، علبة لبن..."></textarea>
     <button type="button" class="btn-voice" id="so-voice-btn" onclick="toggleShopVoice()" style="margin-bottom:10px;">🎤 أو سجّل طلبك بصوتك</button>
+    <div id="so-items-wrap"></div>
     <div id="so-voice-status" style="font-size:.78rem;color:#065f46;font-weight:700;margin:-4px 0 8px;"></div>
     <label>اسمك</label>
     <input type="text" id="so-name" placeholder="اسمك" />
     <label>موبايلك</label>
     <input type="tel" id="so-phone" placeholder="010xxxxxxxx" />
-    <label>عنوان التوصيل</label>
+    <label id="so-address-label">عنوان التوصيل</label>
     <input type="text" id="so-address" placeholder="الحي / الشارع / علامة مميزة" />
     <label>ملاحظات (اختياري)</label>
     <input type="text" id="so-note" placeholder="مثال: الدفع كاش عند الاستلام" maxlength="200" />
@@ -2681,18 +2689,14 @@ async function loadRadio() {
     document.getElementById("radio-card").style.display = "block";
     const fixAudio = u => { const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);
       return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : u; };
-    const epHtml = e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
+    const epHtml = e => `<div style="margin:6px 0;"><b>🎙️ ${e.title}</b>
         ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
         <div>${e.text || ""}</div>
         ${e.audio ? `<audio controls preload="none" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`;
     const today = d.episodes[0]; window.__radioTodayUrl = today ? (String(today.audio||"").match(/[?&]id=([\w-]+)/) ? "https://drive.usercontent.google.com/download?id=" + String(today.audio).match(/[?&]id=([\w-]+)/)[1] + "&export=download" : today.audio) : "";
     const archive = d.episodes.slice(1);
     document.getElementById("radio-body").innerHTML =
-      (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:14px;padding:12px;">
-        <div style="display:flex;align-items:flex-end;gap:3px;height:26px;margin-bottom:6px;">
-          ${[14,22,10,26,16,24,12,20,15,25,11,21].map((h,i) => `<span style="width:5px;height:${h}px;background:#f59e0b;border-radius:3px;animation:eq 1s ${i*0.09}s ease-in-out infinite alternate;"></span>`).join("")}
-        </div>
-        <style>@keyframes eq{from{transform:scaleY(.4)}to{transform:scaleY(1)}}</style>
+      (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:12px;padding:9px 11px;margin-top:6px;">
         <b>⭐ حلقة النهاردة</b>${epHtml(today)}</div>` : "") +
       (archive.length ? `<div style="margin-top:12px;">
         <button class="btn-secondary" style="width:100%;" onclick="const a=document.getElementById('radio-archive');a.style.display=a.style.display==='none'?'block':'none';">🗂️ الحلقات السابقة (${archive.length}) ◀</button>
@@ -2703,7 +2707,7 @@ async function loadRadio() {
 }
 loadRadio();
 async function submitLost() {
-  const phone = (document.getElementById("client-phone") || {}).value || prompt("اكتب رقم موبايلك عشان نتواصل معاك");
+  const phone = lsAskPhone();
   if (!phone) return;
   const d = await apiPost("lost_submit", { phone: phone, kind: document.getElementById("lost-kind").value,
     text: document.getElementById("lost-text").value.trim() });
@@ -2757,7 +2761,7 @@ function toggleCard(id, head) {
   head.lastElementChild.textContent = open ? "▼" : "◀";
 }
 async function submitRadioMsg() {
-  const phone = lsPhone() || prompt("اكتب رقم موبايلك");
+  const phone = lsAskPhone();
   if (!phone) return;
   const d = await apiPost("radio_msg_submit", { phone: phone, text: document.getElementById("radio-msg").value.trim() });
   document.getElementById("radio-msg-status").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
@@ -2771,8 +2775,9 @@ function whereIsMySon() {
 }
 async function pauseAllLessons() {
   if (!confirm("إيقاف كل الدروس أسبوع الأجازة؟ تقدر ترجع كل درس من الجدول.")) return;
-  const d = await apiPost("lesson_list", { phone: lsPhone() });
-  for (const p of (d.plans || [])) if (p.active) await apiPost("lesson_toggle", { phone: lsPhone(), id: p.id });
+  const phone = lsAskPhone(); if (!phone) return;
+  const d = await apiPost("lesson_list", { phone: phone });
+  for (const p of (d.plans || [])) if (p.active) await apiPost("lesson_toggle", { phone: phone, id: p.id });
   loadLessons();
 }
 function lsTab(which) {
@@ -2781,62 +2786,150 @@ function lsTab(which) {
   document.getElementById("ls-tab-today").className = which === "today" ? "btn-primary" : "btn-secondary";
   document.getElementById("ls-tab-table").className = which === "table" ? "btn-primary" : "btn-secondary";
 }
+const LS_DAYS = ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let lsSelectedDays = [], lsEditingId = "", lsPlansCache = [];
+function lsNormPhone(v) {
+  let d = String(v || "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+  if (d.length === 12 && d.indexOf("20") === 0) d = "0" + d.slice(2);
+  if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
+  return d;
+}
+function lsSavePhone(v) {
+  const d = lsNormPhone(v);
+  if (/^01[0125][0-9]{8}$/.test(d)) {
+    localStorage.setItem("abukabir_phone", d);
+    const f = document.getElementById("ls-phone"); if (f && f.value !== d) f.value = d;
+    return d;
+  }
+  return "";
+}
 function lsPhone() {
-  const v = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || localStorage.getItem("abukabir_phone") || "";
-  if (v) localStorage.setItem("abukabir_phone", v);
-  return v;
+  const saved = lsNormPhone(localStorage.getItem("abukabir_phone") || "");
+  if (/^01[0125][0-9]{8}$/.test(saved)) return saved;
+  const typed = lsNormPhone((document.getElementById("ls-phone") || {}).value ||
+    (document.getElementById("phone-input") || {}).value || "");
+  return lsSavePhone(typed);
+}
+function lsAskPhone() {
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايل ولي الأمر عشان جدول الدروس يتحفظ بيه") || "");
+  return phone;
+}
+function renderLsDayBtns() {
+  const box = document.getElementById("ls-days-btns"); if (!box) return;
+  box.innerHTML = LS_DAYS.map(d => {
+    const on = lsSelectedDays.indexOf(d) >= 0;
+    return `<button type="button" onclick="toggleLsDay('${d}')" style="padding:8px 12px;border-radius:999px;border:1px solid ${on ? "#f59e0b" : "var(--border)"};background:${on ? "#f59e0b" : "#fff"};color:${on ? "#fff" : "#111827"};font-weight:800;cursor:pointer;">${d}</button>`;
+  }).join("");
+}
+function toggleLsDay(d) {
+  const i = lsSelectedDays.indexOf(d);
+  if (i >= 0) lsSelectedDays.splice(i, 1); else lsSelectedDays.push(d);
+  lsSelectedDays.sort((a, b) => LS_DAYS.indexOf(a) - LS_DAYS.indexOf(b));
+  renderLsDayBtns();
+}
+function lsCanonDays(v) {
+  const t = String(v || "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه");
+  const map = [["الأحد",["الاحد","احد"]],["الاتنين",["الاتنين","الاثنين","اثنين"]],
+    ["الثلاثاء",["الثلاثاء","التلات","ثلاثاء"]],["الأربعاء",["الاربعاء","الاربع","اربعاء"]],
+    ["الخميس",["الخميس","خميس"]],["الجمعة",["الجمعه","جمعه"]],["السبت",["السبت","سبت"]]];
+  return map.filter(pair => pair[1].some(w => t.indexOf(w) >= 0)).map(pair => pair[0]);
+}
+function lsLessonCard(p) {
+  return `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;${p.active ? "" : "opacity:.55;"}">
+    🎒 <b>${p.child}</b> — ${p.subject} · ${p.time}<br>
+    <span class="muted">📆 ${p.days || "الأيام مش متحددة"} · عند ${p.teacher || "—"} · الركوب من ${p.pickup || "البيت"}${p.driver ? " · السواق المفضل: " + p.driver : ""}</span><br>
+    <button class="btn-secondary" onclick="editLesson('${p.id}')">✏️ تعديل</button>
+    <button class="btn-secondary" onclick="toggleLesson('${p.id}')">${p.active ? "النهاردة مفيش درس" : "رجّع الدرس"}</button>
+    <button class="btn-secondary" onclick="deleteLesson('${p.id}')">🗑️ حذف</button>
+    ${p.active ? "" : "<span class=muted> موقوف</span>"}</div>`;
 }
 async function loadLessons() {
-  const phone = lsPhone(); if (!phone) return;
+  renderLsDayBtns();
+  const phone = lsPhone();
+  const pf = document.getElementById("ls-phone");
+  if (pf && phone && !pf.value) pf.value = phone;
+  if (!phone) {
+    document.getElementById("lesson-today").innerHTML = '<div class="muted" style="margin:8px 0;">اكتب رقم موبايلك تحت عشان جدول دروس عيالك يظهر ويتحفظ بيه.</div>';
+    document.getElementById("lesson-plans").innerHTML = "";
+    return;
+  }
   try {
     const d = await apiPost("lesson_list", { phone: phone });
     if (!d.ok) return;
-    const dayNames = ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-    const todayName = dayNames[new Date().getDay()];
-    const todays = d.plans.filter(p => p.active && (p.days || "").indexOf(todayName) >= 0);
-    const monthTrips = d.plans.filter(p => p.active).length * 8;
+    lsPlansCache = d.plans || [];
+    const todayName = LS_DAYS[new Date().getDay()];
+    const todays = lsPlansCache.filter(p => p.active && lsCanonDays(p.days).indexOf(todayName) >= 0);
+    const monthTrips = lsPlansCache.filter(p => p.active).length * 8;
     document.getElementById("lesson-today").innerHTML =
       `<div style="display:flex;gap:8px;margin:8px 0;">
         <button class="btn-primary" style="flex:1;" onclick="whereIsMySon()">📍 ابني فين؟</button>
         <button class="btn-secondary" style="flex:1;" onclick="pauseAllLessons()">🏖️ أجازة أسبوع</button>
       </div>
-      <div class="muted">🧾 حساب الشهر التقريبي: ${monthTrips} مشوار دروس مسجلة في الجدول</div>` +
+      <div class="muted">🧾 حساب الشهر التقريبي: ${monthTrips} مشوار دروس مسجلة في الجدول · إجمالي الدروس المسجلة: ${lsPlansCache.length}</div>` +
       (todays.length
       ? `<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin:8px 0;">
           <b>📅 دروس النهاردة (${todayName}): ${todays.length}</b>` +
           todays.map(p => `<div style="margin:8px 0;">🎒 ${p.child} — ${p.subject} الساعة ${p.time} عند ${p.teacher}
             ${p.driver ? `<br><span class="muted">السواق المفضل: ${p.driver} — لو قافل أو مش متاح هننبهك ونقترح سواق معتمد تاني</span>` : ""}</div>`).join("") + "</div>"
       : `<div class="muted" style="margin:8px 0;">مفيش دروس النهاردة (${todayName}) 🎉</div>`);
-    let html = dayNames.map(day => {
-      const list = d.plans.filter(p => (p.days || "").indexOf(day) >= 0);
+    const shown = {};
+    let html = LS_DAYS.map(day => {
+      const list = lsPlansCache.filter(p => lsCanonDays(p.days).indexOf(day) >= 0);
       if (!list.length) return "";
+      list.forEach(p => { shown[p.id] = 1; });
       return `<div style="margin:10px 0;"><b>${day === todayName ? "⭐ " : ""}${day}</b>` +
-        list.map(p => `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;${p.active ? "" : "opacity:.55;"}">
-          🎒 <b>${p.child}</b> — ${p.subject} · ${p.time}<br>
-          <span class="muted">عند ${p.teacher} · الركوب من ${p.pickup}${p.driver ? " · السواق المفضل: " + p.driver : ""}</span><br>
-          <button class="btn-secondary" onclick="toggleLesson('${p.id}')">${p.active ? "النهاردة مفيش درس" : "رجّع الدرس"}</button>
-          <button class="btn-secondary" onclick="deleteLesson('${p.id}')">🗑️ حذف</button>
-          ${p.active ? "" : "<span class=muted> موقوف</span>"}</div>`).join("") + "</div>";
+        list.map(lsLessonCard).join("") + "</div>";
     }).join("");
-    document.getElementById("lesson-plans").innerHTML = html || '<div class="muted">لسه مفيش دروس مسجلة، ضيف أول درس تحت.</div>';
+    const rest = lsPlansCache.filter(p => !shown[p.id]);
+    if (rest.length) html += `<div style="margin:10px 0;"><b>📋 دروس تانية مسجلة</b>` + rest.map(lsLessonCard).join("") + "</div>";
+    document.getElementById("lesson-plans").innerHTML = html ||
+      '<div class="muted">لسه مفيش دروس مسجلة على الرقم ده، ضيف أول درس تحت.</div>';
   } catch (e) {}
 }
 async function deleteLesson(id) {
   if (!confirm("حذف الدرس ده من الجدول؟")) return;
-  await apiPost("lesson_delete", { phone: lsPhone(), id: id });
+  await apiPost("lesson_delete", { phone: lsAskPhone(), id: id });
+  if (lsEditingId === id) cancelLessonEdit();
   loadLessons();
+}
+function editLesson(id) {
+  const p = lsPlansCache.find(x => String(x.id) === String(id)); if (!p) return;
+  lsEditingId = id;
+  const set = (i, v) => { document.getElementById(i).value = v || ""; };
+  set("ls-child", p.child); set("ls-subject", p.subject); set("ls-teacher", p.teacher);
+  set("ls-time", p.time); set("ls-pickup", p.pickup); set("ls-driver", p.driver); set("ls-parent2", p.parent2);
+  lsSelectedDays = lsCanonDays(p.days); renderLsDayBtns();
+  document.getElementById("ls-form-title").textContent = "✏️ تعديل درس " + p.child;
+  document.getElementById("ls-save-btn").textContent = "💾 احفظ التعديل";
+  document.getElementById("ls-cancel-edit").style.display = "block";
+  document.getElementById("ls-child").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function cancelLessonEdit() {
+  lsEditingId = ""; lsSelectedDays = []; renderLsDayBtns();
+  ["ls-child","ls-subject","ls-teacher","ls-time","ls-pickup","ls-driver","ls-parent2","ls-pin"]
+    .forEach(i => { document.getElementById(i).value = ""; });
+  document.getElementById("ls-form-title").textContent = "➕ ضيف درس جديد";
+  document.getElementById("ls-save-btn").textContent = "🎒 سجّل الدرس";
+  document.getElementById("ls-cancel-edit").style.display = "none";
 }
 async function addLesson() {
   const g = id => document.getElementById(id).value.trim();
-  const phone = lsPhone() || prompt("اكتب رقم موبايلك");
-  if (!phone) return;
-  const d = await apiPost("lesson_add", { phone: phone, child: g("ls-child"), subject: g("ls-subject"),
-    teacher: g("ls-teacher"), days: g("ls-days"), time: g("ls-time"), pickup: g("ls-pickup"), pin: g("ls-pin"), driver: g("ls-driver"), parent2: g("ls-parent2") });
-  document.getElementById("ls-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) loadLessons();
+  const phone = lsSavePhone(g("ls-phone")) || lsAskPhone();
+  const msg = document.getElementById("ls-msg");
+  if (!phone) { msg.textContent = "⚠ اكتب رقم موبايل ولي الأمر الأول"; return; }
+  if (!lsSelectedDays.length) { msg.textContent = "⚠ اختار أيام الدرس من الأزرار"; return; }
+  const payload = { phone: phone, child: g("ls-child"), subject: g("ls-subject"),
+    teacher: g("ls-teacher"), days: lsSelectedDays.join("، "), time: g("ls-time"), pickup: g("ls-pickup"),
+    pin: g("ls-pin"), driver: g("ls-driver"), parent2: g("ls-parent2") };
+  const d = lsEditingId
+    ? await apiPost("lesson_update", { ...payload, id: lsEditingId })
+    : await apiPost("lesson_add", payload);
+  msg.textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { cancelLessonEdit(); lsTab("table"); loadLessons(); }
 }
 async function toggleLesson(id) {
-  await apiPost("lesson_toggle", { phone: lsPhone(), id: id });
+  await apiPost("lesson_toggle", { phone: lsAskPhone(), id: id });
   loadLessons();
 }
 loadLessons();
@@ -3113,13 +3206,54 @@ function openShopOrder(pid, name, opts) {
   const act = document.getElementById("so-activity");
   const cat = opts.cat || "";
   const F = (id, label, ph, type) => `<label>${label}</label><input type="${type || "text"}" id="${id}" placeholder="${ph}" />`;
-  if (/عياد/.test(cat)) act.innerHTML = F("act-when", "🏥 الموعد المطلوب", "", "datetime-local") + F("act-reason", "سبب الكشف", "مثال: كشف باطنة / متابعة");
-  else if (/صيدل/.test(cat)) act.innerHTML = F("act-rx", "💊 الروشتة أو الدوا المطلوب", "اكتب أسماء الأدوية أو صوّر الروشتة وابعتها واتساب للمحل") + F("act-urgent", "مستعجل؟", "عادي / مستعجل جداً");
-  else if (/مكتب/.test(cat)) act.innerHTML = F("act-grade", "📚 السنة الدراسية", "مثال: تالتة ابتدائي") + F("act-list", "قائمة الأدوات", "كراسات، أقلام، شنطة...");
-  else if (/ورش/.test(cat)) act.innerHTML = F("act-device", "🔧 الجهاز أو العربية", "مثال: غسالة / موتوسيكل") + F("act-fault", "العطل", "وصف المشكلة") + F("act-pickup", "استلام من البيت؟", "أيوه / هاجي الورشة");
-  else act.innerHTML = "";
+  const SEL = (id, label, options) => `<label>${label}</label><select id="${id}">` +
+    options.map(o => `<option>${o}</option>`).join("") + "</select>";
+  const ACT = {
+    clinic: { title: "🏥 حجز كشف عند ", send: "✅ ابعت طلب الحجز للعيادة",
+      desc: "احجز موعدك وسيب الباقي علينا: العيادة هتأكد الحجز، وتقدر تطلب مشوار يوصّلك من الدليل.",
+      address: "عنوانك (لو عايز مشوار ياخدك)", items: "حاجة تانية عايز تقولها للعيادة؟ (اختياري)",
+      fields: F("act-when", "🏥 الموعد المطلوب", "", "datetime-local") + F("act-reason", "سبب الكشف", "مثال: كشف باطنة / متابعة") },
+    pharmacy: { title: "💊 ابعت الروشتة لـ", send: "✅ ابعت الطلب للصيدلية",
+      desc: "اكتب الدوا المطلوب أو الروشتة، والصيدلية هتجهزه ويوصلك لحد البيت.",
+      address: "عنوان التوصيل", items: "أدوية أو حاجات تانية؟ (اختياري)",
+      fields: F("act-rx", "💊 الروشتة أو الدوا المطلوب", "اكتب أسماء الأدوية والجرعات") +
+        SEL("act-urgent", "مستعجل؟", ["عادي", "مستعجل", "مستعجل جداً"]) },
+    bookshop: { title: "📚 اطلب أدواتك من ", send: "✅ ابعت الطلب للمكتبة",
+      desc: "قولنا السنة الدراسية والأدوات المطلوبة، والمكتبة هتجهزها وتوصلها ليك.",
+      address: "عنوان التوصيل", items: "حاجات إضافية؟ (اختياري)",
+      fields: F("act-grade", "📚 السنة الدراسية", "مثال: تالتة ابتدائي") + F("act-list", "قائمة الأدوات", "كراسات، أقلام، شنطة...") },
+    workshop: { title: "🔧 طلب صيانة من ", send: "✅ ابعت طلب الصيانة للورشة",
+      desc: "وصّف الجهاز والعطل، والورشة هتتواصل معاك وتستلم وترجّع لو اخترت الاستلام من البيت.",
+      address: "عنوان الاستلام", items: "تفاصيل إضافية عن العطل؟ (اختياري)",
+      fields: F("act-device", "🔧 الجهاز أو العربية", "مثال: غسالة / موتوسيكل") + F("act-fault", "العطل", "وصف المشكلة") +
+        SEL("act-pickup", "الاستلام إزاي؟", ["استلام من البيت", "هاجي الورشة بنفسي"]) }
+  };
+  const actKey = /عياد/.test(cat) ? "clinic" : /صيدل/.test(cat) ? "pharmacy" :
+    /مكتب/.test(cat) ? "bookshop" : /ورش/.test(cat) ? "workshop" : "";
+  const cfg = ACT[actKey] || null;
+  shopOrderCtx.activity = actKey;
+  act.innerHTML = cfg ? cfg.fields : "";
+  const desc = document.getElementById("so-desc");
+  if (cfg) {
+    document.getElementById("so-title").textContent = cfg.title + shopOrderCtx.name;
+    btn.textContent = cfg.send;
+    desc.textContent = cfg.desc; desc.style.display = "block";
+    document.getElementById("so-address-label").textContent = cfg.address;
+    document.getElementById("so-items-label").textContent = cfg.items;
+    document.getElementById("so-voice-btn").textContent = "🎤 أو اشرح بصوتك";
+  } else {
+    desc.style.display = "none"; desc.textContent = "";
+    document.getElementById("so-address-label").textContent = "عنوان التوصيل";
+    document.getElementById("so-voice-btn").textContent = "🎤 أو سجّل طلبك بصوتك";
+  }
   document.getElementById("shop-order-modal").classList.add("open");
-  loadShopMenu(pid);
+  if (shopOrderCtx.activity) {
+    shopMenu = null; shopCart = {};
+    document.getElementById("so-menu-box").style.display = "none";
+    document.getElementById("so-menu-box").innerHTML = "";
+    document.getElementById("so-cart-summary").style.display = "none";
+    document.getElementById("so-menu-photo").style.display = "none";
+  } else loadShopMenu(pid);
 }
 async function toggleShopVoice() {
   const btn = document.getElementById("so-voice-btn"), st = document.getElementById("so-voice-status");
@@ -3146,20 +3280,24 @@ async function sendShopOrder() {
   const phone = normalizeDigits(v("so-phone"));
   msg.style.color = "#b91c1c";
   if (!/^01[0125][0-9]{8}$/.test(phone)) { msg.textContent = "رقم الموبايل غير صحيح"; return; }
-  const cart = cartLines().map(l => ({ itemId: l.item.id, qty: l.qty }));
-  if (!cart.length && !v("so-items") && !shopVoiceData) {
+  const cart = shopOrderCtx.activity ? [] : cartLines().map(l => ({ itemId: l.item.id, qty: l.qty }));
+  const actVals = ["act-when","act-reason","act-rx","act-urgent","act-grade","act-list","act-device","act-fault","act-pickup"]
+    .map(id => { const el = document.getElementById(id); return el && el.value.trim() ? el.previousElementSibling.textContent + ": " + el.value.trim() : ""; })
+    .filter(Boolean);
+  if (shopOrderCtx.activity && !actVals.length && !v("so-items") && !shopVoiceData) {
+    msg.textContent = "املأ بيانات الطلب الأول"; return;
+  }
+  if (!shopOrderCtx.activity && !cart.length && !v("so-items") && !shopVoiceData) {
     msg.textContent = (shopMenu && shopMenu.hasMenu) ? "اختار صنف من المنيو بزر + أو اكتب طلبك" : "اكتب طلبك أو سجله بصوتك";
     return;
   }
-  if (!v("so-address")) { msg.textContent = "اكتب عنوان التوصيل"; return; }
+  if (!v("so-address")) { msg.textContent = "اكتب العنوان"; return; }
   btn.disabled = true; msg.style.color = "var(--muted)"; msg.textContent = "⏳ جاري إرسال طلبك للمحل...";
   try {
     const data = await apiPost("shop_order", {
       placeId: shopOrderCtx.placeId, clientName: v("so-name"), phone,
-      address: v("so-address"), items: v("so-items"), itemsAudio: shopVoiceData, cart,
-      note: [v("so-note"), ...["act-when","act-reason","act-rx","act-urgent","act-grade","act-list","act-device","act-fault","act-pickup"]
-        .map(id => { const el = document.getElementById(id); return el && el.value.trim() ? el.previousElementSibling.textContent + ": " + el.value.trim() : ""; })
-        .filter(Boolean)].join(" | "), rideAlong: shopOrderCtx.rideAlong,
+      address: v("so-address"), items: v("so-items") || (actVals.length ? actVals.join(" | ") : ""), itemsAudio: shopVoiceData, cart,
+      note: [v("so-note"), ...actVals].join(" | "), rideAlong: shopOrderCtx.rideAlong,
       linkedTripId: shopOrderCtx.linkedTripId, etaText: shopOrderCtx.etaText,
       cid: getCid(), ref: refCode()
     });

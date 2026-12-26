@@ -7,54 +7,82 @@
 <style>
   :root{--brand:#f59e0b;--brand-dark:#d97706;--navy:#0f2a4a;--border:#e5e7eb;--muted:#6b7280;--ok:#10b981;}
   body{font-family:system-ui,sans-serif;background:#f8fafc;margin:0;padding:16px;color:#111827;}
-  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px auto;max-width:640px;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px auto;max-width:680px;}
   h1{color:var(--navy);text-align:center;font-size:1.4rem;}
   input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:5px 0;box-sizing:border-box;}
   button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;margin:6px 0;}
   .secondary{background:#eef2f7;color:var(--navy);}
+  .wa{background:#25d366;color:#fff;}
   .student{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;}
   .muted{color:var(--muted);font-size:.88rem;}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+  .tab{width:auto;padding:9px 14px;border-radius:999px;background:#eef2f7;color:var(--navy);margin:0;}
+  .tab.active{background:var(--brand);color:#fff;}
+  .row{display:flex;gap:6px;flex-wrap:wrap;}
+  .row button{flex:1;min-width:100px;}
+  .row input,.row select{flex:1;min-width:120px;}
 </style>
 </head>
 <body>
 <h1>🎓 صفحة المدرس<br><span class="muted">أبوكبير أسهل بكتير</span></h1>
 
 <div class="card" id="auth-card">
-  <b>تسجيل مدرس جديد</b>
-  <input id="t-name" placeholder="اسم المدرس" />
-  <input id="t-subject" placeholder="المادة" />
-  <input id="t-place" placeholder="مكان الدرس" />
-  <input id="t-phone" placeholder="رقم الموبايل" />
+  <b>دخول المدرس</b>
+  <p class="muted">حسابك بيتعمل من إدارة المنصة وحد مجموعاتك متحدد من عندها. لو لسه مفيش حساب، سجّل وابدأ بمجموعتين.</p>
+  <input id="t-name" placeholder="اسم المدرس (للتسجيل الجديد)" />
+  <input id="t-subject" placeholder="المادة (للتسجيل الجديد)" />
+  <input id="t-place" placeholder="مكان الدرس (للتسجيل الجديد)" />
+  <input id="t-phone" type="tel" placeholder="رقم الموبايل" />
   <input id="t-pass" type="password" placeholder="كلمة السر" />
-  <button onclick="register()">🎓 سجّل صفحتي</button>
-  <button class="secondary" onclick="login()">عندي صفحة — دخول</button>
+  <button onclick="login()">🎓 دخول صفحتي</button>
+  <button class="secondary" onclick="register()">مدرس جديد — سجّل صفحتي</button>
   <p id="auth-msg" class="muted"></p>
 </div>
 
 <div class="card" id="students-card" style="display:none;">
   <b id="teacher-title">طلابي</b>
+  <div class="muted" id="groups-info"></div>
+  <div class="tabs" id="group-tabs"></div>
+  <div class="row">
+    <input id="new-group" placeholder="اسم مجموعة جديدة (مثال: تالتة إعدادي — السبت)" />
+    <button class="secondary" style="flex:0 0 150px;" onclick="addGroup()">➕ ضيف مجموعة</button>
+  </div>
+  <p id="group-msg" class="muted"></p>
   <div id="students"></div>
   <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
-  <b>إضافة طالب</b>
+  <b>إضافة طالب للمجموعة المفتوحة</b>
   <input id="s-child" placeholder="اسم الطالب" />
-  <input id="s-parent" placeholder="موبايل ولي الأمر" />
-  <select id="s-status">
-    <option>حاضر</option><option>غايب</option><option>اشتراكه خلص</option><option>ممتاز</option>
-  </select>
-  <input id="s-note" placeholder="ملاحظة أو درجة لولي الأمر" />
+  <input id="s-parent" type="tel" placeholder="موبايل ولي الأمر أو الطالب (للواتساب والمتابعة)" />
+  <div class="row">
+    <select id="s-status">
+      <option>حاضر</option><option>غايب</option><option>ممتاز</option>
+    </select>
+    <select id="s-sub">
+      <option>اشتراكه شغال</option><option>اشتراكه قرب يخلص</option><option>اشتراكه خلص</option>
+    </select>
+  </div>
+  <input id="s-grade" placeholder="الدرجة (مثال: 18 من 20)" />
+  <input id="s-note" placeholder="ملاحظة لولي الأمر" />
   <button onclick="addStudent()">➕ ضيف الطالب</button>
   <p id="s-msg" class="muted"></p>
 </div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
-let creds = null;
+let creds = null, teacherName = "", groups = [], groupLimit = 2, students = [], activeGroup = "";
 async function api(action, payload) {
   const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
     body: JSON.stringify({ action, ...(payload || {}) }) });
   return r.json();
 }
 const g = id => document.getElementById(id).value.trim();
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function waPhone(v) {
+  let d = String(v || "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+  if (d.length === 11 && d.charAt(0) === "0") d = "20" + d.slice(1);
+  if (d.length === 10 && d.charAt(0) === "1") d = "20" + d;
+  return d;
+}
 async function register() {
   const d = await api("teacher_register", { name: g("t-name"), subject: g("t-subject"), place: g("t-place"), phone: g("t-phone"), password: g("t-pass") });
   document.getElementById("auth-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
@@ -64,36 +92,116 @@ async function login() {
   creds = { phone: g("t-phone"), password: g("t-pass") };
   const d = await api("teacher_login", creds);
   if (!d.ok) { document.getElementById("auth-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  teacherName = d.name; groupLimit = d.groupLimit || 2; groups = d.groups || [];
   document.getElementById("auth-card").style.display = "none";
   document.getElementById("students-card").style.display = "block";
-  document.getElementById("teacher-title").textContent = "🎓 طلاب أستاذ " + d.name + " — " + d.subject;
+  document.getElementById("teacher-title").textContent = "🎓 طلاب أستاذ " + d.name + " — " + (d.subject || "");
   loadStudents();
 }
 async function loadStudents() {
   const d = await api("teacher_students", creds);
-  document.getElementById("students").innerHTML = d.ok && d.students.length ? d.students.map(s =>
-    `<div class="student"><b>${s.child}</b> — ${s.status}<br>
-      <span class="muted">ولي الأمر: ${s.parentPhone}${s.note ? " · " + s.note : ""}</span><br>
-      <button class="secondary" onclick="updateStudent('${s.id}','حاضر')">حاضر</button>
-      <button class="secondary" onclick="updateStudent('${s.id}','غايب')">غايب</button>
-      <button class="secondary" onclick="noteStudent('${s.id}')">✉️ ملاحظة لولي الأمر</button></div>`).join("")
-    : '<p class="muted">لسه مفيش طلاب، ضيف أول طالب تحت.</p>';
+  if (!d.ok) { document.getElementById("s-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  students = d.students || []; groups = d.groups || groups; groupLimit = d.groupLimit || groupLimit;
+  if (!groups.length) groups = ["المجموعة الأولى"];
+  if (!activeGroup || groups.indexOf(activeGroup) < 0) activeGroup = groups[0];
+  renderGroups();
+}
+function renderGroups() {
+  document.getElementById("groups-info").textContent =
+    "مجموعاتك: " + groups.length + " من " + groupLimit + " مسموح بيها من المنصة";
+  document.getElementById("group-tabs").innerHTML = groups.map(name => {
+    const n = students.filter(s => (s.groupName || "المجموعة الأولى") === name).length;
+    return `<button class="tab${name === activeGroup ? " active" : ""}" onclick="openGroup('${esc(name).replace(/'/g, "\\'")}')">${esc(name)} (${n})</button>`;
+  }).join("");
+  const list = students.filter(s => (s.groupName || "المجموعة الأولى") === activeGroup);
+  document.getElementById("students").innerHTML = list.length ? list.map(s => `
+    <div class="student"><b>${esc(s.child)}</b> — ${esc(s.status || "")}
+      ${s.grade ? `<br>📝 الدرجة: <b>${esc(s.grade)}</b>` : ""}
+      <br><span class="muted">ولي الأمر/الطالب: ${esc(s.parentPhone || "مش مسجل")}${s.subStatus ? " · " + esc(s.subStatus) : ""}${s.note ? "<br>" + esc(s.note) : ""}</span>
+      <div class="row">
+        <button class="secondary" onclick="quickStatus('${s.id}','حاضر')">✅ حاضر</button>
+        <button class="secondary" onclick="quickStatus('${s.id}','غايب')">❌ غايب</button>
+        <button class="secondary" onclick="gradeStudent('${s.id}')">📝 درجة</button>
+      </div>
+      <div class="row">
+        <button class="secondary" onclick="noteStudent('${s.id}')">✉️ ملاحظة</button>
+        <button class="secondary" onclick="subStudent('${s.id}')">💳 الاشتراك</button>
+        <button class="secondary" onclick="deleteStudent('${s.id}')">🗑️ حذف</button>
+      </div>
+      ${s.parentPhone ? `<button class="wa" onclick="waStudent('${s.id}')">💬 ابعت واتساب لولي الأمر</button>` : ""}
+    </div>`).join("")
+    : '<p class="muted">المجموعة دي لسه فاضية، ضيف أول طالب تحت.</p>';
+}
+function openGroup(name) { activeGroup = name; renderGroups(); }
+async function addGroup() {
+  const name = g("new-group");
+  const msg = document.getElementById("group-msg");
+  if (!name) { msg.textContent = "اكتب اسم المجموعة الأول"; return; }
+  const d = await api("teacher_group_add", { ...creds, name });
+  msg.textContent = d.ok ? "✅ اتضافت مجموعة «" + name + "»" : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { document.getElementById("new-group").value = ""; activeGroup = name; loadStudents(); }
 }
 async function addStudent() {
   const d = await api("teacher_student_add", { ...creds, child: g("s-child"), parentPhone: g("s-parent"),
-    status: document.getElementById("s-status").value, note: g("s-note") });
-  document.getElementById("s-msg").textContent = d.ok ? "✅ اتضاف الطالب ووصلت ملاحظته لولي الأمر" : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) loadStudents();
+    groupName: activeGroup, status: document.getElementById("s-status").value,
+    subStatus: document.getElementById("s-sub").value, grade: g("s-grade"), note: g("s-note") });
+  document.getElementById("s-msg").textContent = d.ok ? "✅ اتضاف الطالب في «" + activeGroup + "»" : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { ["s-child","s-parent","s-grade","s-note"].forEach(id => document.getElementById(id).value = ""); loadStudents(); }
 }
-async function updateStudent(id, status) {
-  await api("teacher_student_update", { ...creds, id, status, note: "" });
+function findStudent(id) { return students.find(s => String(s.id) === String(id)); }
+async function saveStudent(id, patch) {
+  const s = findStudent(id); if (!s) return;
+  const d = await api("teacher_student_update", { ...creds, id, child: s.child, parentPhone: s.parentPhone,
+    groupName: s.groupName || activeGroup, status: s.status, note: s.note, grade: s.grade, subStatus: s.subStatus, ...patch });
+  if (!d.ok) alert(d.error || "حصل خطأ");
   loadStudents();
 }
-async function noteStudent(id) {
-  const note = prompt("اكتب الملاحظة أو الدرجة لولي الأمر");
-  if (!note) return;
-  await api("teacher_student_update", { ...creds, id, status: "حاضر", note });
+function quickStatus(id, status) { saveStudent(id, { status }); }
+function gradeStudent(id) {
+  const s = findStudent(id);
+  const grade = prompt("درجة " + (s ? s.child : "الطالب") + " (مثال: 18 من 20)", s ? (s.grade || "") : "");
+  if (grade == null) return;
+  saveStudent(id, { grade: grade.trim() });
+}
+function noteStudent(id) {
+  const s = findStudent(id);
+  const note = prompt("ملاحظة لولي أمر " + (s ? s.child : ""), s ? (s.note || "") : "");
+  if (note == null) return;
+  saveStudent(id, { note: note.trim() });
+}
+function subStudent(id) {
+  const s = findStudent(id);
+  const sub = prompt("حالة الاشتراك: اشتراكه شغال / اشتراكه قرب يخلص / اشتراكه خلص", s ? (s.subStatus || "اشتراكه شغال") : "");
+  if (sub == null) return;
+  saveStudent(id, { subStatus: sub.trim() });
+}
+async function deleteStudent(id) {
+  const s = findStudent(id);
+  if (!confirm("حذف " + (s ? s.child : "الطالب") + " من المجموعة؟")) return;
+  const d = await api("teacher_student_delete", { ...creds, id });
+  if (!d.ok) alert(d.error || "حصل خطأ");
   loadStudents();
+}
+function waStudent(id) {
+  const s = findStudent(id); if (!s || !s.parentPhone) return;
+  const kind = prompt("تبعت إيه على واتساب؟ اكتب: درجة / حضور / شهادة", "درجة");
+  if (kind == null) return;
+  let text;
+  if (/شهاد/.test(kind)) {
+    text = "🏆 شهادة تقدير\nالطالب/ة " + s.child + " من مجموعة «" + (s.groupName || activeGroup) + "»" +
+      (s.grade ? " حقق درجة " + s.grade : " متميز") + " عند أستاذ " + teacherName + ". ألف مبروك وبالتوفيق دايماً 🌟";
+  } else if (/حضور|غياب/.test(kind)) {
+    text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". " + s.child +
+      (s.status === "غايب" ? " غاب عن درس النهاردة في مجموعة «" + (s.groupName || activeGroup) + "»، حبيت أبلغ حضرتك." :
+       " حضر درس النهاردة في مجموعة «" + (s.groupName || activeGroup) + "» ✅") +
+      (s.subStatus ? "\nحالة الاشتراك: " + s.subStatus : "");
+  } else {
+    text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". درجة " + s.child +
+      (s.grade ? " في آخر تقييم: " + s.grade : " هتوصلكم بعد التقييم") +
+      (s.note ? "\nملاحظة: " + s.note : "") +
+      (s.subStatus ? "\nحالة الاشتراك: " + s.subStatus : "");
+  }
+  window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
 }
 </script>
 </body>

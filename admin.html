@@ -263,6 +263,8 @@
     <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
     <button class="btn btn-sm" onclick="addRadio()">📻 انشر الحلقة</button>
     <button class="btn btn-sm" onclick="loadLost()">🔎 مفقودات معلقة</button>
+    <button class="btn btn-sm" onclick="loadRadioMsgs()">💬 رسائل ومفقودات الراديو</button>
+    <div id="radio-msgs"></div>
     <div id="lost-list"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🎁 مسابقات المعلنين (الساحة والبطولة والخريطة)</h3>
@@ -1065,6 +1067,16 @@ async function loadLost() {
     : "مفيش مفقودات معلقة.";
 }
 async function decideLost(id, approve) { await adminApi("admin_lost_decide", { id: id, approve: approve }); loadLost(); }
+async function loadRadioMsgs() {
+  const r = await adminApi("admin_radio_msgs", {});
+  const box = document.getElementById("radio-msgs");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  box.innerHTML = "<b>💬 رسائل الراديو</b>" + (r.messages.length ? r.messages.map(m =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">${m.text}<br><span class="muted">${m.phone}</span></div>`).join("") : "<p class=muted>مفيش رسائل لسه.</p>") +
+    "<b>🔎 المفقودات والموجودات</b>" + (r.lost.length ? r.lost.map(i =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      ${i.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${i.text} — ${i.status}<br><span class="muted">${i.phone}</span></div>`).join("") : "<p class=muted>مفيش مفقودات لسه.</p>");
+}
 async function saveCompetitions() {
   const g = id => document.getElementById(id).value;
   const r = await adminApi("save_settings", { key: "competitions", value: { sponsor: g("comp-sponsor"), prize: g("comp-prize"), arenaPrize: g("comp-arena-prize"), endsAt: g("comp-ends"), mapNote: g("comp-map-note") } });

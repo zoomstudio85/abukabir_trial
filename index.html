@@ -2714,9 +2714,16 @@ function toggleRadioPlay() {
   const btn = document.getElementById("radio-play");
   const url = window.__radioTodayUrl || "";
   if (!url) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
-  if (!radioAudio) { radioAudio = new Audio(url); radioAudio.preload = "auto"; }
-  if (radioAudio.paused) { radioAudio.play(); btn.textContent = "⏸"; }
-  else { radioAudio.pause(); btn.textContent = "▶"; }
+  if (radioAudio && !radioAudio.paused) { radioAudio.pause(); btn.textContent = "▶"; return; }
+  btn.textContent = "⏳";
+  const start = src => { radioAudio = new Audio(src); radioAudio.play(); btn.textContent = "⏸"; };
+  if (url.indexOf("action=media") >= 0) {
+    fetch(url).then(r => r.json()).then(d => {
+      if (!d.ok) throw new Error(d.error || "media");
+      const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+      start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
+    }).catch(() => { btn.textContent = "▶"; document.getElementById("radio-now").textContent = "الصوت ما حملش، جرّب تاني"; });
+  } else start(url);
 }
 function organizeBalad() {
   const tab = document.getElementById("tab-pay");

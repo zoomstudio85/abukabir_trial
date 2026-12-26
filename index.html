@@ -2679,11 +2679,22 @@ async function loadRadio() {
       document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
     document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
     document.getElementById("radio-card").style.display = "block";
-    document.getElementById("radio-body").innerHTML =
-      d.episodes.map(e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
-        ${e.sponsor ? `<div class="muted">برعاية ${e.sponsor}</div>` : ""}
+    const epHtml = e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
+        ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
         <div>${e.text || ""}</div>
-        ${e.audio ? `<audio controls src="${e.audio}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`).join("") +
+        ${e.audio ? `<audio controls preload="none" src="${e.audio}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`;
+    const today = d.episodes[0];
+    const archive = d.episodes.slice(1);
+    document.getElementById("radio-body").innerHTML =
+      (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:14px;padding:12px;">
+        <div style="display:flex;align-items:flex-end;gap:3px;height:26px;margin-bottom:6px;">
+          ${[14,22,10,26,16,24,12,20,15,25,11,21].map((h,i) => `<span style="width:5px;height:${h}px;background:#f59e0b;border-radius:3px;animation:eq 1s ${i*0.09}s ease-in-out infinite alternate;"></span>`).join("")}
+        </div>
+        <style>@keyframes eq{from{transform:scaleY(.4)}to{transform:scaleY(1)}}</style>
+        <b>⭐ حلقة النهاردة</b>${epHtml(today)}</div>` : "") +
+      (archive.length ? `<div style="margin-top:12px;">
+        <button class="btn-secondary" style="width:100%;" onclick="const a=document.getElementById('radio-archive');a.style.display=a.style.display==='none'?'block':'none';">🗂️ الحلقات السابقة (${archive.length}) ◀</button>
+        <div id="radio-archive" style="display:none;">${archive.map(epHtml).join("")}</div></div>` : "") +
       (d.lost.length ? "<b>🔎 مفقودات وموجودات البلد</b>" + d.lost.map(l =>
         `<div>${l.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${l.text}</div>`).join("") : "");
   } catch (e) {}

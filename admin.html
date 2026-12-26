@@ -275,6 +275,11 @@
     <input id="radio-admin-msg" placeholder="مثال: أهلاً بيكم في راديو أبو كبير — ابعتوا سلامكم" />
     <button class="btn btn-sm" onclick="addAdminRadioMsg()">➕ ضيفها للشريط</button>
     <button class="btn btn-sm" onclick="loadRadioPanel()">🔄 تحديث الرسائل والمفقودات</button>
+    <label>عرض القديم</label>
+    <select id="radio-filter" onchange="renderRadioPanel()">
+      <option value="all">الكل (الظاهر والمخفي)</option>
+      <option value="shown">الظاهر بس</option>
+    </select>
     <div id="radio-msgs"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h4>🔎 المفقودات والموجودات</h4>
@@ -1093,31 +1098,57 @@ async function addRadio() {
   radioMsg(r.ok ? "✅ الحلقة اتنشرت في راديو أبو كبير" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
   if (r.ok) loadRadioPanel();
 }
+let radioPanelData = null;
 async function loadRadioPanel() {
   const r = await adminApi("admin_radio_msgs", {});
+  if (!r.ok) { document.getElementById("radio-msgs").textContent = r.error || "خطأ"; return; }
+  radioPanelData = r;
+  renderRadioPanel();
+}
+function renderRadioPanel() {
+  const r = radioPanelData; if (!r) return;
+  const shownOnly = (document.getElementById("radio-filter") || {}).value === "shown";
   const box = document.getElementById("radio-msgs");
   const lostBox = document.getElementById("lost-list");
   const epBox = document.getElementById("radio-episodes");
-  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
-  epBox.innerHTML = r.episodes && r.episodes.length
-    ? "<b>🎙️ آخر الحلقات المنشورة</b>" + r.episodes.map(e =>
-      `<div style="border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin:6px 0;">${e.title}${e.sponsor ? " · برعاية " + e.sponsor : ""}</div>`).join("")
-    : "<p class=muted>لسه مفيش حلقات منشورة.</p>";
-  box.innerHTML = r.messages.length ? r.messages.map(m => {
+  const episodes = (r.episodes || []).filter(e => !shownOnly || !e.hidden);
+  epBox.innerHTML = episodes.length
+    ? "<b>🎙️ الحلقات</b>" + episodes.map(e =>
+      `<div style="border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin:6px 0;${e.hidden ? "opacity:.55;" : ""}">${e.title}${e.sponsor ? " · برعاية " + e.sponsor : ""}
+      <span class="muted">${e.hidden ? "🔴 مخفية من العملاء" : "🟢 ظاهرة للعملاء"}</span><br>
+      <button class="btn btn-sm" onclick="toggleEpisode('${e.id}', ${e.hidden ? "false" : "true"})">${e.hidden ? "👁️ اظهرها" : "🙈 اخفيها"}</button>
+      <button class="btn btn-sm" onclick="deleteRadioItem('admin_radio_episode_delete','${e.id}','الحلقة')">🗑️ حذف نهائي</button></div>`).join("")
+    : "<p class=muted>مفيش حلقات في العرض ده.</p>";
+  const messages = (r.messages || []).filter(m => !shownOnly || m.status !== "hidden");
+  box.innerHTML = messages.length ? messages.map(m => {
     const shown = m.status !== "hidden";
     return `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${shown ? "" : "opacity:.55;"}">
       <input id="rmsg-${m.id}" value="${String(m.text || "").replace(/"/g, "&quot;")}" />
       <span class="muted">${m.phone === "admin" ? "من الإدارة" : m.phone} · ${shown ? "🟢 ظاهرة في الشريط" : "🔴 مخفية"}</span><br>
       <button class="btn btn-sm" onclick="saveRadioMsg('${m.id}')">💾 احفظ النص</button>
-      <button class="btn btn-sm" onclick="toggleRadioMsg('${m.id}', ${shown ? "false" : "true"})">${shown ? "🙈 اخفيها" : "👁️ اظهرها"}</button></div>`;
-  }).join("") : "<p class=muted>مفيش رسائل في الشريط لسه، ضيف أول رسالة من عندك فوق.</p>";
-  lostBox.innerHTML = r.lost.length ? r.lost.map(i =>
-    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <button class="btn btn-sm" onclick="toggleRadioMsg('${m.id}', ${shown ? "false" : "true"})">${shown ? "🙈 اخفيها" : "👁️ اظهرها"}</button>
+      <button class="btn btn-sm" onclick="deleteRadioItem('admin_radio_msg_delete','${m.id}','الرسالة')">🗑️ حذف نهائي</button></div>`;
+  }).join("") : "<p class=muted>مفيش رسائل في العرض ده، ضيف أول رسالة من عندك فوق.</p>";
+  const lost = (r.lost || []).filter(i => !shownOnly || i.status === "approved");
+  lostBox.innerHTML = lost.length ? lost.map(i =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${i.status === "approved" ? "" : "opacity:.7;"}">
       ${i.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${i.text}<br>
-      <span class="muted">${i.phone} · الحالة: ${i.status === "approved" ? "منشورة" : i.status === "rejected" ? "مرفوضة" : "مستنية اعتمادك"}</span><br>
-      ${i.status !== "approved" ? `<button class="btn btn-sm" onclick="decideLost('${i.id}',true)">✅ نشر</button>` : ""}
-      ${i.status !== "rejected" ? `<button class="btn btn-sm" onclick="decideLost('${i.id}',false)">❌ رفض/إخفاء</button>` : ""}</div>`).join("")
-    : "<p class=muted>مفيش مفقودات أو موجودات لسه.</p>";
+      <span class="muted">${i.phone} · الحالة: ${i.status === "approved" ? "🟢 منشورة" : i.status === "rejected" ? "🔴 مخفية/مرفوضة" : "🟡 مستنية اعتمادك"}</span><br>
+      ${i.status !== "approved" ? `<button class="btn btn-sm" onclick="decideLost('${i.id}',true)">✅ نشر/إظهار</button>` : ""}
+      ${i.status !== "rejected" ? `<button class="btn btn-sm" onclick="decideLost('${i.id}',false)">🙈 إخفاء/رفض</button>` : ""}
+      <button class="btn btn-sm" onclick="deleteRadioItem('admin_lost_delete','${i.id}','البلاغ')">🗑️ حذف نهائي</button></div>`).join("")
+    : "<p class=muted>مفيش مفقودات أو موجودات في العرض ده.</p>";
+}
+async function toggleEpisode(id, hide) {
+  const r = await adminApi("admin_radio_episode_update", { id: id, hidden: hide });
+  radioMsg(r.ok ? (hide ? "🙈 الحلقة اتخفت من العملاء ولسه موجودة عندك" : "✅ الحلقة رجعت ظاهرة للعملاء") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
+}
+async function deleteRadioItem(action, id, label) {
+  if (!confirm("حذف " + label + " نهائياً؟ مش هتقدر ترجعها. لو عايز تخفيها بس استخدم زرار الإخفاء.")) return;
+  const r = await adminApi(action, { id: id });
+  radioMsg(r.ok ? "🗑️ اتحذفت " + label + " نهائياً" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
 }
 async function addAdminRadioMsg() {
   const el = document.getElementById("radio-admin-msg");

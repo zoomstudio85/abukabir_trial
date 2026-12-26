@@ -21,6 +21,11 @@
   .row{display:flex;gap:6px;flex-wrap:wrap;}
   .row button{flex:1;min-width:100px;}
   .row input,.row select{flex:1;min-width:120px;}
+  .alert{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin:8px 0;}
+  .alert button{width:auto;padding:8px 14px;margin:4px 0 0;}
+  .stat{display:inline-block;background:#eef2f7;border-radius:12px;padding:10px 14px;margin:4px;text-align:center;}
+  .stat b{display:block;font-size:1.25rem;color:var(--navy);}
+  .name-link{color:var(--navy);cursor:pointer;text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -39,37 +44,69 @@
   <p id="auth-msg" class="muted"></p>
 </div>
 
-<div class="card" id="students-card" style="display:none;">
+<div class="card" id="main-card" style="display:none;">
   <b id="teacher-title">طلابي</b>
-  <div class="muted" id="groups-info"></div>
-  <div class="tabs" id="group-tabs"></div>
-  <div class="row">
-    <input id="new-group" placeholder="اسم مجموعة جديدة (مثال: تالتة إعدادي — السبت)" />
-    <button class="secondary" style="flex:0 0 150px;" onclick="addGroup()">➕ ضيف مجموعة</button>
+  <div id="alerts"></div>
+  <div class="tabs">
+    <button class="tab active" id="mtab-groups" onclick="mainTab('groups')">👥 المجموعات</button>
+    <button class="tab" id="mtab-settings" onclick="mainTab('settings')">⚙️ الإعدادات</button>
+    <button class="tab" id="mtab-subs" onclick="mainTab('subs')">💳 الاشتراكات والدخل</button>
   </div>
-  <p id="group-msg" class="muted"></p>
-  <div id="students"></div>
-  <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
-  <b>إضافة طالب للمجموعة المفتوحة</b>
-  <input id="s-child" placeholder="اسم الطالب" />
-  <input id="s-parent" type="tel" placeholder="موبايل ولي الأمر أو الطالب (للواتساب والمتابعة)" />
-  <div class="row">
-    <select id="s-status">
-      <option>حاضر</option><option>غايب</option><option>ممتاز</option>
-    </select>
-    <select id="s-sub">
-      <option>اشتراكه شغال</option><option>اشتراكه قرب يخلص</option><option>اشتراكه خلص</option>
-    </select>
+
+  <div id="pane-groups">
+    <div class="muted" id="groups-info"></div>
+    <div class="tabs" id="group-tabs"></div>
+    <div id="students"></div>
+    <div id="report"></div>
   </div>
-  <input id="s-grade" placeholder="الدرجة (مثال: 18 من 20)" />
-  <input id="s-note" placeholder="ملاحظة لولي الأمر" />
-  <button onclick="addStudent()">➕ ضيف الطالب</button>
-  <p id="s-msg" class="muted"></p>
+
+  <div id="pane-settings" style="display:none;">
+    <b>بياناتي</b>
+    <input id="p-name" placeholder="اسم المدرس" />
+    <input id="p-subject" placeholder="المادة" />
+    <input id="p-place" placeholder="مكان الدرس" />
+    <button onclick="saveProfile()">💾 احفظ بياناتي</button>
+    <p id="profile-msg" class="muted"></p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+    <b>مجموعاتي ومواعيدها</b>
+    <div class="muted" id="groups-info2"></div>
+    <div id="groups-edit"></div>
+    <div class="row">
+      <input id="new-group" placeholder="اسم مجموعة جديدة" />
+      <input id="new-group-schedule" placeholder="مواعيدها (السبت والتلات ٤ عصراً)" />
+    </div>
+    <button class="secondary" onclick="addGroup()">➕ ضيف مجموعة</button>
+    <p id="group-msg" class="muted"></p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+    <b>إدخال طالب كامل</b>
+    <input id="s-child" placeholder="اسم الطالب" />
+    <select id="s-group"></select>
+    <input id="s-parent" type="tel" placeholder="موبايل ولي الأمر أو الطالب (للواتساب والمتابعة)" />
+    <div class="row">
+      <select id="s-status"><option>حاضر</option><option>غايب</option><option>ممتاز</option></select>
+      <select id="s-sub"><option>اشتراكه شغال</option><option>اشتراكه قرب يخلص</option><option>اشتراكه خلص</option></select>
+    </div>
+    <div class="row">
+      <input id="s-sub-amount" type="number" min="0" placeholder="قيمة الاشتراك بالجنيه" />
+      <input id="s-sub-end" type="date" title="تاريخ انتهاء الاشتراك" />
+    </div>
+    <label class="muted" style="display:block;margin:4px 0;"><input type="checkbox" id="s-sub-paid" style="width:auto;" /> الاشتراك مدفوع</label>
+    <input id="s-grade" placeholder="الدرجة (مثال: 18 من 20)" />
+    <input id="s-note" placeholder="ملاحظة لولي الأمر" />
+    <button onclick="addStudent()">➕ ضيف الطالب</button>
+    <p id="s-msg" class="muted"></p>
+  </div>
+
+  <div id="pane-subs" style="display:none;">
+    <div id="subs-summary"></div>
+    <div id="subs-list"></div>
+  </div>
 </div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
-let creds = null, teacherName = "", groups = [], groupLimit = 2, students = [], activeGroup = "";
+let creds = null, teacherName = "", groups = [], groupsDetailed = [], groupLimit = 2,
+    students = [], activeGroup = "", alerts = [], subs = null;
 async function api(action, payload) {
   const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
     body: JSON.stringify({ action, ...(payload || {}) }) });
@@ -83,6 +120,11 @@ function waPhone(v) {
   if (d.length === 10 && d.charAt(0) === "1") d = "20" + d;
   return d;
 }
+function subLabel(s) {
+  const base = s.subState === "late" ? "🔴 اشتراكه خلص" : s.subState === "ending" ? "🟡 اشتراكه قرب يخلص" : "🟢 اشتراكه شغال";
+  return base + (s.subEnd ? " (" + s.subEnd + ")" : "") +
+    (s.subAmount ? " · " + s.subAmount + " ج" + (s.subPaid ? " مدفوع" : " لسه ما اتدفعش") : "");
+}
 async function register() {
   const d = await api("teacher_register", { name: g("t-name"), subject: g("t-subject"), place: g("t-place"), phone: g("t-phone"), password: g("t-pass") });
   document.getElementById("auth-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
@@ -94,30 +136,61 @@ async function login() {
   if (!d.ok) { document.getElementById("auth-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
   teacherName = d.name; groupLimit = d.groupLimit || 2; groups = d.groups || [];
   document.getElementById("auth-card").style.display = "none";
-  document.getElementById("students-card").style.display = "block";
+  document.getElementById("main-card").style.display = "block";
   document.getElementById("teacher-title").textContent = "🎓 طلاب أستاذ " + d.name + " — " + (d.subject || "");
+  document.getElementById("p-name").value = d.name || "";
+  document.getElementById("p-subject").value = d.subject || "";
+  document.getElementById("p-place").value = d.place || "";
   loadStudents();
+}
+function mainTab(which) {
+  ["groups", "settings", "subs"].forEach(k => {
+    document.getElementById("pane-" + k).style.display = k === which ? "block" : "none";
+    document.getElementById("mtab-" + k).className = "tab" + (k === which ? " active" : "");
+  });
 }
 async function loadStudents() {
   const d = await api("teacher_students", creds);
   if (!d.ok) { document.getElementById("s-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
-  students = d.students || []; groups = d.groups || groups; groupLimit = d.groupLimit || groupLimit;
+  students = d.students || []; groups = d.groups || groups;
+  groupsDetailed = d.groupsDetailed || groups.map(n => ({ name: n, schedule: "", count: 0 }));
+  groupLimit = d.groupLimit || groupLimit; alerts = d.alerts || []; subs = d.subs || null;
+  if (d.name) {
+    teacherName = d.name;
+    document.getElementById("teacher-title").textContent = "🎓 طلاب أستاذ " + d.name + " — " + (d.subject || "");
+    document.getElementById("p-name").value = d.name || "";
+    document.getElementById("p-subject").value = d.subject || "";
+    document.getElementById("p-place").value = d.place || "";
+  }
   if (!groups.length) groups = ["المجموعة الأولى"];
   if (!activeGroup || groups.indexOf(activeGroup) < 0) activeGroup = groups[0];
-  renderGroups();
+  renderAlerts(); renderGroups(); renderSettings(); renderSubs();
+}
+function renderAlerts() {
+  document.getElementById("alerts").innerHTML = alerts.length
+    ? "<b>🔔 تنبيهات</b>" + alerts.map(a => `<div class="alert">⚠ ${esc(a.text)}
+        ${a.parentPhone ? `<br><button class="wa" onclick="waAlert('${a.studentId}','${a.kind}')">💬 ابعت واتساب لولي الأمر</button>` : ""}</div>`).join("")
+    : "";
+}
+function waAlert(id, kind) {
+  const s = findStudent(id); if (!s || !s.parentPhone) return;
+  const text = kind === "absent"
+    ? "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". " + s.child + " غاب مرتين ورا بعض عن مجموعة «" + (s.groupName || activeGroup) + "»، حبيت أطمن حضرتك وأعرف السبب."
+    : "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". اشتراك " + s.child + " في مجموعة «" + (s.groupName || activeGroup) + "» " +
+      (s.subState === "late" ? "خلص" + (s.subEnd ? " من " + s.subEnd : "") : "بيخلص" + (s.subEnd ? " يوم " + s.subEnd : " قريب")) +
+      (s.subAmount ? "، وقيمته " + s.subAmount + " جنيه" : "") + ". شكراً لحضرتك.";
+  window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
 }
 function renderGroups() {
-  document.getElementById("groups-info").textContent =
-    "مجموعاتك: " + groups.length + " من " + groupLimit + " مسموح بيها من المنصة";
-  document.getElementById("group-tabs").innerHTML = groups.map(name => {
-    const n = students.filter(s => (s.groupName || "المجموعة الأولى") === name).length;
-    return `<button class="tab${name === activeGroup ? " active" : ""}" onclick="openGroup('${esc(name).replace(/'/g, "\\'")}')">${esc(name)} (${n})</button>`;
-  }).join("");
+  const info = "مجموعاتك: " + groups.length + " من " + groupLimit + " مسموح بيها من المنصة";
+  document.getElementById("groups-info").textContent = info;
+  document.getElementById("group-tabs").innerHTML = groupsDetailed.map(gr =>
+    `<button class="tab${gr.name === activeGroup ? " active" : ""}" onclick="openGroup('${esc(gr.name).replace(/'/g, "\\'")}')">${esc(gr.name)} (${gr.count})${gr.schedule ? " · " + esc(gr.schedule) : ""}</button>`).join("");
   const list = students.filter(s => (s.groupName || "المجموعة الأولى") === activeGroup);
   document.getElementById("students").innerHTML = list.length ? list.map(s => `
-    <div class="student"><b>${esc(s.child)}</b> — ${esc(s.status || "")}
+    <div class="student"><b class="name-link" onclick="openReport('${s.id}')">${esc(s.child)}</b> — ${esc(s.status || "")}
       ${s.grade ? `<br>📝 الدرجة: <b>${esc(s.grade)}</b>` : ""}
-      <br><span class="muted">ولي الأمر/الطالب: ${esc(s.parentPhone || "مش مسجل")}${s.subStatus ? " · " + esc(s.subStatus) : ""}${s.note ? "<br>" + esc(s.note) : ""}</span>
+      <br><span class="muted">ولي الأمر/الطالب: ${esc(s.parentPhone || "مش مسجل")}<br>${esc(subLabel(s))}${s.note ? "<br>" + esc(s.note) : ""}</span>
       <div class="row">
         <button class="secondary" onclick="quickStatus('${s.id}','حاضر')">✅ حاضر</button>
         <button class="secondary" onclick="quickStatus('${s.id}','غايب')">❌ غايب</button>
@@ -128,31 +201,112 @@ function renderGroups() {
         <button class="secondary" onclick="subStudent('${s.id}')">💳 الاشتراك</button>
         <button class="secondary" onclick="deleteStudent('${s.id}')">🗑️ حذف</button>
       </div>
+      <button class="secondary" onclick="openReport('${s.id}')">📊 تقييم الشهر الكامل</button>
       ${s.parentPhone ? `<button class="wa" onclick="waStudent('${s.id}')">💬 ابعت واتساب لولي الأمر</button>` : ""}
     </div>`).join("")
-    : '<p class="muted">المجموعة دي لسه فاضية، ضيف أول طالب تحت.</p>';
+    : '<p class="muted">المجموعة دي لسه فاضية، ضيف أول طالب من تبويب الإعدادات.</p>';
 }
-function openGroup(name) { activeGroup = name; renderGroups(); }
+function openGroup(name) { activeGroup = name; document.getElementById("report").innerHTML = ""; renderGroups(); }
+async function openReport(id) {
+  const box = document.getElementById("report");
+  box.innerHTML = '<p class="muted">جاري تحميل تقييم الشهر...</p>';
+  const d = await api("teacher_student_report", { ...creds, id });
+  if (!d.ok) { box.innerHTML = '<p class="muted">⚠ ' + esc(d.error || "حصل خطأ") + "</p>"; return; }
+  const s = d.student;
+  window.__report = d;
+  box.innerHTML = `<div class="student" style="border-color:var(--brand);">
+    <b>📊 تقييم ${esc(s.child)} — شهر ${esc(d.month)}</b><br>
+    <span class="muted">مجموعة «${esc(s.groupName)}» · ${esc(subLabel(s))}</span><br>
+    ✅ حضر ${d.presentDays.length} مرة${d.presentDays.length ? ": " + d.presentDays.join("، ") : ""}<br>
+    ❌ غاب ${d.absentDays.length} مرة${d.absentDays.length ? ": " + d.absentDays.join("، ") : ""}<br>
+    📝 الدرجات: ${d.grades.length ? d.grades.map(x => esc(x.date) + ": <b>" + esc(x.value) + "</b>").join(" · ") : "لسه مفيش درجات مسجلة الشهر ده"}
+    ${d.notes.length ? "<br>✉️ ملاحظات: " + d.notes.map(x => esc(x.date) + ": " + esc(x.value)).join(" · ") : ""}
+    ${s.parentPhone ? `<button class="wa" onclick="waReport()">💬 ابعت التقرير الكامل واتساب لولي الأمر</button>` : '<p class="muted">سجّل رقم ولي الأمر عشان تبعت التقرير واتساب.</p>'}
+  </div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function waReport() {
+  const d = window.__report; if (!d) return;
+  const s = d.student;
+  const text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ".\n" +
+    "📊 تقرير " + s.child + " الشهري (شهر " + d.month + ") — مجموعة «" + s.groupName + "»\n" +
+    "✅ الحضور: " + d.presentDays.length + " مرة" + (d.presentDays.length ? " (" + d.presentDays.join("، ") + ")" : "") + "\n" +
+    "❌ الغياب: " + d.absentDays.length + " مرة" + (d.absentDays.length ? " (" + d.absentDays.join("، ") + ")" : "") + "\n" +
+    "📝 الدرجات: " + (d.grades.length ? d.grades.map(x => x.date + ": " + x.value).join(" · ") : "لسه مفيش درجات مسجلة") + "\n" +
+    (d.notes.length ? "✉️ ملاحظات: " + d.notes.map(x => x.value).join(" · ") + "\n" : "") +
+    "💳 الاشتراك: " + subLabel(s) + "\nشكراً لمتابعة حضرتك 🌟";
+  window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
+}
+function renderSettings() {
+  document.getElementById("groups-info2").textContent =
+    "مجموعاتك: " + groups.length + " من " + groupLimit + " مسموح بيها من المنصة";
+  document.getElementById("groups-edit").innerHTML = groupsDetailed.map((gr, i) => `
+    <div class="student"><b>${esc(gr.name)}</b> <span class="muted">(${gr.count} طالب)</span>
+      <div class="row">
+        <input id="ge-name-${i}" value="${esc(gr.name)}" placeholder="اسم المجموعة" />
+        <input id="ge-schedule-${i}" value="${esc(gr.schedule || "")}" placeholder="المواعيد (السبت والتلات ٤ عصراً)" />
+      </div>
+      <button class="secondary" onclick="saveGroup(${i})">💾 احفظ اسم ومواعيد المجموعة</button>
+    </div>`).join("");
+  document.getElementById("s-group").innerHTML = groups.map(n =>
+    `<option${n === activeGroup ? " selected" : ""}>${esc(n)}</option>`).join("");
+}
+async function saveProfile() {
+  const d = await api("teacher_profile_update", { ...creds, name: g("p-name"), subject: g("p-subject"), place: g("p-place") });
+  document.getElementById("profile-msg").textContent = d.ok ? "✅ بياناتك اتحفظت" : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadStudents();
+}
+async function saveGroup(i) {
+  const oldName = groupsDetailed[i].name;
+  const d = await api("teacher_group_update", { ...creds, oldName,
+    name: g("ge-name-" + i), schedule: g("ge-schedule-" + i) });
+  document.getElementById("group-msg").textContent = d.ok ? "✅ المجموعة اتحفظت" : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { if (activeGroup === oldName) activeGroup = g("ge-name-" + i) || oldName; loadStudents(); }
+}
 async function addGroup() {
   const name = g("new-group");
   const msg = document.getElementById("group-msg");
   if (!name) { msg.textContent = "اكتب اسم المجموعة الأول"; return; }
-  const d = await api("teacher_group_add", { ...creds, name });
+  const d = await api("teacher_group_add", { ...creds, name, schedule: g("new-group-schedule") });
   msg.textContent = d.ok ? "✅ اتضافت مجموعة «" + name + "»" : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) { document.getElementById("new-group").value = ""; activeGroup = name; loadStudents(); }
+  if (d.ok) { document.getElementById("new-group").value = ""; document.getElementById("new-group-schedule").value = ""; activeGroup = name; loadStudents(); }
 }
 async function addStudent() {
+  const groupName = document.getElementById("s-group").value || activeGroup;
   const d = await api("teacher_student_add", { ...creds, child: g("s-child"), parentPhone: g("s-parent"),
-    groupName: activeGroup, status: document.getElementById("s-status").value,
-    subStatus: document.getElementById("s-sub").value, grade: g("s-grade"), note: g("s-note") });
-  document.getElementById("s-msg").textContent = d.ok ? "✅ اتضاف الطالب في «" + activeGroup + "»" : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) { ["s-child","s-parent","s-grade","s-note"].forEach(id => document.getElementById(id).value = ""); loadStudents(); }
+    groupName, status: document.getElementById("s-status").value,
+    subStatus: document.getElementById("s-sub").value, grade: g("s-grade"), note: g("s-note"),
+    subAmount: g("s-sub-amount"), subEnd: document.getElementById("s-sub-end").value,
+    subPaid: document.getElementById("s-sub-paid").checked });
+  document.getElementById("s-msg").textContent = d.ok ? "✅ اتضاف الطالب في «" + groupName + "»" : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { ["s-child","s-parent","s-grade","s-note","s-sub-amount"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("s-sub-end").value = ""; document.getElementById("s-sub-paid").checked = false;
+    activeGroup = groupName; loadStudents(); }
+}
+function renderSubs() {
+  const box = document.getElementById("subs-summary");
+  const listBox = document.getElementById("subs-list");
+  if (!subs) { box.innerHTML = ""; listBox.innerHTML = ""; return; }
+  box.innerHTML =
+    `<span class="stat"><b>${subs.active}</b>اشتراك فعال</span>` +
+    `<span class="stat"><b>${subs.ending}</b>قرب يخلص</span>` +
+    `<span class="stat"><b>${subs.late}</b>خلص/متأخر</span><br>` +
+    `<span class="stat"><b>${subs.expected} ج</b>إجمالي متوقع</span>` +
+    `<span class="stat"><b>${subs.collected} ج</b>اتحصّل</span>` +
+    `<span class="stat"><b>${subs.outstanding} ج</b>لسه بره</span>` +
+    '<p class="muted">الإجماليات بتتحسب من قيمة اشتراك كل طالب وحالة دفعه. سجّل القيمة وتاريخ الانتهاء والمدفوع من تبويب الإعدادات أو زرار «الاشتراك» جنب الطالب.</p>';
+  const order = { late: 0, ending: 1, active: 2 };
+  const list = students.slice().sort((a, b) => order[a.subState] - order[b.subState]);
+  listBox.innerHTML = list.length ? list.map(s => `
+    <div class="student"><b>${esc(s.child)}</b> <span class="muted">«${esc(s.groupName)}»</span><br>
+      ${esc(subLabel(s))}
+      ${s.parentPhone && s.subState !== "active" ? `<button class="wa" onclick="waAlert('${s.id}','sub')">💬 فكّر ولي الأمر واتساب</button>` : ""}
+    </div>`).join("")
+    : '<p class="muted">لسه مفيش طلاب، ضيفهم من تبويب الإعدادات.</p>';
 }
 function findStudent(id) { return students.find(s => String(s.id) === String(id)); }
 async function saveStudent(id, patch) {
-  const s = findStudent(id); if (!s) return;
-  const d = await api("teacher_student_update", { ...creds, id, child: s.child, parentPhone: s.parentPhone,
-    groupName: s.groupName || activeGroup, status: s.status, note: s.note, grade: s.grade, subStatus: s.subStatus, ...patch });
+  const d = await api("teacher_student_update", { ...creds, id, ...patch });
   if (!d.ok) alert(d.error || "حصل خطأ");
   loadStudents();
 }
@@ -170,10 +324,14 @@ function noteStudent(id) {
   saveStudent(id, { note: note.trim() });
 }
 function subStudent(id) {
-  const s = findStudent(id);
-  const sub = prompt("حالة الاشتراك: اشتراكه شغال / اشتراكه قرب يخلص / اشتراكه خلص", s ? (s.subStatus || "اشتراكه شغال") : "");
-  if (sub == null) return;
-  saveStudent(id, { subStatus: sub.trim() });
+  const s = findStudent(id); if (!s) return;
+  const amount = prompt("قيمة اشتراك " + s.child + " بالجنيه", s.subAmount || "");
+  if (amount == null) return;
+  const end = prompt("تاريخ انتهاء الاشتراك (سنة-شهر-يوم، مثال 2027-01-31)", s.subEnd || "");
+  if (end == null) return;
+  const paid = confirm("الاشتراك مدفوع؟ دوس موافق لو مدفوع، إلغاء لو لسه.");
+  saveStudent(id, { subAmount: amount.trim(), subEnd: end.trim(), subPaid: paid,
+    subStatus: s.subStatus || "اشتراكه شغال" });
 }
 async function deleteStudent(id) {
   const s = findStudent(id);
@@ -194,12 +352,12 @@ function waStudent(id) {
     text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". " + s.child +
       (s.status === "غايب" ? " غاب عن درس النهاردة في مجموعة «" + (s.groupName || activeGroup) + "»، حبيت أبلغ حضرتك." :
        " حضر درس النهاردة في مجموعة «" + (s.groupName || activeGroup) + "» ✅") +
-      (s.subStatus ? "\nحالة الاشتراك: " + s.subStatus : "");
+      "\nحالة الاشتراك: " + subLabel(s);
   } else {
     text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". درجة " + s.child +
       (s.grade ? " في آخر تقييم: " + s.grade : " هتوصلكم بعد التقييم") +
       (s.note ? "\nملاحظة: " + s.note : "") +
-      (s.subStatus ? "\nحالة الاشتراك: " + s.subStatus : "");
+      "\nحالة الاشتراك: " + subLabel(s);
   }
   window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
 }

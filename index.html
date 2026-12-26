@@ -640,6 +640,7 @@
         <button id="radio-play" onclick="toggleRadioPlay()" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:0;background:#f59e0b;color:#fff;font-size:1.35rem;cursor:pointer;">▶</button>
         <div style="flex:1;min-width:0;">
           <b>📻 راديو أبو كبير · صوت أبو كبير</b>
+          <span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <div id="radio-now" style="font-size:.85rem;opacity:.9;">نشرة راديو أبو كبير</div>
           <div id="radio-live" style="font-size:.75rem;opacity:.8;">🔴 دوس تشغيل واسمع آخر حلقة</div>
         </div>
@@ -647,7 +648,13 @@
       <div style="overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 0;margin:8px 0 4px;font-size:.85rem;">
         <div id="radio-ticker" style="display:inline-block;padding-left:100%;animation:radioScroll 30s linear infinite;">📻 أهلاً بيك في راديو البلد</div>
       </div>
-      <style>@keyframes radioScroll{from{transform:translateX(0)}to{transform:translateX(100%)}}</style>
+      <style>@keyframes radioScroll{from{transform:translateX(0)}to{transform:translateX(100%)}}
+      .radio-eq{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin-inline-start:8px;vertical-align:middle;}
+      .radio-eq i{display:block;width:4px;border-radius:2px;background:#f59e0b;animation:radioEq 1s ease-in-out infinite;}
+      .radio-eq i:nth-child(1){height:40%;animation-delay:0s}.radio-eq i:nth-child(2){height:85%;animation-delay:.15s}
+      .radio-eq i:nth-child(3){height:55%;animation-delay:.3s}.radio-eq i:nth-child(4){height:100%;animation-delay:.45s}
+      .radio-eq i:nth-child(5){height:65%;animation-delay:.6s}
+      @keyframes radioEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}</style>
       <div id="radio-body"></div>
       <div class="section-title" onclick="toggleCard('radio-extra',this)" style="cursor:pointer;font-size:.95rem;margin-top:8px;"><span>🔎 مفقودات ورسائل للراديو</span><span>◀</span></div>
       <div id="radio-extra" style="display:none;">
@@ -2683,8 +2690,9 @@ async function loadRadio() {
   try {
     const d = await apiPost("radio_list", {});
     document.getElementById("radio-card").style.display = "block";
-    if (!d.ok || (!d.episodes.length && !d.lost.length)) { if (d.messages && d.messages.length)
+    if (d.ok && d.messages && d.messages.length)
       document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
+    if (!d.ok || (!d.episodes.length && !d.lost.length)) {
     document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
     document.getElementById("radio-card").style.display = "block";
     const fixAudio = u => { const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);

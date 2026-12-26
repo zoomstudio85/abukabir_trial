@@ -2683,7 +2683,7 @@ async function loadRadio() {
         ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
         <div>${e.text || ""}</div>
         ${e.audio ? `<audio controls preload="none" src="${e.audio}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`;
-    const today = d.episodes[0];
+    const today = d.episodes[0]; window.__radioTodayUrl = today ? today.audio : "";
     const archive = d.episodes.slice(1);
     document.getElementById("radio-body").innerHTML =
       (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:14px;padding:12px;">
@@ -2707,12 +2707,14 @@ async function submitLost() {
     text: document.getElementById("lost-text").value.trim() });
   document.getElementById("lost-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
 }
+let radioAudio = null;
 function toggleRadioPlay() {
-  const audios = document.querySelectorAll("#radio-body audio");
   const btn = document.getElementById("radio-play");
-  if (!audios.length) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
-  const a = audios[0];
-  if (a.paused) { a.play(); btn.textContent = "⏸"; } else { a.pause(); btn.textContent = "▶"; }
+  const url = window.__radioTodayUrl || "";
+  if (!url) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
+  if (!radioAudio) { radioAudio = new Audio(url); radioAudio.preload = "auto"; }
+  if (radioAudio.paused) { radioAudio.play(); btn.textContent = "⏸"; }
+  else { radioAudio.pause(); btn.textContent = "▶"; }
 }
 function organizeBalad() {
   const tab = document.getElementById("tab-pay");

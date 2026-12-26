@@ -607,6 +607,31 @@
   </section>
 
   <section id="tab-pay" class="tab-panel">
+    <div class="card" id="lesson-safety-card">
+      <div class="section-title"><span>🎒 أمان الدرس</span></div>
+      <p class="muted">سجّل دروس ابنك مرة واحدة: نفس السواق المعتمد، تنبيه قبل المشوار، وتأكيد ركوب ووصول برقم سري انت بس اللي عارفه.</p>
+      <div id="lesson-plans"></div>
+      <input id="ls-child" placeholder="اسم الولد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-subject" placeholder="المادة (رياضيات، إنجليزي...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-teacher" placeholder="المدرس ومكان الدرس" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-days" placeholder="الأيام (الاتنين والخميس)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-time" type="time" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-pickup" placeholder="مكان الركوب (البيت)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-pin" inputmode="numeric" maxlength="4" placeholder="رقم سري 4 أرقام لتأكيد الركوب" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <button class="btn-primary" style="width:100%;" onclick="addLesson()">🎒 سجّل الدرس</button>
+      <p id="ls-msg" class="muted"></p>
+    </div>
+    <div class="card" id="radio-card" style="display:none;">
+      <div class="section-title"><span>📻 راديو البلد</span></div>
+      <div id="radio-body"></div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
+      <b>🔎 ضايع منك حاجة أو لقيت حاجة؟</b>
+      <select id="lost-kind" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;">
+        <option value="lost">ضاعت مني حاجة</option><option value="found">لقيت حاجة</option></select>
+      <input id="lost-text" placeholder="وصف الحاجة والمكان" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <button class="btn-secondary" style="width:100%;" onclick="submitLost()">ابعت لراديو البلد</button>
+      <p id="lost-msg" class="muted"></p>
+    </div>
     <div class="card" id="voice-town-card" style="display:none;">
       <div class="section-title"><span>🔊 صوت البلد</span></div>
       <div id="voice-town-text" style="font-weight:800;margin-bottom:8px;"></div>
@@ -626,7 +651,12 @@
       <div id="live-map" style="height:320px;border-radius:14px;overflow:hidden;"></div>
       <div style="font-size:.82rem;color:var(--muted);margin-top:6px;">🟢 محل مفتوح وبيستقبل طلبات • 🎁 عرض ساعة هادية شغال</div>
     </div>
-    <div class="card" style="text-align:center;">
+    <div class="card" id="my-shop-orders-card" style="display:none;">
+        <h3 style="margin:4px 0;">🛍️ طلباتي من المحلات</h3>
+        <div id="my-shop-orders"></div>
+        <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadMyShopOrders()">🔄 حدّث حالة الطلب</button>
+      </div>
+      <div class="card" style="text-align:center;">
         <h3 style="margin:4px 0;">👀 عيون البلد</h3>
         <p class="muted">صوّر محل وانت واقف قدامه، وموقعه هيتاخد لوحده. بعد الاعتماد يدخل الدليل والخريطة وتكسب نقاط محفظة الحي.</p>
         <input id="oyoun-name" placeholder="اسم المحل" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
@@ -2600,6 +2630,90 @@ async function loadHonorBoard() {
     document.getElementById("honor-card").style.display = "block";
   } catch (e) {}
 }
+async function loadMyShopOrders() {
+  const phone = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || "";
+  if (!phone) return;
+  try {
+    const d = await apiPost("my_shop_orders", { phone: phone });
+    if (!d.ok || !d.orders.length) return;
+    document.getElementById("my-shop-orders-card").style.display = "block";
+    document.getElementById("my-shop-orders").innerHTML = d.orders.map(o =>
+      `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+        <b>${o.shop}</b> — طلب ${o.id}<br>${o.label}
+        ${o.total ? `<br>الإجمالي: ${o.total} ج عند الاستلام` : ""}
+        ${o.courier ? `<br>🛵 المندوب: ${o.courier}` : ""}</div>`).join("");
+  } catch (e) {}
+}
+setInterval(loadMyShopOrders, 30000);
+async function loadRadio() {
+  try {
+    const d = await apiPost("radio_list", {});
+    if (!d.ok || (!d.episodes.length && !d.lost.length)) return;
+    document.getElementById("radio-card").style.display = "block";
+    document.getElementById("radio-body").innerHTML =
+      d.episodes.map(e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
+        ${e.sponsor ? `<div class="muted">برعاية ${e.sponsor}</div>` : ""}
+        <div>${e.text || ""}</div>
+        ${e.audio ? `<audio controls src="${e.audio}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`).join("") +
+      (d.lost.length ? "<b>🔎 مفقودات وموجودات البلد</b>" + d.lost.map(l =>
+        `<div>${l.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${l.text}</div>`).join("") : "");
+  } catch (e) {}
+}
+loadRadio();
+async function submitLost() {
+  const phone = (document.getElementById("client-phone") || {}).value || prompt("اكتب رقم موبايلك عشان نتواصل معاك");
+  if (!phone) return;
+  const d = await apiPost("lost_submit", { phone: phone, kind: document.getElementById("lost-kind").value,
+    text: document.getElementById("lost-text").value.trim() });
+  document.getElementById("lost-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+}
+function lsPhone() { return (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || ""; }
+async function loadLessons() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("lesson_list", { phone: phone });
+    if (!d.ok) return;
+    const dayNames = ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+    const todayName = dayNames[new Date().getDay()];
+    const todays = d.plans.filter(p => p.active && (p.days || "").indexOf(todayName) >= 0);
+    let html = todays.length
+      ? `<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin:8px 0;">
+          <b>📅 دروس النهاردة (${todayName}): ${todays.length}</b>` +
+          todays.map(p => `<div>🎒 ${p.child} — ${p.subject} الساعة ${p.time} عند ${p.teacher}</div>`).join("") + "</div>"
+      : `<div class="muted" style="margin:8px 0;">مفيش دروس النهاردة (${todayName})</div>`;
+    html += dayNames.map(day => {
+      const list = d.plans.filter(p => (p.days || "").indexOf(day) >= 0);
+      if (!list.length) return "";
+      return `<div style="margin:10px 0;"><b>${day === todayName ? "⭐ " : ""}${day}</b>` +
+        list.map(p => `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;${p.active ? "" : "opacity:.55;"}">
+          🎒 <b>${p.child}</b> — ${p.subject} · ${p.time}<br>
+          <span class="muted">عند ${p.teacher} · الركوب من ${p.pickup}</span><br>
+          <button class="btn-secondary" onclick="toggleLesson('${p.id}')">${p.active ? "النهاردة مفيش درس" : "رجّع الدرس"}</button>
+          <button class="btn-secondary" onclick="deleteLesson('${p.id}')">🗑️ حذف</button>
+          ${p.active ? "" : "<span class=muted> موقوف</span>"}</div>`).join("") + "</div>";
+    }).join("");
+    document.getElementById("lesson-plans").innerHTML = html || '<div class="muted">لسه مفيش دروس مسجلة، ضيف أول درس تحت.</div>';
+  } catch (e) {}
+}
+async function deleteLesson(id) {
+  if (!confirm("حذف الدرس ده من الجدول؟")) return;
+  await apiPost("lesson_delete", { phone: lsPhone(), id: id });
+  loadLessons();
+}
+async function addLesson() {
+  const g = id => document.getElementById(id).value.trim();
+  const phone = lsPhone() || prompt("اكتب رقم موبايلك");
+  if (!phone) return;
+  const d = await apiPost("lesson_add", { phone: phone, child: g("ls-child"), subject: g("ls-subject"),
+    teacher: g("ls-teacher"), days: g("ls-days"), time: g("ls-time"), pickup: g("ls-pickup"), pin: g("ls-pin") });
+  document.getElementById("ls-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadLessons();
+}
+async function toggleLesson(id) {
+  await apiPost("lesson_toggle", { phone: lsPhone(), id: id });
+  loadLessons();
+}
+loadLessons();
 function submitOyoun() {
   const msg = document.getElementById("oyoun-msg");
   const name = document.getElementById("oyoun-name").value.trim();

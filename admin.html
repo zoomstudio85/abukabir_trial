@@ -255,6 +255,15 @@
     <label>رابط التسجيل الصوتي (اختياري)</label><input type="url" id="vt-url" placeholder="https://..." />
     <button class="btn btn-sm" onclick="saveVoiceTown()">💾 حفظ صوت البلد</button>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h3 style="margin-top:0;color:var(--brand);">📻 راديو البلد</h3>
+    <label>عنوان الحلقة</label><input id="radio-title" placeholder="مثال: نشرة الصبح — الثلاثاء" />
+    <label>نص الحلقة</label><textarea id="radio-text" rows="4" placeholder="حالة الطريق، أسعار السوق، عروض النهاردة..."></textarea>
+    <label>رابط التسجيل الصوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
+    <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
+    <button class="btn btn-sm" onclick="addRadio()">📻 انشر الحلقة</button>
+    <button class="btn btn-sm" onclick="loadLost()">🔎 مفقودات معلقة</button>
+    <div id="lost-list"></div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🎁 مسابقات المعلنين (الساحة والبطولة والخريطة)</h3>
     <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">شغّل أو اقفل كل مسابقة من مفاتيح المزايا فوق، واكتب هنا صاحب الجائزة ونصها عشان تظهر للعملاء باسم المعلن.</p>
     <label>صاحب جائزة المسابقة (المعلن)</label><input type="text" id="comp-sponsor" placeholder="مثال: سوبر ماركت النور" />
@@ -1036,6 +1045,22 @@ async function decideOyoun(id, approve) {
   alert(r.ok ? (approve ? "✅ اتضاف للدليل والخريطة، والنقاط نزلت لصاحبه" : "اترفض") : (r.error || "خطأ"));
   loadOyoun();
 }
+async function addRadio() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("admin_radio_add", { title: g("radio-title"), text: g("radio-text"), audio: g("radio-audio"), sponsor: g("radio-sponsor") });
+  document.getElementById("features-msg").textContent = r.ok ? "✅ الحلقة اتنشرت في راديو البلد" : "⚠ " + (r.error || "حصل خطأ");
+}
+async function loadLost() {
+  const r = await adminApi("admin_lost_list", {});
+  const box = document.getElementById("lost-list");
+  box.innerHTML = r.ok && r.items.length ? r.items.map(i =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      ${i.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${i.text}<br><span class="muted">${i.phone}</span><br>
+      <button class="btn btn-sm" onclick="decideLost('${i.id}',true)">نشر</button>
+      <button class="btn btn-sm" onclick="decideLost('${i.id}',false)">رفض</button></div>`).join("")
+    : "مفيش مفقودات معلقة.";
+}
+async function decideLost(id, approve) { await adminApi("admin_lost_decide", { id: id, approve: approve }); loadLost(); }
 async function saveCompetitions() {
   const g = id => document.getElementById(id).value;
   const r = await adminApi("save_settings", { key: "competitions", value: { sponsor: g("comp-sponsor"), prize: g("comp-prize"), arenaPrize: g("comp-arena-prize"), endsAt: g("comp-ends"), mapNote: g("comp-map-note") } });

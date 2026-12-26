@@ -258,7 +258,8 @@
     <h3 style="margin-top:0;color:var(--brand);">📻 راديو البلد</h3>
     <label>عنوان الحلقة</label><input id="radio-title" placeholder="مثال: نشرة الصبح — الثلاثاء" />
     <label>نص الحلقة</label><textarea id="radio-text" rows="4" placeholder="حالة الطريق، أسعار السوق، عروض النهاردة..."></textarea>
-    <label>رابط التسجيل الصوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
+    <label>ملف الحلقة الصوتي (ارفع من جهازك)</label><input id="radio-file" type="file" accept="audio/*" />
+    <label>أو رابط تسجيل صوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
     <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
     <button class="btn btn-sm" onclick="addRadio()">📻 انشر الحلقة</button>
     <button class="btn btn-sm" onclick="loadLost()">🔎 مفقودات معلقة</button>
@@ -1047,7 +1048,10 @@ async function decideOyoun(id, approve) {
 }
 async function addRadio() {
   const g = id => document.getElementById(id).value;
-  const r = await adminApi("admin_radio_add", { title: g("radio-title"), text: g("radio-text"), audio: g("radio-audio"), sponsor: g("radio-sponsor") });
+  let audioData = "";
+  const f = document.getElementById("radio-file").files[0];
+  if (f) audioData = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
+  const r = await adminApi("admin_radio_add", { title: g("radio-title"), text: g("radio-text"), audio: g("radio-audio"), audioData: audioData, sponsor: g("radio-sponsor") });
   document.getElementById("features-msg").textContent = r.ok ? "✅ الحلقة اتنشرت في راديو البلد" : "⚠ " + (r.error || "حصل خطأ");
 }
 async function loadLost() {

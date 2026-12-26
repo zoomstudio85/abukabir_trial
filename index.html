@@ -2679,11 +2679,13 @@ async function loadRadio() {
       document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
     document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
     document.getElementById("radio-card").style.display = "block";
+    const fixAudio = u => { const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);
+      return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : u; };
     const epHtml = e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
         ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
         <div>${e.text || ""}</div>
-        ${e.audio ? `<audio controls preload="none" src="${e.audio}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`;
-    const today = d.episodes[0]; window.__radioTodayUrl = today ? today.audio : "";
+        ${e.audio ? `<audio controls preload="none" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`;
+    const today = d.episodes[0]; window.__radioTodayUrl = today ? (String(today.audio||"").match(/[?&]id=([\w-]+)/) ? "https://drive.usercontent.google.com/download?id=" + String(today.audio).match(/[?&]id=([\w-]+)/)[1] + "&export=download" : today.audio) : "";
     const archive = d.episodes.slice(1);
     document.getElementById("radio-body").innerHTML =
       (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:14px;padding:12px;">

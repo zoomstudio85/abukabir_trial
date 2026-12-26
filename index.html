@@ -610,13 +610,19 @@
     <div class="card" id="lesson-safety-card">
       <div class="section-title"><span>🎒 أمان الدرس</span></div>
       <p class="muted">سجّل دروس ابنك مرة واحدة: نفس السواق المعتمد، تنبيه قبل المشوار، وتأكيد ركوب ووصول برقم سري انت بس اللي عارفه.</p>
-      <div id="lesson-plans"></div>
+      <div style="display:flex;gap:8px;margin:8px 0;">
+        <button class="btn-primary" id="ls-tab-today" style="flex:1;" onclick="lsTab('today')">📅 النهاردة</button>
+        <button class="btn-secondary" id="ls-tab-table" style="flex:1;" onclick="lsTab('table')">🗓️ الجدول كله</button>
+      </div>
+      <div id="lesson-today"></div>
+      <div id="lesson-plans" style="display:none;"></div>
       <input id="ls-child" placeholder="اسم الولد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-subject" placeholder="المادة (رياضيات، إنجليزي...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-teacher" placeholder="المدرس ومكان الدرس" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-days" placeholder="الأيام (الاتنين والخميس)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-time" type="time" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-pickup" placeholder="مكان الركوب (البيت)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-driver" placeholder="السواق المفضل (اسمه أو رقمه)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-pin" inputmode="numeric" maxlength="4" placeholder="رقم سري 4 أرقام لتأكيد الركوب" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <button class="btn-primary" style="width:100%;" onclick="addLesson()">🎒 سجّل الدرس</button>
       <p id="ls-msg" class="muted"></p>
@@ -2648,7 +2654,8 @@ setInterval(loadMyShopOrders, 30000);
 async function loadRadio() {
   try {
     const d = await apiPost("radio_list", {});
-    if (!d.ok || (!d.episodes.length && !d.lost.length)) return;
+    document.getElementById("radio-card").style.display = "block";
+    if (!d.ok || (!d.episodes.length && !d.lost.length)) { document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
     document.getElementById("radio-card").style.display = "block";
     document.getElementById("radio-body").innerHTML =
       d.episodes.map(e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
@@ -2667,7 +2674,17 @@ async function submitLost() {
     text: document.getElementById("lost-text").value.trim() });
   document.getElementById("lost-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
 }
-function lsPhone() { return (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || ""; }
+function lsTab(which) {
+  document.getElementById("lesson-today").style.display = which === "today" ? "block" : "none";
+  document.getElementById("lesson-plans").style.display = which === "table" ? "block" : "none";
+  document.getElementById("ls-tab-today").className = which === "today" ? "btn-primary" : "btn-secondary";
+  document.getElementById("ls-tab-table").className = which === "table" ? "btn-primary" : "btn-secondary";
+}
+function lsPhone() {
+  const v = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || localStorage.getItem("abukabir_phone") || "";
+  if (v) localStorage.setItem("abukabir_phone", v);
+  return v;
+}
 async function loadLessons() {
   const phone = lsPhone(); if (!phone) return;
   try {
@@ -2676,18 +2693,19 @@ async function loadLessons() {
     const dayNames = ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
     const todayName = dayNames[new Date().getDay()];
     const todays = d.plans.filter(p => p.active && (p.days || "").indexOf(todayName) >= 0);
-    let html = todays.length
+    document.getElementById("lesson-today").innerHTML = todays.length
       ? `<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin:8px 0;">
           <b>📅 دروس النهاردة (${todayName}): ${todays.length}</b>` +
-          todays.map(p => `<div>🎒 ${p.child} — ${p.subject} الساعة ${p.time} عند ${p.teacher}</div>`).join("") + "</div>"
-      : `<div class="muted" style="margin:8px 0;">مفيش دروس النهاردة (${todayName})</div>`;
-    html += dayNames.map(day => {
+          todays.map(p => `<div style="margin:8px 0;">🎒 ${p.child} — ${p.subject} الساعة ${p.time} عند ${p.teacher}
+            ${p.driver ? `<br><span class="muted">السواق المفضل: ${p.driver} — لو قافل أو مش متاح هننبهك ونقترح سواق معتمد تاني</span>` : ""}</div>`).join("") + "</div>"
+      : `<div class="muted" style="margin:8px 0;">مفيش دروس النهاردة (${todayName}) 🎉</div>`;
+    let html = dayNames.map(day => {
       const list = d.plans.filter(p => (p.days || "").indexOf(day) >= 0);
       if (!list.length) return "";
       return `<div style="margin:10px 0;"><b>${day === todayName ? "⭐ " : ""}${day}</b>` +
         list.map(p => `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;${p.active ? "" : "opacity:.55;"}">
           🎒 <b>${p.child}</b> — ${p.subject} · ${p.time}<br>
-          <span class="muted">عند ${p.teacher} · الركوب من ${p.pickup}</span><br>
+          <span class="muted">عند ${p.teacher} · الركوب من ${p.pickup}${p.driver ? " · السواق المفضل: " + p.driver : ""}</span><br>
           <button class="btn-secondary" onclick="toggleLesson('${p.id}')">${p.active ? "النهاردة مفيش درس" : "رجّع الدرس"}</button>
           <button class="btn-secondary" onclick="deleteLesson('${p.id}')">🗑️ حذف</button>
           ${p.active ? "" : "<span class=muted> موقوف</span>"}</div>`).join("") + "</div>";
@@ -2705,7 +2723,7 @@ async function addLesson() {
   const phone = lsPhone() || prompt("اكتب رقم موبايلك");
   if (!phone) return;
   const d = await apiPost("lesson_add", { phone: phone, child: g("ls-child"), subject: g("ls-subject"),
-    teacher: g("ls-teacher"), days: g("ls-days"), time: g("ls-time"), pickup: g("ls-pickup"), pin: g("ls-pin") });
+    teacher: g("ls-teacher"), days: g("ls-days"), time: g("ls-time"), pickup: g("ls-pickup"), pin: g("ls-pin"), driver: g("ls-driver") });
   document.getElementById("ls-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
   if (d.ok) loadLessons();
 }

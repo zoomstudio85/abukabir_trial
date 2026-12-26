@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحة المدرس — أبوكبير أسهل بكتير</title>
+<style>
+  :root{--brand:#f59e0b;--brand-dark:#d97706;--navy:#0f2a4a;--border:#e5e7eb;--muted:#6b7280;--ok:#10b981;}
+  body{font-family:system-ui,sans-serif;background:#f8fafc;margin:0;padding:16px;color:#111827;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px auto;max-width:640px;}
+  h1{color:var(--navy);text-align:center;font-size:1.4rem;}
+  input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:5px 0;box-sizing:border-box;}
+  button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;margin:6px 0;}
+  .secondary{background:#eef2f7;color:var(--navy);}
+  .student{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;}
+  .muted{color:var(--muted);font-size:.88rem;}
+</style>
+</head>
+<body>
+<h1>🎓 صفحة المدرس<br><span class="muted">أبوكبير أسهل بكتير</span></h1>
+
+<div class="card" id="auth-card">
+  <b>تسجيل مدرس جديد</b>
+  <input id="t-name" placeholder="اسم المدرس" />
+  <input id="t-subject" placeholder="المادة" />
+  <input id="t-place" placeholder="مكان الدرس" />
+  <input id="t-phone" placeholder="رقم الموبايل" />
+  <input id="t-pass" type="password" placeholder="كلمة السر" />
+  <button onclick="register()">🎓 سجّل صفحتي</button>
+  <button class="secondary" onclick="login()">عندي صفحة — دخول</button>
+  <p id="auth-msg" class="muted"></p>
+</div>
+
+<div class="card" id="students-card" style="display:none;">
+  <b id="teacher-title">طلابي</b>
+  <div id="students"></div>
+  <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+  <b>إضافة طالب</b>
+  <input id="s-child" placeholder="اسم الطالب" />
+  <input id="s-parent" placeholder="موبايل ولي الأمر" />
+  <select id="s-status">
+    <option>حاضر</option><option>غايب</option><option>اشتراكه خلص</option><option>ممتاز</option>
+  </select>
+  <input id="s-note" placeholder="ملاحظة أو درجة لولي الأمر" />
+  <button onclick="addStudent()">➕ ضيف الطالب</button>
+  <p id="s-msg" class="muted"></p>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
+let creds = null;
+async function api(action, payload) {
+  const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ action, ...(payload || {}) }) });
+  return r.json();
+}
+const g = id => document.getElementById(id).value.trim();
+async function register() {
+  const d = await api("teacher_register", { name: g("t-name"), subject: g("t-subject"), place: g("t-place"), phone: g("t-phone"), password: g("t-pass") });
+  document.getElementById("auth-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) login();
+}
+async function login() {
+  creds = { phone: g("t-phone"), password: g("t-pass") };
+  const d = await api("teacher_login", creds);
+  if (!d.ok) { document.getElementById("auth-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  document.getElementById("auth-card").style.display = "none";
+  document.getElementById("students-card").style.display = "block";
+  document.getElementById("teacher-title").textContent = "🎓 طلاب أستاذ " + d.name + " — " + d.subject;
+  loadStudents();
+}
+async function loadStudents() {
+  const d = await api("teacher_students", creds);
+  document.getElementById("students").innerHTML = d.ok && d.students.length ? d.students.map(s =>
+    `<div class="student"><b>${s.child}</b> — ${s.status}<br>
+      <span class="muted">ولي الأمر: ${s.parentPhone}${s.note ? " · " + s.note : ""}</span><br>
+      <button class="secondary" onclick="updateStudent('${s.id}','حاضر')">حاضر</button>
+      <button class="secondary" onclick="updateStudent('${s.id}','غايب')">غايب</button>
+      <button class="secondary" onclick="noteStudent('${s.id}')">✉️ ملاحظة لولي الأمر</button></div>`).join("")
+    : '<p class="muted">لسه مفيش طلاب، ضيف أول طالب تحت.</p>';
+}
+async function addStudent() {
+  const d = await api("teacher_student_add", { ...creds, child: g("s-child"), parentPhone: g("s-parent"),
+    status: document.getElementById("s-status").value, note: g("s-note") });
+  document.getElementById("s-msg").textContent = d.ok ? "✅ اتضاف الطالب ووصلت ملاحظته لولي الأمر" : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadStudents();
+}
+async function updateStudent(id, status) {
+  await api("teacher_student_update", { ...creds, id, status, note: "" });
+  loadStudents();
+}
+async function noteStudent(id) {
+  const note = prompt("اكتب الملاحظة أو الدرجة لولي الأمر");
+  if (!note) return;
+  await api("teacher_student_update", { ...creds, id, status: "حاضر", note });
+  loadStudents();
+}
+</script>
+</body>
+</html>

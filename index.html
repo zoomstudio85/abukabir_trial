@@ -608,13 +608,15 @@
 
   <section id="tab-pay" class="tab-panel">
     <div class="card" id="lesson-safety-card">
-      <div class="section-title"><span>🎒 أمان الدرس</span></div>
+      <div class="section-title" onclick="toggleCard('lesson-body',this)" style="cursor:pointer;"><span>🎒 أمان الدرس</span><span>◀</span></div>
+      <div id="lesson-body" style="display:none;">
       <p class="muted">سجّل دروس ابنك مرة واحدة: نفس السواق المعتمد، تنبيه قبل المشوار، وتأكيد ركوب ووصول برقم سري انت بس اللي عارفه.</p>
       <div style="display:flex;gap:8px;margin:8px 0;">
         <button class="btn-primary" id="ls-tab-today" style="flex:1;" onclick="lsTab('today')">📅 النهاردة</button>
         <button class="btn-secondary" id="ls-tab-table" style="flex:1;" onclick="lsTab('table')">🗓️ الجدول كله</button>
       </div>
       <div id="lesson-today"></div>
+      <div id="teacher-notes"></div>
       <div id="lesson-plans" style="display:none;"></div>
       <input id="ls-child" placeholder="اسم الولد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-subject" placeholder="المادة (رياضيات، إنجليزي...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
@@ -623,12 +625,25 @@
       <input id="ls-time" type="time" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-pickup" placeholder="مكان الركوب (البيت)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-driver" placeholder="السواق المفضل (اسمه أو رقمه)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
+      <input id="ls-parent2" placeholder="رقم الأم أو الأب التاني للتأكيدات (اختياري)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-pin" inputmode="numeric" maxlength="4" placeholder="رقم سري 4 أرقام لتأكيد الركوب" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <button class="btn-primary" style="width:100%;" onclick="addLesson()">🎒 سجّل الدرس</button>
       <p id="ls-msg" class="muted"></p>
+      </div>
     </div>
-    <div class="card" id="radio-card" style="display:none;">
-      <div class="section-title"><span>📻 راديو البلد</span></div>
+    <div class="card" id="radio-card" style="background:linear-gradient(135deg,#0f2a4a,#1d4e79);color:#fff;">
+      <div class="section-title"><span>📻 راديو أبو كبير · صوت أبو كبير</span></div>
+      <div style="overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 0;margin:8px 0;">
+        <div id="radio-ticker" style="display:inline-block;padding-left:100%;animation:radioScroll 30s linear infinite;">📻 أهلاً بيك في راديو البلد</div>
+      </div>
+      <style>@keyframes radioScroll{from{transform:translateX(0)}to{transform:translateX(100%)}}</style>
+      <div style="display:flex;align-items:center;gap:12px;margin:10px 0;">
+        <button id="radio-play" onclick="toggleRadioPlay()" style="width:64px;height:64px;border-radius:50%;border:0;background:#f59e0b;color:#fff;font-size:1.8rem;cursor:pointer;">▶</button>
+        <div>
+          <b id="radio-now">نشرة راديو أبو كبير</b>
+          <div id="radio-live" style="font-size:.82rem;opacity:.85;">🔴 البث المباشر في مواعيده من الأدمن · دوس تشغيل واسمع آخر حلقة</div>
+        </div>
+      </div>
       <div id="radio-body"></div>
       <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
       <b>🔎 ضايع منك حاجة أو لقيت حاجة؟</b>
@@ -637,6 +652,11 @@
       <input id="lost-text" placeholder="وصف الحاجة والمكان" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <button class="btn-secondary" style="width:100%;" onclick="submitLost()">ابعت لراديو البلد</button>
       <p id="lost-msg" class="muted"></p>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,.25);margin:12px 0;" />
+      <b>💬 ابعت رسالة لراديو البلد</b>
+      <input id="radio-msg" placeholder="سلامك أو إهداءك أو خبرك للبلد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;" />
+      <button class="btn-primary" style="width:100%;" onclick="submitRadioMsg()">📻 ابعت الرسالة</button>
+      <p id="radio-msg-status" class="muted"></p>
     </div>
     <div class="card" id="voice-town-card" style="display:none;">
       <div class="section-title"><span>🔊 صوت البلد</span></div>
@@ -2655,7 +2675,9 @@ async function loadRadio() {
   try {
     const d = await apiPost("radio_list", {});
     document.getElementById("radio-card").style.display = "block";
-    if (!d.ok || (!d.episodes.length && !d.lost.length)) { document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
+    if (!d.ok || (!d.episodes.length && !d.lost.length)) { if (d.messages && d.messages.length)
+      document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
+    document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
     document.getElementById("radio-card").style.display = "block";
     document.getElementById("radio-body").innerHTML =
       d.episodes.map(e => `<div style="margin:10px 0;"><b>🎙️ ${e.title}</b>
@@ -2673,6 +2695,63 @@ async function submitLost() {
   const d = await apiPost("lost_submit", { phone: phone, kind: document.getElementById("lost-kind").value,
     text: document.getElementById("lost-text").value.trim() });
   document.getElementById("lost-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+}
+function toggleRadioPlay() {
+  const audios = document.querySelectorAll("#radio-body audio");
+  const btn = document.getElementById("radio-play");
+  if (!audios.length) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
+  const a = audios[0];
+  if (a.paused) { a.play(); btn.textContent = "⏸"; } else { a.pause(); btn.textContent = "▶"; }
+}
+function organizeBalad() {
+  const tab = document.getElementById("tab-pay");
+  const radio = document.getElementById("radio-card");
+  if (tab && radio) tab.insertBefore(radio, tab.firstElementChild);
+  ["arena-card","champ-card","livemap-card","honor-card","voice-town-card"].forEach(id => {
+    const card = document.getElementById(id);
+    if (!card || card.dataset.collapsed) return;
+    card.dataset.collapsed = "1";
+    const title = card.querySelector(".section-title") || card.querySelector("h3");
+    if (!title) return;
+    const body = document.createElement("div");
+    body.style.display = "none";
+    while (title.nextSibling) body.appendChild(title.nextSibling);
+    card.appendChild(body);
+    title.style.cursor = "pointer";
+    const arrow = document.createElement("span"); arrow.textContent = " ◀"; title.appendChild(arrow);
+    title.onclick = () => {
+      const open = body.style.display === "none";
+      body.style.display = open ? "block" : "none";
+      arrow.textContent = open ? " ▼" : " ◀";
+    };
+  });
+}
+document.addEventListener("DOMContentLoaded", organizeBalad);
+setTimeout(organizeBalad, 1500);
+function toggleCard(id, head) {
+  const el = document.getElementById(id);
+  const open = el.style.display === "none";
+  el.style.display = open ? "block" : "none";
+  head.lastElementChild.textContent = open ? "▼" : "◀";
+}
+async function submitRadioMsg() {
+  const phone = lsPhone() || prompt("اكتب رقم موبايلك");
+  if (!phone) return;
+  const d = await apiPost("radio_msg_submit", { phone: phone, text: document.getElementById("radio-msg").value.trim() });
+  document.getElementById("radio-msg-status").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { document.getElementById("radio-msg").value = ""; loadRadio(); }
+}
+function whereIsMySon() {
+  const el = document.getElementById("lesson-today");
+  alert(el.innerText.indexOf("دروس النهاردة") >= 0
+    ? "ابنك في مشوار الدرس المسجل النهاردة، والسواق المفضل مكتوب في الكارت. التأكيد بالرقم السري هيوصلك أول ما يركب."
+    : "مفيش درس النهاردة، ابنك مش في مشوار درس دلوقتي.");
+}
+async function pauseAllLessons() {
+  if (!confirm("إيقاف كل الدروس أسبوع الأجازة؟ تقدر ترجع كل درس من الجدول.")) return;
+  const d = await apiPost("lesson_list", { phone: lsPhone() });
+  for (const p of (d.plans || [])) if (p.active) await apiPost("lesson_toggle", { phone: lsPhone(), id: p.id });
+  loadLessons();
 }
 function lsTab(which) {
   document.getElementById("lesson-today").style.display = which === "today" ? "block" : "none";
@@ -2693,12 +2772,19 @@ async function loadLessons() {
     const dayNames = ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
     const todayName = dayNames[new Date().getDay()];
     const todays = d.plans.filter(p => p.active && (p.days || "").indexOf(todayName) >= 0);
-    document.getElementById("lesson-today").innerHTML = todays.length
+    const monthTrips = d.plans.filter(p => p.active).length * 8;
+    document.getElementById("lesson-today").innerHTML =
+      `<div style="display:flex;gap:8px;margin:8px 0;">
+        <button class="btn-primary" style="flex:1;" onclick="whereIsMySon()">📍 ابني فين؟</button>
+        <button class="btn-secondary" style="flex:1;" onclick="pauseAllLessons()">🏖️ أجازة أسبوع</button>
+      </div>
+      <div class="muted">🧾 حساب الشهر التقريبي: ${monthTrips} مشوار دروس مسجلة في الجدول</div>` +
+      (todays.length
       ? `<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin:8px 0;">
           <b>📅 دروس النهاردة (${todayName}): ${todays.length}</b>` +
           todays.map(p => `<div style="margin:8px 0;">🎒 ${p.child} — ${p.subject} الساعة ${p.time} عند ${p.teacher}
             ${p.driver ? `<br><span class="muted">السواق المفضل: ${p.driver} — لو قافل أو مش متاح هننبهك ونقترح سواق معتمد تاني</span>` : ""}</div>`).join("") + "</div>"
-      : `<div class="muted" style="margin:8px 0;">مفيش دروس النهاردة (${todayName}) 🎉</div>`;
+      : `<div class="muted" style="margin:8px 0;">مفيش دروس النهاردة (${todayName}) 🎉</div>`);
     let html = dayNames.map(day => {
       const list = d.plans.filter(p => (p.days || "").indexOf(day) >= 0);
       if (!list.length) return "";
@@ -2723,7 +2809,7 @@ async function addLesson() {
   const phone = lsPhone() || prompt("اكتب رقم موبايلك");
   if (!phone) return;
   const d = await apiPost("lesson_add", { phone: phone, child: g("ls-child"), subject: g("ls-subject"),
-    teacher: g("ls-teacher"), days: g("ls-days"), time: g("ls-time"), pickup: g("ls-pickup"), pin: g("ls-pin"), driver: g("ls-driver") });
+    teacher: g("ls-teacher"), days: g("ls-days"), time: g("ls-time"), pickup: g("ls-pickup"), pin: g("ls-pin"), driver: g("ls-driver"), parent2: g("ls-parent2") });
   document.getElementById("ls-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
   if (d.ok) loadLessons();
 }
@@ -2732,6 +2818,17 @@ async function toggleLesson(id) {
   loadLessons();
 }
 loadLessons();
+async function loadTeacherNotes() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("parent_teacher_notes", { phone: phone });
+    if (!d.ok || !d.notes.length) return;
+    document.getElementById("teacher-notes").innerHTML = "<b>🎓 من المدرسين</b>" + d.notes.map(n =>
+      `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+        ${n.child} عند ${n.teacher}: <b>${n.status}</b>${n.note ? "<br>" + n.note : ""}</div>`).join("");
+  } catch (e) {}
+}
+loadTeacherNotes();
 function submitOyoun() {
   const msg = document.getElementById("oyoun-msg");
   const name = document.getElementById("oyoun-name").value.trim();

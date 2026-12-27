@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحة الصنايعي — أبوكبير أسهل بكتير</title>
+<style>
+  :root{--brand:#f59e0b;--brand-dark:#d97706;--navy:#0f2a4a;--border:#e5e7eb;--muted:#6b7280;--ok:#10b981;}
+  body{font-family:system-ui,sans-serif;background:#f8fafc;margin:0;padding:16px;color:#111827;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px auto;max-width:680px;}
+  h1{color:var(--navy);text-align:center;font-size:1.4rem;}
+  input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:5px 0;box-sizing:border-box;}
+  button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;margin:6px 0;}
+  .secondary{background:#eef2f7;color:var(--navy);}
+  .wa{background:#25d366;color:#fff;}
+  .job{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;}
+  .muted{color:var(--muted);font-size:.88rem;}
+  .row{display:flex;gap:6px;flex-wrap:wrap;}
+  .row button{flex:1;min-width:100px;}
+  .alert{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin:8px 0;}
+  .stat{display:inline-block;background:#eef2f7;border-radius:12px;padding:10px 14px;margin:4px;text-align:center;}
+  .stat b{display:block;font-size:1.25rem;color:var(--navy);}
+</style>
+</head>
+<body>
+<h1>🔧 صفحة الصنايعي<br><span class="muted">صنايعي البلد المعتمد — أبوكبير أسهل بكتير</span></h1>
+
+<div class="card" id="auth-card">
+  <b>دخول الصنايعي</b>
+  <p class="muted">حسابك بيتعمل أو يتعتمد من إدارة المنصة، وأجر زيارتك والضمان متحددين من عندها. لو لسه مفيش حساب، سجّل وهنراجع طلبك ونعتمدك قبل ما تظهر للعملاء.</p>
+  <input id="c-name" placeholder="اسم الصنايعي (للتسجيل الجديد)" />
+  <select id="c-trade">
+    <option value="">اختر الصنعة (للتسجيل الجديد)</option>
+    <option>سباك</option><option>كهربائي</option><option>نجار</option>
+    <option>فني تكييف</option><option>نقاش</option><option>حداد</option><option>أخرى</option>
+  </select>
+  <input id="c-area" placeholder="منطقتك (للتسجيل الجديد) — مثال: وسط البلد" />
+  <input id="c-phone" type="tel" placeholder="رقم الموبايل" />
+  <input id="c-pass" type="password" placeholder="كلمة السر" />
+  <button onclick="login()">🔧 دخول صفحتي</button>
+  <button class="secondary" onclick="register()">صنايعي جديد — سجّل واطلب الاعتماد</button>
+  <p id="auth-msg" class="muted"></p>
+</div>
+
+<div class="card" id="main-card" style="display:none;">
+  <b id="craft-title">شغلاناتي</b>
+  <div id="pending-note"></div>
+  <div id="stats"></div>
+  <button class="secondary" onclick="loadJobs()">🔄 حدّث الشغلانات</button>
+  <div id="jobs"></div>
+  <p id="jobs-msg" class="muted"></p>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
+function esc(s) { return String(s ?? "").replace(/[&<>\"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+async function apiPost(action, payload) {
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+  return res.json();
+}
+let creds = null;
+function g(id) { return document.getElementById(id).value.trim(); }
+async function register() {
+  const d = await apiPost("craftsman_register", { name: g("c-name"), trade: g("c-trade"), area: g("c-area"),
+    phone: g("c-phone"), password: g("c-pass") });
+  document.getElementById("auth-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) login();
+}
+async function login() {
+  creds = { phone: g("c-phone"), password: g("c-pass") };
+  const d = await apiPost("craftsman_login", creds);
+  if (!d.ok) { document.getElementById("auth-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  localStorage.setItem("abukabir_craftsman", JSON.stringify(creds));
+  document.getElementById("auth-card").style.display = "none";
+  document.getElementById("main-card").style.display = "block";
+  document.getElementById("craft-title").textContent = "🔧 " + d.name + " — " + d.trade + (d.area ? " · " + d.area : "") + " · أجر الزيارة " + d.visitFee + " جنيه";
+  document.getElementById("pending-note").innerHTML = d.certified ? "" :
+    `<div class="alert">⏳ حسابك لسه مستني اعتماد الإدارة. أول ما يتعتمد هتظهر للعملاء وتوصلك الشغلانات هنا.</div>`;
+  renderStats(d.stats);
+  loadJobs();
+}
+function renderStats(st) {
+  if (!st) return;
+  document.getElementById("stats").innerHTML =
+    `<span class="stat"><b>${st.jobsDone}</b>شغلانة خلصانة</span>` +
+    `<span class="stat"><b>${st.ratingCount ? st.rating + "⭐" : "—"}</b>${st.ratingCount} تقييم</span>` +
+    `<span class="stat"><b>${st.openJobs}</b>شغلانة مفتوحة</span>` +
+    `<span class="stat"><b>${st.feesTotal} ج</b>أجور زيارات</span>` +
+    `<span class="stat"><b>${st.commissionTotal} ج</b>عمولة المنصة</span>` +
+    `<span class="stat"><b>${st.netTotal} ج</b>صافي ليك</span>`;
+}
+async function loadJobs() {
+  if (!creds) return;
+  const d = await apiPost("craftsman_jobs", creds);
+  if (!d.ok) { document.getElementById("jobs-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  renderStats(d.stats);
+  document.getElementById("jobs").innerHTML = d.jobs.length ? d.jobs.map(j => {
+    const btns = [];
+    if (j.status === "new" || j.status === "warranty") btns.push(`<button onclick="jobUpdate('${j.id}','accepted')">✅ قبول الشغلانة</button>`);
+    if (j.status === "new") btns.push(`<button class="secondary" onclick="jobUpdate('${j.id}','cancelled')">اعتذار</button>`);
+    if (j.status === "accepted") btns.push(`<button onclick="jobUpdate('${j.id}','onway')">🛵 أنا في الطريق</button>`);
+    if (j.status === "onway") btns.push(`<button onclick="jobUpdate('${j.id}','done')">🎉 خلصت الشغلانة</button>`);
+    const wa = "https://wa.me/2" + j.customerPhone + "?text=" + encodeURIComponent("أهلاً، أنا الصنايعي من أبوكبير أسهل بكتير بخصوص طلب الصيانة: " + j.desc);
+    return `<div class="job">
+      <b>${esc(j.label)}</b><br>
+      ${esc(j.desc)}<br>
+      <span class="muted">العميل: ${esc(j.customerName || "")} ${esc(j.customerPhone)} · العنوان: ${esc(j.address)}${j.preferredTime ? " · الوقت المناسب: " + esc(j.preferredTime) : ""}<br>
+      أجر الزيارة ${j.visitFee} جنيه · عمولة المنصة ${j.commission} جنيه${j.rating ? " · تقييم العميل " + j.rating + "⭐" : ""}</span>
+      <div class="row">${btns.join("")}<button class="wa" onclick="window.open('${wa}','_blank')">💬 واتساب العميل</button></div>
+    </div>`;
+  }).join("") : `<div class="muted">لسه مفيش شغلانات واصلة. أول ما عميل يطلبك هتظهر هنا.</div>`;
+}
+async function jobUpdate(id, status) {
+  const d = await apiPost("craftsman_job_update", { ...creds, id: id, status: status });
+  document.getElementById("jobs-msg").textContent = d.ok ? "✅ اتحدثت حالة الشغلانة" : "⚠ " + (d.error || "حصل خطأ");
+  loadJobs();
+}
+try {
+  const saved = JSON.parse(localStorage.getItem("abukabir_craftsman") || "null");
+  if (saved && saved.phone) {
+    document.getElementById("c-phone").value = saved.phone;
+    document.getElementById("c-pass").value = saved.password || "";
+    login();
+  }
+} catch (e) {}
+setInterval(() => { if (creds && document.getElementById("main-card").style.display !== "none") loadJobs(); }, 30000);
+</script>
+</body>
+</html>

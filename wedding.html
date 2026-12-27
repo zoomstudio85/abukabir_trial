@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحة مقدم خدمة المناسبات — فرح البلد</title>
+<style>
+  :root{--brand:#f59e0b;--brand-dark:#d97706;--navy:#0f2a4a;--border:#e5e7eb;--muted:#6b7280;--ok:#10b981;}
+  body{font-family:system-ui,sans-serif;background:#f8fafc;margin:0;padding:16px;color:#111827;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px auto;max-width:680px;}
+  h1{color:var(--navy);text-align:center;font-size:1.4rem;}
+  input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:5px 0;box-sizing:border-box;}
+  button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;margin:6px 0;}
+  .secondary{background:#eef2f7;color:var(--navy);}
+  .wa{background:#25d366;color:#fff;}
+  .job{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;}
+  .muted{color:var(--muted);font-size:.88rem;}
+  .row{display:flex;gap:6px;flex-wrap:wrap;}
+  .row button{flex:1;min-width:100px;}
+  .alert{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin:8px 0;}
+  .stat{display:inline-block;background:#eef2f7;border-radius:12px;padding:10px 14px;margin:4px;text-align:center;}
+  .stat b{display:block;font-size:1.25rem;color:var(--navy);}
+</style>
+</head>
+<body>
+<h1>💍 فرح البلد<br><span class="muted">صفحة مقدم خدمة المناسبات — أبوكبير أسهل بكتير</span></h1>
+
+<div class="card" id="auth-card">
+  <b>دخول مقدم الخدمة</b>
+  <p class="muted">حسابك بيتعمل أو يتعتمد من إدارة المنصة. لو لسه مفيش حساب، سجّل ببياناتك وباقاتك وهنراجع طلبك ونعتمدك قبل ما تظهر للعملاء.</p>
+  <input id="w-name" placeholder="اسم النشاط (للتسجيل الجديد) — مثال: قاعة النور" />
+  <select id="w-category">
+    <option value="">اختر الفئة (للتسجيل الجديد)</option>
+    <option>قاعة أفراح</option><option>كوافير</option><option>مصور</option>
+    <option>دي جي</option><option>حلواني</option><option>عربية زفة</option><option>كوشة وديكور</option>
+  </select>
+  <input id="w-area" placeholder="منطقتك (للتسجيل الجديد) — مثال: وسط البلد" />
+  <input id="w-phone" type="tel" placeholder="رقم الموبايل" />
+  <input id="w-pass" type="password" placeholder="كلمة السر" />
+  <button onclick="login()">💍 دخول صفحتي</button>
+  <button class="secondary" onclick="register()">مقدم خدمة جديد — سجّل واطلب الاعتماد</button>
+  <p id="auth-msg" class="muted"></p>
+</div>
+
+<div class="card" id="main-card" style="display:none;">
+  <b id="vendor-title">حجوزاتي</b>
+  <div id="pending-note"></div>
+  <div id="stats"></div>
+  <div id="feature-box"></div>
+  <h3>📦 باقاتي وبياناتي</h3>
+  <input id="v-name" placeholder="اسم النشاط" />
+  <input id="v-category" placeholder="الفئة" />
+  <input id="v-area" placeholder="المنطقة" />
+  <textarea id="v-desc" rows="2" placeholder="وصف سريع لخدمتك يظهر للعملاء"></textarea>
+  <div id="packages"></div>
+  <button class="secondary" onclick="addPackageRow()">➕ ضيف باقة</button>
+  <button onclick="saveProfile()">💾 احفظ بياناتي وباقاتي</button>
+  <p id="profile-msg" class="muted"></p>
+  <h3>🧾 حجوزاتي</h3>
+  <button class="secondary" onclick="loadBookings()">🔄 حدّث الحجوزات</button>
+  <div id="bookings"></div>
+  <p id="bookings-msg" class="muted"></p>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+async function apiPost(action, payload) {
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+  return res.json();
+}
+let creds = null, vendorData = null;
+function g(id) { return document.getElementById(id).value.trim(); }
+async function register() {
+  const d = await apiPost("wedding_vendor_register", { name: g("w-name"), category: g("w-category"),
+    area: g("w-area"), phone: g("w-phone"), password: g("w-pass") });
+  document.getElementById("auth-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) login();
+}
+async function login() {
+  creds = { phone: g("w-phone"), password: g("w-pass") };
+  const d = await apiPost("wedding_vendor_login", creds);
+  if (!d.ok) { document.getElementById("auth-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  localStorage.setItem("abukabir_wedding_vendor", JSON.stringify(creds));
+  document.getElementById("auth-card").style.display = "none";
+  document.getElementById("main-card").style.display = "block";
+  renderVendor(d);
+  loadBookings();
+}
+function renderVendor(d) {
+  vendorData = d;
+  document.getElementById("vendor-title").textContent =
+    "💍 " + d.name + " — " + d.category + (d.area ? " · " + d.area : "") + (d.featured ? " · ⭐ مميز" : "");
+  document.getElementById("pending-note").innerHTML = d.certified ? "" :
+    `<div class="alert">⏳ حسابك لسه مستني اعتماد الإدارة. حط باقاتك من دلوقتي، وأول ما يتعتمد هتظهر للعملاء وتوصلك الحجوزات هنا.</div>`;
+  document.getElementById("v-name").value = d.name || "";
+  document.getElementById("v-category").value = d.category || "";
+  document.getElementById("v-area").value = d.area || "";
+  document.getElementById("v-desc").value = d.desc || "";
+  document.getElementById("packages").innerHTML = "";
+  (d.packages || []).forEach(p => addPackageRow(p));
+  if (!(d.packages || []).length) addPackageRow();
+  document.getElementById("feature-box").innerHTML = d.featured
+    ? `<div class="alert">⭐ انت مميز وبتظهر فوق في فئتك${d.featuredUntil ? " لحد " + new Date(d.featuredUntil).toLocaleDateString("ar-EG") : ""}.</div>`
+    : d.featureRequest
+      ? `<div class="alert">⭐ طلب التمييز وصل الإدارة ومستني التفعيل.</div>`
+      : `<button class="secondary" onclick="requestFeature()">⭐ اطلب التمييز — اظهر فوق في فئتك (${d.featuredPrice} جنيه / ${d.featuredDays} يوم)</button>`;
+  renderStats(d.stats);
+}
+function renderStats(st) {
+  if (!st) return;
+  document.getElementById("stats").innerHTML =
+    `<span class="stat"><b>${st.bookingsDone}</b>مناسبة تمت</span>` +
+    `<span class="stat"><b>${st.ratingCount ? st.rating + "⭐" : "—"}</b>${st.ratingCount} تقييم</span>` +
+    `<span class="stat"><b>${st.openBookings}</b>حجز مفتوح</span>` +
+    `<span class="stat"><b>${st.totalAmount} ج</b>إجمالي حجوزات تمت</span>` +
+    `<span class="stat"><b>${st.commissionTotal} ج</b>عمولة المنصة</span>` +
+    `<span class="stat"><b>${st.netTotal} ج</b>صافي ليك</span>`;
+}
+function addPackageRow(p) {
+  p = p || { name: "", price: "", desc: "" };
+  const div = document.createElement("div");
+  div.className = "job pkg-row";
+  div.innerHTML =
+    `<input class="pkg-name" placeholder="اسم الباقة — مثال: باقة فرح كاملة" value="${esc(p.name)}" />` +
+    `<input class="pkg-price" type="number" min="0" placeholder="السعر بالجنيه" value="${esc(p.price)}" />` +
+    `<input class="pkg-desc" placeholder="وصف الباقة (إيه اللي شاملاه)" value="${esc(p.desc)}" />` +
+    `<button class="secondary" onclick="this.parentElement.remove()">🗑️ احذف الباقة</button>`;
+  document.getElementById("packages").appendChild(div);
+}
+function collectPackages() {
+  return Array.from(document.querySelectorAll(".pkg-row")).map(row => ({
+    name: row.querySelector(".pkg-name").value.trim(),
+    price: Number(row.querySelector(".pkg-price").value || 0),
+    desc: row.querySelector(".pkg-desc").value.trim()
+  })).filter(p => p.name && p.price > 0);
+}
+async function saveProfile() {
+  const d = await apiPost("wedding_vendor_update", { ...creds, name: g("v-name"),
+    category: g("v-category"), area: g("v-area"), desc: g("v-desc"), packages: collectPackages() });
+  document.getElementById("profile-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) login();
+}
+async function requestFeature() {
+  const d = await apiPost("wedding_vendor_feature_request", creds);
+  alert(d.ok ? d.message : (d.error || "حصل خطأ"));
+  if (d.ok) login();
+}
+async function loadBookings() {
+  if (!creds) return;
+  const d = await apiPost("wedding_vendor_bookings", creds);
+  if (!d.ok) { document.getElementById("bookings-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  renderStats(d.stats);
+  document.getElementById("bookings").innerHTML = d.bookings.length ? d.bookings.map(bk => {
+    const btns = [];
+    if (bk.status === "new") {
+      btns.push(`<button onclick="bookingUpdate('${bk.id}','accepted')">✅ تأكيد الحجز</button>`);
+      btns.push(`<button class="secondary" onclick="bookingUpdate('${bk.id}','rejected')">اعتذار</button>`);
+    }
+    if (bk.status === "accepted") {
+      btns.push(`<button onclick="bookingUpdate('${bk.id}','done')">🎉 المناسبة تمت</button>`);
+      btns.push(`<button class="secondary" onclick="bookingUpdate('${bk.id}','cancelled')">إلغاء</button>`);
+    }
+    const wa = "https://wa.me/2" + bk.customerPhone + "?text=" + encodeURIComponent(
+      "أهلاً، أنا " + (vendorData ? vendorData.name : "") + " من فرح البلد بخصوص حجز " +
+      bk.packageName + " ليوم " + bk.eventDate);
+    return `<div class="job">
+      <b>${esc(bk.label)}</b><br>
+      💍 ${esc(bk.eventType)} — ${esc(bk.packageName)} · يوم <b>${esc(bk.eventDate)}</b><br>
+      <span class="muted">العميل: ${esc(bk.customerName || "")} ${esc(bk.customerPhone)}${bk.note ? "<br>" + esc(bk.note) : ""}<br>
+      سعر الباقة ${bk.price} جنيه · عمولة المنصة ${bk.commission} جنيه${bk.rating ? " · تقييم العميل " + bk.rating + "⭐" : ""}</span>
+      <div class="row">${btns.join("")}<button class="wa" onclick="window.open('${wa}','_blank')">💬 واتساب العميل</button></div>
+    </div>`;
+  }).join("") : `<div class="muted">لسه مفيش حجوزات واصلة. أول ما عميل يحجزك هتظهر هنا.</div>`;
+}
+async function bookingUpdate(id, status) {
+  const d = await apiPost("wedding_vendor_booking_update", { ...creds, id: id, status: status });
+  document.getElementById("bookings-msg").textContent = d.ok ? "✅ اتحدثت حالة الحجز" : "⚠ " + (d.error || "حصل خطأ");
+  loadBookings();
+}
+try {
+  const saved = JSON.parse(localStorage.getItem("abukabir_wedding_vendor") || "null");
+  if (saved && saved.phone) {
+    document.getElementById("w-phone").value = saved.phone;
+    document.getElementById("w-pass").value = saved.password || "";
+    login();
+  }
+} catch (e) {}
+setInterval(() => { if (creds && document.getElementById("main-card").style.display !== "none") loadBookings(); }, 30000);
+</script>
+</body>
+</html>

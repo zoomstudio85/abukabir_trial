@@ -233,6 +233,8 @@
     <button class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
     <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط الأخبار</button>
     <button class="tab-btn" onclick="openPanel('p-teachers', this); loadTeachers()">🎓 المدرسين وصفحة المدرس</button>
+    <button class="tab-btn" onclick="openPanel('p-craftsmen', this); loadCraftsmen()">🔧 الصنايعية المعتمدين وصيانة البيوت</button>
+    <button class="tab-btn" onclick="openPanel('p-weddings', this); loadWeddings()">💍 فرح البلد — مناسبات البلد</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📻 راديو أبو كبير</div>
     <button class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
@@ -256,6 +258,73 @@
     <button class="btn btn-sm" onclick="resetTeacherForm()">➕ مدرس جديد</button>
     <div id="teachers-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
     <div id="teachers-list">جاري التحميل...</div>
+  </div>
+
+  
+  <div id="p-craftsmen" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🔧 صنايعي البلد المعتمد</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">انت اللي تعتمد الصنايعي وتحدد كلمة سره، وسعر الزيارة لكل صنعة، ومدة الضمان، وعمولة المنصة. الصنايعي اللي يسجل بنفسه من صفحة الصنايعي بيستنى اعتمادك قبل ما يظهر للعملاء. أجر الزيارة والعمولة بيتثبتوا على الشغلانة وقت الطلب، وتغيير السعر بعد كده ما يغيّرش شغلانة قديمة.</p>
+    <div id="craft-summary" style="font-weight:800;margin:8px 0;"></div>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>الصنعات وأسعار الزيارة (سطر لكل صنعة: الاسم = السعر)</label>
+    <textarea id="cr-trades" rows="6" placeholder="سباك = 50&#10;كهربائي = 50"></textarea>
+    <label>مدة الضمان بالأيام</label><input id="cr-warranty" type="number" min="0" max="365" value="30" />
+    <label>عمولة المنصة نسبة من أجر الزيارة ٪</label><input id="cr-comm-pct" type="number" min="0" max="50" value="10" />
+    <label>أو عمولة ثابتة بالجنيه (لو كتبت رقم هنا بيتلغي النسبة)</label><input id="cr-comm-fixed" type="number" min="0" value="0" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="cr-enabled" checked style="width:auto;" /> خدمة الصنايعية شغالة للعملاء</label>
+    <button class="btn btn-sm" onclick="saveCraftControls()">💾 احفظ إعدادات الصنايعية</button>
+    <h4>👷 حساب صنايعي</h4>
+    <input type="hidden" id="cm-id" />
+    <label>اسم الصنايعي</label><input id="cm-name" placeholder="مثال: الأسطى محمود السباك" />
+    <label>الصنعة</label><input id="cm-trade" placeholder="مثال: سباك" />
+    <label>المنطقة</label><input id="cm-area" placeholder="مثال: وسط البلد" />
+    <label>رقم موبايل الصنايعي (ده اسم الدخول)</label><input id="cm-phone" placeholder="010xxxxxxxx" />
+    <label>كلمة السر (سيبها فاضية في التعديل لو مش هتغيرها)</label><input id="cm-pass" type="text" placeholder="كلمة سر صفحة الصنايعي" />
+    <label>أجر زيارة خاص بيه (0 = سعر الصنعة العام)</label><input id="cm-fee" type="number" min="0" value="0" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="cm-certified" checked style="width:auto;" /> معتمد ويظهر للعملاء</label>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="cm-active" checked style="width:auto;" /> الحساب شغال</label>
+    <button class="btn btn-sm" onclick="saveCraftsman()">💾 احفظ حساب الصنايعي</button>
+    <button class="btn btn-sm" onclick="resetCraftsmanForm()">➕ صنايعي جديد</button>
+    <div id="craftsmen-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>👷 الصنايعية</h4>
+    <div id="craftsmen-list">جاري التحميل...</div>
+    <h4>🧾 أحدث الشغلانات وطلبات الضمان</h4>
+    <div id="craft-jobs-list">جاري التحميل...</div>
+  </div>
+
+  <div id="p-weddings" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">💍 فرح البلد — مناسبات البلد</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">انت اللي تعتمد مقدم الخدمة وتحدد كلمة سره، وفئات المناسبات، وعمولة المنصة على كل حجز، وسعر ومدة التمييز اللي بيخلي المقدم يظهر فوق في فئته. اللي يسجل بنفسه من صفحة مقدم الخدمة بيستنى اعتمادك قبل ما يظهر للعملاء. سعر الباقة والعمولة بيتثبتوا على الحجز وقت الحجز، وتعديل الباقة بعد كده ما يغيّرش حجز قديم. مثال «ستوديو زووم» جاهز تحت مستني تعديل رقمه وباقاته واعتمادك.</p>
+    <div id="wedding-summary" style="font-weight:800;margin:8px 0;"></div>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>فئات المناسبات (سطر لكل فئة)</label>
+    <textarea id="wd-categories" rows="6" placeholder="قاعة أفراح&#10;كوافير&#10;مصور"></textarea>
+    <label>عمولة المنصة نسبة من سعر الباقة ٪</label><input id="wd-comm-pct" type="number" min="0" max="50" value="5" />
+    <label>أو عمولة ثابتة بالجنيه (لو كتبت رقم هنا بيتلغي النسبة)</label><input id="wd-comm-fixed" type="number" min="0" value="0" />
+    <label>سعر التمييز بالجنيه</label><input id="wd-featured-price" type="number" min="0" value="200" />
+    <label>مدة التمييز بالأيام</label><input id="wd-featured-days" type="number" min="1" max="365" value="30" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="wd-enabled" checked style="width:auto;" /> خدمة فرح البلد شغالة للعملاء</label>
+    <button class="btn btn-sm" onclick="saveWeddingControls()">💾 احفظ إعدادات فرح البلد</button>
+    <h4>💍 حساب مقدم خدمة</h4>
+    <input type="hidden" id="wv-id" />
+    <label>اسم النشاط</label><input id="wv-name" placeholder="مثال: ستوديو زووم" />
+    <label>الفئة</label><input id="wv-category" placeholder="مثال: مصور" />
+    <label>المنطقة</label><input id="wv-area" placeholder="مثال: وسط البلد" />
+    <label>وصف يظهر للعملاء</label><input id="wv-desc" placeholder="وصف سريع للخدمة" />
+    <label>رقم موبايل مقدم الخدمة (ده اسم الدخول)</label><input id="wv-phone" placeholder="010xxxxxxxx" />
+    <label>كلمة السر (سيبها فاضية في التعديل لو مش هتغيرها)</label><input id="wv-pass" type="text" placeholder="كلمة سر صفحة مقدم الخدمة" />
+    <label>الباقات (سطر لكل باقة: الاسم = السعر = الوصف)</label>
+    <textarea id="wv-packages" rows="4" placeholder="باقة فرح كاملة = 5000 = تصوير فوتو وفيديو"></textarea>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="wv-certified" checked style="width:auto;" /> معتمد ويظهر للعملاء</label>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="wv-featured" style="width:auto;" /> ⭐ مميز ويظهر فوق في فئته (بيتجدد من النهاردة بمدة التمييز)</label>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="wv-active" checked style="width:auto;" /> الحساب شغال</label>
+    <button class="btn btn-sm" onclick="saveWeddingVendor()">💾 احفظ حساب مقدم الخدمة</button>
+    <button class="btn btn-sm" onclick="resetWeddingVendorForm()">➕ مقدم خدمة جديد</button>
+    <div id="weddings-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>💍 مقدمو خدمة المناسبات</h4>
+    <div id="wedding-vendors-list">جاري التحميل...</div>
+    <h4>🧾 أحدث الحجوزات</h4>
+    <div id="wedding-bookings-list">جاري التحميل...</div>
   </div>
 
   <div id="p-radio" class="panel">
@@ -1036,7 +1105,9 @@ const FEATURE_DEFS = [
   ["honor_board", "🏅 لوحة شرف البلد", true],
   ["ride_along", "🍔 اطلب وانت راكب", false],
   ["shop_couriers", "🛵 فريق دليفري المحل", false],
-  ["menu_photo", "📖 صورة المنيو", false]
+  ["menu_photo", "📖 صورة المنيو", false],
+  ["craftsmen", "🔧 صنايعي البلد المعتمد", false],
+  ["weddings", "💍 فرح البلد — مناسبات البلد", false]
 ];
 let featureState = {};
 async function loadFeatures() {
@@ -1214,6 +1285,218 @@ async function saveTeacher() {
   msg.textContent = r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ");
   if (r.ok) { resetTeacherForm(); loadTeachers(); }
 }
+
+let craftsmenCache = [];
+async function loadCraftsmen() {
+  const r = await adminApi("admin_craftsmen_list", {});
+  const box = document.getElementById("craftsmen-list");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  craftsmenCache = r.craftsmen || [];
+  const cc = r.controls || {};
+  document.getElementById("cr-trades").value = (cc.trades || []).map(t => t.name + " = " + t.fee).join("\n");
+  document.getElementById("cr-warranty").value = cc.warrantyDays != null ? cc.warrantyDays : 30;
+  document.getElementById("cr-comm-pct").value = cc.commissionPct != null ? cc.commissionPct : 10;
+  document.getElementById("cr-comm-fixed").value = cc.commissionFixed || 0;
+  document.getElementById("cr-enabled").checked = r.enabled !== false;
+  document.getElementById("craft-summary").textContent =
+    "المعتمدين الظاهرين: " + craftsmenCache.filter(c => c.certified && c.active).length +
+    " · مستنيين اعتماد: " + craftsmenCache.filter(c => !c.certified).length +
+    " · إجمالي عمولة المنصة من الشغلانات الخلصانة: " + r.commissionTotal + " جنيه";
+  box.innerHTML = craftsmenCache.length ? craftsmenCache.map(c =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${c.active ? "" : "opacity:.55;"}">
+      <b>🔧 ${esc(c.name)}</b> — ${esc(c.trade)}${c.area ? " · " + esc(c.area) : ""}<br>
+      <span class="muted">${esc(c.phone)} · أجر الزيارة ${c.visitFee} جنيه${c.feeOverride ? " (سعر خاص)" : ""} ·
+      ${c.ratingCount ? "⭐ " + c.rating + " (" + c.ratingCount + ")" : "لسه بدون تقييم"} · ${c.jobsDone} شغلانة · عمولته للمنصة ${c.commissionTotal} جنيه<br>
+      ${c.certified ? "✅ معتمد ويظهر للعملاء" : "⏳ مستني الاعتماد"} · ${c.active ? "🟢 الحساب شغال" : "🔴 الحساب موقوف"}</span><br>
+      <button class="btn btn-sm" onclick="editCraftsman('${c.id}')">✏️ تعديل / اعتماد / كلمة السر</button></div>`).join("")
+    : "<p class=muted>لسه مفيش صنايعية، اعمل أول حساب من فوق أو استنى تسجيلاتهم من صفحة الصنايعي.</p>";
+  const jobs = r.jobs || [];
+  document.getElementById("craft-jobs-list").innerHTML = jobs.length ? jobs.map(j =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <b>${esc(j.label)}</b> — ${esc(j.trade)} · ${esc(j.craftsmanName)}<br>
+      <span class="muted">${esc(j.desc)}<br>العميل ${esc(j.customerPhone)} · ${esc(j.address)}${j.preferredTime ? " · " + esc(j.preferredTime) : ""}<br>
+      أجر الزيارة ${j.visitFee} جنيه · عمولة المنصة ${j.commission} جنيه${j.rating ? " · التقييم " + j.rating + "⭐" : ""}</span><br>
+      ${j.status !== "cancelled" && j.status !== "done" ? `<button class="btn btn-sm" onclick="adminCraftJob('${j.id}','cancelled')">✖ إلغاء إداري</button>` : ""}
+      ${j.status === "warranty" ? `<button class="btn btn-sm" onclick="adminCraftJob('${j.id}','done')">✅ الضمان اتنفذ</button>` : ""}
+    </div>`).join("")
+    : "<p class=muted>لسه مفيش شغلانات.</p>";
+}
+function resetCraftsmanForm() {
+  ["cm-id","cm-name","cm-trade","cm-area","cm-phone","cm-pass"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("cm-fee").value = 0;
+  document.getElementById("cm-certified").checked = true;
+  document.getElementById("cm-active").checked = true;
+}
+function editCraftsman(id) {
+  const c = craftsmenCache.find(x => String(x.id) === String(id)); if (!c) return;
+  document.getElementById("cm-id").value = c.id;
+  document.getElementById("cm-name").value = c.name || "";
+  document.getElementById("cm-trade").value = c.trade || "";
+  document.getElementById("cm-area").value = c.area || "";
+  document.getElementById("cm-phone").value = c.phone || "";
+  document.getElementById("cm-pass").value = "";
+  document.getElementById("cm-fee").value = c.feeOverride || 0;
+  document.getElementById("cm-certified").checked = !!c.certified;
+  document.getElementById("cm-active").checked = !!c.active;
+  document.getElementById("cm-name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function saveCraftsman() {
+  const g = id => document.getElementById(id).value.trim();
+  const r = await adminApi("admin_craftsman_save", { id: g("cm-id"), name: g("cm-name"), trade: g("cm-trade"),
+    area: g("cm-area"), phone: g("cm-phone"), password: g("cm-pass"),
+    feeOverride: Number(document.getElementById("cm-fee").value || 0),
+    certified: document.getElementById("cm-certified").checked,
+    active: document.getElementById("cm-active").checked });
+  const msg = document.getElementById("craftsmen-msg");
+  msg.style.color = r.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ");
+  if (r.ok) { resetCraftsmanForm(); loadCraftsmen(); }
+}
+async function saveCraftControls() {
+  const trades = document.getElementById("cr-trades").value.split("\n").map(line => {
+    const parts = line.split("=");
+    return { name: (parts[0] || "").trim(), fee: Number((parts[1] || "").replace(/[^\d.]/g, "")) || 0 };
+  }).filter(t => t.name);
+  const r = await adminApi("save_settings", { key: "craft_controls", value: { trades: trades,
+    warrantyDays: Number(document.getElementById("cr-warranty").value || 30),
+    commissionPct: Number(document.getElementById("cr-comm-pct").value || 0),
+    commissionFixed: Number(document.getElementById("cr-comm-fixed").value || 0) } });
+  const msg = document.getElementById("craftsmen-msg");
+  if (!r.ok) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (r.error || "حصل خطأ"); return; }
+  const s = await apiGet("settings");
+  const features = s.features || {};
+  features.craftsmen = document.getElementById("cr-enabled").checked;
+  const r2 = await adminApi("save_settings", { key: "features", value: features });
+  msg.style.color = r2.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r2.ok ? "✅ اتحفظت إعدادات الصنايعية واتطبقت" : "⚠ " + (r2.error || "حصل خطأ");
+  if (r2.ok) loadCraftsmen();
+}
+async function adminCraftJob(id, status) {
+  if (!confirm("تأكيد تغيير حالة الشغلانة؟")) return;
+  const r = await adminApi("admin_craft_job_update", { id: id, status: status });
+  const msg = document.getElementById("craftsmen-msg");
+  msg.style.color = r.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r.ok ? "✅ اتحدثت الشغلانة" : "⚠ " + (r.error || "حصل خطأ");
+  loadCraftsmen();
+}
+
+let weddingVendorsCache = [];
+async function loadWeddings() {
+  const r = await adminApi("admin_wedding_list", {});
+  const box = document.getElementById("wedding-vendors-list");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  weddingVendorsCache = r.vendors || [];
+  const wc = r.controls || {};
+  document.getElementById("wd-categories").value = (wc.categories || []).join("\n");
+  document.getElementById("wd-comm-pct").value = wc.commissionPct != null ? wc.commissionPct : 5;
+  document.getElementById("wd-comm-fixed").value = wc.commissionFixed || 0;
+  document.getElementById("wd-featured-price").value = wc.featuredPrice != null ? wc.featuredPrice : 200;
+  document.getElementById("wd-featured-days").value = wc.featuredDays != null ? wc.featuredDays : 30;
+  document.getElementById("wd-enabled").checked = r.enabled !== false;
+  document.getElementById("wedding-summary").textContent =
+    "المعتمدين الظاهرين: " + weddingVendorsCache.filter(v => v.certified && v.active).length +
+    " · مستنيين اعتماد: " + weddingVendorsCache.filter(v => !v.certified).length +
+    " · طالبين تمييز: " + weddingVendorsCache.filter(v => v.featureRequest).length +
+    " · إجمالي عمولة المنصة من الحجوزات اللي تمت: " + r.commissionTotal + " جنيه";
+  box.innerHTML = weddingVendorsCache.length ? weddingVendorsCache.map(v =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${v.active ? "" : "opacity:.55;"}">
+      <b>${v.featured ? "⭐ " : "💍 "}${esc(v.name)}</b> — ${esc(v.category)}${v.area ? " · " + esc(v.area) : ""}<br>
+      <span class="muted">${esc(v.phone || "لسه بدون رقم")} ·
+      ${v.ratingCount ? "⭐ " + v.rating + " (" + v.ratingCount + ")" : "لسه بدون تقييم"} · ${v.bookingsDone} مناسبة تمت · عمولته للمنصة ${v.commissionTotal} جنيه<br>
+      الباقات: ${v.packages.length ? v.packages.map(p => esc(p.name) + " " + p.price + " ج").join(" · ") : "لسه بدون باقات"}<br>
+      ${v.certified ? "✅ معتمد ويظهر للعملاء" : "⏳ مستني الاعتماد"} · ${v.active ? "🟢 الحساب شغال" : "🔴 الحساب موقوف"}
+      ${v.featured ? " · ⭐ مميز" + (v.featuredUntil ? " لحد " + new Date(v.featuredUntil).toLocaleDateString("ar-EG") : "") : ""}
+      ${v.featureRequest ? " · ⭐ طالب التمييز" : ""}</span><br>
+      <button class="btn btn-sm" onclick="editWeddingVendor('${v.id}')">✏️ تعديل / اعتماد / تمييز / كلمة السر</button>
+      <button class="btn btn-sm" onclick="deleteWeddingVendor('${v.id}')">🗑️ حذف</button></div>`).join("")
+    : "<p class=muted>لسه مفيش مقدمي خدمة، اعمل أول حساب من فوق أو استنى تسجيلاتهم من صفحة مقدم الخدمة.</p>";
+  const bookings = r.bookings || [];
+  document.getElementById("wedding-bookings-list").innerHTML = bookings.length ? bookings.map(bk =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <b>${esc(bk.label)}</b> — ${esc(bk.eventType)} · ${esc(bk.vendorName)}<br>
+      <span class="muted">${esc(bk.packageName)} · يوم ${esc(bk.eventDate)} · العميل ${esc(bk.customerName || "")} ${esc(bk.customerPhone)}${bk.note ? "<br>" + esc(bk.note) : ""}<br>
+      سعر الباقة ${bk.price} جنيه · عمولة المنصة ${bk.commission} جنيه${bk.rating ? " · التقييم " + bk.rating + "⭐" : ""}</span><br>
+      ${bk.status !== "cancelled" && bk.status !== "done" && bk.status !== "rejected" ? `<button class="btn btn-sm" onclick="adminWeddingBooking('${bk.id}','cancelled')">✖ إلغاء إداري</button>` : ""}
+    </div>`).join("")
+    : "<p class=muted>لسه مفيش حجوزات.</p>";
+}
+function resetWeddingVendorForm() {
+  ["wv-id","wv-name","wv-category","wv-area","wv-desc","wv-phone","wv-pass","wv-packages"]
+    .forEach(id => document.getElementById(id).value = "");
+  document.getElementById("wv-certified").checked = true;
+  document.getElementById("wv-featured").checked = false;
+  document.getElementById("wv-active").checked = true;
+}
+function editWeddingVendor(id) {
+  const v = weddingVendorsCache.find(x => String(x.id) === String(id)); if (!v) return;
+  document.getElementById("wv-id").value = v.id;
+  document.getElementById("wv-name").value = v.name || "";
+  document.getElementById("wv-category").value = v.category || "";
+  document.getElementById("wv-area").value = v.area || "";
+  document.getElementById("wv-desc").value = v.desc || "";
+  document.getElementById("wv-phone").value = v.phone || "";
+  document.getElementById("wv-pass").value = "";
+  document.getElementById("wv-packages").value =
+    (v.packages || []).map(p => p.name + " = " + p.price + (p.desc ? " = " + p.desc : "")).join("\n");
+  document.getElementById("wv-certified").checked = !!v.certified;
+  document.getElementById("wv-featured").checked = !!v.featured;
+  document.getElementById("wv-active").checked = !!v.active;
+  document.getElementById("wv-name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function saveWeddingVendor() {
+  const g = id => document.getElementById(id).value.trim();
+  const packages = document.getElementById("wv-packages").value.split("\n").map(line => {
+    const parts = line.split("=");
+    return { name: (parts[0] || "").trim(),
+      price: Number((parts[1] || "").replace(/[^\d.]/g, "")) || 0,
+      desc: (parts.slice(2).join("=") || "").trim() };
+  }).filter(p => p.name && p.price > 0);
+  const r = await adminApi("admin_wedding_vendor_save", { id: g("wv-id"), name: g("wv-name"),
+    category: g("wv-category"), area: g("wv-area"), desc: g("wv-desc"), phone: g("wv-phone"),
+    password: g("wv-pass"), packages: packages,
+    certified: document.getElementById("wv-certified").checked,
+    featured: document.getElementById("wv-featured").checked,
+    active: document.getElementById("wv-active").checked });
+  const msg = document.getElementById("weddings-msg");
+  msg.style.color = r.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ");
+  if (r.ok) { resetWeddingVendorForm(); loadWeddings(); }
+}
+async function deleteWeddingVendor(id) {
+  if (!confirm("حذف مقدم الخدمة ده نهائياً؟")) return;
+  const r = await adminApi("admin_wedding_vendor_delete", { id: id });
+  const msg = document.getElementById("weddings-msg");
+  msg.style.color = r.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ");
+  loadWeddings();
+}
+async function saveWeddingControls() {
+  const categories = document.getElementById("wd-categories").value.split("\n")
+    .map(x => x.trim()).filter(x => x);
+  const r = await adminApi("save_settings", { key: "wedding_controls", value: { categories: categories,
+    commissionPct: Number(document.getElementById("wd-comm-pct").value || 0),
+    commissionFixed: Number(document.getElementById("wd-comm-fixed").value || 0),
+    featuredPrice: Number(document.getElementById("wd-featured-price").value || 0),
+    featuredDays: Number(document.getElementById("wd-featured-days").value || 30) } });
+  const msg = document.getElementById("weddings-msg");
+  if (!r.ok) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (r.error || "حصل خطأ"); return; }
+  const s = await apiGet("settings");
+  const features = s.features || {};
+  features.weddings = document.getElementById("wd-enabled").checked;
+  const r2 = await adminApi("save_settings", { key: "features", value: features });
+  msg.style.color = r2.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r2.ok ? "✅ اتحفظت إعدادات فرح البلد واتطبقت" : "⚠ " + (r2.error || "حصل خطأ");
+  if (r2.ok) loadWeddings();
+}
+async function adminWeddingBooking(id, status) {
+  if (!confirm("تأكيد تغيير حالة الحجز؟")) return;
+  const r = await adminApi("admin_wedding_booking_update", { id: id, status: status });
+  const msg = document.getElementById("weddings-msg");
+  msg.style.color = r.ok ? "var(--ok)" : "#f87171";
+  msg.textContent = r.ok ? "✅ اتحدث الحجز" : "⚠ " + (r.error || "حصل خطأ");
+  loadWeddings();
+}
+
 async function saveCompetitions() {
   const g = id => document.getElementById(id).value;
   const r = await adminApi("save_settings", { key: "competitions", value: { sponsor: g("comp-sponsor"), prize: g("comp-prize"), arenaPrize: g("comp-arena-prize"), endsAt: g("comp-ends"), mapNote: g("comp-map-note") } });

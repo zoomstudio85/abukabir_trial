@@ -619,7 +619,7 @@
       <div id="teacher-notes"></div>
       <div id="lesson-plans" style="display:none;"></div>
       <b id="ls-form-title">➕ ضيف درس جديد</b>
-      <input id="ls-phone" type="tel" placeholder="رقم موبايل ولي الأمر (جدولك بيتحفظ بيه)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" onchange="lsSavePhone(this.value);loadLessons();" />
+      <input id="ls-phone" type="tel" placeholder="رقم موبايل ولي الأمر (جدولك بيتحفظ بيه)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" onchange="lsSavePhone(this.value); loadLessons();" />
       <input id="ls-child" placeholder="اسم الولد" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-subject" placeholder="المادة (رياضيات، إنجليزي...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
       <input id="ls-teacher" placeholder="المدرس ومكان الدرس" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
@@ -745,6 +745,54 @@
       <div id="dir-chips" style="display:flex;gap:6px;overflow-x:auto;padding:8px 0;"></div>
       <div id="directory-list"></div>
 
+    <div class="card" id="craftsmen-card">
+      <div class="section-title" onclick="toggleCard('craft-body',this)" style="cursor:pointer;"><span>🔧 صنايعي البلد المعتمد — صيانة بيتك بضمان</span><span>◀</span></div>
+      <div id="craft-body" style="display:none;">
+        <p class="muted" id="craft-intro">سباك، كهربائي، نجار وغيرهم من صنايعية البلد المعتمدين من المنصة، بأجر زيارة ثابت معروف قبل ما ييجي، وضمان: لو الشغلانة باظت في مدة الضمان يرجع يصلح بدون أجر زيارة.</p>
+        <div id="craft-trades" style="display:flex;gap:6px;overflow-x:auto;padding:6px 0;"></div>
+        <div id="craft-list"><div class="muted">جاري تحميل الصنايعية...</div></div>
+        <div id="craft-form" style="display:none;border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;">
+          <b id="craft-form-title"></b>
+          <textarea id="craft-desc" rows="2" placeholder="وصف العطل أو الشغلانة (مثال: حنفية المطبخ بتنقط وعايزة تغيير قلب)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;box-sizing:border-box;"></textarea>
+          <input id="craft-address" placeholder="عنوان البيت بالتفصيل" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="craft-time" placeholder="الوقت المناسب ليك (مثال: النهاردة بعد العصر)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <button class="btn-primary" style="width:100%;" onclick="submitCraftJob()">🔧 ابعت الطلب للصنايعي</button>
+          <p id="craft-msg" class="muted"></p>
+        </div>
+        <b>🧾 طلبات الصيانة بتاعتي</b>
+        <div id="craft-my-jobs"><div class="muted">لسه مفيش طلبات صيانة على رقمك.</div></div>
+        <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadCraftMyJobs()">🔄 حدّث حالة طلباتي</button>
+      </div>
+    </div>
+
+
+
+    <div class="card" id="weddings-card">
+      <div class="section-title" onclick="toggleCard('wedding-body',this)" style="cursor:pointer;"><span>💍 فرح البلد — كل مناسبتك في مكان واحد</span><span>◀</span></div>
+      <div id="wedding-body" style="display:none;">
+        <p class="muted">فرح أو خطوبة أو عيد ميلاد: قارن باقات القاعات والكوافير والمصورين والدي جي وغيرهم بأسعارها، واحجز بتاريخ مناسبتك من مكان واحد.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;" id="wedding-types">
+          <button type="button" class="btn-primary" onclick="pickWeddingType('فرح',this)">💍 فرح</button>
+          <button type="button" class="btn-secondary" onclick="pickWeddingType('خطوبة',this)">💎 خطوبة</button>
+          <button type="button" class="btn-secondary" onclick="pickWeddingType('عيد ميلاد',this)">🎂 عيد ميلاد</button>
+          <button type="button" class="btn-secondary" onclick="pickWeddingType('مناسبة تانية',this)">🎉 مناسبة تانية</button>
+        </div>
+        <div id="wedding-cats" style="display:flex;gap:6px;overflow-x:auto;padding:6px 0;"></div>
+        <div id="wedding-list"><div class="muted">جاري تحميل مقدمي خدمة المناسبات...</div></div>
+        <div id="wedding-form" style="display:none;border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;">
+          <b id="wedding-form-title"></b>
+          <label class="muted" style="display:block;margin-top:8px;">تاريخ المناسبة</label>
+          <input type="date" id="wedding-date" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="wedding-name" placeholder="اسمك (العريس أو صاحب المناسبة)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <textarea id="wedding-note" rows="2" placeholder="ملاحظات (مكان المناسبة، عدد المعازيم، أي طلب خاص)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;box-sizing:border-box;"></textarea>
+          <button class="btn-primary" style="width:100%;" onclick="submitWeddingBooking()">💍 ابعت الحجز</button>
+          <p id="wedding-msg" class="muted"></p>
+        </div>
+        <b>🧾 حجوزاتي</b>
+        <div id="wedding-my-bookings"><div class="muted">لسه مفيش حجوزات مناسبات على رقمك.</div></div>
+        <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadWeddingMyBookings()">🔄 حدّث حالة حجوزاتي</button>
+      </div>
+    </div>
 
     <div class="loy-card" id="loyalty-box" style="display:none;">
       <div id="loyalty-title" style="font-weight:900;font-size:1.05rem;">🎁 هداياك في أبوكبير</div>
@@ -3444,6 +3492,188 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch((err) => { console.error("SW registration failed:", err); });
   });
 }
+/* 🔧 صنايعي البلد المعتمد */
+let craftData = { trades: [], craftsmen: [], warrantyDays: 30 }, craftTrade = "", craftPick = null;
+async function loadCraftsmen() {
+  try {
+    const d = await apiPost("craft_list", {});
+    if (!d.ok) return;
+    if (!d.enabled) { document.getElementById("craftsmen-card").style.display = "none"; return; }
+    craftData = d;
+    document.getElementById("craft-intro").textContent =
+      "سباك، كهربائي، نجار وغيرهم من صنايعية البلد المعتمدين من المنصة، بأجر زيارة ثابت معروف قبل ما ييجي، وضمان " +
+      d.warrantyDays + " يوم: لو الشغلانة باظت في مدة الضمان يرجع يصلح بدون أجر زيارة.";
+    if (!craftTrade && d.trades.length) craftTrade = d.trades[0].name;
+    renderCraftsmen();
+  } catch (e) {}
+}
+function renderCraftsmen() {
+  document.getElementById("craft-trades").innerHTML = craftData.trades.map(t =>
+    `<button type="button" class="${t.name === craftTrade ? "btn-primary" : "btn-secondary"}" style="white-space:nowrap;" onclick="pickCraftTrade('${esc(t.name)}')">${esc(t.name)} · زيارة ${t.fee} ج</button>`).join("");
+  const list = craftData.craftsmen.filter(c => c.trade === craftTrade);
+  document.getElementById("craft-list").innerHTML = list.length ? list.map(c =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;">
+      <b>🔧 ${esc(c.name)}</b> <span class="muted">${esc(c.trade)}${c.area ? " · " + esc(c.area) : ""}</span><br>
+      <span class="muted">${c.ratingCount ? "⭐ " + c.rating + " (" + c.ratingCount + " تقييم)" : "⭐ لسه جديد على المنصة"} · ${c.jobsDone} شغلانة خلصانة · أجر الزيارة <b>${c.visitFee} جنيه</b></span><br>
+      <button class="btn-primary" style="margin-top:8px;" onclick="openCraftForm('${c.id}')">اطلب ${esc(c.name)}</button>
+    </div>`).join("")
+    : `<div class="muted">لسه مفيش ${esc(craftTrade)} معتمد ظاهر دلوقتي — جرّب صنعة تانية أو ارجع قريب، الصنايعية بيزيدوا.</div>`;
+}
+function pickCraftTrade(name) { craftTrade = name; renderCraftsmen(); }
+function openCraftForm(id) {
+  craftPick = craftData.craftsmen.find(c => c.id === id) || null;
+  if (!craftPick) return;
+  document.getElementById("craft-form").style.display = "block";
+  document.getElementById("craft-form-title").textContent =
+    "طلب " + craftPick.name + " (" + craftPick.trade + ") — أجر الزيارة " + craftPick.visitFee + " جنيه";
+  document.getElementById("craft-msg").textContent = "";
+  document.getElementById("craft-form").scrollIntoView({ behavior: "smooth" });
+}
+async function submitCraftJob() {
+  if (!craftPick) return;
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان الصنايعي يوصلك وتتابع طلبك") || "");
+  if (!phone) return;
+  const d = await apiPost("craft_job_add", { phone: phone, craftsmanId: craftPick.id,
+    desc: document.getElementById("craft-desc").value.trim(),
+    address: document.getElementById("craft-address").value.trim(),
+    preferredTime: document.getElementById("craft-time").value.trim() });
+  document.getElementById("craft-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { document.getElementById("craft-desc").value = ""; loadCraftMyJobs(); }
+}
+async function loadCraftMyJobs() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("craft_my_jobs", { phone: phone });
+    if (!d.ok) return;
+    document.getElementById("craft-my-jobs").innerHTML = d.jobs.length ? d.jobs.map(j =>
+      `<div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;">
+        <b>🔧 ${esc(j.trade)} — ${esc(j.craftsmanName)}</b><br>
+        <span class="muted">${esc(j.desc)} · أجر الزيارة ${j.visitFee} جنيه</span><br>
+        <b>${esc(j.label)}</b>
+        ${j.status === "done" && !j.rating ? `<div style="margin-top:8px;">قيّم الشغلانة: ` +
+          [1,2,3,4,5].map(n => `<button class="btn-secondary" onclick="rateCraftJob('${j.id}',${n})">${n}⭐</button>`).join(" ") + `</div>` : ""}
+        ${j.status === "done" && j.rating ? `<div class="muted">تقييمك: ${j.rating}⭐</div>` : ""}
+        ${j.canWarranty ? `<button class="btn-secondary" style="margin-top:8px;" onclick="warrantyCraftJob('${j.id}')">🛡️ الشغلانة باظت — اطلب الضمان</button>` : ""}
+        ${["new","accepted"].indexOf(j.status) >= 0 ? `<button class="btn-secondary" style="margin-top:8px;" onclick="cancelCraftJob('${j.id}')">✖ إلغاء الطلب</button>` : ""}
+      </div>`).join("")
+      : `<div class="muted">لسه مفيش طلبات صيانة على رقمك.</div>`;
+  } catch (e) {}
+}
+async function rateCraftJob(id, stars) {
+  const d = await apiPost("craft_job_rate", { phone: lsPhone(), id: id, stars: stars });
+  if (!d.ok) alert(d.error || "حصل خطأ");
+  loadCraftMyJobs(); loadCraftsmen();
+}
+async function warrantyCraftJob(id) {
+  if (!confirm("طلب ضمان؟ الصنايعي هيرجع يصلح بدون أجر زيارة.")) return;
+  const d = await apiPost("craft_job_warranty", { phone: lsPhone(), id: id });
+  alert(d.ok ? d.message : (d.error || "حصل خطأ"));
+  loadCraftMyJobs();
+}
+async function cancelCraftJob(id) {
+  if (!confirm("إلغاء طلب الصيانة؟")) return;
+  const d = await apiPost("craft_job_cancel", { phone: lsPhone(), id: id });
+  if (!d.ok) alert(d.error || "حصل خطأ");
+  loadCraftMyJobs();
+}
+loadCraftsmen();
+loadCraftMyJobs();
+
+
+/* 💍 فرح البلد */
+let weddingData = { categories: [], vendors: [] }, weddingCat = "", weddingType = "فرح",
+    weddingPick = null, weddingPkg = null;
+async function loadWeddings() {
+  try {
+    const d = await apiPost("wedding_list", {});
+    if (!d.ok) return;
+    if (!d.enabled) { document.getElementById("weddings-card").style.display = "none"; return; }
+    weddingData = d;
+    if (!weddingCat && d.categories.length) weddingCat = d.categories[0];
+    renderWeddings();
+  } catch (e) {}
+}
+function renderWeddings() {
+  document.getElementById("wedding-cats").innerHTML = weddingData.categories.map(c =>
+    `<button type="button" class="${c === weddingCat ? "btn-primary" : "btn-secondary"}" style="white-space:nowrap;" onclick="pickWeddingCat('${esc(c)}')">${esc(c)}</button>`).join("");
+  const list = weddingData.vendors.filter(v => v.category === weddingCat);
+  document.getElementById("wedding-list").innerHTML = list.length ? list.map(v =>
+    `<div style="border:1px solid ${v.featured ? "var(--brand)" : "var(--border)"};border-radius:12px;padding:12px;margin:8px 0;">
+      <b>${v.featured ? "⭐ " : ""}${esc(v.name)}</b>${v.featured ? ' <span style="color:var(--brand-dark);font-weight:800;">مميز</span>' : ""}
+      <span class="muted">${esc(v.category)}${v.area ? " · " + esc(v.area) : ""}</span><br>
+      <span class="muted">${v.ratingCount ? "⭐ " + v.rating + " (" + v.ratingCount + " تقييم)" : "⭐ لسه جديد على المنصة"} · ${v.bookingsDone} مناسبة تمت</span>
+      ${v.desc ? `<br><span class="muted">${esc(v.desc)}</span>` : ""}
+      ${v.packages.length ? v.packages.map((p, i) =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--border);padding:8px 0;">
+          <span><b>${esc(p.name)}</b> — ${p.price} جنيه${p.desc ? `<br><span class="muted">${esc(p.desc)}</span>` : ""}</span>
+          <button class="btn-primary" style="white-space:nowrap;" onclick="openWeddingForm('${v.id}',${i})">احجز الباقة</button>
+        </div>`).join("")
+        : `<br><span class="muted">لسه ما حطش باقاته — ارجع قريب.</span>`}
+    </div>`).join("")
+    : `<div class="muted">لسه مفيش ${esc(weddingCat)} معتمد ظاهر دلوقتي — جرّب فئة تانية أو ارجع قريب، مقدمو الخدمة بيزيدوا.</div>`;
+}
+function pickWeddingCat(name) { weddingCat = name; renderWeddings(); }
+function pickWeddingType(name, btn) {
+  weddingType = name;
+  document.querySelectorAll("#wedding-types button").forEach(b => b.className = "btn-secondary");
+  if (btn) btn.className = "btn-primary";
+}
+function openWeddingForm(id, pkgIdx) {
+  weddingPick = weddingData.vendors.find(v => v.id === id) || null;
+  weddingPkg = weddingPick ? weddingPick.packages[pkgIdx] : null;
+  if (!weddingPick || !weddingPkg) return;
+  document.getElementById("wedding-form").style.display = "block";
+  document.getElementById("wedding-form-title").textContent =
+    "حجز " + weddingPkg.name + " عند " + weddingPick.name + " — " + weddingPkg.price + " جنيه";
+  document.getElementById("wedding-msg").textContent = "";
+  document.getElementById("wedding-form").scrollIntoView({ behavior: "smooth" });
+}
+async function submitWeddingBooking() {
+  if (!weddingPick || !weddingPkg) return;
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان مقدم الخدمة يوصلك وتتابع حجزك") || "");
+  if (!phone) return;
+  const d = await apiPost("wedding_book", { phone: phone, vendorId: weddingPick.id,
+    packageName: weddingPkg.name, eventType: weddingType,
+    eventDate: document.getElementById("wedding-date").value,
+    name: document.getElementById("wedding-name").value.trim(),
+    note: document.getElementById("wedding-note").value.trim() });
+  document.getElementById("wedding-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadWeddingMyBookings();
+}
+async function loadWeddingMyBookings() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("wedding_my_bookings", { phone: phone });
+    if (!d.ok) return;
+    document.getElementById("wedding-my-bookings").innerHTML = d.bookings.length ? d.bookings.map(bk =>
+      `<div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;">
+        <b>💍 ${esc(bk.eventType)} — ${esc(bk.vendorName)}</b><br>
+        <span class="muted">${esc(bk.packageName)} · ${bk.price} جنيه · يوم ${esc(bk.eventDate)}</span><br>
+        <b>${esc(bk.label)}</b>
+        ${bk.status === "done" && !bk.rating ? `<div style="margin-top:8px;">قيّم الخدمة: ` +
+          [1,2,3,4,5].map(n => `<button class="btn-secondary" onclick="rateWeddingBooking('${bk.id}',${n})">${n}⭐</button>`).join(" ") + `</div>` : ""}
+        ${bk.status === "done" && bk.rating ? `<div class="muted">تقييمك: ${bk.rating}⭐</div>` : ""}
+        ${["new","accepted"].indexOf(bk.status) >= 0 ? `<button class="btn-secondary" style="margin-top:8px;" onclick="cancelWeddingBooking('${bk.id}')">✖ إلغاء الحجز</button>` : ""}
+      </div>`).join("")
+      : `<div class="muted">لسه مفيش حجوزات مناسبات على رقمك.</div>`;
+  } catch (e) {}
+}
+async function rateWeddingBooking(id, stars) {
+  const d = await apiPost("wedding_booking_rate", { phone: lsPhone(), id: id, stars: stars });
+  if (!d.ok) alert(d.error || "حصل خطأ");
+  loadWeddingMyBookings(); loadWeddings();
+}
+async function cancelWeddingBooking(id) {
+  if (!confirm("إلغاء حجز المناسبة؟")) return;
+  const d = await apiPost("wedding_booking_cancel", { phone: lsPhone(), id: id });
+  if (!d.ok) alert(d.error || "حصل خطأ");
+  loadWeddingMyBookings();
+}
+loadWeddings();
+loadWeddingMyBookings();
+
 </script>
 </body>
 </html>

@@ -241,6 +241,7 @@
     <button class="tab-btn" onclick="openPanel('p-weddings', this); loadWeddings()">💍 فرح البلد — مناسبات البلد</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📻 راديو أبو كبير</div>
     <button class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
+    <button class="tab-btn" onclick="openPanel('p-occasions', this); loadOccasionsAdmin()">🕊️ مناسبات البلد — أفراح وعزاء ومولود ونجاح</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
     <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 مفاتيح الخدمات وتحكم المزايا</button>
     <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
@@ -362,6 +363,42 @@
     <div id="radio-panel-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
   </div>
 
+
+  <div id="p-occasions" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🕊️ مناسبات البلد</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">بلاغات المناسبات من أهل البلد بتستنى اعتمادك قبل ما تظهر في صفحة البلد. اعتمد أو ارفض، اخفي أو ميّز اللي يظهر فوق، وضيف مناسبة مباشرة معتمدة، وابعت مناسبات النهاردة لشريط راديو أبو كبير بضغطة. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات.</p>
+    <div id="occ-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="occasionsToRadio()">📻 ابعت مناسبات النهاردة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="loadOccasionsAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>أنواع المناسبات (سطر لكل نوع)</label>
+    <textarea id="oc-types" rows="6" placeholder="فرح&#10;خطوبة&#10;عزاء&#10;مولود&#10;نجاح&#10;مناسبة أخرى"></textarea>
+    <label>أيام الإبراز القادمة (المناسبة تظهر قبل ميعادها بكام يوم)</label>
+    <input id="oc-days" type="number" min="1" max="60" value="14" />
+    <label>حد رسائل التهنئة/التعزية للشخص في المناسبة الواحدة في اليوم</label>
+    <input id="oc-msg-limit" type="number" min="1" max="20" value="3" />
+    <button class="btn btn-sm" onclick="saveOccasionControls()">💾 احفظ إعدادات مناسبات البلد</button>
+    <h4>🕊️ مناسبة (إضافة مباشرة معتمدة أو تعديل)</h4>
+    <input type="hidden" id="oc-id" />
+    <label>النوع</label>
+    <select id="oc-type"><option>فرح</option><option>خطوبة</option><option>عزاء</option><option>مولود</option><option>نجاح</option><option>مناسبة أخرى</option></select>
+    <label>اسم صاحب المناسبة</label><input id="oc-person" placeholder="مثال: أحمد محمد علي" />
+    <label>عنوان المناسبة (اختياري)</label><input id="oc-title" placeholder="مثال: فرح نجل الحاج..." />
+    <label>التاريخ</label><input id="oc-date" type="date" />
+    <label>الوقت</label><input id="oc-time" placeholder="مثال: بعد العشاء" />
+    <label>المكان بالتفصيل</label><input id="oc-place" placeholder="قاعة، دار مناسبات، حي وشارع" />
+    <label>ملاحظة (اختياري)</label><input id="oc-note" placeholder="ملاحظة تظهر للناس" />
+    <label>الحالة</label>
+    <select id="oc-status"><option value="approved">معتمدة وظاهرة</option><option value="pending">معلقة</option><option value="hidden">مخفية</option><option value="rejected">مرفوضة</option></select>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="oc-featured" style="width:auto;" /> ⭐ مميزة وتظهر فوق في يومها</label>
+    <button class="btn btn-sm" onclick="saveOccasionAdmin()">💾 احفظ المناسبة</button>
+    <button class="btn btn-sm" onclick="resetOccasionForm()">➕ مناسبة جديدة</button>
+    <div id="occasions-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>🕊️ كل المناسبات (المعلقة أولاً)</h4>
+    <div id="occasions-list">جاري التحميل...</div>
+    <h4>💬 أحدث رسائل التهنئة والتعزية</h4>
+    <div id="occasion-msgs-list">جاري التحميل...</div>
+  </div>
 
   <div id="p-supervisors" class="panel">
     <h3 style="margin-top:0;color:var(--brand);">👥 المشرفون والصلاحيات</h3>
@@ -1135,6 +1172,7 @@ function speakFallback(text) {
 const FEATURE_DEFS = [
   ["craftsmen", "🔧 صنايعي البلد المعتمد"],
   ["weddings", "💍 فرح البلد — مناسبات البلد"],
+  ["occasions", "🕊️ مناسبات البلد (أفراح وعزاء ومولود ونجاح)"],
   ["teachers", "🎓 صفحة المدرس"],
   ["directory_shops", "🏪 الدليل وطلبات المحلات والإعلانات"],
   ["radio", "📻 راديو أبو كبير"],
@@ -1794,16 +1832,16 @@ async function unlock() {
   updateStats();
   refreshAll();
   clearInterval(refreshTimer);
-  refreshTimer = setInterval(refreshAll, 8000);
+  refreshTimer = setInterval(() => { if (!document.hidden) refreshAll(); }, 15000);
   loadAdRequests();
   clearInterval(window.__adReqT);
-  window.__adReqT = setInterval(loadAdRequests, 30000);
+  window.__adReqT = setInterval(() => { if (!document.hidden) loadAdRequests(); }, 60000);
   loadDrvRequests();
   clearInterval(window.__drvReqT);
-  window.__drvReqT = setInterval(loadDrvRequests, 30000);
+  window.__drvReqT = setInterval(() => { if (!document.hidden) loadDrvRequests(); }, 60000);
   loadAdminSummary();
   clearInterval(window.__sumT);
-  window.__sumT = setInterval(loadAdminSummary, 60000);
+  window.__sumT = setInterval(() => { if (!document.hidden) loadAdminSummary(); }, 60000);
 }
 
 
@@ -1811,12 +1849,12 @@ const PANEL_PERM = {
   "p-radar":"ops","p-orders":"ops","p-dash":"ops",
   "p-drivers":"drivers","p-drvreq":"drivers","p-ratings":"drivers",
   "p-ads":"ads_shops","p-adreq":"ads_shops","p-booking":"ads_shops","p-news":"ads_shops",
-  "p-teachers":"teachers","p-craftsmen":"craftsmen","p-weddings":"weddings","p-radio":"radio",
+  "p-teachers":"teachers","p-craftsmen":"craftsmen","p-weddings":"weddings","p-radio":"radio","p-occasions":"occasions",
   "p-features":"settings","p-pricing":"settings","p-maint":"settings",
   "p-supervisors":"settings","p-system":"settings"
 };
 const PERM_LABELS = { ops:"🚦 التشغيل اليومي والطلبات", drivers:"🛺 السواقين", ads_shops:"📢 الإعلانات والمحلات والدليل",
-  teachers:"🎓 المدرسين", radio:"📻 الراديو", craftsmen:"🔧 الصنايعية", weddings:"💍 فرح البلد",
+  teachers:"🎓 المدرسين", radio:"📻 الراديو", craftsmen:"🔧 الصنايعية", weddings:"💍 فرح البلد", occasions:"🕊️ مناسبات البلد",
   settings:"🎛 الإعدادات العامة", finance:"💰 الحسابات والعمولات" };
 function hasPerm(p) { return ACTOR_PERMS.includes("*") || ACTOR_PERMS.includes(p); }
 function applyPermVisibility() {
@@ -1840,7 +1878,8 @@ async function loadAdminSummary() {
       ["adRequests", "📥 طلبات إعلان", "p-adreq"],
       ["lost", "🔎 مفقودات معلقة", "p-radio"],
       ["oyoun", "👀 عيون البلد", "p-features"],
-      ["driverRequests", "🛺 طلبات سواقين", "p-drvreq"]
+      ["driverRequests", "🛺 طلبات سواقين", "p-drvreq"],
+      ["occasions", "🕊️ مناسبات مستنية اعتماد", "p-occasions"]
     ].filter(([k]) => (r.pending || {})[k] > 0);
     box.style.display = "block";
     box.innerHTML = `<b>👋 ${r.actor || ""}</b> · 📋 طلبات النهاردة: <b>${r.todayOrders}</b> · 🟢 سواقين أونلاين: <b>${r.onlineDrivers}</b>` +
@@ -1876,6 +1915,119 @@ function initPanelCollapses() {
   });
 }
 document.addEventListener("DOMContentLoaded", initPanelCollapses);
+
+/* 🕊️ مناسبات البلد — أدمن */
+let occAdminData = { occasions: [], messages: [] };
+const OCC_STATUS_LABEL = { pending: "⏳ معلقة", approved: "✅ معتمدة", hidden: "🙈 مخفية", rejected: "❌ مرفوضة" };
+function occAdminMsg(t, ok) {
+  const el = document.getElementById("occasions-msg");
+  el.style.color = ok ? "var(--ok)" : "#f87171"; el.textContent = t;
+}
+async function loadOccasionsAdmin() {
+  const r = await adminApi("admin_occasions_list", {});
+  if (!r.ok) { occAdminMsg(r.error || "خطأ", false); return; }
+  occAdminData = r;
+  const c = r.controls || {};
+  document.getElementById("oc-types").value = (c.types || []).join("\n");
+  document.getElementById("oc-days").value = c.upcomingDays || 14;
+  document.getElementById("oc-msg-limit").value = c.msgDailyLimit || 3;
+  const sel = document.getElementById("oc-type");
+  if ((c.types || []).length) sel.innerHTML = c.types.map(t => `<option>${esc(t)}</option>`).join("");
+  const pend = r.occasions.filter(o => o.status === "pending").length;
+  document.getElementById("occ-summary").textContent =
+    `🕊️ مناسبات: ${r.occasions.length} · مستنية اعتماد: ${pend} · رسائل تهنئة وتعزية: ${r.messages.length}`;
+  document.getElementById("occasions-list").innerHTML = r.occasions.length ? r.occasions.map(o =>
+    `<div style="border:1px solid ${o.status === "pending" ? "#f59e0b" : "var(--border)"};border-radius:12px;padding:10px;margin:8px 0;">
+      <b>${esc(o.type)}${o.featured ? " ⭐" : ""} — ${esc(o.person || o.title)}</b> · ${OCC_STATUS_LABEL[o.status] || esc(o.status)}<br>
+      <span class="muted">📅 ${esc(o.date)}${o.time ? " · 🕐 " + esc(o.time) : ""} · 📍 ${esc(o.place)}${o.phone ? " · 📱 " + esc(o.phone) : ""} · 💬 ${o.msgCount || 0}</span>
+      ${o.title && o.person ? `<br><span class="muted">${esc(o.title)}</span>` : ""}
+      ${o.note ? `<br><span class="muted">${esc(o.note)}</span>` : ""}<br>
+      ${o.status === "pending" ? `<button class="btn btn-sm" onclick="decideOccasion('${o.id}',true)">✅ اعتماد ونشر</button>
+      <button class="btn btn-sm" onclick="decideOccasion('${o.id}',false)">❌ رفض</button>` : ""}
+      <button class="btn btn-sm" onclick="editOccasionAdmin('${o.id}')">✏️ تعديل</button>
+      <button class="btn btn-sm" onclick="toggleOccasionFeatured('${o.id}')">${o.featured ? "إلغاء التمييز" : "⭐ تمييز"}</button>
+      <button class="btn btn-sm" onclick="toggleOccasionHidden('${o.id}')">${o.status === "hidden" ? "👁️ إظهار" : "🙈 إخفاء"}</button>
+      <button class="btn btn-sm" onclick="deleteOccasionAdmin('${o.id}')">🗑️ حذف</button>
+    </div>`).join("") : "مفيش مناسبات لسه. ضيف أول مناسبة من النموذج فوق.";
+  document.getElementById("occasion-msgs-list").innerHTML = r.messages.length ? r.messages.map(m =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${m.status === "hidden" ? "opacity:.55;" : ""}">
+      <b>${esc(m.name || "من أهل البلد")}</b>: ${esc(m.text)}<br>
+      <span class="muted">${esc(m.phone || "")} · ${m.status === "hidden" ? "مخفية" : "ظاهرة"}</span><br>
+      <button class="btn btn-sm" onclick="toggleOccasionMsg('${m.id}','${m.status}')">${m.status === "hidden" ? "👁️ إظهار" : "🙈 إخفاء"}</button>
+      <button class="btn btn-sm" onclick="deleteOccasionMsg('${m.id}')">🗑️ حذف</button>
+    </div>`).join("") : "مفيش رسائل لسه.";
+}
+function occFormPayload(statusOverride) {
+  const g = id => document.getElementById(id).value.trim();
+  return { id: g("oc-id"), type: g("oc-type"), person: g("oc-person"), title: g("oc-title"),
+    date: g("oc-date"), time: g("oc-time"), place: g("oc-place"), note: g("oc-note"),
+    status: statusOverride || g("oc-status"), featured: document.getElementById("oc-featured").checked };
+}
+async function saveOccasionAdmin() {
+  const r = await adminApi("admin_occasion_save", occFormPayload());
+  occAdminMsg(r.ok ? r.message : (r.error || "خطأ"), r.ok);
+  if (r.ok) { resetOccasionForm(); loadOccasionsAdmin(); loadAdminSummary(); }
+}
+function resetOccasionForm() {
+  ["oc-id","oc-person","oc-title","oc-date","oc-time","oc-place","oc-note"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("oc-status").value = "approved";
+  document.getElementById("oc-featured").checked = false;
+}
+function editOccasionAdmin(id) {
+  const o = occAdminData.occasions.find(x => x.id === id); if (!o) return;
+  const set = (i, v) => document.getElementById(i).value = v || "";
+  set("oc-id", o.id); set("oc-type", o.type); set("oc-person", o.person); set("oc-title", o.title);
+  set("oc-date", o.date); set("oc-time", o.time); set("oc-place", o.place); set("oc-note", o.note);
+  set("oc-status", o.status);
+  document.getElementById("oc-featured").checked = !!o.featured;
+  document.getElementById("oc-person").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function occSaveExisting(id, patch) {
+  const o = occAdminData.occasions.find(x => x.id === id); if (!o) return;
+  const payload = Object.assign({ id: o.id, type: o.type, person: o.person, title: o.title, date: o.date,
+    time: o.time, place: o.place, note: o.note, status: o.status, featured: o.featured }, patch);
+  const r = await adminApi("admin_occasion_save", payload);
+  occAdminMsg(r.ok ? "اتحفظ ✅" : (r.error || "خطأ"), r.ok);
+  if (r.ok) { loadOccasionsAdmin(); loadAdminSummary(); }
+}
+function decideOccasion(id, approve) { occSaveExisting(id, { status: approve ? "approved" : "rejected" }); }
+function toggleOccasionFeatured(id) {
+  const o = occAdminData.occasions.find(x => x.id === id);
+  occSaveExisting(id, { featured: !(o && o.featured) });
+}
+function toggleOccasionHidden(id) {
+  const o = occAdminData.occasions.find(x => x.id === id);
+  occSaveExisting(id, { status: o && o.status === "hidden" ? "approved" : "hidden" });
+}
+async function deleteOccasionAdmin(id) {
+  if (!confirm("حذف المناسبة نهائياً؟")) return;
+  const r = await adminApi("admin_occasion_delete", { id: id });
+  occAdminMsg(r.ok ? "اتحذفت" : (r.error || "خطأ"), r.ok);
+  if (r.ok) { loadOccasionsAdmin(); loadAdminSummary(); }
+}
+async function toggleOccasionMsg(id, status) {
+  const r = await adminApi("admin_occasion_msg_update", { id: id, status: status === "hidden" ? "approved" : "hidden" });
+  occAdminMsg(r.ok ? "اتحفظ ✅" : (r.error || "خطأ"), r.ok);
+  if (r.ok) loadOccasionsAdmin();
+}
+async function deleteOccasionMsg(id) {
+  if (!confirm("حذف الرسالة نهائياً؟")) return;
+  const r = await adminApi("admin_occasion_msg_update", { id: id, delete: true });
+  occAdminMsg(r.ok ? "اتحذفت" : (r.error || "خطأ"), r.ok);
+  if (r.ok) loadOccasionsAdmin();
+}
+async function occasionsToRadio() {
+  const r = await adminApi("admin_occasions_to_radio", {});
+  occAdminMsg(r.ok ? r.message : (r.error || "خطأ"), r.ok);
+}
+async function saveOccasionControls() {
+  const types = document.getElementById("oc-types").value.split("\n").map(x => x.trim()).filter(Boolean);
+  const r = await adminApi("save_settings", { key: "occasion_controls", value: {
+    types: types, upcomingDays: document.getElementById("oc-days").value,
+    msgDailyLimit: document.getElementById("oc-msg-limit").value } });
+  occAdminMsg(r.ok ? "✅ إعدادات مناسبات البلد اتحفظت" : (r.error || "خطأ"), r.ok);
+  if (r.ok) loadOccasionsAdmin();
+}
 /* المشرفون */
 function renderSupPerms(selected) {
   document.getElementById("sup-perms").innerHTML = "<b>الصلاحيات:</b><br>" + Object.keys(PERM_LABELS).map(k =>

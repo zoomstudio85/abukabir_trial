@@ -641,7 +641,7 @@ function startDriverSession(found) {
   initPush(false);
   requestWake();
   startGeo();
-  loadEarnings(); clearInterval(window._earnTimer); window._earnTimer = setInterval(loadEarnings, 60000);
+  loadEarnings(); clearInterval(window._earnTimer); window._earnTimer = setInterval(() => { if (!document.hidden) loadEarnings(); }, 120000);
   fetchOrders(true);
   clearInterval(pollTimer);
   pollTimer = setInterval(() => fetchOrders(false), 4000);
@@ -1284,7 +1284,7 @@ async function toggleDriverFabMic() {
 }
 
 loadDriverNewsTicker();
-setInterval(loadDriverNewsTicker, 30000);
+setInterval(() => { if (!document.hidden) loadDriverNewsTicker(); }, 60000);
 tryRestoreSession();
 
 /* ===== تثبيت التطبيق (PWA) ===== */

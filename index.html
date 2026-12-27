@@ -674,6 +674,29 @@
         <p id="radio-msg-status" class="muted"></p>
       </div>
     </div>
+
+    <div class="card" id="occasions-card">
+      <div class="section-title"><span>🕊️ مناسبات البلد</span></div>
+      <p class="muted" style="margin:4px 0;">أفراح وعزاء ومولود ونجاح أهل البلد، بميعادها ومكانها. ابعت تهنئتك أو تعزيتك، ولو رايح دوس «وصّلني للمكان».</p>
+      <div id="occ-today"></div>
+      <div id="occ-filters" style="display:flex;gap:6px;overflow-x:auto;padding:6px 0;"></div>
+      <div id="occ-list"><div class="muted">جاري تحميل مناسبات البلد...</div></div>
+      <div class="section-title" onclick="toggleCard('occ-report',this)" style="cursor:pointer;font-size:.95rem;margin-top:10px;"><span>📣 بلّغ عن مناسبة</span><span>◀</span></div>
+      <div id="occ-report" style="display:none;">
+        <select id="occ-type" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;">
+          <option>فرح</option><option>خطوبة</option><option>عزاء</option><option>مولود</option><option>نجاح</option><option>مناسبة أخرى</option>
+        </select>
+        <input id="occ-person" placeholder="اسم صاحب المناسبة (مثال: أحمد محمد علي)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <input id="occ-title" placeholder="عنوان المناسبة (اختياري، مثال: فرح نجل الحاج...)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <input id="occ-date" type="date" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <input id="occ-time" placeholder="الوقت (مثال: بعد العشاء، أو 8 مساءً)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <input id="occ-place" placeholder="المكان بالتفصيل (قاعة، دار مناسبات، حي وشارع)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <input id="occ-note" placeholder="ملاحظة (اختياري)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <button class="btn-primary" style="width:100%;" onclick="submitOccasion()">🕊️ ابعت البلاغ</button>
+        <p class="muted">المناسبة هتظهر لأهل البلد بعد اعتماد الإدارة.</p>
+        <p id="occ-msg" class="muted"></p>
+      </div>
+    </div>
     <div class="card" id="voice-town-card" style="display:none;">
       <div class="section-title"><span>🔊 صوت البلد</span></div>
       <div id="voice-town-text" style="font-weight:800;margin-bottom:8px;"></div>
@@ -1166,9 +1189,45 @@ function speakFallback(text) {
   } catch (e) {}
 }
 
+const SAFE_READS = /(_list$|_get$|honor_board|customer_info|my_|lesson_list|parent_teacher_notes|presence)/;
 async function apiPost(action, payload) {
-  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
-  return await res.json();
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+    const d = await res.json();
+    /* «مشغول» على قراءة آمنة: إعادة تلقائية بتباعد بدل خطأ للمستخدم */
+    if (d && d.code === "busy" && SAFE_READS.test(action) && attempt < 2) {
+      await new Promise(r => setTimeout(r, 1500 * (attempt + 1) + Math.random() * 700)); continue;
+    }
+    return d;
+  }
+}
+/* كاش عميل للبيانات بطيئة التغير: ذاكرة + localStorage بصلاحية قصيرة */
+const __apiCache = {};
+async function apiCached(action, payload, ttlSec, force) {
+  const key = action + ":" + JSON.stringify(payload || {});
+  const now = Date.now();
+  if (!force) {
+    const mem = __apiCache[key];
+    if (mem && now - mem.t < ttlSec * 1000) return mem.d;
+    try {
+      const raw = localStorage.getItem("abk_cache_" + key);
+      if (raw) { const c = JSON.parse(raw); if (now - c.t < ttlSec * 1000) { __apiCache[key] = c; return c.d; } }
+    } catch (e) {}
+  }
+  const d = await apiPost(action, payload);
+  if (d && d.ok) {
+    __apiCache[key] = { t: now, d };
+    try { const j = JSON.stringify({ t: now, d }); if (j.length < 60000) localStorage.setItem("abk_cache_" + key, j); } catch (e) {}
+  }
+  return d;
+}
+function cacheBust(prefix) {
+  Object.keys(__apiCache).forEach(k => { if (k.indexOf(prefix) === 0) delete __apiCache[k]; });
+  try { Object.keys(localStorage).forEach(k => { if (k.indexOf("abk_cache_" + prefix) === 0) localStorage.removeItem(k); }); } catch (e) {}
+}
+/* بولينج يقف والصفحة مخفية ويستأنف عند الرجوع */
+function visibleInterval(fn, ms) {
+  return setInterval(() => { if (!document.hidden) fn(); }, ms);
 }
 async function apiGet(action) {
   const res = await fetch(`${SCRIPT_URL}?action=${encodeURIComponent(action)}`);
@@ -1230,7 +1289,7 @@ async function loadSettings() {
       const bn = document.getElementById("abukabir-day-banner");
       if (bn) { bn.style.display = "block"; bn.textContent = "🎉 النهاردة يوم أبو كبير! " + (s.abukabir_day.text || "") + (s.abukabir_day.discountPct ? " خصم " + s.abukabir_day.discountPct + "% على المشاوير وعروض من محلات البلد" : " عروض من محلات البلد"); }
     }
-    window.__features = s.features || {}; window.__competitions = s.competitions || {}; applyServiceStates(s);
+    window.__features = s.features || {}; window.__competitions = s.competitions || {}; window.__settingsLoaded = true; applyServiceStates(s); ensureTabData(document.querySelector(".tab-panel.active")?.id || "tab-order");
     renderCompetitions();
     if (s.voice_town && (s.voice_town.text || s.voice_town.url)) {
       const vc = document.getElementById("voice-town-card");
@@ -1247,15 +1306,38 @@ async function loadSettings() {
   } catch (e) {}
 }
 
+const NEW_SERVICE_DEFAULT = "on"; /* حزمة الإنتاج تقلبها "soon" */
+const NEW_SERVICES = ["radio", "occasions", "teachers", "craftsmen", "weddings"];
 function svcState(key) {
   const v = (window.__features || {})[key];
-  return (v === false || v === "off") ? "off" : (v === "soon" ? "soon" : "on");
+  if (v === false || v === "off") return "off";
+  if (v === "soon") return "soon";
+  if (v === undefined && NEW_SERVICES.indexOf(key) >= 0) return NEW_SERVICE_DEFAULT;
+  return "on";
+}
+function svcOn(key) { return !!window.__settingsLoaded && svcState(key) === "on"; }
+/* تحميل كسول: بيانات القسم تُطلب أول مرة يُفتح تبويبه وخدمته شغالة فقط */
+function ensureTabData(tabId) {
+  if (!window.__settingsLoaded) return;
+  if (tabId === "tab-pay") {
+    if (svcOn("radio")) loadRadio();
+    if (svcOn("occasions")) loadOccasions();
+    if (svcOn("lesson_safety")) { loadLessons(); loadTeacherNotes(); }
+    if (svcOn("honor_board") || svcOn("arena") || svcOn("championship")) loadHonorBoard();
+    if (svcOn("directory_shops")) loadMyShopOrders();
+  }
+  if (tabId === "tab-city") {
+    if (svcOn("directory_shops")) loadDirectory(true);
+    if (svcOn("craftsmen")) { loadCraftsmen(); loadCraftMyJobs(); }
+    if (svcOn("weddings")) { loadWeddings(); loadWeddingMyBookings(); }
+  }
 }
 function applyServiceStates(s) {
   const map = [
     ["craftsmen-card", "craftsmen", "🔧 صنايعي البلد المعتمد"],
     ["weddings-card", "weddings", "💍 فرح البلد"],
     ["radio-card", "radio", "📻 راديو أبو كبير"],
+    ["occasions-card", "occasions", "🕊️ مناسبات البلد"],
     ["lesson-safety-card", "lesson_safety", "🎒 أمان الدرس"],
     ["oyoun-card", "oyoun", "👀 عيون البلد"],
     ["directory-card", "directory_shops", "🏪 دليل أنشطة أبوكبير"],
@@ -1725,6 +1807,7 @@ function switchTab(tabId) {
   if (navBtn) navBtn.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (tabId === "tab-order") { ensureOrderMap(); loadNearDrivers(); }
+  ensureTabData(tabId);
   if (tabId === "tab-trip" && tripMap) setTimeout(() => tripMap.invalidateSize(), 150);
 }
 
@@ -2756,8 +2839,9 @@ function streetNow() {
   }, () => { fb.textContent = "⚠ اسمح بالموقع عشان نجيب أقرب توكتوك، أو اكتب مكانك واضغط اطلب دلوقتي"; }, { timeout: 8000 });
 }
 async function loadHonorBoard() {
+  if (!svcOn("honor_board") && !svcOn("arena")) return;
   try {
-    const d = await apiPost("honor_board", {});
+    const d = await apiCached("honor_board", {}, 300);
     if (!d.ok || !d.board) return;
     const b = d.board, line = (t, arr, f) => arr && arr.length ? `<div><b>${t}</b><br>${arr.map(f).join("<br>")}</div>` : "";
     document.getElementById("honor-board").innerHTML =
@@ -2782,6 +2866,7 @@ async function loadHonorBoard() {
   } catch (e) {}
 }
 async function loadMyShopOrders() {
+  if (!svcOn("directory_shops") || document.hidden) return;
   const phone = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || "";
   if (!phone) return;
   try {
@@ -2795,10 +2880,11 @@ async function loadMyShopOrders() {
         ${o.courier ? `<br>🛵 المندوب: ${o.courier}` : ""}</div>`).join("");
   } catch (e) {}
 }
-setInterval(loadMyShopOrders, 30000);
+visibleInterval(() => { if (document.getElementById("tab-pay").classList.contains("active")) loadMyShopOrders(); }, 60000);
 async function loadRadio() {
+  if (!svcOn("radio")) return;
   try {
-    const d = await apiPost("radio_list", {});
+    const d = await apiCached("radio_list", {}, 60);
     document.getElementById("radio-card").style.display = "block";
     if (d.ok && d.messages && d.messages.length)
       document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
@@ -2823,7 +2909,95 @@ async function loadRadio() {
         `<div>${l.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${l.text}</div>`).join("") : "");
   } catch (e) {}
 }
-loadRadio();
+
+/* 🕊️ مناسبات البلد */
+let occData = { today: [], upcoming: [], types: [] }, occFilter = "";
+const OCC_ICON = { "فرح": "💍", "خطوبة": "💐", "عزاء": "🕊️", "مولود": "👶", "نجاح": "🎓", "مناسبة أخرى": "📣" };
+function occDateLabel(d) {
+  const days = ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  const dt = new Date(d + "T12:00:00");
+  return isNaN(dt.getTime()) ? d : days[dt.getDay()] + " " + d.slice(8, 10) + "/" + d.slice(5, 7);
+}
+function occCardHtml(o, isToday) {
+  const condolence = o.type === "عزاء";
+  return `<div style="border:1px solid ${isToday ? "#f59e0b" : "var(--border)"};${isToday ? "background:#fffbeb;" : ""}border-radius:12px;padding:10px;margin:6px 0;">
+    <b>${OCC_ICON[o.type] || "📣"} ${esc(o.type)}${o.featured ? " ⭐" : ""} — ${esc(o.person || o.title)}</b>
+    ${o.title && o.person ? `<br><span class="muted">${esc(o.title)}</span>` : ""}
+    <br><span class="muted">📅 ${isToday ? "النهاردة" : occDateLabel(o.date)}${o.time ? " · 🕐 " + esc(o.time) : ""} · 📍 ${esc(o.place)}</span>
+    ${o.note ? `<br><span class="muted">${esc(o.note)}</span>` : ""}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn-secondary" onclick="goToPlace(this.dataset.place)" data-place="${esc(o.place)}">🛺 وصّلني للمكان</button>
+      <button class="btn-secondary" onclick="toggleOccMsgs('${o.id}', this)">${condolence ? "🤲 التعازي" : "🎉 التهاني"} (${o.msgCount || 0})</button>
+    </div>
+    <div id="occ-msgs-${o.id}" style="display:none;margin-top:8px;">
+      <div id="occ-msgs-list-${o.id}" class="muted">جاري التحميل...</div>
+      <input id="occ-name-${o.id}" placeholder="اسمك (اختياري)" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:10px;margin:6px 0 4px;box-sizing:border-box;" />
+      <input id="occ-text-${o.id}" placeholder="${condolence ? "اكتب تعزيتك (البقاء لله...)" : "اكتب تهنئتك (ألف مبروك...)"}" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+      <button class="btn-primary" style="width:100%;" onclick="sendOccMsg('${o.id}')">${condolence ? "🤲 ابعت التعزية" : "🎉 ابعت التهنئة"}</button>
+      <p id="occ-send-${o.id}" class="muted"></p>
+    </div>
+  </div>`;
+}
+function renderOccasions() {
+  const fbox = document.getElementById("occ-filters");
+  if (fbox) fbox.innerHTML = ["", ...occData.types].map(t =>
+    `<button type="button" onclick="setOccFilter('${t}')" style="padding:7px 13px;border-radius:999px;border:1px solid ${occFilter === t ? "#f59e0b" : "var(--border)"};background:${occFilter === t ? "#f59e0b" : "#fff"};color:${occFilter === t ? "#fff" : "#111827"};font-weight:800;cursor:pointer;white-space:nowrap;">${t ? (OCC_ICON[t] || "") + " " + t : "الكل"}</button>`).join("");
+  const match = o => !occFilter || o.type === occFilter;
+  const today = occData.today.filter(match), upcoming = occData.upcoming.filter(match);
+  document.getElementById("occ-today").innerHTML = today.length
+    ? `<b>⭐ مناسبات النهاردة</b>` + today.map(o => occCardHtml(o, true)).join("") : "";
+  document.getElementById("occ-list").innerHTML =
+    (upcoming.length ? `<b>📅 اللي جاي</b>` + upcoming.map(o => occCardHtml(o, false)).join("") : "") +
+    (!today.length && !upcoming.length
+      ? `<div class="muted" style="margin:8px 0;">مفيش مناسبات معلنة ${occFilter ? "من نوع " + esc(occFilter) + " " : ""}الأيام دي. لو عندك مناسبة بلّغ عنها تحت وهننشرها بعد الاعتماد 🕊️</div>` : "");
+}
+function setOccFilter(t) { occFilter = t; renderOccasions(); }
+async function loadOccasions() {
+  if (!svcOn("occasions")) return;
+  try {
+    const d = await apiCached("occasion_list", {}, 60);
+    if (!d.ok) return;
+    if (d.enabled === false) {
+      document.getElementById("occ-list").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ مناسبات البلد قريباً في أبو كبير — بنجهزها ليك</div>' : "";
+      document.getElementById("occ-today").innerHTML = "";
+      return;
+    }
+    occData = { today: d.today || [], upcoming: d.upcoming || [], types: d.types || [] };
+    const sel = document.getElementById("occ-type");
+    if (sel && occData.types.length) sel.innerHTML = occData.types.map(t => `<option>${esc(t)}</option>`).join("");
+    renderOccasions();
+  } catch (e) {}
+}
+async function toggleOccMsgs(id, btn) {
+  const box = document.getElementById("occ-msgs-" + id);
+  const open = box.style.display === "none";
+  box.style.display = open ? "block" : "none";
+  if (!open) return;
+  const list = document.getElementById("occ-msgs-list-" + id);
+  try {
+    const d = await apiPost("occasion_msgs", { id: id });
+    list.innerHTML = d.ok && d.messages.length
+      ? d.messages.map(m => `<div style="border-top:1px solid var(--border);padding:6px 0;"><b>${esc(m.name || "من أهل البلد")}</b>: ${esc(m.text)}</div>`).join("")
+      : '<div class="muted">لسه مفيش كلمات، كون أول واحد يبعت.</div>';
+  } catch (e) { list.textContent = "تعذر التحميل دلوقتي."; }
+}
+async function sendOccMsg(id) {
+  const phone = lsAskPhone(); if (!phone) return;
+  const textEl = document.getElementById("occ-text-" + id);
+  const d = await apiPost("occasion_msg_add", { id: id, phone: phone,
+    name: document.getElementById("occ-name-" + id).value.trim(), text: textEl.value.trim() });
+  document.getElementById("occ-send-" + id).textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) { textEl.value = ""; cacheBust("occasion_list"); loadOccasions(); }
+}
+async function submitOccasion() {
+  const phone = lsAskPhone(); if (!phone) return;
+  const g = id => document.getElementById(id).value.trim();
+  const d = await apiPost("occasion_submit", { phone: phone, type: g("occ-type"), person: g("occ-person"),
+    title: g("occ-title"), date: g("occ-date"), time: g("occ-time"), place: g("occ-place"), note: g("occ-note") });
+  document.getElementById("occ-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) ["occ-person","occ-title","occ-date","occ-time","occ-place","occ-note"].forEach(id => document.getElementById(id).value = "");
+}
 async function submitLost() {
   const phone = lsAskPhone();
   if (!phone) return;
@@ -2851,6 +3025,8 @@ function organizeBalad() {
   const tab = document.getElementById("tab-pay");
   const radio = document.getElementById("radio-card");
   if (tab && radio) tab.insertBefore(radio, tab.firstElementChild);
+  const occCard = document.getElementById("occasions-card");
+  if (tab && radio && occCard) tab.insertBefore(occCard, radio.nextSibling);
   ["arena-card","champ-card","livemap-card","honor-card","voice-town-card"].forEach(id => {
     const card = document.getElementById(id);
     if (!card || card.dataset.collapsed) return;
@@ -2963,6 +3139,7 @@ function lsLessonCard(p) {
     ${p.active ? "" : "<span class=muted> موقوف</span>"}</div>`;
 }
 async function loadLessons() {
+  if (!svcOn("lesson_safety")) return;
   renderLsDayBtns();
   const phone = lsPhone();
   const pf = document.getElementById("ls-phone");
@@ -3050,8 +3227,8 @@ async function toggleLesson(id) {
   await apiPost("lesson_toggle", { phone: lsAskPhone(), id: id });
   loadLessons();
 }
-loadLessons();
 async function loadTeacherNotes() {
+  if (!svcOn("lesson_safety")) return;
   const phone = lsPhone(); if (!phone) return;
   try {
     const d = await apiPost("parent_teacher_notes", { phone: phone });
@@ -3061,7 +3238,6 @@ async function loadTeacherNotes() {
         ${n.child} عند ${n.teacher}: <b>${n.status}</b>${n.note ? "<br>" + n.note : ""}</div>`).join("");
   } catch (e) {}
 }
-loadTeacherNotes();
 function submitOyoun() {
   const msg = document.getElementById("oyoun-msg");
   const name = document.getElementById("oyoun-name").value.trim();
@@ -3189,10 +3365,11 @@ function dirCard(d) {
     </div>`;
 }
 async function loadDirectory(reset) {
+  if (window.__settingsLoaded && !svcOn("directory_shops")) return;
   const q = (document.getElementById("dir-search").value || "").trim();
   const box = document.getElementById("directory-list");
   try {
-    const d = await apiPost("directory_list", { q, cat: window.__dirCat || "", page: reset ? 0 : dirPage + 1 });
+    const d = await apiCached("directory_list", { q, cat: window.__dirCat || "", page: reset ? 0 : dirPage + 1 }, 60);
     if (!d.ok) throw new Error(d.error);
     window.__dirLoaded = true;
     dirPage = d.page; dirItems = reset ? d.items : dirItems.concat(d.items);
@@ -3296,7 +3473,7 @@ async function loadShopMenu(pid) {
   box.innerHTML = `<div style="padding:10px;text-align:center;color:var(--muted);font-weight:700;">⏳ بنجيب منيو المحل...</div>`;
   renderCartSummary();
   try {
-    const d = await apiPost("menu_list", { placeId: pid });
+    const d = await apiCached("menu_list", { placeId: pid }, 120);
     if (shopOrderCtx.placeId !== pid) return;   /* العميل فتح محل تاني في النص */
     shopMenu = (d.ok && d.hasMenu) ? d : null;
   } catch (e) { shopMenu = null; }
@@ -3510,18 +3687,17 @@ async function submitAdRequest() {
 loadNewsTicker();
 initCounterMode();
 syncDriversFromRemote();
-setInterval(loadNewsTicker, 30000);
+visibleInterval(loadNewsTicker, 60000);
 loadSettings();
-loadHonorBoard();
-setInterval(loadSettings, 60000);
-setInterval(syncDriversFromRemote, 60000);
-setInterval(adFlush, 15000);
+visibleInterval(loadSettings, 120000);
+visibleInterval(syncDriversFromRemote, 120000);
+visibleInterval(adFlush, 30000);
 loadPresence();
-setInterval(loadPresence, 30000);
+visibleInterval(loadPresence, 60000);
 loadLoyalty();
-setInterval(loadLoyalty, 120000);
+visibleInterval(loadLoyalty, 180000);
 ensureOrderMap();
-setInterval(() => { if (document.getElementById("tab-order").classList.contains("active")) loadNearDrivers(); }, 20000);
+visibleInterval(() => { if (document.getElementById("tab-order").classList.contains("active")) loadNearDrivers(); }, 30000);
 resumeActiveTrip();
 document.addEventListener("visibilitychange", () => { if (document.hidden) adFlush(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && currentOrderId) pollOrderState(); });
@@ -3531,7 +3707,7 @@ applySponsorBanner();
 initAds();
 renderDrivers();
 renderRadarPins();
-renderDirectory();
+renderDirectoryLocal();
 
 /* ===== تثبيت التطبيق (PWA) ===== */
 let deferredInstallPrompt = null;
@@ -3557,8 +3733,9 @@ if ("serviceWorker" in navigator) {
 /* 🔧 صنايعي البلد المعتمد */
 let craftData = { trades: [], craftsmen: [], warrantyDays: 30 }, craftTrade = "", craftPick = null;
 async function loadCraftsmen() {
+  if (!svcOn("craftsmen")) return;
   try {
-    const d = await apiPost("craft_list", {});
+    const d = await apiCached("craft_list", {}, 120);
     if (!d.ok) return;
     if (!d.enabled) { document.getElementById("craftsmen-card").style.display = "none"; return; }
     craftData = d;
@@ -3604,6 +3781,7 @@ async function submitCraftJob() {
   if (d.ok) { document.getElementById("craft-desc").value = ""; loadCraftMyJobs(); }
 }
 async function loadCraftMyJobs() {
+  if (!svcOn("craftsmen")) return;
   const phone = lsPhone(); if (!phone) return;
   try {
     const d = await apiPost("craft_my_jobs", { phone: phone });
@@ -3625,7 +3803,7 @@ async function loadCraftMyJobs() {
 async function rateCraftJob(id, stars) {
   const d = await apiPost("craft_job_rate", { phone: lsPhone(), id: id, stars: stars });
   if (!d.ok) alert(d.error || "حصل خطأ");
-  loadCraftMyJobs(); loadCraftsmen();
+  loadCraftMyJobs(); cacheBust("craft_list"); loadCraftsmen();
 }
 async function warrantyCraftJob(id) {
   if (!confirm("طلب ضمان؟ الصنايعي هيرجع يصلح بدون أجر زيارة.")) return;
@@ -3639,16 +3817,15 @@ async function cancelCraftJob(id) {
   if (!d.ok) alert(d.error || "حصل خطأ");
   loadCraftMyJobs();
 }
-loadCraftsmen();
-loadCraftMyJobs();
 
 
 /* 💍 فرح البلد */
 let weddingData = { categories: [], vendors: [] }, weddingCat = "", weddingType = "فرح",
     weddingPick = null, weddingPkg = null;
 async function loadWeddings() {
+  if (!svcOn("weddings")) return;
   try {
-    const d = await apiPost("wedding_list", {});
+    const d = await apiCached("wedding_list", {}, 120);
     if (!d.ok) return;
     if (!d.enabled) { document.getElementById("weddings-card").style.display = "none"; return; }
     weddingData = d;
@@ -3705,6 +3882,7 @@ async function submitWeddingBooking() {
   if (d.ok) loadWeddingMyBookings();
 }
 async function loadWeddingMyBookings() {
+  if (!svcOn("weddings")) return;
   const phone = lsPhone(); if (!phone) return;
   try {
     const d = await apiPost("wedding_my_bookings", { phone: phone });
@@ -3725,7 +3903,7 @@ async function loadWeddingMyBookings() {
 async function rateWeddingBooking(id, stars) {
   const d = await apiPost("wedding_booking_rate", { phone: lsPhone(), id: id, stars: stars });
   if (!d.ok) alert(d.error || "حصل خطأ");
-  loadWeddingMyBookings(); loadWeddings();
+  loadWeddingMyBookings(); cacheBust("wedding_list"); loadWeddings();
 }
 async function cancelWeddingBooking(id) {
   if (!confirm("إلغاء حجز المناسبة؟")) return;
@@ -3733,8 +3911,6 @@ async function cancelWeddingBooking(id) {
   if (!d.ok) alert(d.error || "حصل خطأ");
   loadWeddingMyBookings();
 }
-loadWeddings();
-loadWeddingMyBookings();
 
 </script>
 </body>

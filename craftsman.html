@@ -123,7 +123,8 @@ try {
     login();
   }
 } catch (e) {}
-setInterval(() => { if (creds && document.getElementById("main-card").style.display !== "none") loadJobs(); }, 30000);
+setInterval(() => { if (!document.hidden && creds && document.getElementById("main-card").style.display !== "none") loadJobs(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && creds) loadJobs(); });
 </script>
 </body>
 </html>

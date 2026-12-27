@@ -335,7 +335,7 @@ function enterDashboard() {
   loadOrders(true);
   loadStats();
   clearInterval(pollTimer);
-  pollTimer = setInterval(() => { if (!document.hidden) { loadOrders(false); loadStats(); } }, 8000);
+  let __pollN = 0; pollTimer = setInterval(() => { if (!document.hidden) { loadOrders(false); if (++__pollN % 4 === 0) loadStats(); } }, 15000);
 }
 function renderMerchant() {
   if (!merchant) return;

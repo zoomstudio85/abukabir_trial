@@ -108,9 +108,15 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIz
 let creds = null, teacherName = "", groups = [], groupsDetailed = [], groupLimit = 2,
     students = [], activeGroup = "", alerts = [], subs = null;
 async function api(action, payload) {
-  const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify({ action, ...(payload || {}) }) });
-  return r.json();
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action, ...(payload || {}) }) });
+    const d = await r.json();
+    if (d && d.code === "busy" && /(_list$|_students$|_login$|_report$)/.test(action) && attempt < 2) {
+      await new Promise(res => setTimeout(res, 1500 * (attempt + 1))); continue;
+    }
+    return d;
+  }
 }
 const g = id => document.getElementById(id).value.trim();
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

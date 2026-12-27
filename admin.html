@@ -176,7 +176,10 @@
   <div class="lock-box">
     <h2 style="margin:0 0 8px;">🔐 لوحة التحكم الكاملة — أبوكبير أسهل بكتير</h2>
     <p style="color:var(--muted);font-size:.85rem;margin:0 0 14px;">عدادات حية + رادار الرحلات + أخبار أبوكبير + إدارة السائقين والـ CV</p>
-    <input type="password" id="pin-input" placeholder="أدخل الرقم السري للإدارة" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlock()" />
+    <input type="password" id="pin-input" placeholder="الرقم السري للأدمن الرئيسي" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlock()" />
+    <p style="color:var(--muted);font-size:.82rem;margin:10px 0 6px;">أو دخول مشرف بصلاحيات محددة:</p>
+    <input type="tel" id="sup-phone" placeholder="رقم موبايل المشرف" />
+    <input type="password" id="sup-pass" placeholder="كلمة سر المشرف" onkeydown="if(event.key==='Enter')unlock()" />
     <button class="btn" style="width:100%;justify-content:center;" onclick="unlock()">دخول للوحة التحكم</button>
     <div id="lock-err" style="color:#f87171;font-size:.82rem;margin-top:8px;"></div>
   </div>
@@ -217,6 +220,7 @@
     </button>
   </div>
 
+  <div id="admin-summary" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;line-height:2;"></div>
   <input id="admin-tab-search" placeholder="🔎 دور على تبويب في الأدمن..." oninput="filterAdminTabs(this.value)" style="width:100%;margin-bottom:8px;" />
   <div class="tabs" style="display:block;">
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:10px 0 6px;">🚦 التشغيل اليومي</div>
@@ -238,9 +242,11 @@
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📻 راديو أبو كبير</div>
     <button class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
-    <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 تحكم المزايا والمسابقات وعيون البلد</button>
+    <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 مفاتيح الخدمات وتحكم المزايا</button>
     <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
     <button class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
+    <button class="tab-btn" onclick="openPanel('p-supervisors', this); loadSupervisors()">👥 المشرفون والصلاحيات</button>
+    <button class="tab-btn" onclick="openPanel('p-system', this); loadSystemPanel()">🧰 وضع الصيانة ونسخ الإعدادات والسجل</button>
   </div>
 
   <div id="p-teachers" class="panel">
@@ -356,9 +362,44 @@
     <div id="radio-panel-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
   </div>
 
+
+  <div id="p-supervisors" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">👥 المشرفون والصلاحيات</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">الأدمن الرئيسي بس هو اللي يضيف المشرفين. كل مشرف يدخل برقمه وكلمة سره ويشوف تبويبات صلاحياته بس، والسيرفر بيفرض الصلاحية على كل إجراء. الإعدادات العامة والحسابات وإدارة المشرفين للرئيسي ما لم تمنحها صراحة.</p>
+    <input type="hidden" id="sup-id" />
+    <label>اسم المشرف</label><input id="sup-name" placeholder="مثال: أستاذ أحمد — مسؤول السواقين" />
+    <label>رقم الموبايل (اسم الدخول)</label><input id="sup-phone-in" placeholder="010xxxxxxxx" />
+    <label>كلمة السر (سيبها فاضية في التعديل لو مش هتغيرها)</label><input id="sup-pass-in" type="text" placeholder="٦ حروف على الأقل" />
+    <div id="sup-perms" style="margin:8px 0;"></div>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="sup-active" checked style="width:auto;" /> الحساب شغال</label>
+    <button class="btn btn-sm" onclick="saveSupervisor()">💾 احفظ المشرف</button>
+    <button class="btn btn-sm" onclick="resetSupervisorForm()">➕ مشرف جديد</button>
+    <div id="sup-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <div id="supervisors-list">جاري التحميل...</div>
+  </div>
+
+  <div id="p-system" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🧰 وضع الصيانة ونسخ الإعدادات والسجل</h3>
+    <h4>🛠️ وضع الصيانة</h4>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">يقفل التطبيق عند العميل برسالة محترمة وقت التحديثات الكبيرة. الأدمن والصفحات الإدارية تفضل شغالة.</p>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="maint-on" style="width:auto;" /> وضع الصيانة شغال</label>
+    <label>رسالة العميل</label><input id="maint-msg" placeholder="بنعمل تحديث سريع على التطبيق، ارجع لنا بعد شوية 🙏" />
+    <button class="btn btn-sm" onclick="saveMaintenance()">💾 احفظ وضع الصيانة</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h4>🗂️ نسخ الإعدادات</h4>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">قبل حفظ أي تغيير مهم في الأسعار أو المفاتيح أو التحكم بتتحفظ نسخة مؤرخة من القديم. الاسترجاع بيحفظ نسخة من الحالي الأول.</p>
+    <button class="btn btn-sm" onclick="loadSettingsHistory()">🔄 حدّث النسخ</button>
+    <div id="settings-history" style="margin-top:8px;">—</div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
+    <h4>📜 سجل إجراءات الأدمن والمشرفين</h4>
+    <button class="btn btn-sm" onclick="loadAdminLog()">🔄 حدّث السجل</button>
+    <div id="admin-log" style="margin-top:8px;">—</div>
+    <div id="system-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
+  </div>
+
   <div id="p-features" class="panel">
-    <h3 style="margin-top:0;color:var(--brand);">🎛 تحكم كامل في مزايا المنصة</h3>
-    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">شغّل أو اقفل أي ميزة من هنا، والتغيير بيطبق على العملاء والسواقين والمحلات فوراً. المزايا اللي لسه بتتبني مكتوب جنبها «قريباً» ومفاتيحها جاهزة من دلوقتي.</p>
+    <h3 style="margin-top:0;color:var(--brand);">🎛 مفاتيح الخدمات — شغالة / قريباً / مخفية</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">كل خدمة ليها ثلاث حالات: 🟢 شغالة طبيعي، ⏳ قريباً يظهر كارت «قريباً في أبو كبير» من غير تشغيل، 🔴 مخفية تختفي من العميل تماماً والسيرفر يرفض طلباتها. ما تشغّلش خدمة قبل ما تزرع داتاها.</p>
     <div id="features-list">جاري التحميل...</div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🎉 يوم أبو كبير الأسبوعي</h3>
@@ -985,6 +1026,7 @@ function blobToBase64(blob) {
 
 /* ===== أدوات الأمان والاتصال (v7) — الرقم السري بقى على السيرفر مش في الصفحة ===== */
 let ADMIN_KEY = "";
+let SUP_PHONE = "", SUP_PASS = "", ACTOR_PERMS = ["*"], ACTOR_NAME = "";
 let refreshTimer = null;
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function safeUrl(u) { u = String(u || ""); return /^(https:\/\/|blob:|data:image\/)/.test(u) ? u : ""; }
@@ -1091,23 +1133,28 @@ function speakFallback(text) {
 }
 
 const FEATURE_DEFS = [
-  ["street_now", "🚶 زر «أنا في الشارع» للعميل", true],
-  ["wallet_hay", "👛 محفظة الحي ونقاط الخصم", true],
-  ["on_the_way", "🛵 «شغلانة في السكة» للسواق", true],
-  ["voice_menu", "🎤 المنيو الصوتي للمحلات", true],
-  ["official_shop", "🏆 محل الحي الرسمي", true],
-  ["fun_pack", "🎡 حزمة المتعة (عجلة الحظ وعرض الساعة الهادية)", true],
-  ["arena", "🏟️ ساحة البلد الحية", true],
-  ["championship", "🏆 بطولة البلد الأسبوعية", true],
-  ["live_map", "🗺️ خريطة البلد الحية", true],
-  ["activity_orders", "🏥 طلبات الأنشطة: عيادة وصيدلية ومكتبة وورشة", true],
-  ["abukabir_day", "🎉 يوم أبو كبير الأسبوعي", true],
-  ["honor_board", "🏅 لوحة شرف البلد", true],
-  ["ride_along", "🍔 اطلب وانت راكب", false],
-  ["shop_couriers", "🛵 فريق دليفري المحل", false],
-  ["menu_photo", "📖 صورة المنيو", false],
-  ["craftsmen", "🔧 صنايعي البلد المعتمد", false],
-  ["weddings", "💍 فرح البلد — مناسبات البلد", false]
+  ["craftsmen", "🔧 صنايعي البلد المعتمد"],
+  ["weddings", "💍 فرح البلد — مناسبات البلد"],
+  ["teachers", "🎓 صفحة المدرس"],
+  ["directory_shops", "🏪 الدليل وطلبات المحلات والإعلانات"],
+  ["radio", "📻 راديو أبو كبير"],
+  ["oyoun", "👀 عيون البلد"],
+  ["lesson_safety", "🎒 أمان الدرس"],
+  ["ride_along", "🍔 اطلب وانت راكب"],
+  ["street_now", "🚶 زر «أنا في الشارع» للعميل"],
+  ["fun_pack", "🎡 حزمة المتعة (عجلة الحظ وعرض الساعة الهادية)"],
+  ["arena", "🏟️ ساحة البلد الحية"],
+  ["championship", "🏆 بطولة البلد الأسبوعية"],
+  ["live_map", "🗺️ خريطة البلد الحية"],
+  ["honor_board", "🏅 لوحة شرف البلد"],
+  ["wallet_hay", "👛 محفظة الحي ونقاط الخصم"],
+  ["on_the_way", "🛵 «شغلانة في السكة» للسواق"],
+  ["voice_menu", "🎤 المنيو الصوتي للمحلات"],
+  ["official_shop", "🏆 محل الحي الرسمي"],
+  ["activity_orders", "🏥 طلبات الأنشطة: عيادة وصيدلية ومكتبة وورشة"],
+  ["abukabir_day", "🎉 يوم أبو كبير الأسبوعي"],
+  ["shop_couriers", "🛵 فريق دليفري المحل"],
+  ["menu_photo", "📖 صورة المنيو"]
 ];
 let featureState = {};
 async function loadFeatures() {
@@ -1115,11 +1162,13 @@ async function loadFeatures() {
     const s = await apiGet("settings");
     featureState = s.features || {};
   } catch (e) { featureState = {}; }
-  document.getElementById("features-list").innerHTML = FEATURE_DEFS.map(([key, label, soon]) => {
-    const on = featureState[key] !== false;
+  document.getElementById("features-list").innerHTML = FEATURE_DEFS.map(([key, label]) => {
+    const v = featureState[key];
+    const st = (v === false || v === "off") ? "off" : (v === "soon" ? "soon" : "on");
+    const txt = st === "on" ? "🟢 شغالة" : (st === "soon" ? "⏳ قريباً" : "🔴 مخفية");
     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);">
-      <div style="font-weight:800;">${label} ${soon ? '<span style="color:var(--muted);font-size:.75rem;">(قريباً — المفتاح جاهز)</span>' : ""}</div>
-      <button class="btn btn-sm" onclick="toggleFeature('${key}')">${on ? "🟢 شغالة" : "🔴 مقفولة"}</button>
+      <div style="font-weight:800;">${label}</div>
+      <button class="btn btn-sm" onclick="toggleFeature('${key}')">${txt}</button>
     </div>`;
   }).join("");
 }
@@ -1518,7 +1567,9 @@ async function saveAbukabirDay() {
   } catch (e) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (e.message || "مفيش اتصال"); }
 }
 async function toggleFeature(key) {
-  featureState[key] = featureState[key] === false ? true : false;
+  const v = featureState[key];
+  const st = (v === false || v === "off") ? "off" : (v === "soon" ? "soon" : "on");
+  featureState[key] = st === "on" ? "soon" : (st === "soon" ? "off" : "on");
   const msg = document.getElementById("features-msg");
   try {
     const r = await adminApi("save_settings", { key: "features", value: featureState });
@@ -1536,13 +1587,13 @@ async function apiGet(action) {
   return await res.json();
 }
 async function adminApi(action, payload) {
-  const data = await apiPost(action, { ...(payload || {}), adminKey: ADMIN_KEY });
+  const data = await apiPost(action, { ...(payload || {}), adminKey: ADMIN_KEY, supPhone: SUP_PHONE, supPass: SUP_PASS });
   if (!data.ok && (data.code === "auth" || data.code === "locked" || data.code === "setup")) lockAgain(data.error);
   return data;
 }
 function netMsg(e) { return (e instanceof TypeError) ? "تعذر الاتصال بالإنترنت" : (e && e.message ? e.message : "حصل خطأ"); }
 function lockAgain(msg) {
-  ADMIN_KEY = "";
+  ADMIN_KEY = ""; SUP_PHONE = ""; SUP_PASS = "";
   clearInterval(refreshTimer);
   document.getElementById("lock-screen").style.display = "flex";
   document.getElementById("lock-err").textContent = msg || "انتهت الجلسة.";
@@ -1711,15 +1762,23 @@ let adminRecorder = null, adminChunks = [], isAdminRec = false, adminVoiceB64 = 
 
 async function unlock() {
   const pin = document.getElementById("pin-input").value.trim();
+  const supPhone = document.getElementById("sup-phone").value.trim();
+  const supPass = document.getElementById("sup-pass").value;
   const errEl = document.getElementById("lock-err");
-  if (!pin) return;
+  if (!pin && !supPhone) { errEl.textContent = "اكتب الرقم السري أو بيانات المشرف"; return; }
   errEl.textContent = "جاري التحقق...";
+  let data;
   try {
-    const data = await apiPost("admin_check", { adminKey: pin });
-    if (!data.ok) { errEl.textContent = data.error || "الرقم السري غير صحيح."; return; }
+    data = await apiPost("admin_check", { adminKey: pin, supPhone: supPhone, supPass: supPass });
+    if (!data.ok) { errEl.textContent = data.error || "بيانات الدخول غير صحيحة."; return; }
   } catch (e) { errEl.textContent = netMsg(e); return; }
 
-  ADMIN_KEY = pin;
+  ADMIN_KEY = data.principal ? pin : "";
+  SUP_PHONE = data.principal ? "" : supPhone;
+  SUP_PASS = data.principal ? "" : supPass;
+  ACTOR_PERMS = data.permissions || ["*"];
+  ACTOR_NAME = data.actor || "";
+  applyPermVisibility();
   document.getElementById("pin-input").value = "";
   errEl.textContent = "";
   document.getElementById("lock-screen").style.display = "none";
@@ -1742,6 +1801,172 @@ async function unlock() {
   loadDrvRequests();
   clearInterval(window.__drvReqT);
   window.__drvReqT = setInterval(loadDrvRequests, 30000);
+  loadAdminSummary();
+  clearInterval(window.__sumT);
+  window.__sumT = setInterval(loadAdminSummary, 60000);
+}
+
+
+const PANEL_PERM = {
+  "p-radar":"ops","p-orders":"ops","p-dash":"ops",
+  "p-drivers":"drivers","p-drvreq":"drivers","p-ratings":"drivers",
+  "p-ads":"ads_shops","p-adreq":"ads_shops","p-booking":"ads_shops","p-news":"ads_shops",
+  "p-teachers":"teachers","p-craftsmen":"craftsmen","p-weddings":"weddings","p-radio":"radio",
+  "p-features":"settings","p-pricing":"settings","p-maint":"settings",
+  "p-supervisors":"settings","p-system":"settings"
+};
+const PERM_LABELS = { ops:"🚦 التشغيل اليومي والطلبات", drivers:"🛺 السواقين", ads_shops:"📢 الإعلانات والمحلات والدليل",
+  teachers:"🎓 المدرسين", radio:"📻 الراديو", craftsmen:"🔧 الصنايعية", weddings:"💍 فرح البلد",
+  settings:"🎛 الإعدادات العامة", finance:"💰 الحسابات والعمولات" };
+function hasPerm(p) { return ACTOR_PERMS.includes("*") || ACTOR_PERMS.includes(p); }
+function applyPermVisibility() {
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const m = (b.getAttribute("onclick") || "").match(/openPanel\('([^']+)'/);
+    if (m && PANEL_PERM[m[1]]) b.style.display = hasPerm(PANEL_PERM[m[1]]) ? "" : "none";
+  });
+}
+function gotoPanel(id) {
+  const btn = [...document.querySelectorAll(".tab-btn")].find(b => (b.getAttribute("onclick") || "").includes("'" + id + "'"));
+  if (btn) btn.click(); else openPanel(id, null);
+}
+async function loadAdminSummary() {
+  try {
+    const r = await adminApi("admin_summary", {});
+    const box = document.getElementById("admin-summary");
+    if (!r.ok || !box) return;
+    const pend = [
+      ["craftsmen", "🔧 صنايعية مستنيين اعتماد", "p-craftsmen"],
+      ["weddings", "💍 مقدمو فرح مستنيين اعتماد", "p-weddings"],
+      ["adRequests", "📥 طلبات إعلان", "p-adreq"],
+      ["lost", "🔎 مفقودات معلقة", "p-radio"],
+      ["oyoun", "👀 عيون البلد", "p-features"],
+      ["driverRequests", "🛺 طلبات سواقين", "p-drvreq"]
+    ].filter(([k]) => (r.pending || {})[k] > 0);
+    box.style.display = "block";
+    box.innerHTML = `<b>👋 ${r.actor || ""}</b> · 📋 طلبات النهاردة: <b>${r.todayOrders}</b> · 🟢 سواقين أونلاين: <b>${r.onlineDrivers}</b>` +
+      (r.maintenance && r.maintenance.on ? ` · <span style="color:#f87171;font-weight:900;">🛠️ وضع الصيانة شغال</span>` : "") +
+      (pend.length ? "<br>" + pend.map(([k, label, panel]) =>
+        `<button class="btn btn-sm" style="margin:2px;" onclick="gotoPanel('${panel}')">${label}: <b style="color:#f87171;">${r.pending[k]}</b></button>`).join("")
+        : "<br><span style='color:var(--muted);'>مفيش حاجة مستنية اعتمادك دلوقتي ✅</span>");
+  } catch (e) {}
+}
+/* أسهم فتح/قفل لكل قسم، والحالة تتحفظ على الجهاز */
+function initPanelCollapses() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("abukabir_admin_panels") || "{}"); } catch (e) {}
+  document.querySelectorAll(".panel").forEach(panel => {
+    if (panel.dataset.collapseInit) return;
+    panel.dataset.collapseInit = "1";
+    const body = document.createElement("div");
+    body.className = "panel-body";
+    while (panel.firstChild) body.appendChild(panel.firstChild);
+    const head = document.createElement("button");
+    head.type = "button"; head.className = "btn btn-sm";
+    head.style.cssText = "margin-bottom:10px;";
+    const title = (body.querySelector("h3") || {}).textContent || panel.id;
+    const paint = () => { head.textContent = (body.style.display === "none" ? "◀ افتح القسم: " : "▼ اقفل القسم: ") + title; };
+    head.onclick = () => {
+      body.style.display = body.style.display === "none" ? "" : "none";
+      saved[panel.id] = body.style.display !== "none";
+      try { localStorage.setItem("abukabir_admin_panels", JSON.stringify(saved)); } catch (e) {}
+      paint();
+    };
+    if (saved[panel.id] === false) body.style.display = "none";
+    panel.appendChild(head); panel.appendChild(body); paint();
+  });
+}
+document.addEventListener("DOMContentLoaded", initPanelCollapses);
+/* المشرفون */
+function renderSupPerms(selected) {
+  document.getElementById("sup-perms").innerHTML = "<b>الصلاحيات:</b><br>" + Object.keys(PERM_LABELS).map(k =>
+    `<label style="display:inline-block;margin:4px 8px 4px 0;"><input type="checkbox" class="sup-perm" value="${k}" ${selected && selected.includes(k) ? "checked" : ""} style="width:auto;" /> ${PERM_LABELS[k]}</label>`).join("");
+}
+async function loadSupervisors() {
+  renderSupPerms([]);
+  const r = await adminApi("admin_supervisors_list", {});
+  const box = document.getElementById("supervisors-list");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  box.innerHTML = r.supervisors.length ? r.supervisors.map(x =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <b>${x.name}</b> — ${x.phone} ${x.active ? "🟢 شغال" : "🔴 موقوف"}<br>
+      <span style="color:var(--muted);">${x.permissions.map(p => PERM_LABELS[p] || p).join(" · ") || "من غير صلاحيات"}</span><br>
+      <button class="btn btn-sm" onclick='editSupervisor(${JSON.stringify(x)})'>✏️ تعديل</button>
+      <button class="btn btn-sm" onclick="deleteSupervisor('${x.id}')">🗑️ حذف</button></div>`).join("")
+    : "لسه مفيش مشرفين. ضيف أول مشرف من فوق وحدد صلاحياته.";
+}
+function editSupervisor(x) {
+  document.getElementById("sup-id").value = x.id;
+  document.getElementById("sup-name").value = x.name;
+  document.getElementById("sup-phone-in").value = x.phone;
+  document.getElementById("sup-pass-in").value = "";
+  document.getElementById("sup-active").checked = x.active;
+  renderSupPerms(x.permissions);
+  window.scrollTo(0, 0);
+}
+function resetSupervisorForm() {
+  ["sup-id","sup-name","sup-phone-in","sup-pass-in"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("sup-active").checked = true;
+  renderSupPerms([]);
+}
+async function saveSupervisor() {
+  const r = await adminApi("admin_supervisor_save", {
+    id: document.getElementById("sup-id").value || undefined,
+    name: document.getElementById("sup-name").value.trim(),
+    phone: document.getElementById("sup-phone-in").value.trim(),
+    password: document.getElementById("sup-pass-in").value,
+    permissions: [...document.querySelectorAll(".sup-perm:checked")].map(c => c.value),
+    active: document.getElementById("sup-active").checked });
+  document.getElementById("sup-msg").textContent = r.ok ? "✅ المشرف اتحفظ" : "⚠ " + (r.error || "خطأ");
+  if (r.ok) { resetSupervisorForm(); loadSupervisors(); }
+}
+async function deleteSupervisor(id) {
+  if (!confirm("حذف المشرف ده نهائياً؟")) return;
+  const r = await adminApi("admin_supervisor_delete", { id: id });
+  if (!r.ok) alert(r.error || "خطأ");
+  loadSupervisors();
+}
+/* الصيانة ونسخ الإعدادات والسجل */
+async function loadSystemPanel() {
+  try {
+    const s = await apiGet("settings");
+    const m = (s && s.maintenance) || {};
+    document.getElementById("maint-on").checked = m.on === true;
+    document.getElementById("maint-msg").value = m.message || "";
+  } catch (e) {}
+  loadSettingsHistory(); loadAdminLog();
+}
+async function saveMaintenance() {
+  const r = await adminApi("save_settings", { key: "maintenance", value: {
+    on: document.getElementById("maint-on").checked,
+    message: document.getElementById("maint-msg").value.trim() } });
+  document.getElementById("system-msg").textContent = r.ok ? "✅ وضع الصيانة اتحفظ" : "⚠ " + (r.error || "خطأ");
+  loadAdminSummary();
+}
+async function loadSettingsHistory() {
+  const r = await adminApi("admin_settings_history", {});
+  const box = document.getElementById("settings-history");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  box.innerHTML = r.items.length ? r.items.map(i =>
+    `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <b>${i.key}</b> — ${new Date(i.ms).toLocaleString("ar-EG")} · ${i.actor || ""}
+      <button class="btn btn-sm" onclick="restoreSettings('${i.id}','${i.key}')">↩️ استرجاع</button></div>`).join("")
+    : "لسه مفيش نسخ — هتتكون تلقائياً قبل أي تغيير مهم.";
+}
+async function restoreSettings(id, key) {
+  if (!confirm("استرجاع نسخة إعداد «" + key + "»؟ الحالي هيتحفظ نسخة الأول.")) return;
+  const r = await adminApi("admin_settings_restore", { id: id });
+  document.getElementById("system-msg").textContent = r.ok ? "✅ اتسترجعت نسخة " + r.key : "⚠ " + (r.error || "خطأ");
+  loadSettingsHistory();
+}
+async function loadAdminLog() {
+  const r = await adminApi("admin_log_list", {});
+  const box = document.getElementById("admin-log");
+  if (!r.ok) { box.textContent = r.error || "خطأ"; return; }
+  box.innerHTML = r.items.length ? r.items.map(i =>
+    `<div style="border-bottom:1px solid var(--border);padding:7px 0;">
+      <b>${i.actor}</b> — ${i.action}${i.detail ? " · " + i.detail : ""}
+      <span style="color:var(--muted);">${new Date(i.ms).toLocaleString("ar-EG")}</span></div>`).join("")
+    : "لسه مفيش إجراءات مسجلة.";
 }
 
 function openPanel(id, btn) {

@@ -269,6 +269,12 @@ function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;"
 function safeUrl(u) { u = String(u || ""); return /^(https:\/\/|blob:)/.test(u) ? u : ""; }
 function normalizeDigits(s) { return String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, ""); }
 function netMsg(e) { return (e instanceof TypeError) ? "تعذر الاتصال بالإنترنت" : (e && e.message ? e.message : "حصل خطأ"); }
+async function quietOffer(on) {
+  const text = on ? document.getElementById("quiet-text").value.trim() : "";
+  if (on && !text) { alert("اكتب نص العرض الأول"); return; }
+  const r = await apiPost("merchant_quiet_offer", { token: merchantToken, text: text });
+  alert(r.ok ? (on ? "🎁 العرض اتفعّل لمدة ساعة وهيظهر على كارت محلك في الدليل" : "العرض اتوقف") : (r.error || "حصل خطأ"));
+}
 async function apiPost(action, payload) {
   const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
   return await res.json();

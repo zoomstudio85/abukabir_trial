@@ -339,12 +339,14 @@
   @keyframes abkpulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   .vn-btn { background: #fbbf24 !important; color: #0f172a !important; border: 3px solid #f59e0b !important; font-size: 1.05rem !important; padding: 12px 22px !important; box-shadow: 0 3px 0 #b45309; }
   .help-voice { width: 100%; background: #fbbf24; color: #0f172a; border: 3px solid #f59e0b; border-radius: 18px; padding: 14px; font-size: 1.15rem; font-weight: 900; cursor: pointer; margin-bottom: 12px; font-family: inherit; box-shadow: 0 4px 0 #b45309; }
-  .vehicles-grid { gap: 10px !important; }
-  .vcard { border: 3px solid #e2e8f0; background: #fff; border-radius: 22px; padding: 14px 8px 12px; text-align: center; cursor: pointer; transition: .15s; }
+  .vehicles-grid { gap: 8px !important; }
+  .vehicles-grid.filtered { grid-template-columns: 1fr; }
+  .vehicles-grid.filtered .vcard.active .vc-icon { font-size: 3rem; }
+  .vcard { border: 3px solid #e2e8f0; background: #fff; border-radius: 18px; padding: 8px 6px 8px; text-align: center; cursor: pointer; transition: .15s; }
   .vcard.active { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 0 0 4px rgba(245,158,11,.3); }
-  .vcard .vc-icon { font-size: 3.8rem; line-height: 1.15; }
-  .vcard .vc-name { font-size: 1.15rem; font-weight: 900; margin-top: 2px; }
-  .vcard .vc-price { font-size: 1.2rem; font-weight: 900; color: #065f46; margin: 2px 0 8px; }
+  .vcard .vc-icon { font-size: 2.5rem; line-height: 1.1; }
+  .vcard .vc-name { font-size: 1rem; font-weight: 900; margin-top: 2px; }
+  .vcard .vc-price { font-size: 1.05rem; font-weight: 900; color: #065f46; margin: 2px 0 6px; }
   .vcard .vc-speak { background: #fbbf24; border: 2px solid #f59e0b; border-radius: 999px; padding: 8px 18px; font-size: 1rem; font-weight: 900; cursor: pointer; font-family: inherit; color: #0f172a; }
   .vcard.wide { grid-column: span 2; }
   .bp-head { font-size: 1.35rem; font-weight: 900; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
@@ -426,6 +428,7 @@
 
 
     <div class="card">
+      <button type="button" class="btn-primary" id="street-now-btn" style="width:100%;margin-bottom:12px;background:#16a34a;font-size:1.05rem;padding:14px;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
       <div class="lessons-box">
         <div>
           <div style="font-weight:800;font-size:.92rem;">🎒 توصيل الأولاد للدروس</div>
@@ -458,7 +461,7 @@
         </div>
       </div>
 
-      <button type="button" class="btn-primary" style="width:100%;margin-bottom:12px;background:#16a34a;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
+            <button type="button" class="btn-secondary" id="change-vehicle-btn" style="width:100%;margin-bottom:12px;display:none;" onclick="resetVehicles()">🔄 غيّر الوسيلة</button>
       <div id="abukabir-day-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:12px;font-weight:900;text-align:center;"></div>
       <label>اسم العميل (اختياري)</label>
       <input type="text" id="name-input" placeholder="مثال: أحمد / ولي أمر" />
@@ -695,7 +698,7 @@
         <div id="my-shop-orders"></div>
         <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadMyShopOrders()">🔄 حدّث حالة الطلب</button>
       </div>
-      <div class="card" style="text-align:center;">
+      <div class="card" id="oyoun-card" style="text-align:center;">
         <h3 style="margin:4px 0;">👀 عيون البلد</h3>
         <p class="muted">صوّر محل وانت واقف قدامه، وموقعه هيتاخد لوحده. بعد الاعتماد يدخل الدليل والخريطة وتكسب نقاط محفظة الحي.</p>
         <input id="oyoun-name" placeholder="اسم المحل" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;" />
@@ -733,7 +736,7 @@
   </section>
 
   <section id="tab-city" class="tab-panel">
-    <div class="dir-hero">
+    <div class="dir-hero" id="directory-card">
       <b>🏪 دليل أنشطة أبوكبير</b>
       <input type="text" id="dir-search" placeholder="ابحث عن مطعم، صيدلية، سنتر تعليمي، عيادة..." oninput="renderDirectory()" />
       </div>
@@ -1227,7 +1230,7 @@ async function loadSettings() {
       const bn = document.getElementById("abukabir-day-banner");
       if (bn) { bn.style.display = "block"; bn.textContent = "🎉 النهاردة يوم أبو كبير! " + (s.abukabir_day.text || "") + (s.abukabir_day.discountPct ? " خصم " + s.abukabir_day.discountPct + "% على المشاوير وعروض من محلات البلد" : " عروض من محلات البلد"); }
     }
-    window.__features = s.features || {}; window.__competitions = s.competitions || {};
+    window.__features = s.features || {}; window.__competitions = s.competitions || {}; applyServiceStates(s);
     renderCompetitions();
     if (s.voice_town && (s.voice_town.text || s.voice_town.url)) {
       const vc = document.getElementById("voice-town-card");
@@ -1244,6 +1247,58 @@ async function loadSettings() {
   } catch (e) {}
 }
 
+function svcState(key) {
+  const v = (window.__features || {})[key];
+  return (v === false || v === "off") ? "off" : (v === "soon" ? "soon" : "on");
+}
+function applyServiceStates(s) {
+  const map = [
+    ["craftsmen-card", "craftsmen", "🔧 صنايعي البلد المعتمد"],
+    ["weddings-card", "weddings", "💍 فرح البلد"],
+    ["radio-card", "radio", "📻 راديو أبو كبير"],
+    ["lesson-safety-card", "lesson_safety", "🎒 أمان الدرس"],
+    ["oyoun-card", "oyoun", "👀 عيون البلد"],
+    ["directory-card", "directory_shops", "🏪 دليل أنشطة أبوكبير"],
+    ["arena-card", "arena", "🏟️ ساحة البلد الحية"],
+    ["champ-card", "championship", "🏆 بطولة البلد الأسبوعية"],
+    ["livemap-card", "live_map", "🗺️ خريطة البلد الحية"],
+    ["honor-card", "honor_board", "🏆 لوحة شرف البلد"],
+    ["ridealong-card", "ride_along", "🍔 اطلب وانت راكب"]
+  ];
+  map.forEach(([id, key, label]) => {
+    const el = document.getElementById(id); if (!el) return;
+    const st = svcState(key);
+    let soon = document.getElementById("soon-" + id);
+    if (st === "on") { if (soon) soon.remove(); if (id !== "ridealong-card" && id !== "arena-card" && id !== "champ-card" && id !== "livemap-card" && id !== "honor-card") el.style.display = ""; return; }
+    el.style.display = "none";
+    if (st === "soon" && !soon) {
+      soon = document.createElement("div");
+      soon.id = "soon-" + id; soon.className = "card";
+      soon.style.cssText = "text-align:center;padding:18px 14px;";
+      soon.innerHTML = `<div style="font-size:1.15rem;font-weight:900;">${label}</div><div class="muted" style="margin-top:4px;">⏳ قريباً في أبو كبير — بنجهزها ليك</div>`;
+      el.parentNode.insertBefore(soon, el.nextSibling);
+    }
+    if (st === "off" && soon) soon.remove();
+  });
+  const street = document.getElementById("street-now-btn");
+  if (street) {
+    const st = svcState("street_now");
+    street.style.display = st === "off" ? "none" : "";
+    street.disabled = st === "soon";
+    street.textContent = st === "soon" ? "⏳ «أنا في الشارع» قريباً في أبو كبير" : "🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي";
+  }
+  const m = s && s.maintenance;
+  let ov = document.getElementById("maintenance-overlay");
+  if (m && m.on) {
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "maintenance-overlay";
+      ov.style.cssText = "position:fixed;inset:0;background:rgba(15,42,74,.97);color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;";
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = `<div style="font-size:3rem;">🛠️</div><div style="font-size:1.4rem;font-weight:900;margin:10px 0;">أبوكبير أسهل بكتير</div><div style="font-size:1.05rem;line-height:1.9;max-width:420px;">${esc(m.message || "بنعمل تحديث سريع على التطبيق، ارجع لنا بعد شوية 🙏")}</div>`;
+    ov.style.display = "flex";
+  } else if (ov) ov.style.display = "none";
+}
 /* شريط الأخبار المتحرك */
 function setTicker(html) {
   const wrap = document.getElementById("client-news-ticker");
@@ -1848,8 +1903,10 @@ async function playPrompt(key, fallbackText) {
 
 function selectVehicle(btn) {
   if (btn.classList.contains("locked")) return;
-  document.querySelectorAll(".vcard").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".vcard").forEach(b => { b.classList.remove("active"); b.style.display = b === btn ? "" : "none"; });
   btn.classList.add("active");
+  const grid = document.getElementById("vehicles-grid"); if (grid) grid.classList.add("filtered");
+  const ch = document.getElementById("change-vehicle-btn"); if (ch) ch.style.display = "block";
   selectedVehicle = btn.dataset.v;
   selectedVehicleKey = btn.dataset.key;
   document.getElementById("selected-v-label").textContent = selectedVehicle;
@@ -1858,6 +1915,11 @@ function selectVehicle(btn) {
   updateEstimatedPrice();
 }
 
+function resetVehicles() {
+  document.querySelectorAll(".vcard").forEach(b => { b.style.display = ""; });
+  const grid = document.getElementById("vehicles-grid"); if (grid) grid.classList.remove("filtered");
+  const ch = document.getElementById("change-vehicle-btn"); if (ch) ch.style.display = "none";
+}
 /* ===== التوجيه الصوتي (v9): تسجيلات الأدمن لو موجودة، وإلا صوت الموبايل ===== */
 const PROMPT_TEXT = {
   welcome: "اضغط على المركبة. اضغط الميكروفون الأخضر وقول إنت فين. والأحمر وقول رايح فين.",

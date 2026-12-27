@@ -399,6 +399,236 @@
   .loy-card { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #f59e0b; border-radius: 18px; padding: 14px; margin-bottom: 12px; line-height: 2; }
   .loy-card .btn-share { width: 100%; margin-top: 8px; background: #16a34a; color: #fff; border: 0; border-radius: 14px; padding: 14px; font-size: 1.05rem; font-weight: 900; cursor: pointer; font-family: inherit; }
 </style>
+<style id="abukabir-lux">
+/* ===== AbuKabir Lux design layer (visual only) ===== */
+:root{
+  --brand:#f59e0b; --brand-dark:#d97706; --brand-soft:#fef3c7;
+  --navy:#0f2a4a; --navy-2:#163a63; --ink:#14202e; --muted:#6b7a8d;
+  --bg:#f4f6f9; --card:#ffffff; --border:#e7edf3; --line:#e7edf3;
+  --ok:#0e9f6e; --radius:20px;
+  --lux-shadow:0 10px 30px rgba(15,42,74,.08),0 2px 8px rgba(15,42,74,.05);
+  --lux-shadow-lg:0 18px 44px rgba(15,42,74,.16);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eef3f8 0,#f4f6f9 220px);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--brand-soft)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#c9d6e4;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Header / page titles */
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 72%,#1d4a7a 100%)!important;
+  color:#fff;border-radius:0 0 26px 26px;box-shadow:0 14px 34px rgba(15,42,74,.28);
+  padding:16px 18px;position:relative}
+header .brand-title{font-size:1.12rem;font-weight:900;letter-spacing:.1px}
+.brand-badge{background:linear-gradient(145deg,var(--brand),var(--brand-dark))!important;color:#fff!important;
+  border-radius:999px;padding:3px 11px;font-weight:900;box-shadow:0 6px 14px rgba(217,119,6,.35)}
+body>h1{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 72%,#1d4a7a 100%);
+  color:#fff;margin:0;padding:26px 20px 24px;border-radius:0 0 30px 30px;
+  font-size:1.55rem;font-weight:900;line-height:1.45;box-shadow:0 14px 34px rgba(15,42,74,.28)}
+body>h1 .muted{color:#bcd2e8!important;font-size:.92rem;font-weight:700}
+.news-ticker-bar{background:var(--navy)!important;border-radius:0 0 14px 14px}
+
+/* Cards: one system */
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.dispatch-card,.adreq-card,.offer-card,
+.driver-card,.bid-card,.shop-order,.student,.job,.banner,.sponsor-card,.lessons-box,
+.big-point,.preview-box,.qr-box,.rel-box,.notice-box,.earn-strip,.stat-box,.dstat{
+  background:var(--card);border:1px solid var(--line)!important;border-radius:20px!important;
+  box-shadow:var(--lux-shadow)}
+.card{margin-bottom:16px}
+.lock-box{box-shadow:var(--lux-shadow-lg);padding:26px 22px}
+.kpi,.stat-card,.stat-box,.dstat{border-top:4px solid var(--brand)!important}
+.stat-val,.stat-num{color:var(--navy);font-weight:900}
+.earn-strip{background:linear-gradient(150deg,var(--navy),var(--navy-2))!important;color:#fff}
+.offer-card{border:2px solid var(--brand)!important;box-shadow:0 14px 34px rgba(245,158,11,.22)}
+.lessons-box{background:linear-gradient(150deg,#fff7e8,#fff)!important}
+.big-point{padding:14px}
+.big-point.pickup{border-inline-start:5px solid var(--ok)!important}
+.big-point.dropoff{border-inline-start:5px solid var(--brand)!important}
+.section-title{color:var(--navy);font-weight:900;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:5px;height:20px;border-radius:99px;flex:none;
+  background:linear-gradient(180deg,var(--brand),var(--brand-dark))}
+.profile-bar{background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lux-shadow);padding:12px 14px;margin-bottom:14px}
+img{border-radius:14px}
+
+/* Buttons */
+button{font-family:inherit;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+button:active{transform:scale(.97)}
+button:not([class]),.btn,.btn-primary{
+  background:linear-gradient(145deg,var(--brand),var(--brand-dark));color:#fff;font-weight:900;
+  border:0;border-radius:14px;padding:13px 20px;box-shadow:0 10px 20px rgba(217,119,6,.28);cursor:pointer}
+.btn-secondary,.secondary,.btn-ghost{background:#fff!important;color:var(--navy)!important;
+  border:1.5px solid var(--line)!important;box-shadow:none!important;font-weight:800;border-radius:14px}
+.btn-ok,.offer-accept{background:linear-gradient(145deg,#12b981,#0e9f6e)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900;box-shadow:0 10px 20px rgba(14,159,110,.28)}
+.btn-warn{background:linear-gradient(145deg,#f87171,#dc2626)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900}
+.btn-info{background:linear-gradient(145deg,#38bdf8,#0284c7)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900}
+.btn-sm{border-radius:11px!important;padding:8px 13px!important}
+.btn-hdr,.icon-btn,.icon-action{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  border-radius:13px;color:#fff}
+.profile-bar .icon-btn{background:#fff7e8;border-color:var(--brand-soft);color:var(--navy)}
+.wa{background:linear-gradient(145deg,#25d366,#128c4a)!important;color:#fff!important;border:0;
+  border-radius:13px;font-weight:900;padding:11px 16px;box-shadow:0 8px 18px rgba(18,140,74,.3)}
+.big-mic,.big-gps{border-radius:14px!important;font-weight:900}
+.big-gps{background:linear-gradient(145deg,var(--navy-2),var(--navy))!important;color:#fff!important;border:0}
+.fab-mic{box-shadow:0 14px 30px rgba(217,119,6,.45)!important}
+
+/* Inputs */
+input,select,textarea{background:#fff;border:1.5px solid var(--line)!important;border-radius:14px!important;
+  padding:12px 14px;font-size:15px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)!important;
+  box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+input::placeholder,textarea::placeholder{color:#9db0c4}
+label{color:var(--navy);font-weight:800}
+
+/* Tabs / nav */
+.bottom-nav,.shop-tabs,.drv-tabs{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(15,42,74,.12);
+  border-radius:22px 22px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{border-radius:16px;color:var(--muted);font-weight:800;transition:.2s}
+.nav-btn.active{color:var(--brand-dark)!important;background:var(--brand-soft)!important;
+  box-shadow:inset 0 0 0 1.5px #fcd34d}
+.tabs{gap:8px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lux-shadow)}
+.tab-btn,.tab{border-radius:13px!important;font-weight:900;color:var(--muted);border:0;background:transparent}
+.tab-btn.active,.tab.active{background:linear-gradient(145deg,var(--navy-2),var(--navy))!important;color:#fff!important;
+  box-shadow:0 8px 18px rgba(15,42,74,.3)}
+.tab-panel.active{animation:luxFade .32s ease}
+@keyframes luxFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* Vehicles / chips / badges */
+.vehicles-grid{gap:11px}
+.vcard{background:#fff;border:1.5px solid var(--line)!important;border-radius:17px!important;
+  box-shadow:var(--lux-shadow);transition:.2s;padding:14px 4px}
+.vcard:active{transform:scale(.96)}
+.vcard.active{border-color:var(--brand)!important;background:#fffaf0!important;
+  box-shadow:0 10px 22px rgba(245,158,11,.22)}
+.vc-icon{font-size:1.9rem}
+.vc-name{font-weight:900;color:var(--navy)}
+.vc-price{color:var(--brand-dark);font-weight:900}
+.badge,.pill,.t-chip,.ad-tag,.ad-offer-pill,.status-pill-btn{border-radius:999px!important;font-weight:900}
+.pill-ok,.b-active{background:#e2f5ec!important;color:#0b7a55!important}
+.pill-warn,.b-review{background:var(--brand-soft)!important;color:var(--brand-dark)!important}
+.pill-bad,.b-frozen{background:#fde8ee!important;color:#be123c!important}
+.sort-pill,.chip{border-radius:999px!important;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.sort-pill.active,.chip.sel{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+
+/* Tables (admin/report) */
+.table-wrap{border-radius:18px;border:1px solid var(--line);box-shadow:var(--lux-shadow);overflow:auto;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{background:var(--navy)!important;color:#fff!important;font-weight:900;padding:12px 10px;white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#fffaf0}
+
+/* Chat / map / stages */
+.chat-box{background:#f8fbff;border:1px solid var(--line);border-radius:18px}
+.msg{border-radius:16px!important;box-shadow:0 3px 10px rgba(15,42,74,.06)}
+.msg-me{background:linear-gradient(145deg,var(--brand),var(--brand-dark))!important;color:#fff!important}
+.real-map,.radar-map,#map{border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--lux-shadow)}
+.stg{border-radius:17px!important;box-shadow:var(--lux-shadow)}
+.order-sticky{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -12px 32px rgba(15,42,74,.14);
+  border-radius:22px 22px 0 0}
+.modal,.qr-modal,.rel-modal{backdrop-filter:blur(6px)}
+.alert{border-radius:16px!important;border:1px solid var(--line);box-shadow:var(--lux-shadow)}
+.empty,.lux-empty{text-align:center;color:var(--muted);padding:28px 16px;border:1.5px dashed #d7e2ee;
+  border-radius:18px;background:#fbfdff;font-weight:700;line-height:1.9}
+.lux-skeleton{border-radius:16px;min-height:74px;
+  background:linear-gradient(100deg,#e9eff5 40%,#f7fafc 50%,#e9eff5 60%);
+  background-size:220% 100%;animation:luxShimmer 1.3s infinite}
+@keyframes luxShimmer{to{background-position:-120% 0}}
+
+/* Index hero + service grid */
+.lux-hero{text-align:center;padding:8px 4px 4px;position:relative;overflow:hidden}
+.lux-hero::after{content:"🛺";position:absolute;inset-inline-end:2px;top:2px;font-size:3.4rem;
+  opacity:.16;transform:rotate(-8deg);pointer-events:none}
+.lux-hero-kicker{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  font-weight:900;font-size:.78rem;border-radius:999px;padding:4px 14px;margin-bottom:8px}
+.lux-hero-title{font-size:2.55rem;font-weight:1000;line-height:1.15;color:var(--navy);letter-spacing:-.5px}
+.lux-hero-title .lux-acc{color:var(--brand-dark)}
+.lux-hero-sub{color:var(--muted);font-size:.92rem;line-height:1.8;margin:7px auto 14px;max-width:420px}
+.lux-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);
+  border-radius:17px;padding:6px;box-shadow:var(--lux-shadow);margin-bottom:14px;text-align:start}
+.lux-search .lux-search-ic{font-size:1.1rem;padding-inline-start:8px}
+.lux-search input{flex:1;border:0!important;box-shadow:none!important;padding:9px 2px;min-width:0;background:none}
+.lux-search button{flex:none;padding:11px 20px}
+.lux-sec-head{display:flex;align-items:center;gap:8px;margin:4px 2px 12px}
+.lux-sec-head h3{margin:0;font-size:1.05rem;font-weight:1000;color:var(--navy)}
+.lux-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+.lux-svc{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px 3px 12px;
+  text-align:center;box-shadow:var(--lux-shadow);cursor:pointer;position:relative;color:var(--ink)}
+.lux-svc:active{transform:scale(.95)}
+.lux-svc .lux-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:16px;display:grid;
+  place-items:center;font-size:1.45rem}
+.lux-svc b{font-size:.78rem;display:block;line-height:1.45;color:var(--navy)}
+.lux-svc .lux-dot{position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;
+  background:var(--ok);box-shadow:0 0 0 3px #e2f5ec}
+.t-amber{background:#fef3c7}.t-blue{background:#e3edfb}.t-green{background:#e2f5ec}.t-rose{background:#fde8ee}
+.t-violet{background:#ece7fb}.t-cyan{background:#e0f4f7}.t-orange{background:#fdeadb}.t-slate{background:#e8edf3}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ملاحظات فؤش: مركبات صغيرة + حالة خدمات + بطاقات بلد */
+.vehicles-grid{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))!important}
+.vcard.wide{grid-column:auto}
+.vcard{padding:12px 3px!important}.vc-icon{font-size:2rem!important}.vc-name{font-size:.86rem!important}.vc-price{font-size:.78rem!important}
+.vc-speak{padding:3px 10px!important;font-size:.8rem!important}
+.ride-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 2px 10px}
+.ride-head h3{margin:0;font-size:1.35rem;color:var(--navy,#0f2a4a)} .ride-head p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+.ride-head .ride-ic{font-size:2.6rem}
+.lux-soon{position:absolute;top:8px;inset-inline-end:8px;background:#fef3c7;color:#92400e;border-radius:999px;
+ padding:2px 8px;font-size:.68rem;font-weight:900}
+.lux-svc.soon{opacity:.82}.lux-svc.soon .lux-dot{display:none}
+.balad-collapsed{display:none!important}
+.dir-actions .btn-shop-order{flex:1 1 100%;order:-1}
+</style>
+<style id="abukabir-theme-css">
+#theme-toggle{position:fixed;top:64px;inset-inline-end:10px;z-index:9997;width:42px;height:42px;border-radius:50%;
+ border:1px solid var(--border,#cbd5e1);background:var(--card,#fff);color:var(--ink,#0f172a);font-size:1.15rem;
+ box-shadow:0 8px 20px rgba(15,42,74,.2);cursor:pointer}
+html[data-theme="dark"]{--bg:#0b1220;--card:#16233a;--ink:#f1f5f9;--muted:#a8b8cc;--border:#2b3d5c;--line:#2b3d5c;--navy:#dbeafe;--navy-2:#1d4e79;--brand-soft:#3a2c07}
+html[data-theme="dark"] body{background:#0b1220!important;color:#f1f5f9!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .modal-box,html[data-theme="dark"] .dir-item,
+html[data-theme="dark"] .student,html[data-theme="dark"] .panel,html[data-theme="dark"] .lux-svc,
+html[data-theme="dark"] .vcard,html[data-theme="dark"] .table-wrap{background:#16233a!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:#0f1c30!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] .btn-secondary,html[data-theme="dark"] .secondary,html[data-theme="dark"] .tab,
+html[data-theme="dark"] .tab-btn,html[data-theme="dark"] .sort-pill,html[data-theme="dark"] .chip{
+ background:#1e3355!important;color:#e2e8f0!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .shop-tabs,html[data-theme="dark"] .drv-tabs,
+html[data-theme="dark"] .order-sticky{background:rgba(15,28,48,.96)!important;color:#f1f5f9!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] label{color:#a8b8cc!important}
+html[data-theme="dark"] .lux-svc b,html[data-theme="dark"] .vc-name,html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#f1f5f9!important}
+html[data-theme="dark"] td{color:#e2e8f0;border-color:#2b3d5c}
+html[data-theme="light"]{--bg:#f4f6f9;--card:#ffffff;--ink:#14202e;--muted:#5b6b7f;--border:#dbe4ef;--line:#dbe4ef;--navy:#0f2a4a;--brand-soft:#fef3c7}
+html[data-theme="light"] body{background:#f4f6f9!important;color:#14202e!important}
+html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-theme="light"] .panel,
+html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+ background:#fff!important;color:#14202e!important}
+</style>
+<script id="abukabir-theme-js">
+(function(){try{
+ var saved=localStorage.getItem("abukabir_theme");
+ var darkPage=/(admin|driver)\.html/.test(location.pathname);
+ document.documentElement.dataset.theme=saved||(darkPage?"dark":"light");
+ document.addEventListener("DOMContentLoaded",function(){
+  if(document.getElementById("theme-toggle"))return;
+  var b=document.createElement("button");b.id="theme-toggle";b.type="button";
+  b.title="الوضع الليلي / النهاري";b.setAttribute("aria-label","الوضع الليلي أو النهاري");
+  var paint=function(){b.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";};
+  b.onclick=function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+   document.documentElement.dataset.theme=next;try{localStorage.setItem("abukabir_theme",next);}catch(e){}paint();};
+  paint();document.body.appendChild(b);
+ });
+}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -428,7 +658,19 @@
 
 
     <div class="card">
-      <button type="button" class="btn-primary" id="street-now-btn" style="width:100%;margin-bottom:12px;background:#16a34a;font-size:1.05rem;padding:14px;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
+      
+      <div class="lux-hero">
+        <span class="lux-hero-kicker">منصة بلدك كلها في مكان واحد</span>
+        <div class="lux-hero-title">أبو كبير <span class="lux-acc">أسهل</span></div>
+        <p class="lux-hero-sub">مشوارك ودليلك ومدرسين بلدك وخدماتها — اطلب وانت مطمن، والبلد بلدنا والتطبيق معمول لخدمتنا.</p>
+        <div class="lux-search">
+          <span class="lux-search-ic">🔎</span>
+          <input type="text" id="lux-search" placeholder="دوّر على محل أو خدمة في البلد…" onkeydown="if(event.key==='Enter')luxGoSearch()" />
+          <button type="button" onclick="luxGoSearch()">دوّر</button>
+        </div>
+      </div>
+      <div class="ride-head"><div><h3>محتاج مشوار؟</h3><p>اطلب أقرب توكتوك فاضي دلوقتي، أو اختار وسيلتك على مهلك.</p></div><div class="ride-ic">🛺</div></div>
+      <button type="button" class="btn-primary" id="street-now-btn" style="width:100%;margin-bottom:12px;font-size:1.08rem;padding:16px;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
       <div class="lessons-box">
         <div>
           <div style="font-weight:800;font-size:.92rem;">🎒 توصيل الأولاد للدروس</div>
@@ -517,6 +759,18 @@
       <div class="legal-note">بالضغط على «اطلب دلوقتي» إنت موافق على <a href="privacy.html" target="_blank" rel="noopener">الخصوصية وشروط الاستخدام</a></div>
     </div>
 
+    
+    <div class="lux-sec-head"><h3>خدمات البلد</h3></div>
+    <div class="lux-grid">
+      <button type="button" class="lux-svc" data-svc="directory_shops" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-amber">🏪</span><b>دليل ومحلات</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="radio" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-blue">📻</span><b>راديو البلد</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="real_estate" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-green">🏠</span><b>عقارات بدون وسيط</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="night_pharmacy" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-rose">🌙</span><b>صيدلية الليل</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="teachers" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-violet">🎓</span><b>مدرسين وأمان درس</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="craftsmen" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-orange">🔧</span><b>صنايعي معتمد</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="occasions" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-cyan">🕊️</span><b>مناسبات البلد</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+      <button type="button" class="lux-svc" data-svc="race_game" onclick="svcCardGo(this)"><span class="lux-dot"></span><span class="lux-ic t-slate">🎮</span><b>ألعاب البلد</b><span class="lux-soon" style="display:none;">قريباً</span></button>
+    </div>
     <div class="order-sticky">
       <div class="ps-price" id="price-sticky"></div>
       <div id="order-feedback" style="margin-bottom:6px;font-size:.86rem;font-weight:700;text-align:center;"></div>
@@ -675,6 +929,41 @@
       </div>
     </div>
 
+    <div class="card" id="poll-card" style="border:2px solid #f59e0b;">
+      <div class="section-title"><span>❓ سؤال البلد</span></div>
+      <p class="muted" style="margin:4px 0;">سؤال واحد كل يوم للبلد كلها. صوّت بضغطة وشوف رأي أبو كبير، والنتيجة تتقال في راديو البلد.</p>
+      <div id="poll-body"><div class="muted">افتح صفحة البلد عشان تشوف سؤال النهاردة.</div></div>
+      <p id="poll-msg" class="muted"></p>
+    </div>
+
+    <div class="card" id="guess-card" style="border:2px solid #1d4e79;">
+      <div class="section-title"><span>🕵️ مين ده يا بلد؟</span></div>
+      <p class="muted" style="margin:4px 0;">لعبة تخمين كل أسبوع: صورة قديمة أو وصف أو صوت لشخصية معروفة في البلد. خمّن مين ده، واللي يعرف الأول يكسب جائزة الراعي، والإجابة وحكايتها تتذاع في راديو البلد.</p>
+      <div id="guess-body"><div class="muted">افتح صفحة البلد عشان تشوف لغز الأسبوع.</div></div>
+      <p id="guess-msg" class="muted"></p>
+    </div>
+
+    <div class="card" id="race-card" style="border:2px solid #f59e0b;">
+      <div class="section-title" onclick="toggleRaceCard(this)" style="cursor:pointer;"><span>🛺 سباق توكتوك البلد</span><span data-arrow> ◀</span></div>
+      <p class="muted" style="margin:4px 0;">لعبة سباق في شوارع البلد: عدّي الأحياء، اجمع عملات وعملاء، واتصدر جدول أبطال الأسبوع.</p>
+      <div id="race-body-wrap" style="display:none;">
+        <div id="race-hud" style="font-weight:900;text-align:center;margin:6px 0;">دوس «ابدأ السباق» وعدّي أحياء البلد 🛺</div>
+        <canvas id="race-canvas" width="360" height="480" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;border:2px solid #1d4e79;touch-action:none;background:#334155;"></canvas>
+        <div style="display:flex;gap:8px;max-width:420px;margin:8px auto 0;">
+          <button class="btn-secondary" style="flex:1;font-size:1.3rem;padding:12px;" onclick="raceMove(-1)" aria-label="شمال">◀</button>
+          <button class="btn-secondary" style="flex:1;font-size:1.3rem;padding:12px;" onclick="raceMove(1)" aria-label="يمين">▶</button>
+        </div>
+        <input id="race-name" placeholder="اسمك في جدول الأبطال (مثال: الأسطى أحمد)" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;margin:8px 0 4px;box-sizing:border-box;font-weight:800;" />
+        <div style="display:flex;gap:8px;">
+          <button class="btn-primary" id="race-start-btn" style="flex:2;" onclick="raceStart()">🛺 ابدأ السباق</button>
+          <button class="btn-secondary" id="race-pause-btn" style="flex:1;" onclick="racePause()">⏸ إيقاف</button>
+        </div>
+        <p class="muted" style="margin:6px 0;">التحكم: دوس يمين أو شمال الشاشة، أو زرارين الاتجاه، أو أسهم الكيبورد. ليك ٣ قلوب ❤️❤️❤️، وكل عميل 🧍 بـ150 نقطة وكل عملة 🪙 بـ50.</p>
+        <p id="race-msg" style="font-weight:800;"></p>
+        <div id="race-info"><div class="muted">افتح الكارت عشان تشوف جدول أبطال الأسبوع.</div></div>
+      </div>
+    </div>
+
     <div class="card" id="occasions-card">
       <div class="section-title"><span>🕊️ مناسبات البلد</span></div>
       <p class="muted" style="margin:4px 0;">أفراح وعزاء ومولود ونجاح أهل البلد، بميعادها ومكانها. ابعت تهنئتك أو تعزيتك، ولو رايح دوس «وصّلني للمكان».</p>
@@ -695,6 +984,49 @@
         <button class="btn-primary" style="width:100%;" onclick="submitOccasion()">🕊️ ابعت البلاغ</button>
         <p class="muted">المناسبة هتظهر لأهل البلد بعد اعتماد الإدارة.</p>
         <p id="occ-msg" class="muted"></p>
+      </div>
+    </div>
+
+    <div class="card" id="exam-night-card">
+      <div class="section-title" onclick="toggleExamCard(this)" style="cursor:pointer;"><span>🌙 مراجعة ليلة الامتحان</span><span>◀</span></div>
+      <div id="exam-body" style="display:none;">
+        <p class="muted" style="margin:4px 0;">مراجعات صوتية قصيرة من مدرسين البلد قبل الامتحان: أهم الأسئلة والمتوقع في حوالي عشر دقايق. ولو عايز تركيز أكتر، احجز حصة مراجعة خاصة مع المدرس.</p>
+        <div id="exam-list"><div class="muted">افتح الكارت عشان تحمل المراجعات القادمة.</div></div>
+        <div class="section-title" style="font-size:.95rem;margin-top:12px;"><span>🎓 احجز حصة مراجعة خاصة</span></div>
+        <input id="exam-student" placeholder="اسم الطالب" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <div style="display:flex;gap:6px;">
+          <input id="exam-grade" placeholder="السنة الدراسية (تالتة إعدادي)" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="exam-subject" placeholder="المادة" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        </div>
+        <select id="exam-teacher" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;"></select>
+        <input id="exam-time" placeholder="الوقت المناسب (مثال: النهاردة ٨ بالليل)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+        <button class="btn-primary" style="width:100%;" onclick="submitExamBooking()">🌙 احجز الحصة الخاصة</button>
+        <p id="exam-msg" class="muted"></p>
+        <div id="exam-my-bookings"></div>
+      </div>
+    </div>
+
+    <div class="card" id="night-pharmacy-card">
+      <div class="section-title" onclick="toggleNightCard(this)" style="cursor:pointer;"><span>🌙 صيدلية ليل البلد</span><span>◀</span></div>
+      <div id="night-body" style="display:none;">
+        <p class="muted" style="margin:4px 0;">بالليل الدواء الطارئ ما يستناش: شوف صيدلية الليلة المناوبة، صوّر الروشتة أو اكتب الدواء، ويوصلك لحد الباب برسم توصيل ليلي معروف قبل ما تأكد.</p>
+        <div id="night-list"><div class="muted">افتح الكارت عشان تشوف صيدلية الليلة.</div></div>
+        <div id="night-order-form">
+          <div class="section-title" style="font-size:.95rem;margin-top:12px;"><span>💊 اطلب دواءك لحد الباب</span></div>
+          <select id="night-pharmacy" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;"></select>
+          <input id="night-note" placeholder="اسم الدواء أو ملاحظة للصيدلية (مثال: خافض حرارة أطفال)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <label class="muted" style="display:block;margin:6px 0 2px;">📸 صورة الروشتة (اختياري لو كتبت الدواء)</label>
+          <input id="night-photo" type="file" accept="image/*" capture="environment" style="width:100%;margin:4px 0;" />
+          <input id="night-address" placeholder="عنوان التوصيل بالتفصيل (الحي والشارع وعلامة مميزة)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <select id="night-urgency" onchange="renderNightFee()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;">
+            <option value="عادي">عادي — يوصلك في أقرب توصيلة</option>
+            <option value="مستعجل">🚨 مستعجل — أولوية فورية</option>
+          </select>
+          <div id="night-fee" style="font-weight:800;margin:6px 0;"></div>
+          <button class="btn-primary" style="width:100%;" onclick="submitNightOrder()">🌙 ابعت طلب الدواء</button>
+          <p id="night-msg" class="muted"></p>
+        </div>
+        <div id="night-my-orders"></div>
       </div>
     </div>
     <div class="card" id="voice-town-card" style="display:none;">
@@ -734,28 +1066,6 @@
         <div class="section-title"><span>🏆 لوحة شرف البلد</span></div>
         <div id="honor-board" style="line-height:2;font-size:.92rem;"></div>
       </div>
-    <div class="card">
-      <div class="section-title">💳 الدفع (اختياري — الافتراضي كاش)</div>
-      <label><input type="radio" name="paymethod" value="نقدي (كاش)" checked onchange="updatePaymentSummary()" /> 💵 نقدي (كاش) للسائق</label>
-      <label><input type="radio" name="paymethod" value="محفظة إلكترونية" onchange="updatePaymentSummary()" /> 📱 محفظة إلكترونية (فودافون / أورانج كاش)</label>
-      <label><input type="radio" name="paymethod" value="إنستاباي (InstaPay)" onchange="updatePaymentSummary()" /> ⚡ إنستاباي (InstaPay)</label>
-
-      <div id="wallet-box" style="display:none;background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:12px;margin:8px 0 12px;font-size:.84rem;">
-        <div>رقم التحويل المعتمد للتجربة: <strong id="wallet-num">01012345678</strong></div>
-        <button type="button" class="btn-secondary" style="margin-top:6px;" onclick="copyWallet()">نسخ الرقم</button>
-      </div>
-
-      <div class="section-title" style="margin-top:12px;">نظام السداد / الاشتراك</div>
-      <select id="billing-plan" onchange="updatePaymentSummary(); updateEstimatedPrice();">
-        <option value="مشوار فردي">مشوار فردي (حسب الرحلة)</option>
-        <option id="opt-weekly" value="اشتراك أسبوعي">اشتراك أسبوعي للدروس/المشاوير (خصم 10%)</option>
-        <option id="opt-monthly" value="اشتراك شهري">اشتراك شهري ثابت (خصم 20%)</option>
-      </select>
-
-      <div id="payment-summary" style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;font-size:.88rem;font-weight:700;">
-        المختار: نقدي (كاش) • مشوار فردي
-      </div>
-    </div>
   </section>
 
   <section id="tab-city" class="tab-panel">
@@ -817,6 +1127,74 @@
         <b>🧾 حجوزاتي</b>
         <div id="wedding-my-bookings"><div class="muted">لسه مفيش حجوزات مناسبات على رقمك.</div></div>
         <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadWeddingMyBookings()">🔄 حدّث حالة حجوزاتي</button>
+      </div>
+    </div>
+
+
+    <div class="card" id="realestate-card" style="border:2px solid #1d4e79;padding:0;overflow:hidden;">
+      <div onclick="toggleRealEstateCard(this)" style="cursor:pointer;background:linear-gradient(135deg,#0f2a4a,#1d4e79);color:#fff;padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <b style="font-size:1.08rem;">🏠 عقارات البلد بدون وسيط</b><span>◀</span>
+        </div>
+        <div style="font-size:.84rem;opacity:.92;margin-top:3px;">بيع وشراء وإيجار من المالك مباشرة — كلّمه واتساب واحجز معاينتك، من غير عمولة وسيط.</div>
+      </div>
+      <div id="re-body" style="display:none;padding:12px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px;" id="re-type-chips">
+          <button type="button" class="btn-primary" onclick="pickReType('',this)">الكل</button>
+          <button type="button" class="btn-secondary" onclick="pickReType('بيع',this)">🏷️ للبيع</button>
+          <button type="button" class="btn-secondary" onclick="pickReType('إيجار',this)">🔑 للإيجار</button>
+          <button type="button" class="btn-secondary" onclick="pickReType('شراء',this)">🙋 عايز أشتري</button>
+        </div>
+        <input type="text" id="re-search" placeholder="🔎 دور بكلمة: شارع، حي، شقة، أرض..." oninput="renderRealEstate()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <select id="re-cat" onchange="renderRealEstate()" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
+            <option value="">كل الأنواع</option><option>شقة</option><option>بيت</option><option>أرض</option><option>محل</option><option>مخزن</option><option>أخرى</option>
+          </select>
+          <select id="re-area" onchange="renderRealEstate()" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
+            <option value="">كل المناطق</option>
+          </select>
+          <input type="number" id="re-max-price" placeholder="أقصى سعر (جنيه)" oninput="renderRealEstate()" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+          <select id="re-min-rooms" onchange="renderRealEstate()" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
+            <option value="0">أي عدد أوض</option><option value="1">أوضة فأكتر</option><option value="2">أوضتين فأكتر</option><option value="3">٣ أوض فأكتر</option><option value="4">٤ أوض فأكتر</option>
+          </select>
+        </div>
+        <div id="re-count" class="muted" style="margin:8px 0;"></div>
+        <div id="re-list"><div class="muted">جاري تحميل إعلانات العقارات...</div></div>
+
+        <button type="button" class="btn-primary" style="width:100%;margin-top:12px;" onclick="toggleReForm()">📣 أعلن عن عقارك بدون وسيط</button>
+        <div id="re-form" style="display:none;border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;">
+          <b id="re-form-title">📣 إعلان عقار جديد</b>
+          <p class="muted" style="margin:4px 0;">إعلانك بيظهر لأهل البلد بعد اعتماد الإدارة، والمهتم يكلمك انت مباشرة. الإعلان المميز اللي يظهر فوق سعره ومدته عند الإدارة.</p>
+          <input type="hidden" id="re-id" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="re-f-type" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
+              <option>بيع</option><option>إيجار</option><option>شراء</option>
+            </select>
+            <select id="re-f-cat" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
+              <option>شقة</option><option>بيت</option><option>أرض</option><option>محل</option><option>مخزن</option><option>أخرى</option>
+            </select>
+          </div>
+          <input id="re-f-title" placeholder="عنوان الإعلان (مثال: شقة ٣ أوض على شارع البحر)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;box-sizing:border-box;" />
+          <input id="re-f-area" placeholder="المنطقة / الحي (مثال: حي المدارس)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="re-f-price" type="number" placeholder="السعر (للإيجار: الشهري)" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+            <input id="re-f-sqm" type="number" placeholder="المساحة بالمتر" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+            <input id="re-f-rooms" type="number" placeholder="عدد الأوض" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+            <input id="re-f-baths" type="number" placeholder="عدد الحمامات" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+            <input id="re-f-floor" placeholder="الدور (مثال: التالت)" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+            <input id="re-f-finish" placeholder="التشطيب (مثال: سوبر لوكس)" style="padding:10px;border:1px solid var(--border);border-radius:10px;box-sizing:border-box;" />
+          </div>
+          <textarea id="re-f-desc" rows="3" placeholder="وصف العقار: الشارع، القرب من المدرسة والسوق، حالة الورق، أي تفاصيل تهم المشتري أو المستأجر" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;box-sizing:border-box;"></textarea>
+          <input id="re-f-name" placeholder="اسمك (المالك)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <label class="muted" style="display:block;margin-top:6px;">صور العقار (بتتصغر تلقائياً قبل الرفع — أول صورة هي الواجهة)</label>
+          <input id="re-f-photos" type="file" accept="image/*" multiple style="width:100%;margin:4px 0;" />
+          <div id="re-f-photos-note" class="muted"></div>
+          <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="submitRealEstate()">📣 ابعت الإعلان للاعتماد</button>
+          <p id="re-msg" class="muted"></p>
+        </div>
+
+        <div id="re-mine" style="margin-top:12px;"></div>
+        <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadRealEstate(true)">🔄 حدّث الإعلانات وإعلاناتي</button>
       </div>
     </div>
 
@@ -953,6 +1331,28 @@
     <input type="text" id="prof-name-inp" placeholder="مثال: أحمد محمود / ولي أمر" />
     <label>رقم الموبايل</label>
     <input type="tel" id="prof-phone-inp" placeholder="010xxxxxxxx" />
+    <div id="profile-payment" style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;">
+      <div class="section-title">💳 الدفع (اختياري — الافتراضي كاش)</div>
+      <label><input type="radio" name="paymethod" value="نقدي (كاش)" checked onchange="updatePaymentSummary()" /> 💵 نقدي (كاش) للسائق</label>
+      <label><input type="radio" name="paymethod" value="محفظة إلكترونية" onchange="updatePaymentSummary()" /> 📱 محفظة إلكترونية (فودافون / أورانج كاش)</label>
+      <label><input type="radio" name="paymethod" value="إنستاباي (InstaPay)" onchange="updatePaymentSummary()" /> ⚡ إنستاباي (InstaPay)</label>
+
+      <div id="wallet-box" style="display:none;background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:12px;margin:8px 0 12px;font-size:.84rem;">
+        <div>رقم التحويل: <strong id="wallet-num"></strong><span class="muted">هيظهر هنا لما الإدارة تضيف الرقم الحقيقي</span></div>
+        <button type="button" class="btn-secondary" style="margin-top:6px;" onclick="copyWallet()">نسخ الرقم</button>
+      </div>
+
+      <div class="section-title" style="margin-top:12px;">نظام السداد / الاشتراك</div>
+      <select id="billing-plan" onchange="updatePaymentSummary(); updateEstimatedPrice();">
+        <option value="مشوار فردي">مشوار فردي (حسب الرحلة)</option>
+        <option id="opt-weekly" value="اشتراك أسبوعي">اشتراك أسبوعي للدروس/المشاوير (خصم 10%)</option>
+        <option id="opt-monthly" value="اشتراك شهري">اشتراك شهري ثابت (خصم 20%)</option>
+      </select>
+
+      <div id="payment-summary" style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;font-size:.88rem;font-weight:700;">
+        المختار: نقدي (كاش) • مشوار فردي
+      </div>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button type="button" class="btn-primary" style="flex:1;" onclick="saveClientProfile()">💾 حفظ البيانات</button>
       <button type="button" class="btn-secondary" onclick="clearClientProfile()">مسح المحفوظ</button>
@@ -1307,7 +1707,7 @@ async function loadSettings() {
 }
 
 const NEW_SERVICE_DEFAULT = "on"; /* حزمة الإنتاج تقلبها "soon" */
-const NEW_SERVICES = ["radio", "occasions", "teachers", "craftsmen", "weddings"];
+const NEW_SERVICES = ["radio", "occasions", "teachers", "craftsmen", "weddings", "exam_night", "night_pharmacy", "daily_poll", "guess_game", "race_game", "real_estate"];
 function svcState(key) {
   const v = (window.__features || {})[key];
   if (v === false || v === "off") return "off";
@@ -1316,11 +1716,28 @@ function svcState(key) {
   return "on";
 }
 function svcOn(key) { return !!window.__settingsLoaded && svcState(key) === "on"; }
+function svcCardGo(el) {
+  const key = el.dataset.svc || "", st = svcState(key);
+  const city = ["directory_shops","real_estate","craftsmen"];
+  if (st === "soon") { alert("⏳ الخدمة دي قريباً في أبو كبير — بنجهزها ليك"); }
+  switchTab(city.indexOf(key) >= 0 ? "tab-city" : "tab-pay");
+}
+function paintSvcCards() {
+  document.querySelectorAll(".lux-svc[data-svc]").forEach(el => {
+    const st = svcState(el.dataset.svc);
+    el.style.display = st === "off" ? "none" : "";
+    el.classList.toggle("soon", st === "soon");
+    const soon = el.querySelector(".lux-soon"); if (soon) soon.style.display = st === "soon" ? "" : "none";
+    const dot = el.querySelector(".lux-dot"); if (dot) dot.style.display = st === "on" ? "" : "none";
+  });
+}
 /* تحميل كسول: بيانات القسم تُطلب أول مرة يُفتح تبويبه وخدمته شغالة فقط */
 function ensureTabData(tabId) {
   if (!window.__settingsLoaded) return;
   if (tabId === "tab-pay") {
     if (svcOn("radio")) loadRadio();
+    if (svcOn("daily_poll")) loadPoll();
+    if (svcOn("guess_game")) loadGuess();
     if (svcOn("occasions")) loadOccasions();
     if (svcOn("lesson_safety")) { loadLessons(); loadTeacherNotes(); }
     if (svcOn("honor_board") || svcOn("arena") || svcOn("championship")) loadHonorBoard();
@@ -1337,7 +1754,13 @@ function applyServiceStates(s) {
     ["craftsmen-card", "craftsmen", "🔧 صنايعي البلد المعتمد"],
     ["weddings-card", "weddings", "💍 فرح البلد"],
     ["radio-card", "radio", "📻 راديو أبو كبير"],
+    ["poll-card", "daily_poll", "❓ سؤال البلد"],
+    ["guess-card", "guess_game", "🕵️ مين ده يا بلد؟"],
+    ["race-card", "race_game", "🛺 سباق توكتوك البلد"],
+    ["realestate-card", "real_estate", "🏠 عقارات البلد بدون وسيط"],
     ["occasions-card", "occasions", "🕊️ مناسبات البلد"],
+    ["exam-night-card", "exam_night", "🌙 مراجعة ليلة الامتحان"],
+    ["night-pharmacy-card", "night_pharmacy", "🌙 صيدلية ليل البلد"],
     ["lesson-safety-card", "lesson_safety", "🎒 أمان الدرس"],
     ["oyoun-card", "oyoun", "👀 عيون البلد"],
     ["directory-card", "directory_shops", "🏪 دليل أنشطة أبوكبير"],
@@ -1362,6 +1785,7 @@ function applyServiceStates(s) {
     }
     if (st === "off" && soon) soon.remove();
   });
+  paintSvcCards();
   const street = document.getElementById("street-now-btn");
   if (street) {
     const st = svcState("street_now");
@@ -2261,7 +2685,8 @@ function updatePaymentSummary() {
 }
 
 function copyWallet() {
-  const num = document.getElementById("wallet-num").textContent;
+  const num = document.getElementById("wallet-num").textContent.trim();
+  if (!num) { alert("رقم التحويل لسه ما اتضافش من الإدارة — الدفع النقدي هو الافتراضي"); return; }
   navigator.clipboard?.writeText(num);
   alert("تم نسخ الرقم: " + num);
 }
@@ -2998,6 +3423,1040 @@ async function submitOccasion() {
   document.getElementById("occ-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
   if (d.ok) ["occ-person","occ-title","occ-date","occ-time","occ-place","occ-note"].forEach(id => document.getElementById(id).value = "");
 }
+
+/* 🌙 مراجعة ليلة الامتحان — تحميل كسول عند فتح الكارت فقط */
+let examData = { reviews: [], teachers: [] }, examLoaded = false, examAudio = null, examAudioId = "";
+function toggleExamCard(head) {
+  toggleCard("exam-body", head);
+  if (document.getElementById("exam-body").style.display !== "none" && svcOn("exam_night") && !examLoaded) {
+    examLoaded = true; loadExamNight();
+  }
+}
+function examFixAudio(u) {
+  const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);
+  if (m && String(u).indexOf("action=media") < 0)
+    return "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download";
+  return u;
+}
+function playExamReview(id, btn) {
+  const r = examData.reviews.find(x => x.id === id); if (!r || !r.audio) return;
+  if (examAudio && examAudioId === id && !examAudio.paused) {
+    examAudio.pause(); btn.textContent = "▶ اسمع المراجعة"; return;
+  }
+  document.querySelectorAll(".exam-play").forEach(b => { b.textContent = "▶ اسمع المراجعة"; });
+  btn.textContent = "⏳ بيحمّل...";
+  const url = examFixAudio(r.audio);
+  const start = src => {
+    if (examAudio) examAudio.pause();
+    examAudio = new Audio(src); examAudioId = id;
+    examAudio.onended = () => { btn.textContent = "▶ اسمع المراجعة"; };
+    examAudio.play().then(() => { btn.textContent = "⏸ وقّف"; })
+      .catch(() => { btn.textContent = "▶ اسمع المراجعة"; });
+  };
+  if (url.indexOf("action=media") >= 0) {
+    fetch(url).then(x => x.json()).then(d => {
+      if (!d.ok) throw new Error(d.error || "media");
+      const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+      start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
+    }).catch(() => { btn.textContent = "⚠ الصوت ما حملش، جرّب تاني"; });
+  } else start(url);
+}
+function renderExamNight() {
+  const list = document.getElementById("exam-list");
+  list.innerHTML = examData.reviews.length ? examData.reviews.map(r => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+      <b>🌙 ${esc(r.title)}</b><br>
+      <span class="muted">📚 ${esc(r.subject)} · ${esc(r.gradeLevel)} · مع أستاذ ${esc(r.teacherName)}<br>
+      📅 الامتحان: ${occDateLabel(r.examDate)} (${esc(r.examDate)})</span>
+      ${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ""}
+      <button class="btn-secondary exam-play" style="width:100%;margin-top:8px;" onclick="playExamReview('${r.id}', this)">▶ اسمع المراجعة</button>
+    </div>`).join("")
+    : '<div class="muted" style="margin:8px 0;">مفيش مراجعات منشورة للامتحانات القادمة دلوقتي. أول ما مدرس ينشر مراجعة هتظهر هنا 🌙</div>';
+  const sel = document.getElementById("exam-teacher");
+  sel.innerHTML = examData.teachers.length
+    ? examData.teachers.map(t => `<option value="${esc(t.id)}">أستاذ ${esc(t.name)} — ${esc(t.subject || "")} · الحصة ${t.price} جنيه</option>`).join("")
+    : '<option value="">لسه مفيش مدرسين متاحين للحصص الخاصة</option>';
+}
+async function loadExamNight() {
+  if (!svcOn("exam_night")) return;
+  try {
+    const d = await apiCached("exam_list", {}, 60);
+    if (!d.ok) return;
+    if (d.enabled === false) {
+      document.getElementById("exam-list").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ مراجعة ليلة الامتحان قريباً في أبو كبير — بنجهزها ليك</div>' : "";
+      return;
+    }
+    examData = { reviews: d.reviews || [], teachers: d.teachers || [] };
+    renderExamNight();
+    loadExamMyBookings();
+  } catch (e) {}
+}
+async function loadExamMyBookings() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("exam_my_bookings", { phone: phone });
+    const box = document.getElementById("exam-my-bookings");
+    if (!d.ok || !d.bookings.length) { box.innerHTML = ""; return; }
+    box.innerHTML = "<b>🎓 حجوزات حصص المراجعة بتاعتي</b>" + d.bookings.map(x => `
+      <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+        <b>${esc(x.student)}</b> — ${esc(x.subject)} ${esc(x.gradeLevel)} مع أستاذ ${esc(x.teacherName)}<br>
+        <span class="muted">${esc(x.label)} · السعر ${x.price} جنيه${x.preferredTime ? " · الوقت المطلوب: " + esc(x.preferredTime) : ""}</span>
+        ${(x.status === "new" || x.status === "accepted")
+          ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="cancelExamBooking('${x.id}')">إلغاء الحجز</button>` : ""}
+      </div>`).join("");
+  } catch (e) {}
+}
+async function submitExamBooking() {
+  const phone = lsAskPhone(); if (!phone) return;
+  const g = id => document.getElementById(id).value.trim();
+  const teacherId = document.getElementById("exam-teacher").value;
+  if (!teacherId) { document.getElementById("exam-msg").textContent = "⚠ اختر المدرس الأول"; return; }
+  const d = await apiPost("exam_book", { phone: phone, student: g("exam-student"),
+    gradeLevel: g("exam-grade"), subject: g("exam-subject"), teacherId: teacherId,
+    preferredTime: g("exam-time") });
+  document.getElementById("exam-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadExamMyBookings();
+}
+async function cancelExamBooking(id) {
+  if (!confirm("إلغاء حجز حصة المراجعة؟")) return;
+  const d = await apiPost("exam_booking_cancel", { phone: lsPhone(), id: id });
+  document.getElementById("exam-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadExamMyBookings();
+}
+
+/* 🌙 صيدلية ليل البلد — تحميل كسول عند فتح الكارت فقط */
+let nightData = { tonight: [], deliveryFee: 25, urgentExtra: 10, ordersOpen: true }, nightLoaded = false;
+function toggleNightCard(head) {
+  toggleCard("night-body", head);
+  if (document.getElementById("night-body").style.display !== "none" && svcOn("night_pharmacy") && !nightLoaded) {
+    nightLoaded = true; loadNightPharmacy();
+  }
+}
+function nightHourLabel(h) {
+  h = Number(h) || 0;
+  if (h === 0) return "١٢ بالليل";
+  if (h < 12) return h + " الصبح";
+  if (h === 12) return "١٢ الضهر";
+  return (h - 12) + " بالليل";
+}
+function renderNightFee() {
+  const urgent = document.getElementById("night-urgency").value === "مستعجل";
+  const fee = (Number(nightData.deliveryFee) || 0) + (urgent ? (Number(nightData.urgentExtra) || 0) : 0);
+  document.getElementById("night-fee").textContent = nightData.ordersOpen
+    ? "🛵 رسم التوصيل الليلي: " + fee + " جنيه (سعر الدواء نفسه من الصيدلية عند الاستلام)"
+    : "⏳ طلبات الدواء الليلي مقفولة دلوقتي — تقدر تتصل بصيدلية الليلة أو تروح لها";
+}
+function renderNightPharmacy() {
+  const list = document.getElementById("night-list");
+  if (nightData.tonight.length) {
+    list.innerHTML = nightData.tonight.map(p => `
+      <div style="border:2px solid ${p.isNow ? "#f59e0b" : "var(--border)"};border-radius:12px;padding:10px;margin:6px 0;">
+        <b>🌙 ${esc(p.name)}</b> ${p.isNow ? '<span style="color:var(--ok);font-weight:900;">🟢 مناوبة دلوقتي</span>' : '<span class="muted">مناوبة الليلة</span>'}<br>
+        <span class="muted">📍 ${esc(p.area || "أبو كبير")} · 🕙 من ${nightHourLabel(p.fromHour)} لحد ${nightHourLabel(p.toHour)}</span>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          ${p.phone ? `<a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" href="tel:${esc(p.phone)}">📞 اتصال</a>` : ""}
+          <button class="btn-secondary" style="flex:1;" data-place="${esc(p.name + " " + (p.area || ""))}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني ليها</button>
+        </div>
+      </div>`).join("");
+  } else {
+    list.innerHTML = '<div class="muted" style="margin:8px 0;">لسه مفيش صيدلية مناوبة معلنة الليلة في الجدول.' +
+      (nightData.next ? " أقرب مناوبة جاية: <b>" + esc(nightData.next.names.join(" و")) + "</b> يوم " + esc(nightData.next.date) + " 🌙" : " أول ما الإدارة تنزل جدول المناوبة هتظهر هنا 🌙") + "</div>";
+  }
+  const sel = document.getElementById("night-pharmacy");
+  sel.innerHTML = nightData.tonight.length
+    ? nightData.tonight.map(p => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.area || "")}${p.isNow ? " 🟢" : ""}</option>`).join("")
+    : '<option value="">مفيش صيدلية مناوبة الليلة</option>';
+  document.getElementById("night-order-form").style.display =
+    nightData.tonight.length && nightData.ordersOpen ? "" : "none";
+  renderNightFee();
+}
+async function loadNightPharmacy() {
+  if (!svcOn("night_pharmacy")) return;
+  try {
+    const d = await apiCached("night_list", {}, 60);
+    if (!d.ok) return;
+    if (d.enabled === false) {
+      document.getElementById("night-list").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ صيدلية ليل البلد قريباً في أبو كبير — بنجهزها ليك</div>' : "";
+      document.getElementById("night-order-form").style.display = "none";
+      return;
+    }
+    nightData = { tonight: d.tonight || [], next: d.next || null,
+      deliveryFee: d.deliveryFee, urgentExtra: d.urgentExtra, ordersOpen: d.ordersOpen !== false };
+    renderNightPharmacy();
+    loadNightMyOrders();
+  } catch (e) {}
+}
+async function loadNightMyOrders() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("night_my_orders", { phone: phone });
+    const box = document.getElementById("night-my-orders");
+    if (!d.ok || !d.orders.length) { box.innerHTML = ""; return; }
+    box.innerHTML = "<b>💊 طلبات الدواء بتاعتي</b>" + d.orders.map(x => `
+      <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+        <b>${esc(x.pharmacyName)}</b> — ${esc(x.note || "روشتة بالصورة")}<br>
+        <span class="muted">${esc(x.label)} · رسم التوصيل ${x.deliveryFee} جنيه${x.urgency === "مستعجل" ? " · 🚨 مستعجل" : ""}</span>
+        ${(x.status === "new" || x.status === "accepted")
+          ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="cancelNightOrder('${x.id}')">إلغاء الطلب</button>` : ""}
+      </div>`).join("");
+  } catch (e) {}
+}
+async function nightPhotoData() {
+  const f = document.getElementById("night-photo").files[0];
+  if (!f) return "";
+  try {
+    const bmp = await createImageBitmap(f, { resizeWidth: 1000, resizeQuality: "medium" });
+    const cv = document.createElement("canvas");
+    cv.width = bmp.width; cv.height = bmp.height;
+    cv.getContext("2d").drawImage(bmp, 0, 0);
+    const data = cv.toDataURL("image/jpeg", 0.75);
+    bmp.close();
+    return data;
+  } catch (e) { return ""; }
+}
+async function submitNightOrder() {
+  const msg = document.getElementById("night-msg");
+  const pharmacyId = document.getElementById("night-pharmacy").value;
+  if (!pharmacyId) { msg.textContent = "⚠ اختر صيدلية مناوبة الليلة الأول"; return; }
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان الصيدلية توصلك وتتابع طلبك 🌙") || "");
+  if (!phone) { msg.textContent = "⚠ محتاجين رقم موبايل صحيح"; return; }
+  msg.textContent = "بنبعت طلبك للصيدلية...";
+  const photo = await nightPhotoData();
+  const d = await apiPost("night_order_add", { phone: phone, pharmacyId: pharmacyId,
+    note: document.getElementById("night-note").value.trim(), photo: photo,
+    address: document.getElementById("night-address").value.trim(),
+    urgency: document.getElementById("night-urgency").value });
+  msg.textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) {
+    document.getElementById("night-note").value = "";
+    document.getElementById("night-photo").value = "";
+    loadNightMyOrders();
+  }
+}
+async function cancelNightOrder(id) {
+  if (!confirm("إلغاء طلب الدواء؟")) return;
+  const d = await apiPost("night_order_cancel", { phone: lsPhone(), id: id });
+  document.getElementById("night-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadNightMyOrders();
+}
+
+
+
+/* 🏠 عقارات البلد بدون وسيط — تحميل كسول عند فتح الكارت فقط، والفلاتر على الجهاز من غير طلبات سيرفر */
+let reData = { listings: [], areas: [], controls: {} }, reLoaded = false, reType = "", reMineData = null;
+function toggleRealEstateCard(head) {
+  const body = document.getElementById("re-body");
+  const open = body.style.display === "none";
+  body.style.display = open ? "block" : "none";
+  head.querySelector("span:last-child").textContent = open ? "▼" : "◀";
+  if (open && svcOn("real_estate") && !reLoaded) { reLoaded = true; loadRealEstate(); }
+}
+function rePriceLabel(x) {
+  const p = Number(x.price || 0).toLocaleString("en-US");
+  return x.type === "إيجار" ? p + " جنيه/شهر" : x.type === "شراء" ? "ميزانية لحد " + p + " جنيه" : p + " جنيه";
+}
+function reSpecs(x) {
+  const parts = [];
+  if (x.areaSqm) parts.push("📐 " + x.areaSqm + " م²");
+  if (x.rooms) parts.push("🛏️ " + x.rooms + " أوض");
+  if (x.bathrooms) parts.push("🚿 " + x.bathrooms + " حمام");
+  if (x.floor) parts.push("🏢 الدور " + x.floor);
+  if (x.finish) parts.push("✨ " + x.finish);
+  return parts.join(" · ");
+}
+function pickReType(t, btn) {
+  reType = t;
+  document.querySelectorAll("#re-type-chips button").forEach(b => { b.className = "btn-secondary"; });
+  btn.className = "btn-primary";
+  renderRealEstate();
+}
+function renderRealEstate() {
+  const q = document.getElementById("re-search").value.trim();
+  const cat = document.getElementById("re-cat").value;
+  const area = document.getElementById("re-area").value;
+  const maxPrice = Number(document.getElementById("re-max-price").value) || 0;
+  const minRooms = Number(document.getElementById("re-min-rooms").value) || 0;
+  const list = reData.listings.filter(x =>
+    (!reType || x.type === reType) && (!cat || x.category === cat) &&
+    (!area || x.area === area) && (!maxPrice || x.price <= maxPrice) &&
+    (!minRooms || x.rooms >= minRooms) &&
+    (!q || (x.title + " " + x.area + " " + x.category + " " + x.description).indexOf(q) >= 0));
+  document.getElementById("re-count").textContent = reData.listings.length
+    ? "🏠 " + list.length + " إعلان من " + reData.listings.length + " — المميز ⭐ يظهر فوق"
+    : "";
+  const box = document.getElementById("re-list");
+  if (!reData.listings.length) {
+    box.innerHTML = '<div class="muted" style="margin:8px 0;">لسه مفيش إعلانات عقارات معتمدة. لو عندك شقة أو بيت أو أرض للبيع أو الإيجار، دوس «أعلن عن عقارك» وكن أول إعلان في البلد 🏠</div>';
+    return;
+  }
+  if (!list.length) {
+    box.innerHTML = '<div class="muted" style="margin:8px 0;">مفيش إعلان مطابق لبحثك دلوقتي، جرّب توسّع السعر أو تغيّر المنطقة 🔎</div>';
+    return;
+  }
+  const badge = t => t === "بيع" ? "🏷️ للبيع" : t === "إيجار" ? "🔑 للإيجار" : "🙋 عايز يشتري";
+  box.innerHTML = list.map(x => `
+    <div style="border:${x.featured ? "2px solid #f59e0b" : "1px solid var(--border)"};border-radius:14px;overflow:hidden;margin:10px 0;background:#fff;">
+      ${x.photos && x.photos.length ? `<img src="${esc(safeUrl(x.photos[0]))}" alt="${esc(x.title)}" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;" />` : ""}
+      <div style="padding:10px;">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <b>${esc(x.title)}</b>
+          <span style="font-weight:900;color:var(--brand-dark);">${rePriceLabel(x)}</span>
+        </div>
+        <div class="muted" style="margin-top:3px;">${badge(x.type)} · ${esc(x.category)} · 📍 ${esc(x.area)}${x.featured ? ' · <span style="color:#d97706;font-weight:900;">⭐ إعلان مميز</span>' : ""}</div>
+        ${reSpecs(x) ? `<div class="muted">${esc(reSpecs(x))}</div>` : ""}
+        <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="toggleReDetails('${x.id}')">👀 التفاصيل والتواصل مع المالك</button>
+        <div id="re-det-${x.id}" style="display:none;margin-top:10px;">
+          ${x.photos && x.photos.length > 1 ? `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;">${x.photos.map(u => `<img src="${esc(safeUrl(u))}" loading="lazy" style="height:110px;border-radius:10px;" />`).join("")}</div>` : ""}
+          ${x.description ? `<p style="margin:6px 0;line-height:1.8;">${esc(x.description)}</p>` : ""}
+          <div class="muted">👤 المالك: ${esc(x.ownerName || "مالك العقار")} — التعامل معاه مباشرة بدون وسيط</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            ${x.ownerPhone ? `<a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" href="tel:${esc(safeTel(x.ownerPhone))}">📞 اتصال بالمالك</a>
+            <a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/2${esc(safeTel(x.ownerPhone))}?text=${encodeURIComponent("أهلاً، شفت إعلانك في عقارات البلد بدون وسيط: " + x.title + " (" + rePriceLabel(x) + ") وعايز أعرف تفاصيل أكتر")}">💬 واتساب المالك</a>` : ""}
+            <button class="btn-secondary" style="flex:1;" data-place="${esc(x.area + " " + x.title)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمعاينة</button>
+          </div>
+          <div style="border:1px dashed var(--border);border-radius:12px;padding:10px;margin-top:10px;">
+            <b>📅 احجز معاينة</b>
+            <input id="re-view-time-${x.id}" placeholder="الوقت المناسب ليك (مثال: بكرة بعد العصر)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:6px 0;box-sizing:border-box;" />
+            <input id="re-view-note-${x.id}" placeholder="ملاحظة للمالك (اختياري)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+            <button class="btn-primary" style="width:100%;margin-top:6px;" onclick="submitReViewing('${x.id}')">📅 ابعت طلب المعاينة للمالك</button>
+            <p id="re-view-msg-${x.id}" class="muted"></p>
+          </div>
+        </div>
+      </div>
+    </div>`).join("");
+}
+function toggleReDetails(id) {
+  const el = document.getElementById("re-det-" + id);
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+async function loadRealEstate(force) {
+  if (!svcOn("real_estate")) return;
+  try {
+    if (force) cacheBust("realestate_list");
+    const d = await apiCached("realestate_list", {}, 60, !!force);
+    if (!d.ok) return;
+    if (d.enabled === false) {
+      document.getElementById("re-list").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ عقارات البلد بدون وسيط قريباً في أبو كبير — بنجهزها ليك</div>' : "";
+      return;
+    }
+    reData = { listings: d.listings || [], areas: d.areas || [], controls: d.controls || {} };
+    const sel = document.getElementById("re-area");
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">كل المناطق</option>' +
+      reData.areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    sel.value = cur;
+    renderRealEstate();
+    loadReMine();
+  } catch (e) {}
+}
+const RE_STATUS_LABEL = { pending: "⏳ مستني اعتماد الإدارة", approved: "✅ ظاهر لأهل البلد",
+  hidden: "🙈 مخفي", sold: "🎉 اتباع", rented: "🎉 اتأجر" };
+async function loadReMine() {
+  const phone = lsPhone(); if (!phone) return;
+  try {
+    const d = await apiPost("realestate_mine", { phone: phone });
+    if (!d.ok) return;
+    reMineData = d;
+    const box = document.getElementById("re-mine");
+    if (!d.listings.length && !d.myViewings.length) { box.innerHTML = ""; return; }
+    let html = "";
+    if (d.listings.length) {
+      html += "<b>🏠 إعلاناتي</b>" + d.listings.map(x => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+          <b>${esc(x.title)}</b> — ${rePriceLabel(x)}<br>
+          <span class="muted">${RE_STATUS_LABEL[x.status] || x.status}${x.featured ? " · ⭐ مميز" : ""}${x.expired ? " · ⏰ صلاحيته خلصت، عدّله عشان يتجدد" : ""}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn-secondary" style="flex:1;" onclick="editRealEstate('${x.id}')">✏️ عدّل الإعلان</button>
+            ${x.status === "approved" || x.status === "pending" ? `
+              <button class="btn-secondary" style="flex:1;" onclick="closeRealEstate('${x.id}','${x.type === "إيجار" ? "rented" : "sold"}')">🎉 ${x.type === "إيجار" ? "اتأجر" : "اتباع"}</button>
+              <button class="btn-secondary" style="flex:1;" onclick="closeRealEstate('${x.id}','hidden')">🙈 اخفيه</button>` : ""}
+          </div>
+        </div>`).join("");
+    }
+    if (d.viewings.length) {
+      html += "<b>📅 طلبات معاينة وصلتك</b>" + d.viewings.map(v => `
+        <div style="border:1px solid #f59e0b;border-radius:12px;padding:10px;margin:6px 0;">
+          <b>${esc(v.listingTitle)}</b><br>
+          <span class="muted">👤 ${esc(v.name || "مهتم بالعقار")} · 📅 ${esc(v.preferredTime || "الوقت لسه ما اتحددش")}${v.note ? " · " + esc(v.note) : ""}</span>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" href="tel:${esc(safeTel(v.phone))}">📞 اتصال</a>
+            <a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/2${esc(safeTel(v.phone))}">💬 واتساب</a>
+          </div>
+        </div>`).join("");
+    }
+    box.innerHTML = html;
+  } catch (e) {}
+}
+function toggleReForm() {
+  const f = document.getElementById("re-form");
+  f.style.display = f.style.display === "none" ? "block" : "none";
+}
+function editRealEstate(id) {
+  const x = (reMineData && reMineData.listings || []).find(l => l.id === id); if (!x) return;
+  const set = (i, v) => { document.getElementById(i).value = v == null ? "" : v; };
+  set("re-id", x.id); set("re-f-type", x.type); set("re-f-cat", x.category);
+  set("re-f-title", x.title); set("re-f-area", x.area); set("re-f-price", x.price);
+  set("re-f-sqm", x.areaSqm || ""); set("re-f-rooms", x.rooms || ""); set("re-f-baths", x.bathrooms || "");
+  set("re-f-floor", x.floor); set("re-f-finish", x.finish); set("re-f-desc", x.description);
+  set("re-f-name", x.ownerName);
+  document.getElementById("re-form-title").textContent = "✏️ تعديل إعلانك";
+  document.getElementById("re-f-photos-note").textContent = x.photos && x.photos.length
+    ? "عندك " + x.photos.length + " صورة محفوظة — لو ما اخترتش صور جديدة هتفضل زي ما هي، ولو اخترت هتتبدل بيها."
+    : "";
+  document.getElementById("re-form").style.display = "block";
+  document.getElementById("re-form").scrollIntoView({ behavior: "smooth" });
+}
+async function rePhotosData(existing) {
+  const files = [...document.getElementById("re-f-photos").files];
+  if (!files.length) return existing || null;
+  const max = (reData.controls && reData.controls.maxPhotos) || 6;
+  const out = [];
+  for (const f of files.slice(0, max)) {
+    try {
+      const bmp = await createImageBitmap(f, { resizeWidth: 1000, resizeQuality: "medium" });
+      const cv = document.createElement("canvas");
+      cv.width = bmp.width; cv.height = bmp.height;
+      cv.getContext("2d").drawImage(bmp, 0, 0);
+      out.push(cv.toDataURL("image/jpeg", 0.75));
+      bmp.close();
+    } catch (e) { /* صورة فشلت في التصغير: نتخطاها والإعلان يتبعت بالباقي */ }
+  }
+  return out;
+}
+async function submitRealEstate() {
+  const msg = document.getElementById("re-msg");
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان المهتمين يكلموك مباشرة بدون وسيط 🏠") || "");
+  if (!phone) { msg.textContent = "⚠ محتاجين رقم موبايل صحيح"; return; }
+  const g = id => document.getElementById(id).value.trim();
+  const id = g("re-id");
+  const existing = id && reMineData ? (reMineData.listings || []).find(l => l.id === id) : null;
+  msg.textContent = "بنبعت إعلانك...";
+  const photos = await rePhotosData(existing ? existing.photos : null);
+  const d = await apiPost("realestate_submit", { phone: phone, id: id,
+    ownerName: g("re-f-name"), type: g("re-f-type"), category: g("re-f-cat"),
+    title: g("re-f-title"), area: g("re-f-area"), price: g("re-f-price"),
+    areaSqm: g("re-f-sqm"), rooms: g("re-f-rooms"), bathrooms: g("re-f-baths"),
+    floor: g("re-f-floor"), finish: g("re-f-finish"), description: g("re-f-desc"),
+    photos: photos });
+  msg.textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) {
+    ["re-id","re-f-title","re-f-area","re-f-price","re-f-sqm","re-f-rooms","re-f-baths","re-f-floor","re-f-finish","re-f-desc"]
+      .forEach(i => document.getElementById(i).value = "");
+    document.getElementById("re-f-photos").value = "";
+    document.getElementById("re-form-title").textContent = "📣 إعلان عقار جديد";
+    cacheBust("realestate_list");
+    loadReMine();
+  }
+}
+async function closeRealEstate(id, status) {
+  if (!confirm(status === "hidden" ? "إخفاء الإعلان من العرض؟" : "تأكيد قفل الإعلان؟")) return;
+  const d = await apiPost("realestate_close", { phone: lsPhone(), id: id, status: status });
+  document.getElementById("re-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) loadRealEstate(true);
+}
+async function submitReViewing(listingId) {
+  const msg = document.getElementById("re-view-msg-" + listingId);
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان المالك يتواصل معاك لميعاد المعاينة 🏠") || "");
+  if (!phone) { msg.textContent = "⚠ محتاجين رقم موبايل صحيح"; return; }
+  const d = await apiPost("realestate_viewing", { phone: phone, listingId: listingId,
+    preferredTime: document.getElementById("re-view-time-" + listingId).value.trim(),
+    note: document.getElementById("re-view-note-" + listingId).value.trim() });
+  msg.textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+}
+
+/* ❓ سؤال البلد — تحميل كسول عند فتح صفحة البلد وخدمته شغالة فقط */
+let pollData = { today: null, yesterday: null, controls: { showResults: "after", points: 0, allowChange: true }, nextStartsAt: "" };
+let pollCounts = null, pollLoaded = false;
+function pollMyChoice(id) {
+  try { const v = localStorage.getItem("abk_poll_vote_" + id); return v == null ? -1 : Number(v); } catch (e) { return -1; }
+}
+function pollSaveMyChoice(id, idx) {
+  try { localStorage.setItem("abk_poll_vote_" + id, String(idx)); } catch (e) {}
+}
+function pollBarsHtml(p, counts, myChoice) {
+  if (!counts) return "";
+  return p.options.map((o, i) => {
+    const pct = counts.pcts[i] || 0;
+    const mine = myChoice === i;
+    return `<div style="margin:6px 0;">
+      <div style="display:flex;justify-content:space-between;gap:8px;font-weight:${mine ? "900" : "700"};">
+        <span>${mine ? "✅ " : ""}${esc(o)}</span><span>${pct}٪ · ${counts.counts[i] || 0} صوت</span>
+      </div>
+      <div style="height:10px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:3px;">
+        <div style="height:100%;width:${Math.min(100, pct)}%;background:${mine ? "#f59e0b" : "#1d4e79"};border-radius:999px;"></div>
+      </div>
+    </div>`;
+  }).join("") + `<div class="muted" style="margin-top:6px;">إجمالي الأصوات لحد دلوقتي: <b>${counts.total}</b></div>`;
+}
+function renderPoll() {
+  const box = document.getElementById("poll-body"); if (!box) return;
+  const p = pollData.today, c = pollData.controls || {};
+  let html = "";
+  if (!p) {
+    html += `<div class="muted" style="margin:8px 0;">مفيش سؤال بلد شغال النهاردة ❓` +
+      (pollData.nextStartsAt ? " السؤال الجاي يبدأ <b>" + esc(pollData.nextStartsAt) + "</b>، ارجع صوّت بضغطة." :
+        " أول ما الإدارة تنزل سؤال اليوم هيظهر هنا، وصوتك هيتحسب بضغطة.") + `</div>`;
+  } else {
+    const myChoice = pollMyChoice(p.id);
+    const showCounts = pollCounts && (c.showResults === "always" || myChoice >= 0);
+    html += `<div style="font-size:1.15rem;font-weight:900;margin:6px 0;">${esc(p.question)}</div>`;
+    if (p.sponsor || p.prize)
+      html += `<div style="background:#fff7e6;border:1px solid #f59e0b;border-radius:12px;padding:8px 10px;margin:6px 0;font-weight:800;">` +
+        (p.prize ? "🎁 جائزة للي يصوّت للاختيار الفائز: " + esc(p.prize) : "🎁 سؤال الأسبوع برعاية") +
+        (p.sponsor ? "<br>برعاية " + esc(p.sponsor) : "") + `</div>`;
+    if (c.points > 0 && myChoice < 0)
+      html += `<div class="muted">👛 صوّت وخد ${c.points} نقطة في محفظة الحي.</div>`;
+    html += `<div style="display:grid;gap:8px;margin:10px 0;">` + p.options.map((o, i) =>
+      `<button class="btn-secondary" style="width:100%;text-align:right;font-weight:900;${myChoice === i ? "border:2px solid #f59e0b;background:#fff7e6;" : ""}" onclick="votePoll(${i})">${myChoice === i ? "✅ " : ""}${esc(o)}</button>`).join("") + `</div>`;
+    if (showCounts) html += pollBarsHtml(p, pollCounts, myChoice);
+    else if (myChoice >= 0) html += `<div class="muted">صوتك اتحسب ✅ النتيجة هتظهر بعد قفل التصويت.</div>`;
+    else if (c.showResults === "after_close") html += `<div class="muted">النتيجة تظهر بعد قفل التصويت، صوّت بتوقعك ❓</div>`;
+    else html += `<div class="muted">صوّت بضغطة وشوف نتيجة البلد على طول ❓</div>`;
+    if (myChoice >= 0 && c.allowChange)
+      html += `<div class="muted" style="margin-top:4px;">تقدر تغيّر صوتك قبل قفل التصويت بالضغط على اختيار تاني.</div>`;
+    if (showCounts || myChoice >= 0)
+      html += `<button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="refreshPollResults()">🔄 حدّث النتيجة</button>`;
+  }
+  const y = pollData.yesterday;
+  if (y) {
+    html += `<hr style="border:0;border-top:1px solid var(--border);margin:14px 0 10px;" />
+      <b>📊 نتيجة سؤال امبارح: ${esc(y.question)}</b>` +
+      pollBarsHtml(y, { counts: y.counts || [], pcts: y.pcts || [], total: y.total || 0 }, pollMyChoice(y.id)) +
+      (y.winnerChoiceLabel ? `<div style="font-weight:900;margin-top:6px;">🏆 الاختيار الفائز: ${esc(y.winnerChoiceLabel)}${y.prize ? " — الجائزة: " + esc(y.prize) : ""}${y.sponsor ? " برعاية " + esc(y.sponsor) : ""}</div>` : "");
+  }
+  box.innerHTML = html;
+}
+async function loadPoll() {
+  if (!svcOn("daily_poll") || pollLoaded) return;
+  pollLoaded = true;
+  try {
+    const d = await apiCached("poll_list", {}, 30);
+    if (!d.ok) { pollLoaded = false; return; }
+    if (d.enabled === false) {
+      document.getElementById("poll-body").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ سؤال البلد قريباً في أبو كبير — بنجهزه ليك</div>' : "";
+      return;
+    }
+    pollData = { today: d.today || null, yesterday: d.yesterday || null,
+      controls: d.controls || pollData.controls, nextStartsAt: d.nextStartsAt || "" };
+    if (pollData.today && pollData.today.counts)
+      pollCounts = { counts: pollData.today.counts, pcts: pollData.today.pcts, total: pollData.today.total };
+    renderPoll();
+    if (pollData.today && !pollCounts && pollMyChoice(pollData.today.id) >= 0 &&
+        pollData.controls.showResults !== "after_close") refreshPollResults();
+  } catch (e) { pollLoaded = false; }
+}
+async function refreshPollResults() {
+  if (!pollData.today || !svcOn("daily_poll")) return;
+  try {
+    const d = await apiPost("poll_results", { id: pollData.today.id, phone: lsPhone() });
+    if (d.ok && d.poll) {
+      pollCounts = { counts: d.poll.counts, pcts: d.poll.pcts, total: d.poll.total };
+      if (d.poll.myChoice >= 0) pollSaveMyChoice(d.poll.id, d.poll.myChoice);
+      renderPoll();
+    }
+  } catch (e) {}
+}
+async function votePoll(idx) {
+  const p = pollData.today; if (!p) return;
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان صوتك في سؤال البلد يتحسب ❓") || "");
+  const msg = document.getElementById("poll-msg");
+  if (!phone) { msg.textContent = "⚠ محتاجين رقم موبايل صحيح عشان الصوت يتحسب"; return; }
+  msg.textContent = "بنحسب صوتك...";
+  const d = await apiPost("poll_vote", { pollId: p.id, phone: phone, choiceIdx: idx,
+    cid: typeof getCid === "function" ? getCid() : "" });
+  msg.textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok && d.poll) {
+    pollSaveMyChoice(p.id, idx);
+    pollCounts = { counts: d.poll.counts, pcts: d.poll.pcts, total: d.poll.total };
+    cacheBust("poll_list");
+    renderPoll();
+  }
+}
+
+/* 🕵️ مين ده يا بلد؟ — تحميل كسول عند فتح صفحة البلد وخدمته شغالة فقط */
+let guessData = { current: null, last: null, controls: { maxTries: 3, points: 0, firstWins: true },
+  nextStartsAt: "", awaitingTitle: "", myTries: null, myCorrect: false, triesLeft: null };
+let guessLoaded = false, guessAudio = null;
+function guessTimeLeft(endsAt) {
+  const end = new Date(String(endsAt || "").replace(" ", "T"));
+  if (isNaN(end.getTime())) return "";
+  let mins = Math.round((end.getTime() - Date.now()) / 60000);
+  if (mins <= 0) return "الوقت خلص، استنى الكشف 🕵️";
+  const days = Math.floor(mins / 1440); mins -= days * 1440;
+  const hours = Math.floor(mins / 60); mins -= hours * 60;
+  const parts = [];
+  if (days) parts.push(days + (days === 1 ? " يوم" : " أيام"));
+  if (hours) parts.push(hours + (hours === 1 ? " ساعة" : " ساعات"));
+  if (!days && mins) parts.push(mins + " دقيقة");
+  return "⏳ فاضل على قفل التخمين: " + parts.join(" و");
+}
+function guessClueHtml(g) {
+  let html = "";
+  if (g.photoUrl)
+    html += `<img src="${esc(g.photoUrl)}" alt="صورة لغز مين ده يا بلد" style="width:100%;border-radius:12px;margin:8px 0;" loading="lazy" />`;
+  if (g.clueText)
+    html += `<div style="background:#eef4fb;border:1px solid #1d4e79;border-radius:12px;padding:10px;margin:8px 0;font-weight:800;line-height:1.9;">🔎 ${esc(g.clueText)}</div>`;
+  if (g.audioUrl)
+    html += `<button class="btn-secondary" style="width:100%;margin:6px 0;" onclick="playGuessAudio(this)">▶ اسمع صوت الشخصية</button>`;
+  if (g.sponsor || g.prize)
+    html += `<div style="background:#fff7e6;border:1px solid #f59e0b;border-radius:12px;padding:8px 10px;margin:6px 0;font-weight:800;">` +
+      (g.prize ? "🎁 جائزة أول واحد يعرف: " + esc(g.prize) : "🎁 لعبة الأسبوع برعاية") +
+      (g.sponsor ? "<br>برعاية " + esc(g.sponsor) : "") + `</div>`;
+  return html;
+}
+function renderGuess() {
+  const box = document.getElementById("guess-body"); if (!box) return;
+  const g = guessData.current, c = guessData.controls || {};
+  let html = "";
+  if (!g) {
+    if (guessData.awaitingTitle)
+      html += `<div class="muted" style="margin:8px 0;">🕵️ لعبة «${esc(guessData.awaitingTitle)}» خلصت، واستنى الكشف والإجابة وحكاية الشخصية في راديو البلد 📻</div>`;
+    else if (guessData.nextStartsAt)
+      html += `<div class="muted" style="margin:8px 0;">مفيش لعبة شغالة دلوقتي 🕵️ اللعبة الجاية تبدأ <b>${esc(guessData.nextStartsAt)}</b>، جهّز ذاكرتك.</div>`;
+    else
+      html += `<div class="muted" style="margin:8px 0;">مفيش لعبة شغالة دلوقتي 🕵️ أول ما الإدارة تنزل لغز الأسبوع هيظهر هنا: صورة أو وصف أو صوت لشخصية من البلد، واللي يعرف الأول يكسب.</div>`;
+  } else {
+    html += `<div style="font-size:1.15rem;font-weight:900;margin:6px 0;">${esc(g.title)}</div>` + guessClueHtml(g);
+    html += `<div class="muted">${guessTimeLeft(g.endsAt)} · محاولات البلد لحد دلوقتي: <b>${g.triesCount || 0}</b> من <b>${g.playersCount || 0}</b> لاعب</div>`;
+    if (g.winnerFound && !guessData.myCorrect)
+      html += `<div style="font-weight:900;margin:6px 0;">🏆 فيه فائز عرفها خلاص، ولسه تقدر تخمّن لحد قفل اللعبة.</div>`;
+    if (guessData.myCorrect) {
+      html += `<div style="background:#ecfdf5;border:1px solid #10b981;border-radius:12px;padding:10px;margin:8px 0;font-weight:900;">✅ تخمينك كان صح يا بطل! استنى الكشف والحكاية في راديو البلد 📻</div>`;
+    } else if (guessData.triesLeft === 0) {
+      html += `<div class="muted" style="margin:8px 0;">خلصت محاولاتك في اللعبة دي 🕵️ استنى الكشف ولعبة الأسبوع الجاي.</div>`;
+    } else {
+      if (guessData.myTries != null)
+        html += `<div class="muted" style="margin:6px 0;">محاولاتك: استخدمت <b>${guessData.myTries}</b> من <b>${c.maxTries || 3}</b>، وفاضل لك <b>${guessData.triesLeft}</b>.</div>`;
+      else
+        html += `<div class="muted" style="margin:6px 0;">ليك <b>${c.maxTries || 3}</b> محاولات برقم موبايلك${c.points > 0 ? "، والفائز الأول ياخد " + c.points + " نقطة في محفظة الحي 👛" : ""}.</div>`;
+      html += `<input id="guess-input" placeholder="مين ده؟ اكتب اسم الشخصية" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;box-sizing:border-box;font-weight:800;" />
+        <button class="btn-primary" style="width:100%;" onclick="submitGuess()">🕵️ ابعت التخمين</button>`;
+    }
+  }
+  const last = guessData.last;
+  if (last) {
+    html += `<hr style="border:0;border-top:1px solid var(--border);margin:14px 0 10px;" />
+      <b>🏆 اللعبة اللي فاتت: ${esc(last.title)}</b>` +
+      (last.photoUrl ? `<img src="${esc(last.photoUrl)}" alt="صورة الشخصية" style="width:100%;border-radius:12px;margin:8px 0;" loading="lazy" />` : "") +
+      `<div style="font-weight:900;margin:6px 0;">كان «${esc(last.answer || "")}»${last.winnerMasked ? " — والفائز صاحب رقم " + esc(last.winnerMasked) : " — ومحدش عرفه المرة دي"}</div>` +
+      (last.story ? `<div class="muted" style="line-height:1.9;">${esc(last.story)}</div>` : "") +
+      (last.prize || last.sponsor ? `<div class="muted">🎁 ${esc(last.prize || "")}${last.sponsor ? " برعاية " + esc(last.sponsor) : ""}</div>` : "");
+  }
+  box.innerHTML = html;
+}
+async function loadGuess() {
+  if (!svcOn("guess_game") || guessLoaded) return;
+  guessLoaded = true;
+  try {
+    const phone = lsPhone();
+    const d = phone ? await apiPost("guess_list", { phone: phone })
+      : await apiCached("guess_list", {}, 30);
+    if (!d.ok) { guessLoaded = false; return; }
+    if (d.enabled === false) {
+      document.getElementById("guess-body").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ مين ده يا بلد؟ قريباً في أبو كبير — بنجهزها ليك</div>' : "";
+      return;
+    }
+    guessData = { current: d.current || null, last: d.last || null,
+      controls: d.controls || guessData.controls, nextStartsAt: d.nextStartsAt || "",
+      awaitingTitle: d.awaitingTitle || "",
+      myTries: d.myTries != null ? d.myTries : null,
+      myCorrect: !!d.myCorrect, triesLeft: d.triesLeft != null ? d.triesLeft : null };
+    renderGuess();
+  } catch (e) { guessLoaded = false; }
+}
+function playGuessAudio(btn) {
+  const g = guessData.current; if (!g || !g.audioUrl) return;
+  if (guessAudio && !guessAudio.paused) { guessAudio.pause(); btn.textContent = "▶ اسمع صوت الشخصية"; return; }
+  btn.textContent = "⏳ بيحمّل...";
+  const url = examFixAudio(g.audioUrl);
+  const start = src => {
+    guessAudio = new Audio(src);
+    guessAudio.onended = () => { btn.textContent = "▶ اسمع صوت الشخصية"; };
+    guessAudio.play().then(() => { btn.textContent = "⏸ وقّف"; })
+      .catch(() => { btn.textContent = "▶ اسمع صوت الشخصية"; });
+  };
+  if (url.indexOf("action=media") >= 0) {
+    fetch(url).then(x => x.json()).then(d => {
+      if (!d.ok) throw new Error(d.error || "media");
+      const bytes = Uint8Array.from(atob(d.data), ch => ch.charCodeAt(0));
+      start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
+    }).catch(() => { btn.textContent = "⚠ الصوت ما حملش، جرّب تاني"; });
+  } else start(url);
+}
+async function submitGuess() {
+  const g = guessData.current; if (!g) return;
+  const input = document.getElementById("guess-input");
+  const guess = input ? input.value.trim() : "";
+  const msg = document.getElementById("guess-msg");
+  if (!guess) { msg.textContent = "⚠ اكتب تخمينك الأول: مين ده؟"; return; }
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان تخمينك في «مين ده يا بلد؟» يتحسب 🕵️") || "");
+  if (!phone) { msg.textContent = "⚠ محتاجين رقم موبايل صحيح عشان التخمين يتحسب"; return; }
+  msg.textContent = "بنراجع تخمينك...";
+  const d = await apiPost("guess_try", { gameId: g.id, phone: phone, guess: guess,
+    cid: typeof getCid === "function" ? getCid() : "" });
+  msg.textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) {
+    guessData.myTries = d.myTries; guessData.triesLeft = d.triesLeft;
+    if (d.correct) guessData.myCorrect = true;
+    if (d.game && d.game.status === "revealed") { guessData.last = d.game; guessData.current = null; }
+    else if (d.game) guessData.current = d.game;
+    cacheBust("guess_list");
+    renderGuess();
+  } else if (d.code === "state") { guessLoaded = false; cacheBust("guess_list"); loadGuess(); }
+}
+
+
+/* 🛺 سباق توكتوك البلد — لعبة على الجهاز، تحميل كسول عند فتح الكارت وخدمته شغالة فقط،
+   ولا طلب سيرفر أثناء اللعب: نتيجة واحدة تتبعت عند النهاية */
+/* RACE-CORE-START */
+const RACE_W = 360, RACE_H = 480, RACE_LANES = [90, 180, 270], RACE_PLAYER_Y = 392;
+function raceScoreCalc(distance, coins, customers, stage) {
+  return Math.floor(distance / 10) + coins * 50 + customers * 150 + Math.max(0, stage - 1) * 200;
+}
+function raceNewState(controls) {
+  const c = controls || {};
+  return { controls: { stages: (c.stages && c.stages.length ? c.stages : ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"]),
+      speed: Math.max(1, Math.min(10, Number(c.speed) || 4)),
+      stageLength: Math.max(200, Math.min(5000, Number(c.stageLength) || 500)),
+      sponsor: c.sponsor || "", prize: c.prize || "", points: Number(c.points) || 0 },
+    lane: 1, x: RACE_LANES[1], distance: 0, coins: 0, customers: 0, stage: 1,
+    hearts: 3, durationMs: 0, entities: [], roadOffset: 0, signOffset: 0,
+    spawnObstacle: 0.7, spawnCoin: 0.4, spawnCustomer: 2.5, invincible: 0,
+    stageBanner: 2.2, over: false, hitFlash: 0 };
+}
+function raceSpawn(s, kind, rand) {
+  const lane = Math.floor(rand() * 3);
+  const top = s.entities.filter(e => e.y < 40).map(e => e.lane);
+  if (kind === "car" || kind === "bump") {
+    /* ما نقفلش الحارات التلاتة عند نفس النقطة */
+    if (top.indexOf(lane) >= 0 && top.length >= 2) return;
+    if (s.entities.some(e => (e.kind === "car" || e.kind === "bump") && e.lane === lane && e.y < 90)) return;
+  }
+  s.entities.push({ kind: kind, lane: lane, x: RACE_LANES[lane], y: -50,
+    color: ["#2563eb", "#dc2626", "#059669", "#7c3aed", "#475569"][Math.floor(rand() * 5)],
+    shirt: ["#f59e0b", "#10b981", "#3b82f6", "#ec4899"][Math.floor(rand() * 4)] });
+}
+function raceStep(s, dt, dir, rand) {
+  rand = rand || Math.random;
+  const events = [];
+  if (s.over || dt <= 0) return events;
+  dt = Math.min(dt, 0.05);
+  s.durationMs += dt * 1000;
+  if (dir) s.lane = Math.max(0, Math.min(2, s.lane + dir));
+  const targetX = RACE_LANES[s.lane];
+  s.x += Math.max(-520 * dt, Math.min(520 * dt, targetX - s.x));
+  const c = s.controls;
+  const metersPerSec = 5 + c.speed * 1.1 + s.stage * 0.7;
+  s.distance += metersPerSec * dt;
+  const newStage = Math.min(c.stages.length, Math.floor(s.distance / c.stageLength) + 1);
+  if (newStage !== s.stage) { s.stage = newStage; s.stageBanner = 2.2; events.push("stage"); }
+  const pxPerSec = 210 + c.speed * 26 + s.stage * 20;
+  s.roadOffset = (s.roadOffset + pxPerSec * dt) % 72;
+  s.signOffset = (s.signOffset + pxPerSec * dt) % 300;
+  if (s.invincible > 0) s.invincible -= dt;
+  if (s.hitFlash > 0) s.hitFlash -= dt;
+  if (s.stageBanner > 0) s.stageBanner -= dt;
+  s.spawnObstacle -= dt; s.spawnCoin -= dt; s.spawnCustomer -= dt;
+  if (s.spawnObstacle <= 0) {
+    raceSpawn(s, rand() < 0.28 ? "bump" : "car", rand);
+    s.spawnObstacle = Math.max(0.5, 1.2 - s.stage * 0.09 - c.speed * 0.035) * (0.75 + rand() * 0.6);
+  }
+  if (s.spawnCoin <= 0) { raceSpawn(s, "coin", rand); s.spawnCoin = 0.9 + rand() * 0.9; }
+  if (s.spawnCustomer <= 0) { raceSpawn(s, "customer", rand); s.spawnCustomer = 3.2 + rand() * 2.4; }
+  const keep = [];
+  for (const e of s.entities) {
+    e.y += pxPerSec * dt;
+    const nearPlayer = Math.abs(e.y - RACE_PLAYER_Y) < 52 && Math.abs(e.x - s.x) < 46;
+    if (nearPlayer && (e.kind === "coin" || e.kind === "customer")) {
+      if (e.kind === "coin") { s.coins++; events.push("coin"); }
+      else { s.customers++; events.push("customer"); }
+      continue;
+    }
+    if (nearPlayer && (e.kind === "car" || e.kind === "bump") && s.invincible <= 0) {
+      s.hearts--; s.invincible = 1.4; s.hitFlash = 0.35; events.push("hit");
+      if (s.hearts <= 0) { s.over = true; events.push("over"); }
+      continue;
+    }
+    if (e.y < RACE_H + 70) keep.push(e);
+  }
+  s.entities = keep;
+  return events;
+}
+/* RACE-CORE-END */
+
+let raceData = { controls: { stages: ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"], speed: 4, stageLength: 500, sponsor: "", prize: "", points: 0 },
+  board: [], prevChampion: null, myBest: null, weekKey: "" };
+let raceLoaded = false, raceOpen = false, raceState = null, raceRunning = false,
+  racePaused = false, raceRaf = 0, raceLastTs = 0, raceSubmitted = false, raceHudAt = 0;
+function raceBestLocal() {
+  try { return JSON.parse(localStorage.getItem("abukabir_race_best") || "null"); } catch (e) { return null; }
+}
+function toggleRaceCard(head) {
+  const body = document.getElementById("race-body-wrap");
+  if (!body) return;
+  raceOpen = body.style.display === "none";
+  body.style.display = raceOpen ? "block" : "none";
+  const arrow = head && head.querySelector("[data-arrow]");
+  if (arrow) arrow.textContent = raceOpen ? " ▼" : " ◀";
+  if (raceOpen) { loadRace(); raceDraw(); }
+  else racePause(true);
+}
+async function loadRace() {
+  if (!svcOn("race_game") || raceLoaded) { if (raceLoaded) renderRaceInfo(); return; }
+  raceLoaded = true;
+  try {
+    const phone = lsPhone();
+    const d = phone ? await apiPost("race_list", { phone: phone })
+      : await apiCached("race_list", {}, 30);
+    if (!d.ok) { raceLoaded = false; return; }
+    if (d.enabled === false) {
+      document.getElementById("race-info").innerHTML = d.state === "soon"
+        ? '<div class="muted">⏳ سباق توكتوك البلد قريباً في أبو كبير — بنجهزه ليك</div>' : "";
+      return;
+    }
+    raceData = { controls: d.controls || raceData.controls, board: d.board || [],
+      prevChampion: d.prevChampion || null, myBest: d.myBest || null, weekKey: d.weekKey || "" };
+    renderRaceInfo();
+    if (!raceRunning) raceDraw();
+  } catch (e) { raceLoaded = false; }
+}
+function renderRaceInfo() {
+  const box = document.getElementById("race-info"); if (!box) return;
+  const c = raceData.controls || {};
+  const best = raceBestLocal();
+  let html = "";
+  if (c.sponsor || c.prize)
+    html += `<div style="background:#fff7e6;border:1px solid #f59e0b;border-radius:12px;padding:8px 10px;margin:6px 0;font-weight:800;">` +
+      (c.prize ? "🎁 جائزة بطل الأسبوع: " + esc(c.prize) : "🏆 بطولة الأسبوع شغالة") +
+      (c.sponsor ? "<br>برعاية " + esc(c.sponsor) : "") +
+      (c.points > 0 ? "<br>👛 وبطل الأسبوع ياخد " + c.points + " نقطة في محفظة الحي" : "") + `</div>`;
+  html += `<div class="muted">المراحل: ${(c.stages || []).map((x, i) => (i + 1) + " " + esc(x)).join(" ← ")}` +
+    (best ? `<br>أفضل نتيجة على جهازك: <b>${best.score}</b> نقطة (${best.distance} متر)` : "") +
+    (raceData.myBest ? `<br>أفضل نتيجة ليك الأسبوع ده: <b>${raceData.myBest.score}</b> نقطة — ترتيبك <b>${raceData.myBest.rank}</b>` : "") +
+    (raceData.prevChampion ? `<br>🏆 بطل الأسبوع اللي فات: <b>${esc(raceData.prevChampion.name)}</b> بـ${raceData.prevChampion.score} نقطة` : "") + `</div>`;
+  html += `<h4 style="margin:12px 0 6px;">🏆 جدول أبطال الأسبوع</h4>`;
+  html += raceData.board.length ? raceData.board.map(r =>
+    `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--border);border-radius:10px;margin:4px 0;${r.rank === 1 ? "background:#fff7e6;font-weight:900;" : ""}">
+      <span>${r.rank === 1 ? "🏆" : r.rank + "."} ${esc(r.name)} <span class="muted">${esc(r.phone)}</span></span>
+      <span><b>${r.score}</b> نقطة · ${r.distance}م · مرحلة ${r.stage}</span></div>`).join("")
+    : `<div class="muted">لسه مفيش أبطال الأسبوع ده — العب أول جولة واتصدر الجدول 🛺</div>`;
+  box.innerHTML = html;
+}
+function raceHud() {
+  const el = document.getElementById("race-hud"); if (!el) return;
+  const s = raceState;
+  if (!s) { el.textContent = "دوس «ابدأ السباق» وعدّي أحياء البلد 🛺"; return; }
+  const score = raceScoreCalc(Math.floor(s.distance), s.coins, s.customers, s.stage);
+  el.innerHTML = `⭐ <b>${score}</b> · 📏 ${Math.floor(s.distance)}م · 🪙 ${s.coins} · 🧍 ${s.customers} · ` +
+    `🏘️ ${esc(s.controls.stages[s.stage - 1] || "")} (${s.stage}/${s.controls.stages.length}) · ${"❤️".repeat(Math.max(0, s.hearts))}`;
+}
+function raceDraw() {
+  const cv = document.getElementById("race-canvas"); if (!cv) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  const s = raceState || raceNewState(raceData.controls);
+  const c = s.controls;
+  ctx.clearRect(0, 0, RACE_W, RACE_H);
+  /* جوانب الشارع ومباني */
+  ctx.fillStyle = "#fde8c8"; ctx.fillRect(0, 0, RACE_W, RACE_H);
+  for (let i = -1; i < 6; i++) {
+    const y = i * 96 + (s.roadOffset % 96);
+    ctx.fillStyle = i % 2 ? "#f5c97b" : "#eab308";
+    ctx.fillRect(2, y, 30, 62); ctx.fillRect(RACE_W - 32, y + 30, 30, 62);
+    ctx.fillStyle = "#1d4e79";
+    ctx.fillRect(8, y + 10, 8, 10); ctx.fillRect(18, y + 28, 8, 10);
+    ctx.fillRect(RACE_W - 26, y + 40, 8, 10); ctx.fillRect(RACE_W - 16, y + 58, 8, 10);
+  }
+  /* الطريق */
+  ctx.fillStyle = "#334155"; ctx.fillRect(36, 0, RACE_W - 72, RACE_H);
+  ctx.fillStyle = "#f59e0b"; ctx.fillRect(36, 0, 5, RACE_H); ctx.fillRect(RACE_W - 41, 0, 5, RACE_H);
+  ctx.fillStyle = "#f8fafc";
+  [135, 225].forEach(x => { for (let y = -72; y < RACE_H; y += 72) ctx.fillRect(x, y + s.roadOffset, 5, 38); });
+  /* لافتات الراعي على جنب الطريق */
+  const signText = c.sponsor ? c.sponsor : "أبوكبير أسهل بكتير";
+  for (let i = -1; i < 3; i++) {
+    const y = i * 300 + s.signOffset;
+    [[4, y], [RACE_W - 34, y + 150]].forEach(([x, yy]) => {
+      ctx.fillStyle = "#1d4e79"; ctx.fillRect(x, yy, 30, 64);
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.strokeRect(x + 1, yy + 1, 28, 62);
+      ctx.save(); ctx.translate(x + 19, yy + 60); ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(signText.slice(0, 18), 2, 4); ctx.restore();
+    });
+  }
+  /* الكيانات */
+  for (const e of s.entities) {
+    if (e.kind === "coin") {
+      ctx.beginPath(); ctx.arc(e.x, e.y, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "#fbbf24"; ctx.fill(); ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#92400e"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("★", e.x, e.y + 5);
+    } else if (e.kind === "customer") {
+      ctx.beginPath(); ctx.arc(e.x, e.y - 16, 10, 0, Math.PI * 2);
+      ctx.fillStyle = "#f2c49b"; ctx.fill();
+      ctx.fillStyle = e.shirt; ctx.fillRect(e.x - 11, e.y - 6, 22, 30);
+      ctx.strokeStyle = e.shirt; ctx.lineWidth = 6; ctx.beginPath();
+      ctx.moveTo(e.x + 10, e.y); ctx.lineTo(e.x + 24, e.y - 20); ctx.stroke();
+      ctx.fillStyle = "#1d4e79"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("عميل", e.x, e.y + 38);
+    } else if (e.kind === "bump") {
+      ctx.fillStyle = "#111827"; ctx.fillRect(e.x - 34, e.y - 10, 68, 20);
+      ctx.fillStyle = "#f59e0b";
+      for (let i = 0; i < 4; i++) ctx.fillRect(e.x - 30 + i * 17, e.y - 10, 9, 20);
+    } else {
+      ctx.fillStyle = e.color;
+      ctx.beginPath(); ctx.roundRect(e.x - 26, e.y - 38, 52, 76, 12); ctx.fill();
+      ctx.fillStyle = "#bae6fd"; ctx.fillRect(e.x - 19, e.y - 24, 38, 20);
+      ctx.fillRect(e.x - 19, e.y + 12, 38, 14);
+      ctx.fillStyle = "#111827";
+      [[-28, -26], [20, -26], [-28, 18], [20, 18]].forEach(([dx, dy]) => ctx.fillRect(e.x + dx, e.y + dy, 8, 16));
+      ctx.fillStyle = "#fef08a"; ctx.fillRect(e.x - 20, e.y + 32, 10, 5); ctx.fillRect(e.x + 10, e.y + 32, 10, 5);
+    }
+  }
+  /* التوكتوك */
+  const blink = s.invincible > 0 && Math.floor(s.durationMs / 120) % 2 === 0;
+  if (!blink) {
+    const x = s.x, y = RACE_PLAYER_Y;
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(x, y + 38, 34, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#111827";
+    ctx.beginPath(); ctx.arc(x, y + 34, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x - 30, y + 26, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 30, y + 26, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.roundRect(x - 32, y - 18, 64, 52, 16); ctx.fill();
+    ctx.fillStyle = "#1d4e79";
+    ctx.beginPath(); ctx.roundRect(x - 27, y - 44, 54, 34, 14); ctx.fill();
+    ctx.fillStyle = "#bae6fd"; ctx.fillRect(x - 21, y - 38, 42, 20);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("أبوكبير", x, y + 8);
+    ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(x, y - 46, 6, 0, Math.PI * 2); ctx.fill();
+    if (s.customers > 0) { ctx.font = "16px sans-serif"; ctx.fillText("🧍", x + 24, y - 20); }
+  }
+  if (s.hitFlash > 0) { ctx.fillStyle = "rgba(220,38,38,.28)"; ctx.fillRect(0, 0, RACE_W, RACE_H); }
+  if (s.stageBanner > 0 && raceRunning) {
+    ctx.fillStyle = "rgba(29,78,121,.88)"; ctx.fillRect(30, 54, RACE_W - 60, 58);
+    ctx.fillStyle = "#f59e0b"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("مرحلة " + s.stage + " من " + c.stages.length, RACE_W / 2, 78);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 21px sans-serif";
+    ctx.fillText(c.stages[s.stage - 1] || "", RACE_W / 2, 103);
+  }
+  if (!raceRunning && !s.over) {
+    ctx.fillStyle = "rgba(15,23,42,.55)"; ctx.fillRect(0, 0, RACE_W, RACE_H);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("🛺 سباق توكتوك البلد", RACE_W / 2, 205);
+    ctx.font = "bold 15px sans-serif";
+    ctx.fillText("يمين وشمال باللمس أو الأسهم", RACE_W / 2, 238);
+    ctx.fillText("اجمع 🪙 و🧍 وعدّي العربيات والمطبات", RACE_W / 2, 264);
+  }
+  if (racePaused && raceRunning) {
+    ctx.fillStyle = "rgba(15,23,42,.55)"; ctx.fillRect(0, 0, RACE_W, RACE_H);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("⏸ واقفين شوية", RACE_W / 2, 240);
+  }
+  raceHud();
+}
+function raceLoop(ts) {
+  if (!raceRunning || racePaused) return;
+  const dt = raceLastTs ? (ts - raceLastTs) / 1000 : 0.016;
+  raceLastTs = ts;
+  const events = raceStep(raceState, dt, 0);
+  raceDraw();
+  if (events.indexOf("over") >= 0) { raceFinish(); return; }
+  raceRaf = requestAnimationFrame(raceLoop);
+}
+function raceStart() {
+  if (!svcOn("race_game")) return;
+  raceState = raceNewState(raceData.controls);
+  raceRunning = true; racePaused = false; raceSubmitted = false; raceLastTs = 0;
+  document.getElementById("race-msg").textContent = "";
+  document.getElementById("race-start-btn").textContent = "🔄 جولة جديدة";
+  document.getElementById("race-pause-btn").textContent = "⏸ إيقاف";
+  cancelAnimationFrame(raceRaf);
+  raceRaf = requestAnimationFrame(raceLoop);
+}
+function racePause(force) {
+  if (!raceRunning) return;
+  racePaused = force === true ? true : !racePaused;
+  document.getElementById("race-pause-btn").textContent = racePaused ? "▶ كمّل" : "⏸ إيقاف";
+  if (!racePaused) { raceLastTs = 0; cancelAnimationFrame(raceRaf); raceRaf = requestAnimationFrame(raceLoop); }
+  else raceDraw();
+}
+function raceMove(dir) {
+  if (!raceRunning || racePaused || !raceState) return;
+  raceState.lane = Math.max(0, Math.min(2, raceState.lane + dir));
+}
+async function raceFinish() {
+  raceRunning = false; racePaused = false;
+  cancelAnimationFrame(raceRaf);
+  const s = raceState;
+  const distance = Math.floor(s.distance);
+  const score = raceScoreCalc(distance, s.coins, s.customers, s.stage);
+  const prevBest = raceBestLocal();
+  if (!prevBest || score > prevBest.score) {
+    try { localStorage.setItem("abukabir_race_best", JSON.stringify({ score: score, distance: distance, stage: s.stage })); } catch (e) {}
+  }
+  raceDraw();
+  const msg = document.getElementById("race-msg");
+  msg.innerHTML = `🏁 خلصت الجولة يا أسطى! <b>${score}</b> نقطة · ${distance} متر · 🪙 ${s.coins} · 🧍 ${s.customers} · وصلت مرحلة «${esc(s.controls.stages[s.stage - 1] || "")}»`;
+  renderRaceInfo();
+  if (raceSubmitted || score <= 0) return;
+  let phone = lsPhone();
+  if (!phone) phone = lsSavePhone(prompt("اكتب رقم موبايلك عشان نتيجتك في سباق توكتوك البلد تدخل جدول أبطال الأسبوع 🛺") || "");
+  if (!phone) { msg.innerHTML += "<br>⚠ النتيجة ما اتسجلتش في الجدول عشان مفيش رقم موبايل صحيح"; return; }
+  const nameInput = document.getElementById("race-name");
+  const name = (nameInput && nameInput.value.trim()) || localStorage.getItem("abukabir_race_name") || "";
+  if (name) { try { localStorage.setItem("abukabir_race_name", name); } catch (e) {} }
+  raceSubmitted = true;
+  const d = await apiPost("race_submit", { phone: phone, name: name, score: score,
+    distance: distance, coins: s.coins, customers: s.customers, stage: s.stage,
+    durationMs: Math.round(s.durationMs), cid: typeof getCid === "function" ? getCid() : "" });
+  if (d.ok) {
+    raceData.board = d.board || raceData.board;
+    raceData.myBest = d.myBest || raceData.myBest;
+    cacheBust("race_list");
+    msg.innerHTML += "<br>" + esc(d.message || "");
+    renderRaceInfo();
+  } else {
+    raceSubmitted = false;
+    msg.innerHTML += "<br>⚠ " + esc(d.error || "النتيجة ما اتسجلتش، جرّب جولة تانية");
+  }
+}
+document.addEventListener("keydown", e => {
+  if (!raceOpen || !raceRunning || racePaused) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); raceMove(-1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); raceMove(1); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) racePause(true); });
+
+(function raceTouchInit() {
+  const cv = document.getElementById("race-canvas");
+  if (!cv) return;
+  let startX = null;
+  cv.addEventListener("pointerdown", e => {
+    startX = e.clientX;
+    const r = cv.getBoundingClientRect();
+    raceMove(e.clientX - r.left < r.width / 2 ? -1 : 1);
+  });
+  cv.addEventListener("pointerup", e => {
+    if (startX == null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 42) raceMove(dx > 0 ? 1 : -1);
+    startX = null;
+  });
+  const nameInput = document.getElementById("race-name");
+  if (nameInput) { try { nameInput.value = localStorage.getItem("abukabir_race_name") || ""; } catch (e) {} }
+})();
+
 async function submitLost() {
   const phone = lsAskPhone();
   if (!phone) return;
@@ -3021,12 +4480,70 @@ function toggleRadioPlay() {
     }).catch(() => { btn.textContent = "▶"; document.getElementById("radio-now").textContent = "الصوت ما حملش، جرّب تاني"; });
   } else start(url);
 }
+const BALAD_SERVICES = [
+  ["lesson-safety-card","lesson_safety","🎒","أمان الدرس","t-violet"],
+  ["poll-card","daily_poll","❓","سؤال البلد","t-amber"],
+  ["guess-card","guess_game","🕵️","مين ده يا بلد؟","t-blue"],
+  ["race-card","race_game","🛺","سباق التوكتوك","t-orange"],
+  ["occasions-card","occasions","🕊️","مناسبات البلد","t-cyan"],
+  ["exam-night-card","exam_night","🌙","مراجعة ليلة الامتحان","t-violet"],
+  ["night-pharmacy-card","night_pharmacy","💊","صيدلية ليل البلد","t-rose"],
+  ["arena-card","arena","🏟️","ساحة البلد","t-green"],
+  ["champ-card","championship","🏆","بطولة البلد","t-amber"],
+  ["livemap-card","live_map","🗺️","خريطة البلد","t-cyan"],
+  ["honor-card","honor_board","🏅","لوحة الشرف","t-slate"],
+  ["my-shop-orders-card","directory_shops","🛍️","طلباتي من المحلات","t-green"]
+];
+function openBaladService(id, key) {
+  if (svcState(key) === "soon") { alert("⏳ الخدمة دي قريباً في أبو كبير — بنجهزها ليك"); return; }
+  const el = document.getElementById(id); if (!el) return;
+  el.classList.remove("balad-collapsed"); el.dataset.baladOpened = "1";
+  if (el.style.display === "none" && ["arena-card","champ-card","livemap-card","honor-card","my-shop-orders-card"].indexOf(id) >= 0) el.style.display = "block";
+  const bodyId = {"lesson-safety-card":"lesson-body","race-card":"race-body-wrap","exam-night-card":"exam-body","night-pharmacy-card":"night-body"}[id];
+  if (bodyId) { const b = document.getElementById(bodyId); if (b && b.style.display === "none") {
+    if (id === "race-card") toggleRaceCard(el.querySelector(".section-title"));
+    else if (id === "exam-night-card") toggleExamCard(el.querySelector(".section-title"));
+    else if (id === "night-pharmacy-card") toggleNightCard(el.querySelector(".section-title"));
+    else b.style.display = "block";
+  } }
+  if (id === "my-shop-orders-card") loadMyShopOrders();
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function buildBaladGrid() {
+  const tab = document.getElementById("tab-pay"), radio = document.getElementById("radio-card");
+  if (!tab || !radio) return;
+  let grid = document.getElementById("balad-services-grid");
+  if (!grid) {
+    grid = document.createElement("div");
+    grid.id = "balad-services-grid";
+    grid.innerHTML = '<div class="lux-sec-head"><h3>خدمات البلد</h3></div><div class="lux-grid" id="balad-services-cards"></div>';
+    radio.after(grid);
+  }
+  const box = document.getElementById("balad-services-cards");
+  box.innerHTML = BALAD_SERVICES.map(x =>
+    `<button type="button" class="lux-svc" data-svc="${x[1]}" onclick="openBaladService('${x[0]}','${x[1]}')"><span class="lux-dot"></span><span class="lux-ic ${x[4]}">${x[2]}</span><b>${x[3]}</b><span class="lux-soon" style="display:none;">قريباً</span></button>`).join("");
+  BALAD_SERVICES.forEach(x => { const el = document.getElementById(x[0]); if (el && !el.dataset.baladOpened) el.classList.add("balad-collapsed"); });
+  paintSvcCards();
+}
 function organizeBalad() {
   const tab = document.getElementById("tab-pay");
   const radio = document.getElementById("radio-card");
   if (tab && radio) tab.insertBefore(radio, tab.firstElementChild);
+  const pollCard = document.getElementById("poll-card");
+  if (tab && radio && pollCard) tab.insertBefore(pollCard, radio.nextSibling);
+  const guessCard = document.getElementById("guess-card");
+  if (tab && pollCard && guessCard) tab.insertBefore(guessCard, pollCard.nextSibling);
+  const raceCard = document.getElementById("race-card");
+  if (tab && guessCard && raceCard) tab.insertBefore(raceCard, guessCard.nextSibling);
   const occCard = document.getElementById("occasions-card");
-  if (tab && radio && occCard) tab.insertBefore(occCard, radio.nextSibling);
+  if (tab && raceCard && occCard) tab.insertBefore(occCard, raceCard.nextSibling);
+  else if (tab && guessCard && occCard) tab.insertBefore(occCard, guessCard.nextSibling);
+  else if (tab && pollCard && occCard) tab.insertBefore(occCard, pollCard.nextSibling);
+  else if (tab && radio && occCard) tab.insertBefore(occCard, radio.nextSibling);
+  const examCard = document.getElementById("exam-night-card");
+  if (tab && occCard && examCard) tab.insertBefore(examCard, occCard.nextSibling);
+  const nightCard = document.getElementById("night-pharmacy-card");
+  if (tab && examCard && nightCard) tab.insertBefore(nightCard, examCard.nextSibling);
   ["arena-card","champ-card","livemap-card","honor-card","voice-town-card"].forEach(id => {
     const card = document.getElementById(id);
     if (!card || card.dataset.collapsed) return;
@@ -3045,6 +4562,7 @@ function organizeBalad() {
       arrow.textContent = open ? " ▼" : " ◀";
     };
   });
+  buildBaladGrid();
 }
 document.addEventListener("DOMContentLoaded", organizeBalad);
 setTimeout(organizeBalad, 1500);
@@ -3235,7 +4753,11 @@ async function loadTeacherNotes() {
     if (!d.ok || !d.notes.length) return;
     document.getElementById("teacher-notes").innerHTML = "<b>🎓 من المدرسين</b>" + d.notes.map(n =>
       `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
-        ${n.child} عند ${n.teacher}: <b>${n.status}</b>${n.note ? "<br>" + n.note : ""}</div>`).join("");
+        ${esc(n.child)} عند ${esc(n.teacher)}: <b>${esc(n.status)}</b>${n.note ? "<br>" + esc(n.note) : ""}
+        ${(n.teacherAddress || n.teacherPlace) ? `<br>📍 مكان المدرس: ${esc(n.teacherAddress || n.teacherPlace)}` : ""}
+        ${(n.teacherLat && n.teacherLng) ? `<br><a class="btn-secondary" style="display:inline-block;text-decoration:none;margin-top:6px;" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${Number(n.teacherLat)},${Number(n.teacherLng)}">🗺️ موقع المدرس على الخريطة</a>
+        <button type="button" class="btn-secondary" style="margin-top:6px;" data-place="${esc((n.teacherAddress || n.teacherPlace || n.teacherName || "") + " " + n.teacherLat + "," + n.teacherLng)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني عند المدرس</button>` : ""}
+      </div>`).join("");
   } catch (e) {}
 }
 function submitOyoun() {
@@ -3346,6 +4868,23 @@ function surpriseShop() {
   const el = [...document.querySelectorAll(".dir-item")].find(x => x.textContent.includes(pick.name));
   if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #f59e0b"; setTimeout(() => el.style.outline = "", 2500); }
 }
+function activityOrderLabel(cat, hasMenu) {
+  cat = String(cat || "");
+  if (/عياد|طبي|أسنان/.test(cat)) return "🏥 احجز كشف في العيادة";
+  if (/صيدل/.test(cat)) return "💊 اطلب من الصيدلية";
+  if (/مكتب|تعليم|سنتر/.test(cat)) return "📚 اطلب من المكتبة";
+  if (/ورش|صيان/.test(cat)) return "🔧 اطلب صيانة من الورشة";
+  if (/مطعم|أكل|كشري|بيتزا|مشويات/.test(cat)) return hasMenu ? "🍔 شوف منيو المطعم واطلب" : "🍔 اطلب من المطعم";
+  if (/سوبر|ماركت|بقال/.test(cat)) return "🛒 اطلب من السوبر ماركت";
+  if (/حلويات|كافيه|قهوة/.test(cat)) return "☕ اطلب من الكافيه";
+  if (/طباع|ستوديو|تصوير/.test(cat)) return "🖨️ اطلب من الستوديو";
+  return hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل";
+}
+function dirButtons(d) {
+  const b = d.buttons || {};
+  return { order: b.order !== false, call: b.call !== false, go: b.go !== false,
+    courier: b.courier === true, menuPhoto: b.menuPhoto === true, whatsapp: b.whatsapp === true };
+}
 function dirCard(d) {
   return `<div class="dir-item">
       <div style="font-weight:800;">${esc(d.name)} ${d.official ? '<span class="pill pill-ok">🏆 محل الحي الرسمي</span>' : ""} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
@@ -3354,13 +4893,13 @@ function dirCard(d) {
       ${d._dist && d._dist < 1e9 ? `<div style="font-size:.8rem;margin-top:3px;font-weight:900;color:#0369a1;">📍 على بعد ${d._dist < 1000 ? d._dist + " متر" : (d._dist / 1000).toFixed(1) + " كم"} منك</div>` : ""}
       <div style="font-size:.8rem;margin-top:3px;font-weight:800;">${d.hasShop ? (d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>' : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>') : ""}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>
       <div class="dir-actions">
-        ${safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
-        ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
-        <button type="button" class="btn-secondary" data-place="${esc(d.place)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمكان</button>
-        ${d.delivery && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openMerchantOrder(this.dataset.pid, this.dataset.name)">🛵 اطلب مندوب</button>` : ""}
-        ${/عياد|صيدل|مكتب|ورش/.test(d.cat || "") && d.shopAccepting && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-cat="${esc(d.cat || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {cat:this.dataset.cat})">${/عياد/.test(d.cat) ? "🏥 احجز ووصّلني" : /صيدل/.test(d.cat) ? "💊 ابعت الروشتة" : /مكتب/.test(d.cat) ? "📚 اطلب أدواتك" : "🔧 استلم ورجّع"}</button>` : ""}
-        ${d.menuPhoto ? `<button type="button" class="btn-secondary" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)">📖 صورة المنيو</button>` : ""}
-        ${d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {photo:this.dataset.photo})">${d.hasMenu ? "🍔 شوف المنيو واطلب" : "🏪 اطلب من المحل"}</button>` : ""}
+        ${(() => { const B = dirButtons(d); return `
+        ${B.order && d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-cat="${esc(d.cat || "")}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {cat:this.dataset.cat, photo:this.dataset.photo})">${activityOrderLabel(d.cat, d.hasMenu)}</button>` : ""}
+        ${B.call && safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
+        ${B.whatsapp && d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
+        ${B.go ? `<button type="button" class="btn-secondary" data-place="${esc(d.place)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمكان</button>` : ""}
+        ${B.courier && d.delivery && d.placeId ? `<button type="button" class="btn-secondary" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" onclick="openMerchantOrder(this.dataset.pid, this.dataset.name)">🛵 اطلب مندوب</button>` : ""}
+        ${B.menuPhoto && d.menuPhoto ? `<button type="button" class="btn-secondary" data-photo="${esc(d.menuPhoto)}" data-name="${esc(d.name)}" onclick="viewMenuPhoto(this.dataset.photo, this.dataset.name)">📖 صورة المنيو</button>` : ""}`; })()}
       </div>
     </div>`;
 }
@@ -3521,16 +5060,39 @@ function openShopOrder(pid, name, opts) {
       desc: "وصّف الجهاز والعطل، والورشة هتتواصل معاك وتستلم وترجّع لو اخترت الاستلام من البيت.",
       address: "عنوان الاستلام", items: "تفاصيل إضافية عن العطل؟ (اختياري)",
       fields: F("act-device", "🔧 الجهاز أو العربية", "مثال: غسالة / موتوسيكل") + F("act-fault", "العطل", "وصف المشكلة") +
-        SEL("act-pickup", "الاستلام إزاي؟", ["استلام من البيت", "هاجي الورشة بنفسي"]) }
+        SEL("act-pickup", "الاستلام إزاي؟", ["استلام من البيت", "هاجي الورشة بنفسي"]) },
+    restaurant: { title: "🍔 اطلب من مطعم ", send: "✅ ابعت الطلب للمطعم", menu: true,
+      desc: "اختار من منيو المطعم أو اكتب طلبك، والمطعم هيجهزه ويوصله ليك.",
+      address: "عنوان التوصيل", items: "طلبك من المطعم", ph: "مثال: فرخة مشوية و٢ رز وسلطة، من غير شطة" },
+    supermarket: { title: "🛒 اطلب من ", send: "✅ ابعت الطلب للسوبر ماركت", menu: true,
+      desc: "اكتب طلبات البيت، والسوبر ماركت هيجهزها ويوصلها لحد بابك.",
+      address: "عنوان التوصيل", items: "طلبات البيت", ph: "مثال: ٢ كيلو طماطم، كيس رز ٥ كيلو، علبة لبن" },
+    cafe: { title: "☕ اطلب من ", send: "✅ ابعت الطلب للكافيه", menu: true,
+      desc: "اطلب مشروبك أو حلوياتك، وتوصلك لحد عندك.",
+      address: "عنوان التوصيل", items: "طلبك من الكافيه", ph: "مثال: قهوة سادة وكوباية عصير برتقال" },
+    studio: { title: "🖨️ اطلب من ", send: "✅ ابعت الطلب للستوديو", menu: true,
+      desc: "صور وطباعة وهدايا: اكتب طلبك والستوديو هيجهزه ويتواصل معاك.",
+      address: "عنوان التوصيل أو الاستلام", items: "طلبك من الستوديو", ph: "مثال: طباعة ١٠ صور ١٠×١٥ وتكبير صورة" },
+    shop: { title: "🏪 اطلب من ", send: "✅ إرسال الطلب للمحل", menu: true,
+      desc: "اكتب طلبك أو اختار من المنيو لو موجود، والمحل هيجهزه ويوصله ليك.",
+      address: "عنوان التوصيل", items: "طلبك (الأصناف والكميات)", ph: "اكتب الأصناف والكميات اللي محتاجها" }
   };
-  const actKey = /عياد/.test(cat) ? "clinic" : /صيدل/.test(cat) ? "pharmacy" :
-    /مكتب/.test(cat) ? "bookshop" : /ورش/.test(cat) ? "workshop" : "";
-  const cfg = ACT[actKey] || null;
-  shopOrderCtx.activity = actKey;
-  act.innerHTML = cfg ? cfg.fields : "";
+  const actKey = /عياد|طبي|أسنان/.test(cat) ? "clinic" : /صيدل/.test(cat) ? "pharmacy" :
+    /مكتب|تعليم|سنتر/.test(cat) ? "bookshop" : /ورش|صيان/.test(cat) ? "workshop" :
+    /مطعم|أكل|كشري|بيتزا|مشويات/.test(cat) ? "restaurant" :
+    /سوبر|ماركت|بقال/.test(cat) ? "supermarket" :
+    /حلويات|كافيه|قهوة/.test(cat) ? "cafe" :
+    /طباع|ستوديو|تصوير/.test(cat) ? "studio" : "shop";
+  const cfg = ACT[actKey] || ACT.shop;
+  shopOrderCtx.activity = cfg.fields ? actKey : "";
+  act.innerHTML = cfg.fields || "";
+  document.getElementById("so-items").placeholder = cfg.ph ||
+    ({ clinic: "مثال: كشف متابعة، وعايز أعرف التحاليل المطلوبة", pharmacy: "مثال: دواء ضغط ٥ مجم، علبة واحدة",
+       bookshop: "مثال: كراسة عربي وكراسة حساب وقلم رصاص", workshop: "مثال: الغسالة بتسرب ميه من تحت" }[actKey] || "اكتب طلبك");
   const desc = document.getElementById("so-desc");
   if (cfg) {
-    document.getElementById("so-title").textContent = cfg.title + shopOrderCtx.name;
+    document.getElementById("so-title").textContent = shopOrderCtx.rideAlong
+      ? "🍔 اطلب وانت راكب من " + shopOrderCtx.name : cfg.title + shopOrderCtx.name;
     btn.textContent = cfg.send;
     desc.textContent = cfg.desc; desc.style.display = "block";
     document.getElementById("so-address-label").textContent = cfg.address;
@@ -3912,6 +5474,16 @@ async function cancelWeddingBooking(id) {
   loadWeddingMyBookings();
 }
 
+</script>
+
+<script>
+/* AbuKabir Lux: visual helper only — routes hero search to existing directory search */
+function luxGoSearch(){
+  var q=(document.getElementById("lux-search")||{}).value||"";
+  if(typeof switchTab==="function")switchTab("tab-city");
+  var d=document.getElementById("dir-search");
+  if(d){d.value=q;if(typeof renderDirectory==="function")renderDirectory();}
+}
 </script>
 </body>
 </html>

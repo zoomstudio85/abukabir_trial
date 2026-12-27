@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحة الصيدلية — صيدلية ليل البلد — أبوكبير أسهل بكتير</title>
+<style>
+  :root{--brand:#f59e0b;--brand-dark:#d97706;--navy:#0f2a4a;--border:#e5e7eb;--muted:#6b7280;--ok:#10b981;}
+  body{font-family:system-ui,sans-serif;background:#f8fafc;margin:0;padding:16px;color:#111827;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px auto;max-width:680px;}
+  h1{color:var(--navy);text-align:center;font-size:1.4rem;}
+  input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:5px 0;box-sizing:border-box;}
+  button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;margin:6px 0;}
+  .secondary{background:#eef2f7;color:var(--navy);}
+  .wa{background:#25d366;color:#fff;}
+  .job{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;}
+  .urgent{border-color:#f87171;background:#fef2f2;}
+  .muted{color:var(--muted);font-size:.88rem;}
+  .row{display:flex;gap:6px;flex-wrap:wrap;}
+  .row button{flex:1;min-width:100px;}
+  .alert{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin:8px 0;}
+  .stat{display:inline-block;background:#eef2f7;border-radius:12px;padding:10px 14px;margin:4px;text-align:center;}
+  .stat b{display:block;font-size:1.25rem;color:var(--navy);}
+  img.rx{width:100%;border-radius:12px;margin:8px 0;border:1px solid var(--border);}
+</style>
+<style id="abukabir-lux">
+/* ===== AbuKabir Lux design layer (visual only) ===== */
+:root{
+  --brand:#f59e0b; --brand-dark:#d97706; --brand-soft:#fef3c7;
+  --navy:#0f2a4a; --navy-2:#163a63; --ink:#14202e; --muted:#6b7a8d;
+  --bg:#f4f6f9; --card:#ffffff; --border:#e7edf3; --line:#e7edf3;
+  --ok:#0e9f6e; --radius:20px;
+  --lux-shadow:0 10px 30px rgba(15,42,74,.08),0 2px 8px rgba(15,42,74,.05);
+  --lux-shadow-lg:0 18px 44px rgba(15,42,74,.16);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eef3f8 0,#f4f6f9 220px);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--brand-soft)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#c9d6e4;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Header / page titles */
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 72%,#1d4a7a 100%)!important;
+  color:#fff;border-radius:0 0 26px 26px;box-shadow:0 14px 34px rgba(15,42,74,.28);
+  padding:16px 18px;position:relative}
+header .brand-title{font-size:1.12rem;font-weight:900;letter-spacing:.1px}
+.brand-badge{background:linear-gradient(145deg,var(--brand),var(--brand-dark))!important;color:#fff!important;
+  border-radius:999px;padding:3px 11px;font-weight:900;box-shadow:0 6px 14px rgba(217,119,6,.35)}
+body>h1{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 72%,#1d4a7a 100%);
+  color:#fff;margin:0;padding:26px 20px 24px;border-radius:0 0 30px 30px;
+  font-size:1.55rem;font-weight:900;line-height:1.45;box-shadow:0 14px 34px rgba(15,42,74,.28)}
+body>h1 .muted{color:#bcd2e8!important;font-size:.92rem;font-weight:700}
+.news-ticker-bar{background:var(--navy)!important;border-radius:0 0 14px 14px}
+
+/* Cards: one system */
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.dispatch-card,.adreq-card,.offer-card,
+.driver-card,.bid-card,.shop-order,.student,.job,.banner,.sponsor-card,.lessons-box,
+.big-point,.preview-box,.qr-box,.rel-box,.notice-box,.earn-strip,.stat-box,.dstat{
+  background:var(--card);border:1px solid var(--line)!important;border-radius:20px!important;
+  box-shadow:var(--lux-shadow)}
+.card{margin-bottom:16px}
+.lock-box{box-shadow:var(--lux-shadow-lg);padding:26px 22px}
+.kpi,.stat-card,.stat-box,.dstat{border-top:4px solid var(--brand)!important}
+.stat-val,.stat-num{color:var(--navy);font-weight:900}
+.earn-strip{background:linear-gradient(150deg,var(--navy),var(--navy-2))!important;color:#fff}
+.offer-card{border:2px solid var(--brand)!important;box-shadow:0 14px 34px rgba(245,158,11,.22)}
+.lessons-box{background:linear-gradient(150deg,#fff7e8,#fff)!important}
+.big-point{padding:14px}
+.big-point.pickup{border-inline-start:5px solid var(--ok)!important}
+.big-point.dropoff{border-inline-start:5px solid var(--brand)!important}
+.section-title{color:var(--navy);font-weight:900;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:5px;height:20px;border-radius:99px;flex:none;
+  background:linear-gradient(180deg,var(--brand),var(--brand-dark))}
+.profile-bar{background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lux-shadow);padding:12px 14px;margin-bottom:14px}
+img{border-radius:14px}
+
+/* Buttons */
+button{font-family:inherit;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+button:active{transform:scale(.97)}
+button:not([class]),.btn,.btn-primary{
+  background:linear-gradient(145deg,var(--brand),var(--brand-dark));color:#fff;font-weight:900;
+  border:0;border-radius:14px;padding:13px 20px;box-shadow:0 10px 20px rgba(217,119,6,.28);cursor:pointer}
+.btn-secondary,.secondary,.btn-ghost{background:#fff!important;color:var(--navy)!important;
+  border:1.5px solid var(--line)!important;box-shadow:none!important;font-weight:800;border-radius:14px}
+.btn-ok,.offer-accept{background:linear-gradient(145deg,#12b981,#0e9f6e)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900;box-shadow:0 10px 20px rgba(14,159,110,.28)}
+.btn-warn{background:linear-gradient(145deg,#f87171,#dc2626)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900}
+.btn-info{background:linear-gradient(145deg,#38bdf8,#0284c7)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900}
+.btn-sm{border-radius:11px!important;padding:8px 13px!important}
+.btn-hdr,.icon-btn,.icon-action{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  border-radius:13px;color:#fff}
+.profile-bar .icon-btn{background:#fff7e8;border-color:var(--brand-soft);color:var(--navy)}
+.wa{background:linear-gradient(145deg,#25d366,#128c4a)!important;color:#fff!important;border:0;
+  border-radius:13px;font-weight:900;padding:11px 16px;box-shadow:0 8px 18px rgba(18,140,74,.3)}
+.big-mic,.big-gps{border-radius:14px!important;font-weight:900}
+.big-gps{background:linear-gradient(145deg,var(--navy-2),var(--navy))!important;color:#fff!important;border:0}
+.fab-mic{box-shadow:0 14px 30px rgba(217,119,6,.45)!important}
+
+/* Inputs */
+input,select,textarea{background:#fff;border:1.5px solid var(--line)!important;border-radius:14px!important;
+  padding:12px 14px;font-size:15px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)!important;
+  box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+input::placeholder,textarea::placeholder{color:#9db0c4}
+label{color:var(--navy);font-weight:800}
+
+/* Tabs / nav */
+.bottom-nav,.shop-tabs,.drv-tabs{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(15,42,74,.12);
+  border-radius:22px 22px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{border-radius:16px;color:var(--muted);font-weight:800;transition:.2s}
+.nav-btn.active{color:var(--brand-dark)!important;background:var(--brand-soft)!important;
+  box-shadow:inset 0 0 0 1.5px #fcd34d}
+.tabs{gap:8px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lux-shadow)}
+.tab-btn,.tab{border-radius:13px!important;font-weight:900;color:var(--muted);border:0;background:transparent}
+.tab-btn.active,.tab.active{background:linear-gradient(145deg,var(--navy-2),var(--navy))!important;color:#fff!important;
+  box-shadow:0 8px 18px rgba(15,42,74,.3)}
+.tab-panel.active{animation:luxFade .32s ease}
+@keyframes luxFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* Vehicles / chips / badges */
+.vehicles-grid{gap:11px}
+.vcard{background:#fff;border:1.5px solid var(--line)!important;border-radius:17px!important;
+  box-shadow:var(--lux-shadow);transition:.2s;padding:14px 4px}
+.vcard:active{transform:scale(.96)}
+.vcard.active{border-color:var(--brand)!important;background:#fffaf0!important;
+  box-shadow:0 10px 22px rgba(245,158,11,.22)}
+.vc-icon{font-size:1.9rem}
+.vc-name{font-weight:900;color:var(--navy)}
+.vc-price{color:var(--brand-dark);font-weight:900}
+.badge,.pill,.t-chip,.ad-tag,.ad-offer-pill,.status-pill-btn{border-radius:999px!important;font-weight:900}
+.pill-ok,.b-active{background:#e2f5ec!important;color:#0b7a55!important}
+.pill-warn,.b-review{background:var(--brand-soft)!important;color:var(--brand-dark)!important}
+.pill-bad,.b-frozen{background:#fde8ee!important;color:#be123c!important}
+.sort-pill,.chip{border-radius:999px!important;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.sort-pill.active,.chip.sel{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+
+/* Tables (admin/report) */
+.table-wrap{border-radius:18px;border:1px solid var(--line);box-shadow:var(--lux-shadow);overflow:auto;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{background:var(--navy)!important;color:#fff!important;font-weight:900;padding:12px 10px;white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#fffaf0}
+
+/* Chat / map / stages */
+.chat-box{background:#f8fbff;border:1px solid var(--line);border-radius:18px}
+.msg{border-radius:16px!important;box-shadow:0 3px 10px rgba(15,42,74,.06)}
+.msg-me{background:linear-gradient(145deg,var(--brand),var(--brand-dark))!important;color:#fff!important}
+.real-map,.radar-map,#map{border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--lux-shadow)}
+.stg{border-radius:17px!important;box-shadow:var(--lux-shadow)}
+.order-sticky{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -12px 32px rgba(15,42,74,.14);
+  border-radius:22px 22px 0 0}
+.modal,.qr-modal,.rel-modal{backdrop-filter:blur(6px)}
+.alert{border-radius:16px!important;border:1px solid var(--line);box-shadow:var(--lux-shadow)}
+.empty,.lux-empty{text-align:center;color:var(--muted);padding:28px 16px;border:1.5px dashed #d7e2ee;
+  border-radius:18px;background:#fbfdff;font-weight:700;line-height:1.9}
+.lux-skeleton{border-radius:16px;min-height:74px;
+  background:linear-gradient(100deg,#e9eff5 40%,#f7fafc 50%,#e9eff5 60%);
+  background-size:220% 100%;animation:luxShimmer 1.3s infinite}
+@keyframes luxShimmer{to{background-position:-120% 0}}
+
+/* Index hero + service grid */
+.lux-hero{text-align:center;padding:8px 4px 4px;position:relative;overflow:hidden}
+.lux-hero::after{content:"🛺";position:absolute;inset-inline-end:2px;top:2px;font-size:3.4rem;
+  opacity:.16;transform:rotate(-8deg);pointer-events:none}
+.lux-hero-kicker{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  font-weight:900;font-size:.78rem;border-radius:999px;padding:4px 14px;margin-bottom:8px}
+.lux-hero-title{font-size:2.55rem;font-weight:1000;line-height:1.15;color:var(--navy);letter-spacing:-.5px}
+.lux-hero-title .lux-acc{color:var(--brand-dark)}
+.lux-hero-sub{color:var(--muted);font-size:.92rem;line-height:1.8;margin:7px auto 14px;max-width:420px}
+.lux-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);
+  border-radius:17px;padding:6px;box-shadow:var(--lux-shadow);margin-bottom:14px;text-align:start}
+.lux-search .lux-search-ic{font-size:1.1rem;padding-inline-start:8px}
+.lux-search input{flex:1;border:0!important;box-shadow:none!important;padding:9px 2px;min-width:0;background:none}
+.lux-search button{flex:none;padding:11px 20px}
+.lux-sec-head{display:flex;align-items:center;gap:8px;margin:4px 2px 12px}
+.lux-sec-head h3{margin:0;font-size:1.05rem;font-weight:1000;color:var(--navy)}
+.lux-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+.lux-svc{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px 3px 12px;
+  text-align:center;box-shadow:var(--lux-shadow);cursor:pointer;position:relative;color:var(--ink)}
+.lux-svc:active{transform:scale(.95)}
+.lux-svc .lux-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:16px;display:grid;
+  place-items:center;font-size:1.45rem}
+.lux-svc b{font-size:.78rem;display:block;line-height:1.45;color:var(--navy)}
+.lux-svc .lux-dot{position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;
+  background:var(--ok);box-shadow:0 0 0 3px #e2f5ec}
+.t-amber{background:#fef3c7}.t-blue{background:#e3edfb}.t-green{background:#e2f5ec}.t-rose{background:#fde8ee}
+.t-violet{background:#ece7fb}.t-cyan{background:#e0f4f7}.t-orange{background:#fdeadb}.t-slate{background:#e8edf3}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="abukabir-theme-css">
+#theme-toggle{position:fixed;top:64px;inset-inline-end:10px;z-index:9997;width:42px;height:42px;border-radius:50%;
+ border:1px solid var(--border,#cbd5e1);background:var(--card,#fff);color:var(--ink,#0f172a);font-size:1.15rem;
+ box-shadow:0 8px 20px rgba(15,42,74,.2);cursor:pointer}
+html[data-theme="dark"]{--bg:#0b1220;--card:#16233a;--ink:#f1f5f9;--muted:#a8b8cc;--border:#2b3d5c;--line:#2b3d5c;--navy:#dbeafe;--navy-2:#1d4e79;--brand-soft:#3a2c07}
+html[data-theme="dark"] body{background:#0b1220!important;color:#f1f5f9!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .modal-box,html[data-theme="dark"] .dir-item,
+html[data-theme="dark"] .student,html[data-theme="dark"] .panel,html[data-theme="dark"] .lux-svc,
+html[data-theme="dark"] .vcard,html[data-theme="dark"] .table-wrap{background:#16233a!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:#0f1c30!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] .btn-secondary,html[data-theme="dark"] .secondary,html[data-theme="dark"] .tab,
+html[data-theme="dark"] .tab-btn,html[data-theme="dark"] .sort-pill,html[data-theme="dark"] .chip{
+ background:#1e3355!important;color:#e2e8f0!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .shop-tabs,html[data-theme="dark"] .drv-tabs,
+html[data-theme="dark"] .order-sticky{background:rgba(15,28,48,.96)!important;color:#f1f5f9!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] label{color:#a8b8cc!important}
+html[data-theme="dark"] .lux-svc b,html[data-theme="dark"] .vc-name,html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#f1f5f9!important}
+html[data-theme="dark"] td{color:#e2e8f0;border-color:#2b3d5c}
+html[data-theme="light"]{--bg:#f4f6f9;--card:#ffffff;--ink:#14202e;--muted:#5b6b7f;--border:#dbe4ef;--line:#dbe4ef;--navy:#0f2a4a;--brand-soft:#fef3c7}
+html[data-theme="light"] body{background:#f4f6f9!important;color:#14202e!important}
+html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-theme="light"] .panel,
+html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+ background:#fff!important;color:#14202e!important}
+</style>
+<script id="abukabir-theme-js">
+(function(){try{
+ var saved=localStorage.getItem("abukabir_theme");
+ var darkPage=/(admin|driver)\.html/.test(location.pathname);
+ document.documentElement.dataset.theme=saved||(darkPage?"dark":"light");
+ document.addEventListener("DOMContentLoaded",function(){
+  if(document.getElementById("theme-toggle"))return;
+  var b=document.createElement("button");b.id="theme-toggle";b.type="button";
+  b.title="الوضع الليلي / النهاري";b.setAttribute("aria-label","الوضع الليلي أو النهاري");
+  var paint=function(){b.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";};
+  b.onclick=function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+   document.documentElement.dataset.theme=next;try{localStorage.setItem("abukabir_theme",next);}catch(e){}paint();};
+  paint();document.body.appendChild(b);
+ });
+}catch(e){}})();
+</script>
+</head>
+<body>
+<h1>🌙 صفحة الصيدلية<br><span class="muted">صيدلية ليل البلد — أبوكبير أسهل بكتير</span></h1>
+
+<div class="card" id="auth-card">
+  <b>دخول الصيدلية</b>
+  <p class="muted">حسابك بيتعمل أو يتعتمد من إدارة المنصة، وجدول مناوبتك ورسم التوصيل الليلي متحددين من عندها. لو لسه مفيش حساب، سجّل وهنراجع طلبك ونعتمدك قبل ما تظهر للعملاء في ليالي مناوبتك.</p>
+  <input id="n-name" placeholder="اسم الصيدلية (للتسجيل الجديد) — مثال: صيدلية النور" />
+  <input id="n-area" placeholder="العنوان أو المنطقة (للتسجيل الجديد) — مثال: شارع السوق، جنب الجامع الكبير" />
+  <input id="n-phone" type="tel" placeholder="رقم موبايل الصيدلية" />
+  <input id="n-pass" type="password" placeholder="كلمة السر" />
+  <button onclick="login()">🌙 دخول صفحتي</button>
+  <button class="secondary" onclick="register()">صيدلية جديدة — سجّل واطلب الاعتماد</button>
+  <p id="auth-msg" class="muted"></p>
+</div>
+
+<div class="card" id="main-card" style="display:none;">
+  <b id="night-title">طلبات الدواء الليلي</b>
+  <div id="pending-note"></div>
+  <div id="stats"></div>
+  <div id="rota"></div>
+  <button class="secondary" onclick="loadOrders()">🔄 حدّث الطلبات</button>
+  <div id="orders"></div>
+  <p id="orders-msg" class="muted"></p>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+async function apiPost(action, payload) {
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+  return res.json();
+}
+let creds = null;
+function g(id) { return document.getElementById(id).value.trim(); }
+function hourLabel(h) {
+  h = Number(h) || 0;
+  if (h === 0) return "١٢ بالليل";
+  if (h < 12) return h + " الصبح";
+  if (h === 12) return "١٢ الضهر";
+  return (h - 12) + " بالليل";
+}
+async function register() {
+  const d = await apiPost("night_register", { name: g("n-name"), area: g("n-area"),
+    phone: g("n-phone"), password: g("n-pass") });
+  document.getElementById("auth-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+  if (d.ok) login();
+}
+async function login() {
+  creds = { phone: g("n-phone"), password: g("n-pass") };
+  const d = await apiPost("night_login", creds);
+  if (!d.ok) { document.getElementById("auth-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  localStorage.setItem("abukabir_night_pharmacy", JSON.stringify(creds));
+  document.getElementById("auth-card").style.display = "none";
+  document.getElementById("main-card").style.display = "block";
+  document.getElementById("night-title").textContent = "🌙 " + d.name + (d.area ? " — " + d.area : "");
+  document.getElementById("pending-note").innerHTML = d.certified ? "" :
+    `<div class="alert">⏳ حسابك لسه مستني اعتماد الإدارة. أول ما يتعتمد وتتحط في جدول المناوبة هتظهر للعملاء بالليل وتوصلك طلبات الدواء هنا.</div>`;
+  renderStats(d.stats);
+  renderRota(d.rota);
+  loadOrders();
+}
+function renderStats(st) {
+  if (!st) return;
+  document.getElementById("stats").innerHTML =
+    `<span class="stat"><b>${st.open}</b>طلب مفتوح</span>` +
+    `<span class="stat"><b>${st.delivered}</b>طلب اتسلم</span>` +
+    `<span class="stat"><b>${st.feesTotal} ج</b>رسوم توصيل</span>` +
+    `<span class="stat"><b>${st.commissionTotal} ج</b>عمولة المنصة</span>` +
+    `<span class="stat"><b>${st.netTotal} ج</b>صافي ليك</span>`;
+}
+function renderRota(rota) {
+  const box = document.getElementById("rota");
+  if (!rota || !rota.length) {
+    box.innerHTML = `<div class="alert">📅 لسه مفيش ليالي مناوبة في جدولك. الإدارة هي اللي بتحط جدول المناوبة — كلّمها عشان تتحدد لياليك.</div>`;
+    return;
+  }
+  box.innerHTML = "<b>📅 ليالي مناوبتك الجاية</b>" + rota.map(r =>
+    `<div class="job">🌙 ليلة ${esc(r.date)} — من ${hourLabel(r.fromHour)} لحد ${hourLabel(r.toHour)}</div>`).join("");
+}
+async function loadOrders() {
+  if (!creds) return;
+  const d = await apiPost("night_orders", creds);
+  if (!d.ok) { document.getElementById("orders-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
+  renderStats(d.stats);
+  renderRota(d.rota);
+  document.getElementById("orders").innerHTML = d.orders.length ? d.orders.map(o => {
+    const btns = [];
+    if (o.status === "new") btns.push(`<button onclick="orderUpdate('${o.id}','accepted')">✅ قبول الطلب</button>`);
+    if (o.status === "new" || o.status === "accepted" || o.status === "preparing")
+      btns.push(`<button class="secondary" onclick="orderUpdate('${o.id}','cancelled')">اعتذار / إلغاء</button>`);
+    if (o.status === "accepted") btns.push(`<button onclick="orderUpdate('${o.id}','preparing')">💊 بنحضّر الدواء</button>`);
+    if (o.status === "preparing") btns.push(`<button onclick="orderUpdate('${o.id}','out_for_delivery')">🛵 طلع التوصيل</button>`);
+    if (o.status === "out_for_delivery") btns.push(`<button onclick="orderUpdate('${o.id}','delivered')">🎉 اتسلم للعميل</button>`);
+    const wa = "https://wa.me/2" + o.customerPhone + "?text=" +
+      encodeURIComponent("أهلاً، معاك الصيدلية من أبوكبير أسهل بكتير بخصوص طلب الدواء الليلي: " + (o.note || "الروشتة اللي بعتها"));
+    return `<div class="job ${o.urgency === "مستعجل" ? "urgent" : ""}">
+      <b>${esc(o.label)}</b>${o.urgency === "مستعجل" ? " 🚨 مستعجل" : ""}<br>
+      ${o.note ? esc(o.note) + "<br>" : ""}
+      ${o.photo ? `<img class="rx" src="${esc(o.photo)}" alt="صورة الروشتة" />` : ""}
+      <span class="muted">العميل: ${esc(o.customerPhone)} · العنوان: ${esc(o.address)}<br>
+      رسم التوصيل ${o.deliveryFee} جنيه · عمولة المنصة ${o.commission} جنيه</span>
+      <div class="row">${btns.join("")}<button class="wa" onclick="window.open('${wa}','_blank')">💬 واتساب العميل</button></div>
+    </div>`;
+  }).join("") : `<div class="muted">لسه مفيش طلبات دواء واصلة. أول ما عميل يطلب في ليلة مناوبتك هيظهر هنا.</div>`;
+}
+async function orderUpdate(id, status) {
+  const d = await apiPost("night_order_update", { ...creds, id: id, status: status });
+  document.getElementById("orders-msg").textContent = d.ok ? "✅ اتحدثت حالة الطلب" : "⚠ " + (d.error || "حصل خطأ");
+  loadOrders();
+}
+try {
+  const saved = JSON.parse(localStorage.getItem("abukabir_night_pharmacy") || "null");
+  if (saved && saved.phone) {
+    document.getElementById("n-phone").value = saved.phone;
+    document.getElementById("n-pass").value = saved.password || "";
+    login();
+  }
+} catch (e) {}
+setInterval(() => { if (!document.hidden && creds && document.getElementById("main-card").style.display !== "none") loadOrders(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && creds) loadOrders(); });
+</script>
+</body>
+</html>

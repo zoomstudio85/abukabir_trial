@@ -169,6 +169,223 @@
   .qr-box button { width: 100%; padding: 11px; border: 0; border-radius: 10px; background: #0f172a; color: #fff; font-weight: 800; cursor: pointer; margin-top: 6px; font-family: inherit; }
 </style>
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<style id="abukabir-lux">
+/* ===== AbuKabir Lux design layer (visual only) ===== */
+:root{
+  --brand:#f59e0b; --brand-dark:#d97706; --brand-soft:#fef3c7;
+  --navy:#0f2a4a; --navy-2:#163a63; --ink:#14202e; --muted:#6b7a8d;
+  --bg:#f4f6f9; --card:#ffffff; --border:#e7edf3; --line:#e7edf3;
+  --ok:#0e9f6e; --radius:20px;
+  --lux-shadow:0 10px 30px rgba(15,42,74,.08),0 2px 8px rgba(15,42,74,.05);
+  --lux-shadow-lg:0 18px 44px rgba(15,42,74,.16);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eef3f8 0,#f4f6f9 220px);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--brand-soft)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#c9d6e4;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Header / page titles */
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 72%,#1d4a7a 100%)!important;
+  color:#fff;border-radius:0 0 26px 26px;box-shadow:0 14px 34px rgba(15,42,74,.28);
+  padding:16px 18px;position:relative}
+header .brand-title{font-size:1.12rem;font-weight:900;letter-spacing:.1px}
+.brand-badge{background:linear-gradient(145deg,var(--brand),var(--brand-dark))!important;color:#fff!important;
+  border-radius:999px;padding:3px 11px;font-weight:900;box-shadow:0 6px 14px rgba(217,119,6,.35)}
+body>h1{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 72%,#1d4a7a 100%);
+  color:#fff;margin:0;padding:26px 20px 24px;border-radius:0 0 30px 30px;
+  font-size:1.55rem;font-weight:900;line-height:1.45;box-shadow:0 14px 34px rgba(15,42,74,.28)}
+body>h1 .muted{color:#bcd2e8!important;font-size:.92rem;font-weight:700}
+.news-ticker-bar{background:var(--navy)!important;border-radius:0 0 14px 14px}
+
+/* Cards: one system */
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.dispatch-card,.adreq-card,.offer-card,
+.driver-card,.bid-card,.shop-order,.student,.job,.banner,.sponsor-card,.lessons-box,
+.big-point,.preview-box,.qr-box,.rel-box,.notice-box,.earn-strip,.stat-box,.dstat{
+  background:var(--card);border:1px solid var(--line)!important;border-radius:20px!important;
+  box-shadow:var(--lux-shadow)}
+.card{margin-bottom:16px}
+.lock-box{box-shadow:var(--lux-shadow-lg);padding:26px 22px}
+.kpi,.stat-card,.stat-box,.dstat{border-top:4px solid var(--brand)!important}
+.stat-val,.stat-num{color:var(--navy);font-weight:900}
+.earn-strip{background:linear-gradient(150deg,var(--navy),var(--navy-2))!important;color:#fff}
+.offer-card{border:2px solid var(--brand)!important;box-shadow:0 14px 34px rgba(245,158,11,.22)}
+.lessons-box{background:linear-gradient(150deg,#fff7e8,#fff)!important}
+.big-point{padding:14px}
+.big-point.pickup{border-inline-start:5px solid var(--ok)!important}
+.big-point.dropoff{border-inline-start:5px solid var(--brand)!important}
+.section-title{color:var(--navy);font-weight:900;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:5px;height:20px;border-radius:99px;flex:none;
+  background:linear-gradient(180deg,var(--brand),var(--brand-dark))}
+.profile-bar{background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lux-shadow);padding:12px 14px;margin-bottom:14px}
+img{border-radius:14px}
+
+/* Buttons */
+button{font-family:inherit;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+button:active{transform:scale(.97)}
+button:not([class]),.btn,.btn-primary{
+  background:linear-gradient(145deg,var(--brand),var(--brand-dark));color:#fff;font-weight:900;
+  border:0;border-radius:14px;padding:13px 20px;box-shadow:0 10px 20px rgba(217,119,6,.28);cursor:pointer}
+.btn-secondary,.secondary,.btn-ghost{background:#fff!important;color:var(--navy)!important;
+  border:1.5px solid var(--line)!important;box-shadow:none!important;font-weight:800;border-radius:14px}
+.btn-ok,.offer-accept{background:linear-gradient(145deg,#12b981,#0e9f6e)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900;box-shadow:0 10px 20px rgba(14,159,110,.28)}
+.btn-warn{background:linear-gradient(145deg,#f87171,#dc2626)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900}
+.btn-info{background:linear-gradient(145deg,#38bdf8,#0284c7)!important;color:#fff!important;
+  border:0;border-radius:14px;font-weight:900}
+.btn-sm{border-radius:11px!important;padding:8px 13px!important}
+.btn-hdr,.icon-btn,.icon-action{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  border-radius:13px;color:#fff}
+.profile-bar .icon-btn{background:#fff7e8;border-color:var(--brand-soft);color:var(--navy)}
+.wa{background:linear-gradient(145deg,#25d366,#128c4a)!important;color:#fff!important;border:0;
+  border-radius:13px;font-weight:900;padding:11px 16px;box-shadow:0 8px 18px rgba(18,140,74,.3)}
+.big-mic,.big-gps{border-radius:14px!important;font-weight:900}
+.big-gps{background:linear-gradient(145deg,var(--navy-2),var(--navy))!important;color:#fff!important;border:0}
+.fab-mic{box-shadow:0 14px 30px rgba(217,119,6,.45)!important}
+
+/* Inputs */
+input,select,textarea{background:#fff;border:1.5px solid var(--line)!important;border-radius:14px!important;
+  padding:12px 14px;font-size:15px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)!important;
+  box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+input::placeholder,textarea::placeholder{color:#9db0c4}
+label{color:var(--navy);font-weight:800}
+
+/* Tabs / nav */
+.bottom-nav,.shop-tabs,.drv-tabs{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(15,42,74,.12);
+  border-radius:22px 22px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{border-radius:16px;color:var(--muted);font-weight:800;transition:.2s}
+.nav-btn.active{color:var(--brand-dark)!important;background:var(--brand-soft)!important;
+  box-shadow:inset 0 0 0 1.5px #fcd34d}
+.tabs{gap:8px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--lux-shadow)}
+.tab-btn,.tab{border-radius:13px!important;font-weight:900;color:var(--muted);border:0;background:transparent}
+.tab-btn.active,.tab.active{background:linear-gradient(145deg,var(--navy-2),var(--navy))!important;color:#fff!important;
+  box-shadow:0 8px 18px rgba(15,42,74,.3)}
+.tab-panel.active{animation:luxFade .32s ease}
+@keyframes luxFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* Vehicles / chips / badges */
+.vehicles-grid{gap:11px}
+.vcard{background:#fff;border:1.5px solid var(--line)!important;border-radius:17px!important;
+  box-shadow:var(--lux-shadow);transition:.2s;padding:14px 4px}
+.vcard:active{transform:scale(.96)}
+.vcard.active{border-color:var(--brand)!important;background:#fffaf0!important;
+  box-shadow:0 10px 22px rgba(245,158,11,.22)}
+.vc-icon{font-size:1.9rem}
+.vc-name{font-weight:900;color:var(--navy)}
+.vc-price{color:var(--brand-dark);font-weight:900}
+.badge,.pill,.t-chip,.ad-tag,.ad-offer-pill,.status-pill-btn{border-radius:999px!important;font-weight:900}
+.pill-ok,.b-active{background:#e2f5ec!important;color:#0b7a55!important}
+.pill-warn,.b-review{background:var(--brand-soft)!important;color:var(--brand-dark)!important}
+.pill-bad,.b-frozen{background:#fde8ee!important;color:#be123c!important}
+.sort-pill,.chip{border-radius:999px!important;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.sort-pill.active,.chip.sel{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+
+/* Tables (admin/report) */
+.table-wrap{border-radius:18px;border:1px solid var(--line);box-shadow:var(--lux-shadow);overflow:auto;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{background:var(--navy)!important;color:#fff!important;font-weight:900;padding:12px 10px;white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#fffaf0}
+
+/* Chat / map / stages */
+.chat-box{background:#f8fbff;border:1px solid var(--line);border-radius:18px}
+.msg{border-radius:16px!important;box-shadow:0 3px 10px rgba(15,42,74,.06)}
+.msg-me{background:linear-gradient(145deg,var(--brand),var(--brand-dark))!important;color:#fff!important}
+.real-map,.radar-map,#map{border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--lux-shadow)}
+.stg{border-radius:17px!important;box-shadow:var(--lux-shadow)}
+.order-sticky{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -12px 32px rgba(15,42,74,.14);
+  border-radius:22px 22px 0 0}
+.modal,.qr-modal,.rel-modal{backdrop-filter:blur(6px)}
+.alert{border-radius:16px!important;border:1px solid var(--line);box-shadow:var(--lux-shadow)}
+.empty,.lux-empty{text-align:center;color:var(--muted);padding:28px 16px;border:1.5px dashed #d7e2ee;
+  border-radius:18px;background:#fbfdff;font-weight:700;line-height:1.9}
+.lux-skeleton{border-radius:16px;min-height:74px;
+  background:linear-gradient(100deg,#e9eff5 40%,#f7fafc 50%,#e9eff5 60%);
+  background-size:220% 100%;animation:luxShimmer 1.3s infinite}
+@keyframes luxShimmer{to{background-position:-120% 0}}
+
+/* Index hero + service grid */
+.lux-hero{text-align:center;padding:8px 4px 4px;position:relative;overflow:hidden}
+.lux-hero::after{content:"🛺";position:absolute;inset-inline-end:2px;top:2px;font-size:3.4rem;
+  opacity:.16;transform:rotate(-8deg);pointer-events:none}
+.lux-hero-kicker{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  font-weight:900;font-size:.78rem;border-radius:999px;padding:4px 14px;margin-bottom:8px}
+.lux-hero-title{font-size:2.55rem;font-weight:1000;line-height:1.15;color:var(--navy);letter-spacing:-.5px}
+.lux-hero-title .lux-acc{color:var(--brand-dark)}
+.lux-hero-sub{color:var(--muted);font-size:.92rem;line-height:1.8;margin:7px auto 14px;max-width:420px}
+.lux-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);
+  border-radius:17px;padding:6px;box-shadow:var(--lux-shadow);margin-bottom:14px;text-align:start}
+.lux-search .lux-search-ic{font-size:1.1rem;padding-inline-start:8px}
+.lux-search input{flex:1;border:0!important;box-shadow:none!important;padding:9px 2px;min-width:0;background:none}
+.lux-search button{flex:none;padding:11px 20px}
+.lux-sec-head{display:flex;align-items:center;gap:8px;margin:4px 2px 12px}
+.lux-sec-head h3{margin:0;font-size:1.05rem;font-weight:1000;color:var(--navy)}
+.lux-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+.lux-svc{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px 3px 12px;
+  text-align:center;box-shadow:var(--lux-shadow);cursor:pointer;position:relative;color:var(--ink)}
+.lux-svc:active{transform:scale(.95)}
+.lux-svc .lux-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:16px;display:grid;
+  place-items:center;font-size:1.45rem}
+.lux-svc b{font-size:.78rem;display:block;line-height:1.45;color:var(--navy)}
+.lux-svc .lux-dot{position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;
+  background:var(--ok);box-shadow:0 0 0 3px #e2f5ec}
+.t-amber{background:#fef3c7}.t-blue{background:#e3edfb}.t-green{background:#e2f5ec}.t-rose{background:#fde8ee}
+.t-violet{background:#ece7fb}.t-cyan{background:#e0f4f7}.t-orange{background:#fdeadb}.t-slate{background:#e8edf3}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="abukabir-theme-css">
+#theme-toggle{position:fixed;top:64px;inset-inline-end:10px;z-index:9997;width:42px;height:42px;border-radius:50%;
+ border:1px solid var(--border,#cbd5e1);background:var(--card,#fff);color:var(--ink,#0f172a);font-size:1.15rem;
+ box-shadow:0 8px 20px rgba(15,42,74,.2);cursor:pointer}
+html[data-theme="dark"]{--bg:#0b1220;--card:#16233a;--ink:#f1f5f9;--muted:#a8b8cc;--border:#2b3d5c;--line:#2b3d5c;--navy:#dbeafe;--navy-2:#1d4e79;--brand-soft:#3a2c07}
+html[data-theme="dark"] body{background:#0b1220!important;color:#f1f5f9!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .modal-box,html[data-theme="dark"] .dir-item,
+html[data-theme="dark"] .student,html[data-theme="dark"] .panel,html[data-theme="dark"] .lux-svc,
+html[data-theme="dark"] .vcard,html[data-theme="dark"] .table-wrap{background:#16233a!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:#0f1c30!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] .btn-secondary,html[data-theme="dark"] .secondary,html[data-theme="dark"] .tab,
+html[data-theme="dark"] .tab-btn,html[data-theme="dark"] .sort-pill,html[data-theme="dark"] .chip{
+ background:#1e3355!important;color:#e2e8f0!important;border-color:#2b3d5c!important}
+html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .shop-tabs,html[data-theme="dark"] .drv-tabs,
+html[data-theme="dark"] .order-sticky{background:rgba(15,28,48,.96)!important;color:#f1f5f9!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] label{color:#a8b8cc!important}
+html[data-theme="dark"] .lux-svc b,html[data-theme="dark"] .vc-name,html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#f1f5f9!important}
+html[data-theme="dark"] td{color:#e2e8f0;border-color:#2b3d5c}
+html[data-theme="light"]{--bg:#f4f6f9;--card:#ffffff;--ink:#14202e;--muted:#5b6b7f;--border:#dbe4ef;--line:#dbe4ef;--navy:#0f2a4a;--brand-soft:#fef3c7}
+html[data-theme="light"] body{background:#f4f6f9!important;color:#14202e!important}
+html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-theme="light"] .panel,
+html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+ background:#fff!important;color:#14202e!important}
+</style>
+<script id="abukabir-theme-js">
+(function(){try{
+ var saved=localStorage.getItem("abukabir_theme");
+ var darkPage=/(admin|driver)\.html/.test(location.pathname);
+ document.documentElement.dataset.theme=saved||(darkPage?"dark":"light");
+ document.addEventListener("DOMContentLoaded",function(){
+  if(document.getElementById("theme-toggle"))return;
+  var b=document.createElement("button");b.id="theme-toggle";b.type="button";
+  b.title="الوضع الليلي / النهاري";b.setAttribute("aria-label","الوضع الليلي أو النهاري");
+  var paint=function(){b.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";};
+  b.onclick=function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+   document.documentElement.dataset.theme=next;try{localStorage.setItem("abukabir_theme",next);}catch(e){}paint();};
+  paint();document.body.appendChild(b);
+ });
+}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -216,7 +433,7 @@
     <button type="button" class="stat-card" id="kpi-card-all" onclick="quickFilterOrders('all')">
       <div style="color:var(--muted);font-size:.8rem;">🟢 سواقين متصلين الآن</div>
       <div class="stat-val" style="color:#e2e8f0;" id="st-active-drv">0</div>
-      <div class="stat-sub">إجمالي الطلبات: <span id="st-orders">0</span> (عرض الكل)</div>
+      <div class="stat-sub">طلبات النهاردة: <span id="st-orders">0</span> (عرض الكل)</div>
     </button>
   </div>
 
@@ -237,17 +454,30 @@
     <button class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
     <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط الأخبار</button>
     <button class="tab-btn" onclick="openPanel('p-teachers', this); loadTeachers()">🎓 المدرسين وصفحة المدرس</button>
+    <button class="tab-btn" onclick="openPanel('p-exam', this); loadExamAdmin()">🌙 مراجعة ليلة الامتحان — مراجعات وحصص خاصة</button>
     <button class="tab-btn" onclick="openPanel('p-craftsmen', this); loadCraftsmen()">🔧 الصنايعية المعتمدين وصيانة البيوت</button>
     <button class="tab-btn" onclick="openPanel('p-weddings', this); loadWeddings()">💍 فرح البلد — مناسبات البلد</button>
+    <button class="tab-btn" onclick="openPanel('p-night', this); loadNightAdmin()">🌙 صيدلية ليل البلد — مناوبة وطلبات دواء</button>
+    <button class="tab-btn" onclick="openPanel('p-realestate', this); loadRealEstateAdmin()">🏠 عقارات البلد بدون وسيط — بيع وشراء وإيجار</button>
+    <button class="tab-btn" onclick="openPanel('p-provider-pages', this); renderProviderPages()">🔗 صفحات مقدمي الخدمة — روابط جاهزة</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📻 راديو أبو كبير</div>
     <button class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
     <button class="tab-btn" onclick="openPanel('p-occasions', this); loadOccasionsAdmin()">🕊️ مناسبات البلد — أفراح وعزاء ومولود ونجاح</button>
+    <button class="tab-btn" onclick="openPanel('p-poll', this); loadPollAdmin()">❓ سؤال البلد اليومي — تصويت وراعي وجائزة</button>
+    <button class="tab-btn" onclick="openPanel('p-guess', this); loadGuessAdmin()">🕵️ مين ده يا بلد؟ — لعبة تخمين أسبوعية</button>
+    <button class="tab-btn" onclick="openPanel('p-race', this); loadRaceAdmin()">🛺 سباق توكتوك البلد — لعبة وجدول أبطال</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
     <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 مفاتيح الخدمات وتحكم المزايا</button>
     <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
     <button class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
     <button class="tab-btn" onclick="openPanel('p-supervisors', this); loadSupervisors()">👥 المشرفون والصلاحيات</button>
     <button class="tab-btn" onclick="openPanel('p-system', this); loadSystemPanel()">🧰 وضع الصيانة ونسخ الإعدادات والسجل</button>
+  </div>
+
+  <div id="p-provider-pages" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🔗 صفحات مقدمي الخدمة</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">كل صفحة مقدم خدمة في مكان واحد: انسخ الرابط وابعته لصاحبه واتساب، أو افتحها بنفسك للتجربة. الرابط بيتبني على نفس عنوان المنصة اللي انت فاتح منها الأدمن.</p>
+    <div id="provider-pages-list"></div>
   </div>
 
   <div id="p-teachers" class="panel">
@@ -257,9 +487,13 @@
     <label>اسم المدرس</label><input id="tc-name" placeholder="مثال: أستاذ محمد علي" />
     <label>المادة</label><input id="tc-subject" placeholder="مثال: رياضيات" />
     <label>مكان الدرس</label><input id="tc-place" placeholder="مثال: شارع السوق، جنب الجامع الكبير" />
+    <label>العنوان اليدوي الكامل (بيظهر لولي الأمر في أمان الدرس)</label><input id="tc-address" placeholder="الحي والشارع وعلامة مميزة" />
+    <div style="display:flex;gap:8px;"><input id="tc-lat" placeholder="خط العرض Lat" inputmode="decimal" /><input id="tc-lng" placeholder="خط الطول Lng" inputmode="decimal" /></div>
     <label>رقم موبايل المدرس (ده اسم الدخول)</label><input id="tc-phone" placeholder="010xxxxxxxx" />
     <label>كلمة السر (سيبها فاضية في التعديل لو مش هتغيرها)</label><input id="tc-pass" type="text" placeholder="كلمة سر صفحة المدرس" />
     <label>عدد المجموعات المسموح بيها</label><input id="tc-limit" type="number" min="1" max="50" value="2" />
+    <label>سعر حصة مراجعة ليلة الامتحان الخاصة (0 = السعر العام)</label><input id="tc-exam-price" type="number" min="0" value="0" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="tc-exam-trusted" style="width:auto;" /> 🌙 مدرس موثوق لمراجعة ليلة الامتحان (مراجعاته تتنشر من غير اعتماد)</label>
     <label style="display:block;margin:8px 0;"><input type="checkbox" id="tc-active" checked style="width:auto;" /> الحساب شغال</label>
     <button class="btn btn-sm" onclick="saveTeacher()">💾 احفظ حساب المدرس</button>
     <button class="btn btn-sm" onclick="resetTeacherForm()">➕ مدرس جديد</button>
@@ -268,6 +502,85 @@
   </div>
 
   
+
+  <div id="p-exam" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🌙 مراجعة ليلة الامتحان</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">مراجعات صوتية قصيرة من مدرسين البلد تتنشر في صفحة البلد بمواعيد الامتحانات، وولي الأمر يقدر يحجز حصة مراجعة خاصة مع المدرس. مراجعات المدرس العادي بتستنى اعتمادك، والمدرس الموثوق (من تبويب المدرسين) مراجعاته تتنشر على طول. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات.</p>
+    <div id="exam-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="examToRadio()">📻 ابعت مراجعة الليلة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="loadExamAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>سعر حصة المراجعة الخاصة الافتراضي بالجنيه</label><input id="ex-default-price" type="number" min="0" value="100" />
+    <label>عمولة المنصة نسبة من سعر الحصة ٪</label><input id="ex-comm-pct" type="number" min="0" max="50" value="10" />
+    <label>أو عمولة ثابتة بالجنيه (لو كتبت رقم هنا بيتلغي النسبة)</label><input id="ex-comm-fixed" type="number" min="0" value="0" />
+    <label>أيام الإبراز (المراجعة تظهر قبل الامتحان بكام يوم)</label><input id="ex-days" type="number" min="1" max="90" value="21" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="ex-allow-price" checked style="width:auto;" /> المدرس يقدر يحدد سعر حصته الخاصة بنفسه</label>
+    <button class="btn btn-sm" onclick="saveExamControls()">💾 احفظ إعدادات مراجعة ليلة الامتحان</button>
+    <h4>🌙 مراجعة (إضافة مباشرة معتمدة أو تعديل)</h4>
+    <input type="hidden" id="exa-id" />
+    <label>المدرس</label><select id="exa-teacher"></select>
+    <label>عنوان المراجعة</label><input id="exa-title" placeholder="مثال: أهم أسئلة الجبر المتوقعة" />
+    <label>المادة</label><input id="exa-subject" placeholder="مثال: رياضيات" />
+    <label>السنة الدراسية</label><input id="exa-grade" placeholder="مثال: تالتة إعدادي" />
+    <label>تاريخ الامتحان</label><input id="exa-date" type="date" />
+    <label>موعد النشر (اختياري — سيبه فاضي للنشر فور الاعتماد)</label><input id="exa-publish" type="datetime-local" />
+    <label>ملف المراجعة الصوتي (ارفع من جهازك)</label><input id="exa-file" type="file" accept="audio/*" />
+    <label>أو رابط صوت مباشر</label><input id="exa-audio" placeholder="https://..." />
+    <label>ملاحظة لأولياء الأمور (اختياري)</label><input id="exa-note" placeholder="ملاحظة تظهر مع المراجعة" />
+    <label>الحالة</label>
+    <select id="exa-status"><option value="approved">معتمدة وظاهرة</option><option value="pending">معلقة</option><option value="hidden">مخفية</option></select>
+    <button class="btn btn-sm" onclick="saveExamReviewAdmin()">💾 احفظ المراجعة</button>
+    <button class="btn btn-sm" onclick="resetExamForm()">➕ مراجعة جديدة</button>
+    <div id="exam-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>🌙 كل المراجعات (المعلقة أولاً)</h4>
+    <div id="exam-reviews-list">جاري التحميل...</div>
+    <h4>🎓 أحدث حجوزات الحصص الخاصة</h4>
+    <div id="exam-bookings-list">جاري التحميل...</div>
+  </div>
+
+
+  <div id="p-night" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🌙 صيدلية ليل البلد</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">انت اللي تعتمد الصيدلية وتحط جدول مناوبتها بالليالي وتحدد رسم التوصيل الليلي وعمولتك. العميل يشوف صيدلية الليلة في صفحة البلد ويطلب دواءه بصورة روشتة يوصل لحد الباب، والطلب يوصل صفحة الصيدلية (night.html). الصيدلية اللي تسجل بنفسها بتستنى اعتمادك، ومش هتظهر ولا تستقبل طلبات غير في ليالي مناوبتها وهي معتمدة وشغالة. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات.</p>
+    <div id="night-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="nightToRadio()">📻 ابعت صيدلية الليلة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="loadNightAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>رسم التوصيل الليلي بالجنيه</label><input id="nt-fee" type="number" min="0" value="25" />
+    <label>زيادة الطلب المستعجل بالجنيه</label><input id="nt-urgent" type="number" min="0" value="10" />
+    <label>عمولة المنصة نسبة من رسم التوصيل ٪</label><input id="nt-comm-pct" type="number" min="0" max="50" value="10" />
+    <label>أو عمولة ثابتة بالجنيه (لو كتبت رقم هنا بيتلغي النسبة)</label><input id="nt-comm-fixed" type="number" min="0" value="0" />
+    <label>المناوبة الافتراضية من الساعة (0-23، مثال 22 يعني ١٠ بالليل)</label><input id="nt-from" type="number" min="0" max="23" value="22" />
+    <label>لحد الساعة (0-23، مثال 7 يعني ٧ الصبح)</label><input id="nt-to" type="number" min="0" max="23" value="7" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="nt-orders-open" checked style="width:auto;" /> طلبات الدواء الليلي مفتوحة (لو قفلتها صيدلية الليلة تفضل ظاهرة للاتصال والوصول بس)</label>
+    <button class="btn btn-sm" onclick="saveNightControls()">💾 احفظ إعدادات صيدلية ليل البلد</button>
+    <h4>💊 حساب صيدلية</h4>
+    <input type="hidden" id="np-id" />
+    <label>اسم الصيدلية</label><input id="np-name" placeholder="مثال: صيدلية النور" />
+    <label>العنوان أو المنطقة</label><input id="np-area" placeholder="مثال: شارع السوق، جنب الجامع الكبير" />
+    <label>رقم موبايل الصيدلية (ده اسم الدخول)</label><input id="np-phone" placeholder="010xxxxxxxx" />
+    <label>كلمة السر (سيبها فاضية في التعديل لو مش هتغيرها)</label><input id="np-pass" type="text" placeholder="كلمة سر صفحة الصيدلية" />
+    <label>خط العرض Lat (اختياري — من خرائط جوجل)</label><input id="np-lat" placeholder="30.73" />
+    <label>خط الطول Lng (اختياري)</label><input id="np-lng" placeholder="31.85" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="np-certified" checked style="width:auto;" /> معتمدة وتظهر للعملاء في ليالي مناوبتها</label>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="np-active" checked style="width:auto;" /> الحساب شغال</label>
+    <button class="btn btn-sm" onclick="saveNightPharmacy()">💾 احفظ حساب الصيدلية</button>
+    <button class="btn btn-sm" onclick="resetNightPharmacyForm()">➕ صيدلية جديدة</button>
+    <div id="night-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>💊 الصيدليات (المستنية اعتماد أولاً)</h4>
+    <div id="night-pharmacies-list">جاري التحميل...</div>
+    <h4>📅 جدول المناوبة</h4>
+    <label>الصيدلية</label><select id="nr-pharmacy"></select>
+    <label>ليلة المناوبة (تاريخ الليلة)</label><input id="nr-date" type="date" />
+    <label>من الساعة (0-23)</label><input id="nr-from" type="number" min="0" max="23" value="22" />
+    <label>لحد الساعة (0-23)</label><input id="nr-to" type="number" min="0" max="23" value="7" />
+    <label>كرر كام ليلة ورا بعض؟ (7 = أسبوع كامل لنفس الصيدلية)</label><input id="nr-repeat" type="number" min="1" max="14" value="1" />
+    <button class="btn btn-sm" onclick="saveNightRota()">📅 احفظ المناوبة</button>
+    <div id="night-rota-list" style="margin-top:8px;">جاري التحميل...</div>
+    <h4>🧾 أحدث طلبات الدواء الليلي</h4>
+    <div id="night-orders-list">جاري التحميل...</div>
+  </div>
+
   <div id="p-craftsmen" class="panel">
     <h3 style="margin-top:0;color:var(--brand);">🔧 صنايعي البلد المعتمد</h3>
     <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">انت اللي تعتمد الصنايعي وتحدد كلمة سره، وسعر الزيارة لكل صنعة، ومدة الضمان، وعمولة المنصة. الصنايعي اللي يسجل بنفسه من صفحة الصنايعي بيستنى اعتمادك قبل ما يظهر للعملاء. أجر الزيارة والعمولة بيتثبتوا على الشغلانة وقت الطلب، وتغيير السعر بعد كده ما يغيّرش شغلانة قديمة.</p>
@@ -400,6 +713,194 @@
     <div id="occasion-msgs-list">جاري التحميل...</div>
   </div>
 
+  <div id="p-poll" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">❓ سؤال البلد اليومي</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">سؤال واحد كل يوم للبلد كلها في صفحة البلد جنب الراديو: العميل يصوّت بضغطة برقم موبايله (صوت واحد لكل رقم)، ويشوف النتيجة الحية، وتقدر تبعت السؤال أو نتيجته لشريط راديو أبو كبير. جدول أسئلة أيام جاية من دلوقتي، وكل سؤال يظهر في ميعاده بس. سؤال الأسبوع ممكن يكون برعاية محل وجائزة، وبعد قفل التصويت تختار الفائز عشوائياً من اللي صوّتوا للاختيار الفائز. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات، وصلاحية المشرف هنا هي صلاحية الراديو.</p>
+    <div id="poll-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="pollToRadio('question')">📻 ابعت سؤال النهاردة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="pollToRadio('result')">📊 ابعت النتيجة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="seedPollExamples()">🌱 ازرع أسئلة أول أسبوع</button>
+    <button class="btn btn-sm" onclick="loadPollAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>إظهار النتيجة للعميل</label>
+    <select id="po-show">
+      <option value="after">بعد ما يصوّت (الافتراضي)</option>
+      <option value="always">دايماً حتى قبل التصويت</option>
+      <option value="after_close">بعد قفل التصويت بس</option>
+    </select>
+    <label>نقاط محفظة الحي على أول تصويت (0 = من غير نقاط)</label>
+    <input id="po-points" type="number" min="0" max="100" value="0" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="po-allow-change" checked style="width:auto;" /> العميل يقدر يغيّر صوته قبل قفل التصويت</label>
+    <button class="btn btn-sm" onclick="savePollControls()">💾 احفظ إعدادات سؤال البلد</button>
+    <h4>❓ سؤال (إضافة أو جدولة أو تعديل)</h4>
+    <input type="hidden" id="po-id" />
+    <label>السؤال</label><input id="po-question" placeholder="مثال: أحلى أكلة في البلد؟" />
+    <label>الاختيارات (كل اختيار في سطر، من 2 لـ 6)</label>
+    <textarea id="po-options" rows="4" placeholder="كشري&#10;محشي&#10;مشويات&#10;فول وطعمية"></textarea>
+    <label>بداية التصويت</label><input id="po-starts" type="datetime-local" />
+    <label>نهاية التصويت</label><input id="po-ends" type="datetime-local" />
+    <label>الراعي (اختياري — اسم المحل)</label><input id="po-sponsor" placeholder="مثال: مطعم أولاد البلد" />
+    <label>الجائزة (اختياري — للي يصوّت للاختيار الفائز)</label><input id="po-prize" placeholder="مثال: وجبة مجانية من الراعي" />
+    <label>الحالة</label>
+    <select id="po-status">
+      <option value="active">نشط (يظهر في ميعاده)</option>
+      <option value="closed">مقفول التصويت</option>
+      <option value="hidden">مخفي</option>
+    </select>
+    <button class="btn btn-sm" onclick="savePollAdmin()">💾 احفظ السؤال</button>
+    <button class="btn btn-sm" onclick="resetPollForm()">➕ سؤال جديد</button>
+    <div id="poll-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>❓ كل الأسئلة (الأحدث أولاً)</h4>
+    <div id="polls-list">جاري التحميل...</div>
+  </div>
+
+  <div id="p-guess" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🕵️ مين ده يا بلد؟</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">لعبة تخمين أسبوعية في صفحة البلد جنب سؤال البلد: صورة قديمة أو وصف أو صوت لشخصية معروفة في البلد (أسطى، مدرس، صاحب محل قديم)، والناس تخمّن برقم موبايلها بمحاولات محدودة، وأول إجابة صحيحة تفوز بجائزة الراعي. الإجابة والحكاية ما بيظهروش للعميل قبل الكشف أبداً، وتقدر تبعت اللعبة أو نتيجتها لشريط راديو أبو كبير. جدول ألعاب أسابيع جاية من دلوقتي، وكل لعبة تظهر في ميعادها بس. خلي بالك: عنوان اللعبة والدليل ما يكشفوش الاسم. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات، وصلاحية المشرف هنا هي صلاحية الراديو.</p>
+    <div id="guess-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="guessToRadio('game')">📻 ابعت اللعبة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="guessToRadio('result')">🏆 ابعت النتيجة لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="loadGuessAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>محاولات كل رقم موبايل في اللعبة الواحدة</label>
+    <input id="gu-max-tries" type="number" min="1" max="20" value="3" />
+    <label>نقاط محفظة الحي للفائز الأول (0 = من غير نقاط)</label>
+    <input id="gu-points" type="number" min="0" max="500" value="0" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="gu-first-wins" checked style="width:auto;" /> أول إجابة صحيحة تقفل اللعبة وتكشف الإجابة والحكاية على طول (من غيرها اللعبة تكمل لحد ميعادها والفائز هو الأول)</label>
+    <button class="btn btn-sm" onclick="saveGuessControls()">💾 احفظ إعدادات اللعبة</button>
+    <h4>🕵️ لعبة (إضافة أو جدولة أو تعديل)</h4>
+    <input type="hidden" id="gu-id" />
+    <label>عنوان اللعبة (ما يكشفش الاسم)</label><input id="gu-title" placeholder="مثال: مين ده يا بلد؟ صاحب أشهر قهوة زمان" />
+    <label>الدليل بالوصف (اختياري لو فيه صورة أو صوت)</label>
+    <textarea id="gu-clue" rows="3" placeholder="مثال: كان بيقف عند المزلقان من الفجر، وضحكته معروفة للحي كله، ومين ما ركبش معاه وهو صغير؟"></textarea>
+    <label>صورة قديمة للشخصية (اختياري — بتتصغر تلقائياً قبل الرفع)</label>
+    <input id="gu-photo-file" type="file" accept="image/*" />
+    <label>أو رابط صورة مباشر https (اختياري)</label><input id="gu-photo-url" placeholder="https://..." />
+    <div id="gu-photo-current" class="muted"></div>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="gu-clear-photo" style="width:auto;" /> احذف صورة اللعبة الحالية عند الحفظ</label>
+    <label>صوت الشخصية (اختياري — ملف قصير وخفيف)</label>
+    <input id="gu-audio-file" type="file" accept="audio/*" />
+    <label>أو رابط ملف صوت مباشر https (اختياري)</label><input id="gu-audio-url" placeholder="https://.../voice.mp3" />
+    <div id="gu-audio-current" class="muted"></div>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="gu-clear-audio" style="width:auto;" /> احذف صوت اللعبة الحالي عند الحفظ</label>
+    <label>الإجابة: مين الشخصية؟ (سرية لحد الكشف)</label><input id="gu-answer" placeholder="مثال: الأسطى محمود الشريف" />
+    <label>إجابات بديلة مقبولة (كل بديل في سطر — المطابقة مرنة في الهمزات والتاء والمسافات)</label>
+    <textarea id="gu-aliases" rows="3" placeholder="محمود الشريف&#10;عم محمود&#10;الأسطى محمود"></textarea>
+    <label>حكاية الشخصية (تظهر بعد الكشف)</label>
+    <textarea id="gu-story" rows="3" placeholder="حكاية قصيرة عن الشخصية ودورها في البلد"></textarea>
+    <label>بداية اللعبة</label><input id="gu-starts" type="datetime-local" />
+    <label>نهاية التخمين</label><input id="gu-ends" type="datetime-local" />
+    <label>الراعي (اختياري — اسم المحل)</label><input id="gu-sponsor" placeholder="مثال: ستوديو زووم" />
+    <label>الجائزة (اختياري — لأول واحد يعرف)</label><input id="gu-prize" placeholder="مثال: طباعة صورة كبيرة مجاناً" />
+    <label>الحالة</label>
+    <select id="gu-status">
+      <option value="active">نشطة (تظهر في ميعادها)</option>
+      <option value="closed">مقفولة التخمين (مستنية الكشف)</option>
+      <option value="revealed">مكشوفة (الإجابة والحكاية ظاهرة)</option>
+      <option value="hidden">مخفية</option>
+    </select>
+    <button class="btn btn-sm" onclick="saveGuessAdmin()">💾 احفظ اللعبة</button>
+    <button class="btn btn-sm" onclick="resetGuessForm()">➕ لعبة جديدة</button>
+    <div id="guess-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>🕵️ كل الألعاب (الأحدث أولاً)</h4>
+    <div id="guess-list">جاري التحميل...</div>
+  </div>
+
+
+  <div id="p-race" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🛺 سباق توكتوك البلد</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">لعبة سباق خفيفة في صفحة البلد جنب سؤال البلد ومين ده يا بلد؟: التوكتوك بيجري في شوارع مرسومة من البلد وبيتفادى عربيات ومطبات وبيجمع عملات وعملاء، وكل مرحلة حي من أحياء أبو كبير بتزيد صعوبة. اللعبة نفسها على جهاز العميل فمش بتضغط السيرفر، والنتيجة بتتبعت مرة واحدة عند النهاية برقم الموبايل وتدخل جدول أبطال الأسبوع (أفضل نتيجة لكل رقم، والأسبوع من السبت للجمعة). لافتات الراعي بتظهر على جنب الطريق جوه اللعبة، وتقدر تبعت بطل الأسبوع أو دعوة اللعب لشريط راديو أبو كبير. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات، وصلاحية المشرف هنا هي صلاحية الراديو.</p>
+    <div id="race-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="raceAdminAction('admin_race_to_radio',{mode:'invite'})">📻 ابعت دعوة اللعب لشريط الراديو</button>
+    <button class="btn btn-sm" onclick="raceAdminAction('admin_race_to_radio',{mode:'champion',week:'previous'})">🏆 ابعت بطل الأسبوع اللي فات للشريط</button>
+    <button class="btn btn-sm" onclick="raceAdminAction('admin_race_to_radio',{mode:'champion',week:'current'})">🏆 ابعت بطل الأسبوع الحالي للشريط</button>
+    <button class="btn btn-sm" onclick="loadRaceAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات اللعبة</h4>
+    <label>المراحل (حي في كل سطر — بالترتيب، وكل مرحلة أصعب من اللي قبلها)</label>
+    <textarea id="rc-stages" rows="5" placeholder="شارع البحر&#10;المزلقان&#10;السوق&#10;الطريق الدائري&#10;حي المدارس"></textarea>
+    <label>سرعة اللعبة (1 هادية — 10 سريعة جداً)</label>
+    <input id="rc-speed" type="number" min="1" max="10" value="4" />
+    <label>طول المرحلة بالمتر (بعدها اللاعب يدخل الحي اللي بعده)</label>
+    <input id="rc-stage-length" type="number" min="200" max="5000" step="50" value="500" />
+    <label>الراعي (اختياري — اسمه يظهر على لافتات الطريق جوه اللعبة)</label>
+    <input id="rc-sponsor" placeholder="مثال: ستوديو زووم" />
+    <label>جائزة بطل الأسبوع (اختياري)</label>
+    <input id="rc-prize" placeholder="مثال: مشوار مجاني أو طباعة صورة كبيرة" />
+    <label>نقاط محفظة الحي لبطل الأسبوع (0 = من غير نقاط — بتنزل يدوياً بالزرار تحت ومرة واحدة)</label>
+    <input id="rc-points" type="number" min="0" max="500" value="0" />
+    <button class="btn btn-sm" onclick="saveRaceControls()">💾 احفظ إعدادات اللعبة</button>
+    <div id="race-admin-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>🏆 جدول أبطال الأسبوع الحالي (أفضل نتيجة لكل رقم)</h4>
+    <div id="race-board-admin">جاري التحميل...</div>
+    <div style="margin:10px 0;">
+      <button class="btn btn-sm" onclick="raceAdminAction('admin_race_award',{week:'previous'},'تنزّل نقاط محفظة الحي لبطل الأسبوع اللي فات؟ النقاط بتنزل مرة واحدة بس.')">👛 نزّل نقاط بطل الأسبوع اللي فات</button>
+      <button class="btn btn-sm" onclick="raceAdminAction('admin_race_award',{week:'current'},'تنزّل نقاط محفظة الحي لبطل الأسبوع الحالي دلوقتي؟ لو حد عدّاه بعد كده النقاط مش هتتنقل.')">👛 نزّل نقاط بطل الأسبوع الحالي</button>
+      <button class="btn btn-sm" style="color:#f87171;" onclick="raceAdminAction('admin_race_reset',{},'تصفير جدول أبطال الأسبوع الحالي ومسح كل نتائجه نهائياً؟')">🧹 صفّر أسبوع السباق الحالي</button>
+    </div>
+    <h4>🏆 أبطال الأسبوع اللي فات</h4>
+    <div id="race-prev-admin">جاري التحميل...</div>
+  </div>
+
+
+  <div id="p-realestate" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🏠 عقارات البلد بدون وسيط</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">إعلانات بيع وشراء وإيجار من المالك مباشرة في صفحة المدينة، والمهتم يكلم المالك واتساب أو يحجز معاينة توصله في «إعلاناتي». إعلان المالك بيستنى اعتمادك قبل ما يظهر، وتعديله لإعلان معتمد يرجّعه للاعتماد. الإعلان المميز ⭐ يظهر فوق لمدة انت تحددها وسعره انت اللي تعلنه للمالك وتحصّله بنفسك، والمنصة بتدير التمييز بس. الإعلان المعتمد بيختفي وحده بعد مدة الصلاحية لو ما اتجددش. تشغيل الخدمة أو «قريباً» أو إخفاؤها من مفاتيح الخدمات، وصلاحية المشرف هنا مستقلة: «🏠 عقارات البلد».</p>
+    <div id="re-admin-summary" style="font-weight:800;margin:8px 0;"></div>
+    <button class="btn btn-sm" onclick="loadRealEstateAdmin()">🔄 تحديث</button>
+    <h4>⚙️ إعدادات الخدمة</h4>
+    <label>سعر الإعلان المميز (جنيه — تعلنه للمالك وتحصّله بنفسك)</label>
+    <input id="rea-featured-price" type="number" min="0" value="100" />
+    <label>مدة التمييز بالأيام (المميز يظهر فوق وبعدها ينتهي وحده)</label>
+    <input id="rea-featured-days" type="number" min="1" max="365" value="30" />
+    <label>أقصى عدد صور للإعلان الواحد</label>
+    <input id="rea-max-photos" type="number" min="1" max="12" value="6" />
+    <label>مدة صلاحية الإعلان المعتمد بالأيام (بعدها يختفي لحد ما يتجدد)</label>
+    <input id="rea-expiry-days" type="number" min="7" max="365" value="60" />
+    <label>حد طلبات المعاينة للشخص في اليوم (حماية من الإساءة)</label>
+    <input id="rea-viewing-limit" type="number" min="1" max="50" value="5" />
+    <label>أقصى إعلانات شغالة لرقم المالك الواحد</label>
+    <input id="rea-max-active" type="number" min="1" max="50" value="5" />
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="rea-show-phone" checked style="width:auto;" /> رقم المالك يظهر للعميل (التواصل المباشر بدون وسيط هو الفكرة — اقفله لو عايز المعاينة بس)</label>
+    <button class="btn btn-sm" onclick="saveRealEstateControls()">💾 احفظ إعدادات عقارات البلد</button>
+    <h4>🏠 إعلان (إضافة مباشرة معتمدة أو تعديل)</h4>
+    <input type="hidden" id="rea-id" />
+    <label>اسم المالك</label><input id="rea-owner-name" placeholder="مثال: الحاج محمود علي" />
+    <label>رقم موبايل المالك (المهتم هيكلمه عليه)</label><input id="rea-owner-phone" placeholder="010xxxxxxxx" />
+    <label>نوع الإعلان</label>
+    <select id="rea-type"><option>بيع</option><option>إيجار</option><option>شراء</option></select>
+    <label>الفئة</label>
+    <select id="rea-cat"><option>شقة</option><option>بيت</option><option>أرض</option><option>محل</option><option>مخزن</option><option>أخرى</option></select>
+    <label>عنوان الإعلان</label><input id="rea-title" placeholder="مثال: شقة ٣ أوض على شارع البحر" />
+    <label>المنطقة / الحي</label><input id="rea-area" placeholder="مثال: حي المدارس" />
+    <label>السعر (للإيجار: الشهري — للشراء: الميزانية)</label><input id="rea-price" type="number" min="0" />
+    <label>المساحة بالمتر</label><input id="rea-sqm" type="number" min="0" />
+    <label>عدد الأوض</label><input id="rea-rooms" type="number" min="0" />
+    <label>عدد الحمامات</label><input id="rea-baths" type="number" min="0" />
+    <label>الدور</label><input id="rea-floor" placeholder="مثال: التالت" />
+    <label>التشطيب</label><input id="rea-finish" placeholder="مثال: سوبر لوكس" />
+    <label>الوصف</label>
+    <textarea id="rea-desc" rows="3" placeholder="الشارع، القرب من المدرسة والسوق، حالة الورق، أي تفاصيل"></textarea>
+    <label>صور العقار (بتتصغر تلقائياً — لو ما اخترتش في التعديل الصور الحالية تفضل)</label>
+    <input id="rea-photos" type="file" accept="image/*" multiple />
+    <div id="rea-photos-current" class="muted"></div>
+    <label>الحالة</label>
+    <select id="rea-status">
+      <option value="approved">معتمد وظاهر</option>
+      <option value="pending">معلق</option>
+      <option value="hidden">مخفي</option>
+      <option value="sold">اتباع</option>
+      <option value="rented">اتأجر</option>
+    </select>
+    <label style="display:block;margin:8px 0;"><input type="checkbox" id="rea-featured" style="width:auto;" /> ⭐ إعلان مميز يظهر فوق (يبدأ من النهاردة لمدة التمييز في الإعدادات)</label>
+    <button class="btn btn-sm" onclick="saveRealEstateAdmin()">💾 احفظ الإعلان</button>
+    <button class="btn btn-sm" onclick="resetRealEstateForm()">➕ إعلان جديد</button>
+    <div id="re-admin-msg" style="margin:10px 0;font-weight:800;font-size:.86rem;"></div>
+    <h4>🏠 كل الإعلانات (المعلقة أولاً)</h4>
+    <div id="re-admin-list">جاري التحميل...</div>
+    <h4>📅 أحدث طلبات المعاينة</h4>
+    <div id="re-viewings-list">جاري التحميل...</div>
+  </div>
+
   <div id="p-supervisors" class="panel">
     <h3 style="margin-top:0;color:var(--brand);">👥 المشرفون والصلاحيات</h3>
     <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">الأدمن الرئيسي بس هو اللي يضيف المشرفين. كل مشرف يدخل برقمه وكلمة سره ويشوف تبويبات صلاحياته بس، والسيرفر بيفرض الصلاحية على كل إجراء. الإعدادات العامة والحسابات وإدارة المشرفين للرئيسي ما لم تمنحها صراحة.</p>
@@ -489,6 +990,7 @@
 
   <!-- تبويب الرادار التفاعلي والتوجيه الصوتي لسائق محدد -->
   <div id="p-radar" class="panel active">
+    <div id="stale-alert" style="display:none;background:#451a03;border:1px solid #b45309;border-radius:12px;padding:10px 12px;margin-bottom:10px;line-height:1.9;"></div>
     <div class="grid-2">
       <div class="radar-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -724,24 +1226,45 @@
   <!-- جدول الطلبات الواردة والعروض والتقييمات -->
   <div id="p-orders" class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <h3 style="margin:0;">جدول طلبات العملاء (<span id="orders-filter-label">الكل</span>)</h3>
+      <h3 style="margin:0;">جدول طلبات العملاء (<span id="orders-filter-label">النهاردة</span>)</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('today')">📅 النهاردة</button>
         <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('all')">الكل</button>
-        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('pending')">⏳ قيد الانتظار</button>
-        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('active')">🚀 جارية الآن</button>
-        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('done')">🏁 مكتملة</button>
+        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('pending')">⏳ مفتوحة للعرض</button>
+        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('active')">🚀 شغالة</button>
+        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('done')">🏁 خلصت</button>
+        <button class="btn btn-sm btn-ghost" onclick="quickFilterOrders('cancelled')">✖ ملغية</button>
+        <button class="btn btn-sm" id="clean-view-btn" onclick="toggleCleanView()">🧹 نضّف العرض</button>
       </div>
     </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+      <input id="orders-q" placeholder="🔎 ابحث برقم الطلب أو موبايل العميل أو اسمه (بيجيب من الأرشيف كمان)" style="flex:1;min-width:220px;margin:0;" onkeydown="if(event.key==='Enter')searchOrders()" />
+      <button class="btn btn-sm" onclick="searchOrders()">بحث</button>
+      <button class="btn btn-sm btn-ghost" onclick="clearOrdersSearch()">مسح البحث</button>
+    </div>
+    <div id="orders-counts" style="font-size:.84rem;color:var(--muted);margin-bottom:8px;line-height:1.9;"></div>
+    <details style="margin-bottom:10px;background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:10px;">
+      <summary style="cursor:pointer;font-weight:800;">⚙️ إعدادات عرض الطلبات (خفة الجدول)</summary>
+      <div class="rt-rules-grid" style="margin-top:10px;">
+        <div><label>الخالص/الملغي يختفي من عرض النهاردة والكل بعد</label>
+          <select id="ao-done-hours"><option value="0">فوراً</option><option value="2">ساعتين</option><option value="6">٦ ساعات</option><option value="24">يوم كامل</option></select></div>
+        <div><label>أقصى صفوف في الرد الواحد</label><input type="number" id="ao-page-limit" min="10" max="200" /></div>
+        <div><label>تنبيه طلب مفتوح معلّق من (دقيقة)</label><input type="number" id="ao-stale-min" min="5" max="1440" /></div>
+      </div>
+      <button class="btn btn-sm" style="margin-top:10px;" onclick="saveAdminOrdersControls()">💾 حفظ إعدادات العرض</button>
+      <span id="ao-msg" style="font-size:.8rem;margin-right:8px;color:var(--ok);"></span>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:6px;">اللي يختفي من العرض ما بيتمسحش من الشيت — البحث بيجيبه من الأرشيف في أي وقت.</div>
+    </details>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>رقم الطلب</th><th>التاريخ</th><th>العميل</th><th>المركبة</th>
-            <th>من</th><th>إلى</th><th>العروض</th><th>الأجرة</th><th>السائق</th><th>الحالة</th><th>التقييم</th>
+            <th>من</th><th>إلى</th><th>العروض</th><th>الأجرة</th><th>السائق</th><th>الحالة</th><th>التقييم</th><th>إجراء</th>
           </tr>
         </thead>
         <tbody id="orders-tbody">
-          <tr><td colspan="11">جاري تحميل البيانات...</td></tr>
+          <tr><td colspan="12">جاري تحميل البيانات...</td></tr>
         </tbody>
       </table>
     </div>
@@ -995,6 +1518,16 @@
     <label style="display:block;margin:6px 0;"><input type="checkbox" id="dir-new-official" style="width:auto;" /> 🏆 محل الحي الرسمي</label>
     <div style="display:flex;gap:8px;"><input id="dir-new-lat" placeholder="خط العرض Lat (للأقرب ليك)" inputmode="decimal" /><input id="dir-new-lng" placeholder="خط الطول Lng" inputmode="decimal" /></div>
     <label>🛵 عدد مندوبين المحل المسموح يضيفهم بنفسه (0 = مش مفعّل)</label><input type="number" id="dir-new-climit" min="0" max="200" placeholder="0" />
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:10px 0;">
+      <b>🎛 أزرار النشاط في الدليل (انت اللي تتحكم يظهر إيه)</b>
+      <div class="muted" style="font-size:.82rem;">الافتراضي قليل وواضح: زر الطلب حسب النشاط + اتصال + وصّلني. فعّل الباقي بس لو النشاط محتاجه.</div>
+      <label style="display:inline-block;margin:6px 10px 0 0;"><input type="checkbox" id="dir-btn-order" checked style="width:auto;" /> زر الطلب حسب النشاط</label>
+      <label style="display:inline-block;margin:6px 10px 0 0;"><input type="checkbox" id="dir-btn-call" checked style="width:auto;" /> 📞 اتصال</label>
+      <label style="display:inline-block;margin:6px 10px 0 0;"><input type="checkbox" id="dir-btn-go" checked style="width:auto;" /> 🛺 وصّلني للمكان</label>
+      <label style="display:inline-block;margin:6px 10px 0 0;"><input type="checkbox" id="dir-btn-courier" style="width:auto;" /> 🛵 اطلب مندوب</label>
+      <label style="display:inline-block;margin:6px 10px 0 0;"><input type="checkbox" id="dir-btn-menu" style="width:auto;" /> 📖 صورة المنيو</label>
+      <label style="display:inline-block;margin:6px 10px 0 0;"><input type="checkbox" id="dir-btn-wa" style="width:auto;" /> 💬 واتساب</label>
+    </div>
     <button class="btn" id="dir-save-btn" onclick="addDirectoryItem()">➕ إضافة للدليل</button> <button class="btn btn-sm" id="dir-cancel-edit" style="display:none;" onclick="cancelDirEdit()">إلغاء التعديل</button>
     <div id="dir-admin-msg" style="margin-top:8px;color:var(--ok);font-weight:700;font-size:.84rem;"></div>
     <h4 style="margin-top:16px;">الأنشطة المضافة</h4>
@@ -1174,6 +1707,12 @@ const FEATURE_DEFS = [
   ["weddings", "💍 فرح البلد — مناسبات البلد"],
   ["occasions", "🕊️ مناسبات البلد (أفراح وعزاء ومولود ونجاح)"],
   ["teachers", "🎓 صفحة المدرس"],
+  ["exam_night", "🌙 مراجعة ليلة الامتحان"],
+  ["night_pharmacy", "🌙 صيدلية ليل البلد"],
+  ["daily_poll", "❓ سؤال البلد اليومي"],
+  ["guess_game", "🕵️ مين ده يا بلد؟ — لعبة تخمين أسبوعية"],
+  ["race_game", "🛺 سباق توكتوك البلد — لعبة سباق وجدول أبطال أسبوعي"],
+  ["real_estate", "🏠 عقارات البلد بدون وسيط — بيع وشراء وإيجار"],
   ["directory_shops", "🏪 الدليل وطلبات المحلات والإعلانات"],
   ["radio", "📻 راديو أبو كبير"],
   ["oyoun", "👀 عيون البلد"],
@@ -1330,6 +1869,33 @@ async function decideLost(id, approve) {
   radioMsg(r.ok ? (approve ? "✅ اتنشرت في راديو البلد" : "اترفضت/اتخفت") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
   loadRadioPanel();
 }
+const PROVIDER_PAGES = [
+  ["🎓 صفحة المدرس","teacher.html","المجموعات والطلاب والاشتراكات ومراجعة ليلة الامتحان"],
+  ["🔧 صفحة الصنايعي المعتمد","craftsman.html","طلبات الصيانة والضمان والإحصائيات"],
+  ["💍 صفحة فرح البلد","wedding.html","الباقات وحجوزات المناسبات والتمييز"],
+  ["🏪 صفحة المحل","shop.html","طلبات المحل والمنيو والمندوبين"],
+  ["🌙 صفحة صيدلية الليل","night.html","المناوبة وطلبات الدواء الليلية"],
+  ["🛺 صفحة السواق","driver.html","الطلبات والرحلة والإحصائيات والحساب"],
+  ["🏠 التطبيق للعميل","index.html","رابط العميل الرئيسي للمشاركة"],
+  ["📍 تتبع رحلة","track.html","صفحة تتبع الرحلة"],
+  ["📣 بلاغ","report.html","صفحة البلاغات"]
+];
+function providerPageUrl(file) { return new URL(file, location.href).href; }
+function renderProviderPages() {
+  document.getElementById("provider-pages-list").innerHTML = PROVIDER_PAGES.map(x => {
+    const url = providerPageUrl(x[1]);
+    return `<div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;">
+      <b>${x[0]}</b><div class="muted" style="font-size:.84rem;">${x[2]}</div>
+      <div style="direction:ltr;text-align:left;word-break:break-all;font-size:.8rem;margin:6px 0;">${url}</div>
+      <button class="btn btn-sm" data-url="${url}" onclick="copyProviderLink(this.dataset.url)">📋 انسخ الرابط</button>
+      <a class="btn btn-sm" style="text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x[0] + " — أبوكبير أسهل بكتير: " + url)}">💬 شارك واتساب</a>
+      <a class="btn btn-sm" style="text-decoration:none;" target="_blank" rel="noopener" href="${url}">↗️ افتح الصفحة</a></div>`;
+  }).join("");
+}
+async function copyProviderLink(url) {
+  try { await navigator.clipboard.writeText(url); alert("اتنسخ الرابط ✅\n" + url); }
+  catch (e) { prompt("انسخ الرابط:", url); }
+}
 let teachersCache = [];
 async function loadTeachers() {
   const r = await adminApi("admin_teachers_list", {});
@@ -1340,13 +1906,15 @@ async function loadTeachers() {
     `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${t.active ? "" : "opacity:.55;"}">
       <b>🎓 ${t.name}</b> — ${t.subject || ""}<br>
       <span class="muted">${t.phone}${t.place ? " · " + t.place : ""}<br>
-      المجموعات: ${t.groups} من ${t.groupLimit} · الطلاب: ${t.students} · ${t.active ? "🟢 الحساب شغال" : "🔴 الحساب موقوف"}</span><br>
+      المجموعات: ${t.groups} من ${t.groupLimit} · الطلاب: ${t.students} · ${t.active ? "🟢 الحساب شغال" : "🔴 الحساب موقوف"}${t.examTrusted ? " · 🌙 موثوق لمراجعة ليلة الامتحان" : ""}${t.examPrice ? " · حصة المراجعة " + t.examPrice + " جنيه" : ""}</span><br>
       <button class="btn btn-sm" onclick="editTeacher('${t.id}')">✏️ تعديل / حد المجموعات / كلمة السر</button></div>`).join("")
     : "<p class=muted>لسه مفيش مدرسين، اعمل أول حساب مدرس من فوق.</p>";
 }
 function resetTeacherForm() {
-  ["tc-id","tc-name","tc-subject","tc-place","tc-phone","tc-pass"].forEach(id => document.getElementById(id).value = "");
+  ["tc-id","tc-name","tc-subject","tc-place","tc-address","tc-lat","tc-lng","tc-phone","tc-pass"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("tc-limit").value = 2;
+  document.getElementById("tc-exam-price").value = 0;
+  document.getElementById("tc-exam-trusted").checked = false;
   document.getElementById("tc-active").checked = true;
 }
 function editTeacher(id) {
@@ -1355,17 +1923,25 @@ function editTeacher(id) {
   document.getElementById("tc-name").value = t.name || "";
   document.getElementById("tc-subject").value = t.subject || "";
   document.getElementById("tc-place").value = t.place || "";
+  document.getElementById("tc-address").value = t.address || "";
+  document.getElementById("tc-lat").value = t.lat || "";
+  document.getElementById("tc-lng").value = t.lng || "";
   document.getElementById("tc-phone").value = t.phone || "";
   document.getElementById("tc-pass").value = "";
   document.getElementById("tc-limit").value = t.groupLimit || 2;
+  document.getElementById("tc-exam-price").value = t.examPrice || 0;
+  document.getElementById("tc-exam-trusted").checked = !!t.examTrusted;
   document.getElementById("tc-active").checked = !!t.active;
   document.getElementById("tc-name").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 async function saveTeacher() {
   const g = id => document.getElementById(id).value.trim();
   const r = await adminApi("admin_teacher_save", { id: g("tc-id"), name: g("tc-name"), subject: g("tc-subject"),
-    place: g("tc-place"), phone: g("tc-phone"), password: g("tc-pass"),
+    place: g("tc-place"), address: g("tc-address"), lat: g("tc-lat"), lng: g("tc-lng"),
+    phone: g("tc-phone"), password: g("tc-pass"),
     groupLimit: Number(document.getElementById("tc-limit").value || 2),
+    examPrice: Number(document.getElementById("tc-exam-price").value || 0),
+    examTrusted: document.getElementById("tc-exam-trusted").checked,
     active: document.getElementById("tc-active").checked });
   const msg = document.getElementById("teachers-msg");
   msg.style.color = r.ok ? "var(--ok)" : "#f87171";
@@ -1719,7 +2295,10 @@ async function addDirectoryItem() {
   const g = id => document.getElementById(id).value.trim();
   const item = { id: dirEditingId || undefined, active: dirEditingId ? dirEditingActive : true, name: g("dir-new-name"), cat: g("dir-new-cat") || "أخرى", place: g("dir-new-place"), phone: g("dir-new-phone"), whatsapp: g("dir-new-wa"), offer: g("dir-new-offer"),
     delivery: document.getElementById("dir-new-delivery").checked, counter: document.getElementById("dir-new-counter").checked,
-    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit"), official: document.getElementById("dir-new-official").checked, lat: g("dir-new-lat"), lng: g("dir-new-lng") };
+    placeId: g("dir-new-pid"), defaultDriver: g("dir-new-drv"), billingMode: g("dir-new-bill"), monthlyFee: g("dir-new-fee"), courierLimit: g("dir-new-climit"), official: document.getElementById("dir-new-official").checked, lat: g("dir-new-lat"), lng: g("dir-new-lng"),
+    buttons: { order: document.getElementById("dir-btn-order").checked, call: document.getElementById("dir-btn-call").checked,
+      go: document.getElementById("dir-btn-go").checked, courier: document.getElementById("dir-btn-courier").checked,
+      menuPhoto: document.getElementById("dir-btn-menu").checked, whatsapp: document.getElementById("dir-btn-wa").checked } };
   const msg = document.getElementById("dir-admin-msg");
   msg.style.color = "var(--ok)";
   if (!item.name || !item.place) { alert("اكتب اسم النشاط وعنوانه على الأقل."); return; }
@@ -1746,12 +2325,22 @@ function editDirectoryItem(idx) {
   document.getElementById("dir-new-official").checked = !!d.official;
   document.getElementById("dir-new-delivery").checked = !!d.delivery;
   document.getElementById("dir-new-counter").checked = !!d.counter;
+  const B = d.buttons || {};
+  document.getElementById("dir-btn-order").checked = B.order !== false;
+  document.getElementById("dir-btn-call").checked = B.call !== false;
+  document.getElementById("dir-btn-go").checked = B.go !== false;
+  document.getElementById("dir-btn-courier").checked = B.courier === true;
+  document.getElementById("dir-btn-menu").checked = B.menuPhoto === true;
+  document.getElementById("dir-btn-wa").checked = B.whatsapp === true;
+  set("dir-new-lat", d.lat || ""); set("dir-new-lng", d.lng || "");
   document.getElementById("dir-save-btn").textContent = "💾 حفظ تعديل «" + d.name + "»";
   document.getElementById("dir-cancel-edit").style.display = "";
   document.getElementById("dir-new-name").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function cancelDirEdit() {
   dirEditingId = ""; dirEditingActive = true;
+  ["dir-btn-order","dir-btn-call","dir-btn-go"].forEach(id => document.getElementById(id).checked = true);
+  ["dir-btn-courier","dir-btn-menu","dir-btn-wa"].forEach(id => document.getElementById(id).checked = false);
   const b = document.getElementById("dir-save-btn"); if (b) b.textContent = "➕ إضافة للدليل";
   const c = document.getElementById("dir-cancel-edit"); if (c) c.style.display = "none";
 }
@@ -1795,7 +2384,12 @@ async function saveSettingRemote(key, value) {
 let tempDrvPhoto = "";
 let tempVehPhoto = "";
 let allOrdersCache = [];
-let orderFilterMode = "all";
+let liveOrdersCache = [];
+let orderCountsCache = null;
+let orderFilterMode = "today";
+let ordersQuery = "";
+let cleanView = localStorage.getItem("abukabir_admin_clean_view") === "1";
+let aoControlsLoaded = false;
 let adminRecorder = null, adminChunks = [], isAdminRec = false, adminVoiceB64 = "";
 
 async function unlock() {
@@ -1849,12 +2443,12 @@ const PANEL_PERM = {
   "p-radar":"ops","p-orders":"ops","p-dash":"ops",
   "p-drivers":"drivers","p-drvreq":"drivers","p-ratings":"drivers",
   "p-ads":"ads_shops","p-adreq":"ads_shops","p-booking":"ads_shops","p-news":"ads_shops",
-  "p-teachers":"teachers","p-craftsmen":"craftsmen","p-weddings":"weddings","p-radio":"radio","p-occasions":"occasions",
+  "p-provider-pages":"ads_shops","p-teachers":"teachers","p-exam":"teachers","p-craftsmen":"craftsmen","p-weddings":"weddings","p-night":"night","p-realestate":"realestate","p-radio":"radio","p-occasions":"occasions","p-poll":"radio","p-guess":"radio","p-race":"radio",
   "p-features":"settings","p-pricing":"settings","p-maint":"settings",
   "p-supervisors":"settings","p-system":"settings"
 };
 const PERM_LABELS = { ops:"🚦 التشغيل اليومي والطلبات", drivers:"🛺 السواقين", ads_shops:"📢 الإعلانات والمحلات والدليل",
-  teachers:"🎓 المدرسين", radio:"📻 الراديو", craftsmen:"🔧 الصنايعية", weddings:"💍 فرح البلد", occasions:"🕊️ مناسبات البلد",
+  teachers:"🎓 المدرسين", radio:"📻 الراديو وسؤال البلد ومين ده يا بلد؟ وسباق توكتوك البلد", craftsmen:"🔧 الصنايعية", weddings:"💍 فرح البلد", occasions:"🕊️ مناسبات البلد", night:"🌙 صيدلية ليل البلد", realestate:"🏠 عقارات البلد بدون وسيط",
   settings:"🎛 الإعدادات العامة", finance:"💰 الحسابات والعمولات" };
 function hasPerm(p) { return ACTOR_PERMS.includes("*") || ACTOR_PERMS.includes(p); }
 function applyPermVisibility() {
@@ -1879,7 +2473,15 @@ async function loadAdminSummary() {
       ["lost", "🔎 مفقودات معلقة", "p-radio"],
       ["oyoun", "👀 عيون البلد", "p-features"],
       ["driverRequests", "🛺 طلبات سواقين", "p-drvreq"],
-      ["occasions", "🕊️ مناسبات مستنية اعتماد", "p-occasions"]
+      ["occasions", "🕊️ مناسبات مستنية اعتماد", "p-occasions"],
+      ["examReviews", "🌙 مراجعات ليلة امتحان مستنية اعتماد", "p-exam"],
+      ["examBookings", "🎓 حجوزات حصص مراجعة جديدة", "p-exam"],
+      ["nightOrders", "🌙 طلبات دواء ليلي جديدة", "p-night"],
+      ["nightPharmacies", "💊 صيدليات مستنية اعتماد", "p-night"],
+      ["pollMissing", "❓ مفيش سؤال بلد شغال النهاردة", "p-poll"],
+      ["guessMissing", "🕵️ مفيش لعبة مين ده شغالة أو مجدولة", "p-guess"],
+      ["realEstate", "🏠 إعلانات عقارات مستنية اعتماد", "p-realestate"],
+      ["realEstateViewings", "📅 طلبات معاينة عقارات جديدة", "p-realestate"]
     ].filter(([k]) => (r.pending || {})[k] > 0);
     box.style.display = "block";
     box.innerHTML = `<b>👋 ${r.actor || ""}</b> · 📋 طلبات النهاردة: <b>${r.todayOrders}</b> · 🟢 سواقين أونلاين: <b>${r.onlineDrivers}</b>` +
@@ -1915,6 +2517,739 @@ function initPanelCollapses() {
   });
 }
 document.addEventListener("DOMContentLoaded", initPanelCollapses);
+
+
+/* ❓ سؤال البلد — أدمن */
+let pollAdminData = { polls: [], controls: {}, todayId: "" };
+function pollAdminMsg(t, ok) {
+  const el = document.getElementById("poll-msg");
+  el.textContent = t || ""; el.style.color = ok ? "var(--ok,#10b981)" : "#f87171";
+}
+function pollLocalInput(v) { return String(v || "").replace(" ", "T").slice(0, 16); }
+async function loadPollAdmin() {
+  const r = await adminApi("admin_poll_list", {});
+  if (!r.ok) { pollAdminMsg(r.error || "خطأ", false); return; }
+  pollAdminData = r;
+  const c = r.controls || {};
+  document.getElementById("po-show").value = c.showResults || "after";
+  document.getElementById("po-points").value = c.points || 0;
+  document.getElementById("po-allow-change").checked = c.allowChange !== false;
+  const today = (r.polls || []).find(p => p.id === r.todayId);
+  document.getElementById("poll-summary").textContent = today
+    ? "❓ سؤال النهاردة: «" + today.question + "» — " + today.total + " صوت لحد دلوقتي" +
+      (today.sponsor ? " · برعاية " + today.sponsor : "")
+    : "⚠️ مفيش سؤال بلد شغال النهاردة — ضيف سؤال أو ازرع أسئلة أول أسبوع";
+  document.getElementById("polls-list").innerHTML = r.polls.length ? r.polls.map(p => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+      <b>❓ ${esc(p.question)}</b> <span class="muted">(${esc(p.label)}${p.isToday ? " · سؤال النهاردة" : ""})</span><br>
+      <span class="muted">🕐 من ${esc(p.startsAt)} لحد ${esc(p.endsAt)} · إجمالي الأصوات: <b>${p.total}</b>
+      ${p.sponsor ? "<br>🎁 برعاية " + esc(p.sponsor) : ""}${p.prize ? " · الجائزة: " + esc(p.prize) : ""}
+      ${p.winnerPhone ? "<br>🏆 الفائز: <b>" + esc(p.winnerPhone) + "</b> (صوّت لـ«" + esc(p.winnerChoiceLabel || "") + "»)" : ""}</span>
+      <div style="margin:6px 0;">${p.options.map((o, i) =>
+        `<div style="display:flex;justify-content:space-between;gap:8px;"><span>${p.winningIdx === i && p.total ? "🏆 " : ""}${esc(o)}</span><span>${p.pcts[i] || 0}٪ · ${p.counts[i] || 0} صوت</span></div>`).join("")}</div>
+      <button class="btn btn-sm" onclick="editPollAdmin('${p.id}')">✏️ تعديل</button>
+      ${p.status === "active" ? `<button class="btn btn-sm" onclick="closePollAdmin('${p.id}')">🔒 اقفل التصويت</button>` : ""}
+      ${(p.label === "مقفول" || p.label === "خلص") && p.total
+        ? `<button class="btn btn-sm" onclick="pickPollWinner('${p.id}', ${p.winnerPhone ? "true" : "false"})">${p.winnerPhone ? "🎲 اختيار فائز من جديد" : "🏆 اختر فائز الجائزة"}</button>` : ""}
+      ${p.winnerPhone ? `<a class="btn btn-sm" style="text-decoration:none;" href="https://wa.me/2${esc(p.winnerPhone)}" target="_blank" rel="noopener">💬 واتساب الفائز</a>` : ""}
+      <button class="btn btn-sm" onclick="deletePollAdmin('${p.id}')">🗑️ حذف</button>
+    </div>`).join("")
+    : '<div class="muted">لسه مفيش أسئلة. دوس «ازرع أسئلة أول أسبوع» أو ضيف سؤال النهاردة من فوق ❓</div>';
+}
+async function savePollControls() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "poll_controls", value: {
+    showResults: g("po-show"), points: Number(g("po-points") || 0),
+    allowChange: document.getElementById("po-allow-change").checked } });
+  pollAdminMsg(r.ok ? "✅ اتحفظت إعدادات سؤال البلد" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadPollAdmin();
+}
+function resetPollForm() {
+  ["po-id", "po-question", "po-options", "po-sponsor", "po-prize"].forEach(id => document.getElementById(id).value = "");
+  const now = new Date(), end = new Date(); end.setHours(23, 59, 0, 0);
+  const fmt = d => { const p = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); };
+  document.getElementById("po-starts").value = fmt(now);
+  document.getElementById("po-ends").value = fmt(end > now ? end : new Date(now.getTime() + 3600000));
+  document.getElementById("po-status").value = "active";
+}
+function editPollAdmin(id) {
+  const p = pollAdminData.polls.find(y => y.id === id); if (!p) return;
+  document.getElementById("po-id").value = p.id;
+  document.getElementById("po-question").value = p.question;
+  document.getElementById("po-options").value = p.options.join("\n");
+  document.getElementById("po-starts").value = pollLocalInput(p.startsAt);
+  document.getElementById("po-ends").value = pollLocalInput(p.endsAt);
+  document.getElementById("po-sponsor").value = p.sponsor || "";
+  document.getElementById("po-prize").value = p.prize || "";
+  document.getElementById("po-status").value = p.status;
+  pollAdminMsg("بتعدّل «" + p.question + "» — الأصوات المحسوبة بتفضل زي ما هي", true);
+  document.getElementById("po-question").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function savePollAdmin() {
+  const g = id => document.getElementById(id).value.trim();
+  const r = await adminApi("admin_poll_save", { id: g("po-id"), question: g("po-question"),
+    options: g("po-options").split("\n"), startsAt: g("po-starts"), endsAt: g("po-ends"),
+    sponsor: g("po-sponsor"), prize: g("po-prize"), status: g("po-status") });
+  pollAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { resetPollForm(); loadPollAdmin(); loadAdminSummary(); }
+}
+async function closePollAdmin(id) {
+  if (!confirm("قفل التصويت على السؤال ده دلوقتي؟")) return;
+  const r = await adminApi("admin_poll_close", { id: id });
+  pollAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadPollAdmin(); loadAdminSummary(); }
+}
+async function deletePollAdmin(id) {
+  if (!confirm("حذف السؤال وأصواته نهائياً؟")) return;
+  const r = await adminApi("admin_poll_delete", { id: id });
+  pollAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadPollAdmin(); loadAdminSummary(); }
+}
+async function pickPollWinner(id, again) {
+  if (again && !confirm("فيه فائز مختار من قبل. تختار فائز جديد عشوائياً من مصوتي الاختيار الفائز؟")) return;
+  const r = await adminApi("admin_poll_winner", { id: id, force: !!again });
+  pollAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadPollAdmin();
+}
+async function seedPollExamples() {
+  const r = await adminApi("admin_poll_seed", {});
+  pollAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadPollAdmin(); loadAdminSummary(); }
+}
+async function pollToRadio(mode) {
+  const r = await adminApi("admin_poll_to_radio", { mode: mode });
+  pollAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+}
+
+/* 🕵️ مين ده يا بلد؟ — أدمن */
+let guessAdminData = { games: [], controls: {}, currentId: "" };
+function guessAdminMsg(t, ok) {
+  const el = document.getElementById("guess-msg");
+  el.textContent = t || ""; el.style.color = ok ? "var(--ok,#10b981)" : "#f87171";
+}
+async function loadGuessAdmin() {
+  const r = await adminApi("admin_guess_list", {});
+  if (!r.ok) { guessAdminMsg(r.error || "خطأ", false); return; }
+  guessAdminData = r;
+  const c = r.controls || {};
+  document.getElementById("gu-max-tries").value = c.maxTries || 3;
+  document.getElementById("gu-points").value = c.points || 0;
+  document.getElementById("gu-first-wins").checked = c.firstWins !== false;
+  const cur = (r.games || []).find(g => g.id === r.currentId);
+  document.getElementById("guess-summary").textContent = cur
+    ? "🕵️ لعبة الأسبوع: «" + cur.title + "» — " + cur.triesCount + " محاولة من " + cur.playersCount + " لاعب" +
+      (cur.winnerFound ? " · 🏆 فيه فائز عرفها" : " · لسه محدش عرفها") +
+      (cur.sponsor ? " · برعاية " + cur.sponsor : "")
+    : "⚠️ مفيش لعبة شغالة دلوقتي — ضيف لعبة الأسبوع أو جدول اللي جاية من تحت";
+  document.getElementById("guess-list").innerHTML = r.games.length ? r.games.map(g => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
+      <b>🕵️ ${esc(g.title)}</b> <span class="muted">(${esc(g.label)}${g.isCurrent ? " · لعبة الأسبوع" : ""})</span><br>
+      <span class="muted">🕐 من ${esc(g.startsAt)} لحد ${esc(g.endsAt)} · محاولات: <b>${g.triesCount}</b> من <b>${g.playersCount}</b> لاعب · صح: <b>${g.correctCount}</b>
+      <br>🔐 الإجابة (سرية لحد الكشف): <b>${esc(g.answer)}</b>${g.aliases && g.aliases.length ? " · بدائل: " + g.aliases.map(esc).join("، ") : ""}
+      ${g.sponsor ? "<br>🎁 برعاية " + esc(g.sponsor) : ""}${g.prize ? " · الجائزة: " + esc(g.prize) : ""}
+      ${g.winnerPhone ? "<br>🏆 الفائز: <b>" + esc(g.winnerPhone) + "</b> (خمّن «" + esc(g.winnerGuess || "") + "»)" + (g.pointsAwarded ? " · نزلت له " + g.pointsAwarded + " نقطة" : "") : ""}</span>
+      ${g.photoUrl ? `<img src="${esc(g.photoUrl)}" style="width:100%;border-radius:8px;margin:6px 0;" loading="lazy" />` : ""}
+      ${(g.tries || []).length ? `<div style="margin:6px 0;">${g.tries.map(t =>
+        `<div style="display:flex;justify-content:space-between;gap:8px;"><span>${t.correct ? "✅" : "❌"} ${esc(t.guess)}</span><span class="muted">${esc(t.phone)}</span></div>`).join("")}</div>` : ""}
+      <button class="btn btn-sm" onclick="editGuessAdmin('${g.id}')">✏️ تعديل</button>
+      ${g.status === "active" ? `<button class="btn btn-sm" onclick="guessStatusAdmin('${g.id}','closed')">🔒 اقفل التخمين</button>` : ""}
+      ${g.status !== "revealed" ? `<button class="btn btn-sm" onclick="guessStatusAdmin('${g.id}','revealed')">🏆 اكشف الإجابة والحكاية</button>` : ""}
+      ${g.status !== "hidden" ? `<button class="btn btn-sm" onclick="guessStatusAdmin('${g.id}','hidden')">🙈 إخفاء</button>`
+        : `<button class="btn btn-sm" onclick="guessStatusAdmin('${g.id}','active')">👀 إظهار نشطة</button>`}
+      ${g.winnerPhone ? `<a class="btn btn-sm" style="text-decoration:none;" href="https://wa.me/2${esc(g.winnerPhone)}" target="_blank" rel="noopener">💬 واتساب الفائز</a>` : ""}
+      <button class="btn btn-sm" onclick="deleteGuessAdmin('${g.id}')">🗑️ حذف</button>
+    </div>`).join("")
+    : '<div class="muted">لسه مفيش ألعاب. ضيف أول شخصية من فوق: صورة قديمة أو وصف أو صوت، وإجابة سرية، وراعي وجائزة لو فيه 🕵️</div>';
+}
+async function saveGuessControls() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "guess_controls", value: {
+    maxTries: Number(g("gu-max-tries") || 3), points: Number(g("gu-points") || 0),
+    firstWins: document.getElementById("gu-first-wins").checked } });
+  guessAdminMsg(r.ok ? "✅ اتحفظت إعدادات «مين ده يا بلد؟»" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadGuessAdmin();
+}
+function resetGuessForm() {
+  ["gu-id","gu-title","gu-clue","gu-photo-url","gu-audio-url","gu-answer","gu-aliases","gu-story","gu-sponsor","gu-prize"]
+    .forEach(id => document.getElementById(id).value = "");
+  document.getElementById("gu-photo-file").value = "";
+  document.getElementById("gu-audio-file").value = "";
+  document.getElementById("gu-clear-photo").checked = false;
+  document.getElementById("gu-clear-audio").checked = false;
+  document.getElementById("gu-photo-current").textContent = "";
+  document.getElementById("gu-audio-current").textContent = "";
+  const now = new Date(), end = new Date(now.getTime() + 7 * 86400000);
+  const fmt = d => { const p = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); };
+  document.getElementById("gu-starts").value = fmt(now);
+  document.getElementById("gu-ends").value = fmt(end);
+  document.getElementById("gu-status").value = "active";
+}
+function editGuessAdmin(id) {
+  const g = guessAdminData.games.find(y => y.id === id); if (!g) return;
+  document.getElementById("gu-id").value = g.id;
+  document.getElementById("gu-title").value = g.title || "";
+  document.getElementById("gu-clue").value = g.clueText || "";
+  document.getElementById("gu-photo-url").value = "";
+  document.getElementById("gu-audio-url").value = "";
+  document.getElementById("gu-photo-file").value = "";
+  document.getElementById("gu-audio-file").value = "";
+  document.getElementById("gu-clear-photo").checked = false;
+  document.getElementById("gu-clear-audio").checked = false;
+  document.getElementById("gu-photo-current").textContent = g.photoUrl ? "فيه صورة حالية للعبة — ارفع أو الصق رابط جديد لتبديلها، أو علّم على الحذف." : "";
+  document.getElementById("gu-audio-current").textContent = g.audioUrl ? "فيه صوت حالي للعبة — ارفع أو الصق رابط جديد لتبديله، أو علّم على الحذف." : "";
+  document.getElementById("gu-answer").value = g.answer || "";
+  document.getElementById("gu-aliases").value = (g.aliases || []).join("\n");
+  document.getElementById("gu-story").value = g.story || "";
+  document.getElementById("gu-starts").value = pollLocalInput(g.startsAt);
+  document.getElementById("gu-ends").value = pollLocalInput(g.endsAt);
+  document.getElementById("gu-sponsor").value = g.sponsor || "";
+  document.getElementById("gu-prize").value = g.prize || "";
+  document.getElementById("gu-status").value = g.status;
+  guessAdminMsg("بتعدّل «" + g.title + "» — المحاولات والفائز بيضلوا زي ما هم", true);
+  document.getElementById("gu-title").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function guessPhotoDataAdmin() {
+  const f = document.getElementById("gu-photo-file").files[0];
+  if (!f) return "";
+  try {
+    const bmp = await createImageBitmap(f, { resizeWidth: 1000, resizeQuality: "medium" });
+    const cv = document.createElement("canvas");
+    cv.width = bmp.width; cv.height = bmp.height;
+    cv.getContext("2d").drawImage(bmp, 0, 0);
+    const data = cv.toDataURL("image/jpeg", 0.75);
+    bmp.close();
+    return data;
+  } catch (e) { return await compressImage(f, 1000, 0.8); }
+}
+async function saveGuessAdmin() {
+  const g = id => document.getElementById(id).value.trim();
+  const payload = { id: g("gu-id"), title: g("gu-title"), clueText: g("gu-clue"),
+    photoUrl: g("gu-photo-url"), audioUrl: g("gu-audio-url"),
+    clearPhoto: document.getElementById("gu-clear-photo").checked,
+    clearAudio: document.getElementById("gu-clear-audio").checked,
+    answer: g("gu-answer"), aliases: g("gu-aliases").split("\n"), story: g("gu-story"),
+    startsAt: g("gu-starts"), endsAt: g("gu-ends"),
+    sponsor: g("gu-sponsor"), prize: g("gu-prize"), status: g("gu-status") };
+  guessAdminMsg("بنحفظ اللعبة...", true);
+  try { payload.photoData = await guessPhotoDataAdmin(); }
+  catch (e) { guessAdminMsg("⚠ الصورة غير صالحة أو كبيرة — جرّب صورة أصغر", false); return; }
+  const af = document.getElementById("gu-audio-file").files[0];
+  if (af) {
+    if (af.size > 1400000) { guessAdminMsg("⚠ ملف الصوت كبير — خليه قصير وخفيف", false); return; }
+    payload.audioData = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(af); });
+  }
+  const r = await adminApi("admin_guess_save", payload);
+  guessAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { resetGuessForm(); loadGuessAdmin(); loadAdminSummary(); }
+}
+async function guessStatusAdmin(id, status) {
+  const labels = { closed: "قفل التخمين على اللعبة دي؟", revealed: "كشف الإجابة والحكاية للبلد كلها؟",
+    hidden: "إخفاء اللعبة من العملاء؟", active: "إظهار اللعبة نشطة في ميعادها؟" };
+  if (!confirm(labels[status] || "تغيير حالة اللعبة؟")) return;
+  const r = await adminApi("admin_guess_status", { id: id, status: status });
+  guessAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadGuessAdmin(); loadAdminSummary(); }
+}
+async function deleteGuessAdmin(id) {
+  if (!confirm("حذف اللعبة ومحاولاتها نهائياً؟")) return;
+  const r = await adminApi("admin_guess_delete", { id: id });
+  guessAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadGuessAdmin(); loadAdminSummary(); }
+}
+async function guessToRadio(mode) {
+  const r = await adminApi("admin_guess_to_radio", { mode: mode });
+  guessAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+}
+
+
+/* 🛺 سباق توكتوك البلد — أدمن */
+let raceAdminData = { controls: {}, board: [], prevBoard: [], weekKey: "", prevWeekKey: "" };
+function raceAdminMsg(t, ok) {
+  const el = document.getElementById("race-admin-msg");
+  if (el) { el.textContent = t; el.style.color = ok ? "var(--ok,#10b981)" : "#f87171"; }
+}
+function raceBoardAdminHtml(rows, emptyText) {
+  if (!rows || !rows.length) return `<div class="muted">${emptyText}</div>`;
+  return rows.map(r => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--border);border-radius:10px;margin:4px 0;${r.rank === 1 ? "background:#fff7e6;font-weight:900;" : ""}">
+    <span>${r.rank === 1 ? "🏆" : r.rank + "."} ${esc(r.name)} <span class="muted">${esc(r.phone)}</span><br>
+    <span class="muted">${r.score} نقطة · ${r.distance} متر · 🪙 ${r.coins} · 🧍 ${r.customers} · مرحلة ${r.stage}${r.pointsAwarded ? " · 👛 نزلت له " + r.pointsAwarded + " نقطة" : ""}</span></span>
+    <a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/2${esc(r.phone)}?text=${encodeURIComponent("مبروك يا بطل 🏆 انت بطل سباق توكتوك البلد في تطبيق أبوكبير أسهل بكتير بـ" + r.score + " نقطة 🛺")}">💬 واتساب</a>
+  </div>`).join("");
+}
+async function loadRaceAdmin() {
+  const r = await adminApi("admin_race_list", {});
+  if (!r.ok) { raceAdminMsg(r.error || "خطأ", false); return; }
+  raceAdminData = r;
+  const c = r.controls || {};
+  document.getElementById("rc-stages").value = (c.stages || []).join("\n");
+  document.getElementById("rc-speed").value = c.speed || 4;
+  document.getElementById("rc-stage-length").value = c.stageLength || 500;
+  document.getElementById("rc-sponsor").value = c.sponsor || "";
+  document.getElementById("rc-prize").value = c.prize || "";
+  document.getElementById("rc-points").value = c.points || 0;
+  document.getElementById("race-summary").innerHTML =
+    `أسبوع <b>${esc(r.weekKey)}</b> · نتائج متسجلة: <b>${r.totalScores || 0}</b>` +
+    (r.board && r.board[0] ? ` · البطل لحد دلوقتي: <b>${esc(r.board[0].name)}</b> بـ${r.board[0].score} نقطة 🏆` : " · لسه مفيش بطل الأسبوع ده");
+  document.getElementById("race-board-admin").innerHTML = raceBoardAdminHtml(r.board, "لسه مفيش نتائج الأسبوع ده — ابعت دعوة السباق لشريط الراديو 🛺");
+  document.getElementById("race-prev-admin").innerHTML = raceBoardAdminHtml(r.prevBoard, "مفيش نتائج في الأسبوع اللي فات.");
+}
+async function saveRaceControls() {
+  const stages = document.getElementById("rc-stages").value.split("\n").map(x => x.trim()).filter(Boolean);
+  if (!stages.length) { raceAdminMsg("اكتب مرحلة واحدة على الأقل (حي في كل سطر)", false); return; }
+  const r = await adminApi("save_settings", { key: "race_controls", value: {
+    stages: stages,
+    speed: Number(document.getElementById("rc-speed").value) || 4,
+    stageLength: Number(document.getElementById("rc-stage-length").value) || 500,
+    sponsor: document.getElementById("rc-sponsor").value.trim(),
+    prize: document.getElementById("rc-prize").value.trim(),
+    points: Number(document.getElementById("rc-points").value) || 0 } });
+  raceAdminMsg(r.ok ? "✅ اتحفظت إعدادات سباق توكتوك البلد" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRaceAdmin();
+}
+async function raceAdminAction(action, payload, confirmText) {
+  if (confirmText && !confirm(confirmText)) return;
+  const r = await adminApi(action, payload || {});
+  raceAdminMsg(r.ok ? (r.message || "تمام ✅") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRaceAdmin();
+}
+
+
+/* 🏠 عقارات البلد بدون وسيط — أدمن */
+let reAdminData = { listings: [], viewings: [], controls: {} };
+const RE_ADMIN_STATUS = { pending: "⏳ معلق", approved: "✅ معتمد وظاهر", hidden: "🙈 مخفي", sold: "🎉 اتباع", rented: "🎉 اتأجر" };
+function reAdminMsg(t, ok) {
+  const el = document.getElementById("re-admin-msg");
+  el.textContent = t || ""; el.style.color = ok ? "var(--ok,#10b981)" : "#f87171";
+}
+function reAdminPrice(x) {
+  const p = Number(x.price || 0).toLocaleString("en-US");
+  return x.type === "إيجار" ? p + " جنيه/شهر" : x.type === "شراء" ? "ميزانية لحد " + p + " جنيه" : p + " جنيه";
+}
+async function loadRealEstateAdmin() {
+  const r = await adminApi("admin_realestate_list", {});
+  if (!r.ok) { reAdminMsg(r.error || "خطأ", false); return; }
+  reAdminData = r;
+  const c = r.controls || {};
+  const set = (id, v) => { document.getElementById(id).value = v == null ? "" : v; };
+  set("rea-featured-price", c.featuredPrice); set("rea-featured-days", c.featuredDays);
+  set("rea-max-photos", c.maxPhotos); set("rea-expiry-days", c.expiryDays);
+  set("rea-viewing-limit", c.viewingDailyLimit); set("rea-max-active", c.maxActivePerPhone);
+  document.getElementById("rea-show-phone").checked = c.showOwnerPhone !== false;
+  document.getElementById("re-admin-summary").textContent =
+    "🏠 إعلانات: " + r.listings.length + " · مستنية اعتماد: " + r.pending +
+    " · مميزة شغالة: " + r.listings.filter(x => x.featured).length +
+    " · طلبات معاينة جديدة: " + r.newViewings;
+  document.getElementById("re-admin-list").innerHTML = r.listings.length ? r.listings.map(x => `
+    <div style="border:1px solid ${x.status === "pending" ? "#f59e0b" : "var(--border)"};border-radius:12px;padding:10px;margin:8px 0;">
+      ${x.photos && x.photos.length ? `<img src="${esc(safeUrl(x.photos[0]))}" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;" />` : ""}
+      <b>${esc(x.title)}</b> — ${reAdminPrice(x)}<br>
+      <span style="color:var(--muted);">${RE_ADMIN_STATUS[x.status] || x.status}${x.featured ? " · ⭐ مميز لحد " + new Date(x.featuredUntil).toLocaleDateString("ar-EG") : ""}${x.expired ? " · ⏰ صلاحيته خلصت ومخفي من العرض" : ""}<br>
+      ${esc(x.type)} · ${esc(x.category)} · 📍 ${esc(x.area)}${x.areaSqm ? " · " + x.areaSqm + " م²" : ""}${x.rooms ? " · " + x.rooms + " أوض" : ""}<br>
+      👤 ${esc(x.ownerName || "مالك")} · 📞 ${esc(x.ownerPhone || "")} · صور: ${(x.photos || []).length}</span>
+      ${x.description ? `<br><span style="color:var(--muted);">${esc(x.description)}</span>` : ""}
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+        ${x.status === "pending" ? `<button class="btn btn-sm" onclick="decideRealEstate('${x.id}',true)">✅ اعتماد ونشر</button>
+        <button class="btn btn-sm" onclick="decideRealEstate('${x.id}',false)">🙈 إخفاء</button>` : ""}
+        ${x.status === "approved" ? `<button class="btn btn-sm" onclick="featureRealEstate('${x.id}',${x.featured ? "false" : "true"})">${x.featured ? "إلغاء التمييز" : "⭐ ميّزه فوق"}</button>
+        <button class="btn btn-sm" onclick="decideRealEstate('${x.id}',false)">🙈 إخفاء</button>` : ""}
+        <button class="btn btn-sm" onclick="editRealEstateAdmin('${x.id}')">✏️ تعديل</button>
+        ${x.ownerPhone ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/2${esc(String(x.ownerPhone).replace(/\D/g, ""))}">💬 واتساب المالك</a>` : ""}
+        <button class="btn btn-sm" style="color:#f87171;" onclick="deleteRealEstateAdmin('${x.id}')">🗑️ حذف</button>
+      </div>
+    </div>`).join("")
+    : '<div style="color:var(--muted);">لسه مفيش إعلانات عقارات — ضيف أول إعلان حقيقي من النموذج فوق أو استنى ملاك البلد يعلنوا بنفسهم 🏠</div>';
+  const vLabel = { new: "🆕 جديد", contacted: "📞 اتواصل", done: "✅ تمت المعاينة", cancelled: "❌ ملغي" };
+  document.getElementById("re-viewings-list").innerHTML = r.viewings.length ? r.viewings.map(v => `
+    <div style="border:1px solid ${v.status === "new" ? "#f59e0b" : "var(--border)"};border-radius:12px;padding:10px;margin:8px 0;">
+      <b>${esc(v.listingTitle || "إعلان عقار")}</b> — ${vLabel[v.status] || v.status}<br>
+      <span style="color:var(--muted);">👤 ${esc(v.name || "مهتم")} · 📞 ${esc(v.phone)} · 📅 ${esc(v.preferredTime || "الوقت لسه ما اتحددش")}${v.note ? " · " + esc(v.note) : ""}</span>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="updateReViewing('${v.id}','contacted')">📞 اتواصل</button>
+        <button class="btn btn-sm" onclick="updateReViewing('${v.id}','done')">✅ تمت</button>
+        <button class="btn btn-sm" onclick="updateReViewing('${v.id}','cancelled')">❌ إلغاء</button>
+        <a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/2${esc(String(v.phone).replace(/\D/g, ""))}">💬 واتساب</a>
+        <button class="btn btn-sm" style="color:#f87171;" onclick="deleteReViewing('${v.id}')">🗑️ حذف</button>
+      </div>
+    </div>`).join("")
+    : '<div style="color:var(--muted);">لسه مفيش طلبات معاينة.</div>';
+}
+async function saveRealEstateControls() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "realestate_controls", value: {
+    featuredPrice: Number(g("rea-featured-price")) || 0,
+    featuredDays: Number(g("rea-featured-days")) || 30,
+    maxPhotos: Number(g("rea-max-photos")) || 6,
+    expiryDays: Number(g("rea-expiry-days")) || 60,
+    viewingDailyLimit: Number(g("rea-viewing-limit")) || 5,
+    maxActivePerPhone: Number(g("rea-max-active")) || 5,
+    showOwnerPhone: document.getElementById("rea-show-phone").checked } });
+  reAdminMsg(r.ok ? "✅ اتحفظت إعدادات عقارات البلد" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRealEstateAdmin();
+}
+async function reaPhotosData(existing) {
+  const files = [...document.getElementById("rea-photos").files];
+  if (!files.length) return existing || null;
+  const max = (reAdminData.controls && reAdminData.controls.maxPhotos) || 6;
+  const out = [];
+  for (const f of files.slice(0, max)) {
+    try {
+      const bmp = await createImageBitmap(f, { resizeWidth: 1000, resizeQuality: "medium" });
+      const cv = document.createElement("canvas");
+      cv.width = bmp.width; cv.height = bmp.height;
+      cv.getContext("2d").drawImage(bmp, 0, 0);
+      out.push(cv.toDataURL("image/jpeg", 0.75));
+      bmp.close();
+    } catch (e) {}
+  }
+  return out;
+}
+function reAdminPayload(x, overrides) {
+  return Object.assign({ id: x.id, ownerName: x.ownerName, ownerPhone: x.ownerPhone,
+    type: x.type, category: x.category, title: x.title, area: x.area, price: x.price,
+    areaSqm: x.areaSqm, rooms: x.rooms, bathrooms: x.bathrooms, floor: x.floor,
+    finish: x.finish, description: x.description, photos: x.photos,
+    status: x.status }, overrides || {});
+}
+async function decideRealEstate(id, approve) {
+  const x = reAdminData.listings.find(l => l.id === id); if (!x) return;
+  const r = await adminApi("admin_realestate_save",
+    reAdminPayload(x, { status: approve ? "approved" : "hidden" }));
+  reAdminMsg(r.ok ? (approve ? "✅ الإعلان اتنشر لأهل البلد" : "🙈 الإعلان اتخفى") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadRealEstateAdmin(); loadAdminSummary(); }
+}
+async function featureRealEstate(id, on) {
+  const x = reAdminData.listings.find(l => l.id === id); if (!x) return;
+  const r = await adminApi("admin_realestate_save", reAdminPayload(x, { featured: !!on }));
+  reAdminMsg(r.ok ? (on ? "⭐ الإعلان بقى مميز ويظهر فوق" : "اتلغى تمييز الإعلان") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRealEstateAdmin();
+}
+function editRealEstateAdmin(id) {
+  const x = reAdminData.listings.find(l => l.id === id); if (!x) return;
+  const set = (i, v) => { document.getElementById(i).value = v == null ? "" : v; };
+  set("rea-id", x.id); set("rea-owner-name", x.ownerName); set("rea-owner-phone", x.ownerPhone);
+  set("rea-type", x.type); set("rea-cat", x.category); set("rea-title", x.title);
+  set("rea-area", x.area); set("rea-price", x.price); set("rea-sqm", x.areaSqm || "");
+  set("rea-rooms", x.rooms || ""); set("rea-baths", x.bathrooms || "");
+  set("rea-floor", x.floor); set("rea-finish", x.finish); set("rea-desc", x.description);
+  set("rea-status", x.status);
+  document.getElementById("rea-featured").checked = !!x.featured;
+  document.getElementById("rea-photos-current").textContent = x.photos && x.photos.length
+    ? "عنده " + x.photos.length + " صورة محفوظة — لو ما اخترتش صور جديدة هتفضل زي ما هي." : "";
+  document.getElementById("rea-title").scrollIntoView({ behavior: "smooth" });
+}
+function resetRealEstateForm() {
+  ["rea-id","rea-owner-name","rea-owner-phone","rea-title","rea-area","rea-price","rea-sqm",
+   "rea-rooms","rea-baths","rea-floor","rea-finish","rea-desc"]
+    .forEach(id => document.getElementById(id).value = "");
+  document.getElementById("rea-photos").value = "";
+  document.getElementById("rea-photos-current").textContent = "";
+  document.getElementById("rea-status").value = "approved";
+  document.getElementById("rea-featured").checked = false;
+}
+async function saveRealEstateAdmin() {
+  const g = id => document.getElementById(id).value.trim();
+  const id = g("rea-id");
+  const existing = id ? reAdminData.listings.find(l => l.id === id) : null;
+  reAdminMsg("بنحفظ الإعلان...", true);
+  const photos = await reaPhotosData(existing ? existing.photos : null);
+  const r = await adminApi("admin_realestate_save", { id: id,
+    ownerName: g("rea-owner-name"), ownerPhone: g("rea-owner-phone"),
+    type: g("rea-type"), category: g("rea-cat"), title: g("rea-title"), area: g("rea-area"),
+    price: g("rea-price"), areaSqm: g("rea-sqm"), rooms: g("rea-rooms"),
+    bathrooms: g("rea-baths"), floor: g("rea-floor"), finish: g("rea-finish"),
+    description: g("rea-desc"), photos: photos, status: g("rea-status"),
+    featured: document.getElementById("rea-featured").checked });
+  reAdminMsg(r.ok ? (r.message || "اتحفظ الإعلان ✅") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { resetRealEstateForm(); loadRealEstateAdmin(); loadAdminSummary(); }
+}
+async function deleteRealEstateAdmin(id) {
+  if (!confirm("حذف إعلان العقار نهائياً؟")) return;
+  const r = await adminApi("admin_realestate_delete", { id: id });
+  reAdminMsg(r.ok ? "اتحذف الإعلان" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadRealEstateAdmin(); loadAdminSummary(); }
+}
+async function updateReViewing(id, status) {
+  const r = await adminApi("admin_realestate_viewing_update", { id: id, status: status });
+  reAdminMsg(r.ok ? "اتحدث طلب المعاينة ✅" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadRealEstateAdmin(); loadAdminSummary(); }
+}
+async function deleteReViewing(id) {
+  if (!confirm("حذف طلب المعاينة نهائياً؟")) return;
+  const r = await adminApi("admin_realestate_viewing_update", { id: id, delete: true });
+  reAdminMsg(r.ok ? "اتحذف طلب المعاينة" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { loadRealEstateAdmin(); loadAdminSummary(); }
+}
+
+/* 🌙 صيدلية ليل البلد — أدمن */
+let nightAdminData = { pharmacies: [], rota: [], orders: [], tonight: [] };
+function nightAdminMsg(t, ok) {
+  const el = document.getElementById("night-msg");
+  el.style.color = ok ? "var(--ok)" : "#f87171"; el.textContent = t;
+}
+function nightHourAdmin(h) {
+  h = Number(h) || 0;
+  if (h === 0) return "١٢ بالليل";
+  if (h < 12) return h + " الصبح";
+  if (h === 12) return "١٢ الضهر";
+  return (h - 12) + " بالليل";
+}
+async function loadNightAdmin() {
+  const r = await adminApi("admin_night_list", {});
+  if (!r.ok) { nightAdminMsg(r.error || "خطأ", false); return; }
+  nightAdminData = r;
+  const c = r.controls || {};
+  document.getElementById("nt-fee").value = c.deliveryFee != null ? c.deliveryFee : 25;
+  document.getElementById("nt-urgent").value = c.urgentExtra != null ? c.urgentExtra : 10;
+  document.getElementById("nt-comm-pct").value = c.commissionPct != null ? c.commissionPct : 10;
+  document.getElementById("nt-comm-fixed").value = c.commissionFixed || 0;
+  document.getElementById("nt-from").value = c.nightFrom != null ? c.nightFrom : 22;
+  document.getElementById("nt-to").value = c.nightTo != null ? c.nightTo : 7;
+  document.getElementById("nt-orders-open").checked = c.ordersOpen !== false;
+  document.getElementById("nr-from").value = c.nightFrom != null ? c.nightFrom : 22;
+  document.getElementById("nr-to").value = c.nightTo != null ? c.nightTo : 7;
+  const tonightNames = (r.tonight || []).map(p => p.name).join(" و");
+  document.getElementById("night-summary").textContent =
+    "🌙 مناوبة الليلة: " + (tonightNames || "مفيش صيدلية معتمدة في جدول الليلة") +
+    " · صيدليات: " + r.pharmacies.length + " · مستنية اعتماد: " + r.pendingPharmacies +
+    " · طلبات جديدة: " + r.newOrders + " · عمولة طلبات اتسلمت: " + (r.commissionTotal || 0) + " جنيه";
+  document.getElementById("nr-pharmacy").innerHTML =
+    '<option value="">— اختر الصيدلية —</option>' + r.pharmacies.map(p =>
+      `<option value="${p.id}">${p.name}${p.certified ? "" : " (مستنية اعتماد)"}${p.active ? "" : " (موقوفة)"}</option>`).join("");
+  document.getElementById("night-pharmacies-list").innerHTML = r.pharmacies.length ? r.pharmacies.map(p => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${p.certified ? "" : "border-color:#f59e0b;"}">
+      <b>💊 ${p.name}</b> — ${p.certified ? "✅ معتمدة" : "⏳ مستنية اعتماد"}${p.active ? "" : " · 🔴 موقوفة"}<br>
+      <span class="muted">📍 ${p.area || ""} · 📞 ${p.phone} · طلبات: ${p.orders} · اتسلم: ${p.delivered}</span>
+      <div style="margin-top:6px;">
+        ${p.certified ? "" : `<button class="btn btn-sm" onclick="nightPharmacyCertify('${p.id}')">✅ اعتماد</button>`}
+        <button class="btn btn-sm" onclick="editNightPharmacy('${p.id}')">✏️ تعديل / كلمة سر</button>
+        <button class="btn btn-sm" onclick="deleteNightPharmacy('${p.id}')">🗑️ حذف</button>
+      </div>
+    </div>`).join("")
+    : "<p class=muted>لسه مفيش صيدليات. ضيف أول صيدلية من فوق أو استنى صيدلية تسجل من صفحتها.</p>";
+  document.getElementById("night-rota-list").innerHTML = r.rota.length ? r.rota.map(x => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <b>🌙 ليلة ${x.date}</b> — ${x.pharmacyName}
+      <span class="muted">من ${nightHourAdmin(x.fromHour)} لحد ${nightHourAdmin(x.toHour)}</span>
+      <button class="btn btn-sm" onclick="deleteNightRota('${x.id}')">🗑️ حذف الليلة</button>
+    </div>`).join("")
+    : "<p class=muted>جدول المناوبة فاضي. اختر صيدلية وليلة واحفظ، أو كرر ٧ ليالي لأسبوع كامل.</p>";
+  document.getElementById("night-orders-list").innerHTML = r.orders.length ? r.orders.map(x => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${x.status === "new" ? "border-color:#f59e0b;" : ""}">
+      <b>💊 ${x.pharmacyName}</b> — ${x.label}${x.urgency === "مستعجل" ? " 🚨 مستعجل" : ""}<br>
+      <span class="muted">${x.note || "روشتة بالصورة"} · العميل ${x.customerPhone || ""} · العنوان: ${x.address}<br>
+      رسم التوصيل ${x.deliveryFee} جنيه · عمولة المنصة ${x.commission} جنيه</span>
+      ${x.photo ? `<br><a href="${x.photo}" target="_blank" rel="noopener">📸 صورة الروشتة</a>` : ""}
+      <div style="margin-top:6px;">
+        ${x.status === "new" ? `<button class="btn btn-sm" onclick="nightOrderAdminUpdate('${x.id}','accepted')">✅ تأكيد</button>` : ""}
+        ${x.status === "accepted" ? `<button class="btn btn-sm" onclick="nightOrderAdminUpdate('${x.id}','preparing')">💊 بيتحضّر</button>` : ""}
+        ${x.status === "preparing" ? `<button class="btn btn-sm" onclick="nightOrderAdminUpdate('${x.id}','out_for_delivery')">🛵 طلع التوصيل</button>` : ""}
+        ${x.status === "out_for_delivery" ? `<button class="btn btn-sm" onclick="nightOrderAdminUpdate('${x.id}','delivered')">🎉 اتسلم</button>` : ""}
+        ${["new","accepted","preparing"].includes(x.status) ? `<button class="btn btn-sm" onclick="nightOrderAdminUpdate('${x.id}','cancelled')">إلغاء إداري</button>` : ""}
+      </div>
+    </div>`).join("")
+    : "<p class=muted>لسه مفيش طلبات دواء ليلي.</p>";
+}
+async function saveNightControls() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "night_controls", value: {
+    deliveryFee: g("nt-fee"), urgentExtra: g("nt-urgent"),
+    commissionPct: g("nt-comm-pct"), commissionFixed: g("nt-comm-fixed"),
+    nightFrom: g("nt-from"), nightTo: g("nt-to"),
+    ordersOpen: document.getElementById("nt-orders-open").checked } });
+  nightAdminMsg(r.ok ? "✅ اتحفظت إعدادات صيدلية ليل البلد" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadNightAdmin();
+}
+async function saveNightPharmacy() {
+  const g = id => document.getElementById(id).value.trim();
+  const r = await adminApi("admin_night_pharmacy_save", { id: g("np-id"), name: g("np-name"),
+    area: g("np-area"), phone: g("np-phone"), password: g("np-pass"),
+    lat: g("np-lat"), lng: g("np-lng"),
+    certified: document.getElementById("np-certified").checked,
+    active: document.getElementById("np-active").checked });
+  nightAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { resetNightPharmacyForm(); loadNightAdmin(); }
+}
+function resetNightPharmacyForm() {
+  ["np-id","np-name","np-area","np-phone","np-pass","np-lat","np-lng"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("np-certified").checked = true;
+  document.getElementById("np-active").checked = true;
+}
+function editNightPharmacy(id) {
+  const p = nightAdminData.pharmacies.find(y => y.id === id); if (!p) return;
+  document.getElementById("np-id").value = p.id;
+  document.getElementById("np-name").value = p.name || "";
+  document.getElementById("np-area").value = p.area || "";
+  document.getElementById("np-phone").value = p.phone || "";
+  document.getElementById("np-pass").value = "";
+  document.getElementById("np-lat").value = p.lat == null ? "" : p.lat;
+  document.getElementById("np-lng").value = p.lng == null ? "" : p.lng;
+  document.getElementById("np-certified").checked = !!p.certified;
+  document.getElementById("np-active").checked = !!p.active;
+  document.getElementById("np-name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function nightPharmacyCertify(id) {
+  const p = nightAdminData.pharmacies.find(y => y.id === id); if (!p) return;
+  const r = await adminApi("admin_night_pharmacy_save", { id: p.id, name: p.name, area: p.area,
+    phone: p.phone, password: "", lat: p.lat == null ? "" : p.lat, lng: p.lng == null ? "" : p.lng,
+    certified: true, active: true });
+  nightAdminMsg(r.ok ? "✅ اتعتمدت " + p.name + " — حطها في جدول المناوبة عشان تظهر بالليل" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadNightAdmin();
+}
+async function deleteNightPharmacy(id) {
+  if (!confirm("حذف الصيدلية وليالي مناوبتها نهائياً؟")) return;
+  const r = await adminApi("admin_night_pharmacy_delete", { id: id });
+  nightAdminMsg(r.ok ? "اتحذفت الصيدلية" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadNightAdmin();
+}
+async function saveNightRota() {
+  const r = await adminApi("admin_night_rota_save", {
+    pharmacyId: document.getElementById("nr-pharmacy").value,
+    date: document.getElementById("nr-date").value,
+    fromHour: document.getElementById("nr-from").value,
+    toHour: document.getElementById("nr-to").value,
+    repeat: document.getElementById("nr-repeat").value });
+  nightAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadNightAdmin();
+}
+async function deleteNightRota(id) {
+  if (!confirm("حذف ليلة المناوبة دي؟")) return;
+  const r = await adminApi("admin_night_rota_delete", { id: id });
+  nightAdminMsg(r.ok ? "اتحذفت ليلة المناوبة" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadNightAdmin();
+}
+async function nightOrderAdminUpdate(id, status) {
+  const r = await adminApi("admin_night_order_update", { id: id, status: status });
+  nightAdminMsg(r.ok ? "✅ اتحدثت حالة الطلب" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadNightAdmin();
+}
+async function nightToRadio() {
+  const r = await adminApi("admin_night_to_radio", {});
+  nightAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+}
+
+
+/* 🌙 مراجعة ليلة الامتحان — أدمن */
+let examAdminData = { reviews: [], bookings: [], teachers: [] };
+const EXAM_REVIEW_STATUS = { pending: "⏳ معلقة", approved: "✅ معتمدة", hidden: "🙈 مخفية" };
+function examAdminMsg(t, ok) {
+  const el = document.getElementById("exam-msg");
+  el.style.color = ok ? "var(--ok)" : "#f87171"; el.textContent = t;
+}
+async function loadExamAdmin() {
+  const r = await adminApi("admin_exam_list", {});
+  if (!r.ok) { examAdminMsg(r.error || "خطأ", false); return; }
+  examAdminData = r;
+  const c = r.controls || {};
+  document.getElementById("ex-default-price").value = c.defaultPrice != null ? c.defaultPrice : 100;
+  document.getElementById("ex-comm-pct").value = c.commissionPct != null ? c.commissionPct : 10;
+  document.getElementById("ex-comm-fixed").value = c.commissionFixed || 0;
+  document.getElementById("ex-days").value = c.upcomingDays != null ? c.upcomingDays : 21;
+  document.getElementById("ex-allow-price").checked = c.allowTeacherPrice !== false;
+  document.getElementById("exa-teacher").innerHTML =
+    '<option value="">— اختر المدرس —</option>' + (r.teachers || []).map(t =>
+      `<option value="${t.id}">أستاذ ${t.name} — ${t.subject || ""}${t.trusted ? " 🌙 موثوق" : ""}${t.active ? "" : " (موقوف)"} · الحصة ${t.price} جنيه</option>`).join("");
+  document.getElementById("exam-summary").textContent =
+    "🌙 مراجعات: " + r.reviews.length + " · مستنية اعتماد: " + r.pending +
+    " · حجوزات حصص: " + r.bookings.length + " · عمولة حصص تمت: " + (r.commissionTotal || 0) + " جنيه";
+  document.getElementById("exam-reviews-list").innerHTML = r.reviews.length ? r.reviews.map(x => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${x.status === "pending" ? "border-color:#f59e0b;" : ""}">
+      <b>🌙 ${x.title}</b> — ${EXAM_REVIEW_STATUS[x.status] || x.status}<br>
+      <span class="muted">📚 ${x.subject} · ${x.gradeLevel} · أستاذ ${x.teacherName} · الامتحان ${x.examDate}${x.publishAt ? " · النشر من " + x.publishAt : ""}</span>
+      ${x.note ? `<br><span class="muted">${x.note}</span>` : ""}
+      <div style="margin-top:6px;">
+        ${x.status !== "approved" ? `<button class="btn btn-sm" onclick="examReviewStatus('${x.id}','approved')">✅ اعتماد ونشر</button>` : ""}
+        ${x.status !== "hidden" ? `<button class="btn btn-sm" onclick="examReviewStatus('${x.id}','hidden')">🙈 إخفاء</button>` : ""}
+        <button class="btn btn-sm" onclick="editExamReview('${x.id}')">✏️ تعديل / موعد النشر</button>
+        <button class="btn btn-sm" onclick="deleteExamReview('${x.id}')">🗑️ حذف</button>
+      </div>
+    </div>`).join("")
+    : "<p class=muted>لسه مفيش مراجعات. ضيف أول مراجعة من فوق أو استنى مدرس يبعت من صفحته.</p>";
+  document.getElementById("exam-bookings-list").innerHTML = r.bookings.length ? r.bookings.map(x => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
+      <b>🎓 ${x.student}</b> — ${x.subject} ${x.gradeLevel} مع أستاذ ${x.teacherName}<br>
+      <span class="muted">${x.label} · السعر ${x.price} جنيه · عمولة المنصة ${x.commission} جنيه · ولي الأمر ${x.parentPhone || ""}${x.preferredTime ? " · الوقت المطلوب: " + x.preferredTime : ""}</span>
+      <div style="margin-top:6px;">
+        ${x.status === "new" ? `<button class="btn btn-sm" onclick="examBookingAdminUpdate('${x.id}','accepted')">✅ تأكيد</button>` : ""}
+        ${x.status === "accepted" ? `<button class="btn btn-sm" onclick="examBookingAdminUpdate('${x.id}','done')">🎓 تمت</button>` : ""}
+        ${(x.status === "new" || x.status === "accepted") ? `<button class="btn btn-sm" onclick="examBookingAdminUpdate('${x.id}','cancelled')">إلغاء إداري</button>` : ""}
+      </div>
+    </div>`).join("")
+    : "<p class=muted>لسه مفيش حجوزات حصص خاصة.</p>";
+}
+function examFormPayload() {
+  const g = id => document.getElementById(id).value.trim();
+  return { id: g("exa-id"), teacherId: document.getElementById("exa-teacher").value,
+    title: g("exa-title"), subject: g("exa-subject"), gradeLevel: g("exa-grade"),
+    examDate: document.getElementById("exa-date").value,
+    publishAt: document.getElementById("exa-publish").value,
+    audio: g("exa-audio"), note: g("exa-note"),
+    status: document.getElementById("exa-status").value };
+}
+async function saveExamReviewAdmin() {
+  const payload = examFormPayload();
+  const f = document.getElementById("exa-file").files[0];
+  if (f) {
+    if (f.size > 1400000) { examAdminMsg("⚠ ملف الصوت كبير — المراجعة تكون قصيرة وخفيفة", false); return; }
+    payload.audioData = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
+  }
+  const r = await adminApi("admin_exam_save", payload);
+  examAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) { resetExamForm(); loadExamAdmin(); }
+}
+function resetExamForm() {
+  ["exa-id","exa-title","exa-subject","exa-grade","exa-audio","exa-note"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("exa-date").value = "";
+  document.getElementById("exa-publish").value = "";
+  document.getElementById("exa-file").value = "";
+  document.getElementById("exa-status").value = "approved";
+}
+function editExamReview(id) {
+  const x = examAdminData.reviews.find(y => y.id === id); if (!x) return;
+  document.getElementById("exa-id").value = x.id;
+  document.getElementById("exa-teacher").value = x.teacherId || "";
+  document.getElementById("exa-title").value = x.title || "";
+  document.getElementById("exa-subject").value = x.subject || "";
+  document.getElementById("exa-grade").value = x.gradeLevel || "";
+  document.getElementById("exa-date").value = x.examDate || "";
+  document.getElementById("exa-publish").value = (x.publishAt || "").replace(" ", "T");
+  document.getElementById("exa-audio").value = /^https:\/\//.test(x.audio || "") && String(x.audio).indexOf("action=media") < 0 ? x.audio : "";
+  document.getElementById("exa-note").value = x.note || "";
+  document.getElementById("exa-status").value = x.status || "approved";
+  document.getElementById("exa-title").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function examReviewStatus(id, status) {
+  const x = examAdminData.reviews.find(y => y.id === id); if (!x) return;
+  const r = await adminApi("admin_exam_save", { id: x.id, teacherId: x.teacherId,
+    teacherName: x.teacherName, title: x.title, subject: x.subject, gradeLevel: x.gradeLevel,
+    examDate: x.examDate, publishAt: x.publishAt || "", audio: "", note: x.note || "", status: status });
+  examAdminMsg(r.ok ? (status === "approved" ? "✅ المراجعة اتعتمدت واتنشرت" : "🙈 المراجعة اتخفت") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadExamAdmin();
+}
+async function deleteExamReview(id) {
+  if (!confirm("حذف المراجعة نهائياً؟")) return;
+  const r = await adminApi("admin_exam_delete", { id: id });
+  examAdminMsg(r.ok ? "اتحذفت المراجعة" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadExamAdmin();
+}
+async function examBookingAdminUpdate(id, status) {
+  const r = await adminApi("admin_exam_booking_update", { id: id, status: status });
+  examAdminMsg(r.ok ? "✅ حالة الحجز اتحدثت" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadExamAdmin();
+}
+async function saveExamControls() {
+  const g = id => document.getElementById(id).value;
+  const r = await adminApi("save_settings", { key: "exam_controls", value: {
+    defaultPrice: g("ex-default-price"), commissionPct: g("ex-comm-pct"),
+    commissionFixed: g("ex-comm-fixed"), upcomingDays: g("ex-days"),
+    allowTeacherPrice: document.getElementById("ex-allow-price").checked } });
+  examAdminMsg(r.ok ? "✅ إعدادات مراجعة ليلة الامتحان اتحفظت واتطبقت" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+}
+async function examToRadio() {
+  const r = await adminApi("admin_exam_to_radio", {});
+  examAdminMsg(r.ok ? r.message : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+}
 
 /* 🕊️ مناسبات البلد — أدمن */
 let occAdminData = { occasions: [], messages: [] };
@@ -2133,12 +3468,62 @@ function quickFilterOrders(mode) {
   document.querySelectorAll(".stat-card").forEach(c => c.classList.remove("active-filter"));
   const cardEl = document.getElementById("kpi-card-" + mode);
   if (cardEl) cardEl.classList.add("active-filter");
-
-  const labels = { all: "الكل", pending: "قيد الانتظار (عروض)", active: "جارية الآن", done: "مكتملة اليوم" };
-  document.getElementById("orders-filter-label").textContent = labels[mode] || "الكل";
-  renderOrders(allOrdersCache);
-  const ordersTabBtn = document.querySelectorAll(".tab-btn")[4];
+  const labels = { today: "النهاردة", all: "الكل", pending: "مفتوحة للعرض", active: "شغالة دلوقتي", done: "خلصت", cancelled: "ملغية" };
+  document.getElementById("orders-filter-label").textContent = ordersQuery ? ("بحث: " + ordersQuery) : (labels[mode] || "النهاردة");
+  const ordersTabBtn = [...document.querySelectorAll(".tab-btn")].find(b => b.textContent.includes("الطلبات والعروض"));
   openPanel("p-orders", ordersTabBtn);
+  refreshAll();
+}
+function searchOrders() {
+  ordersQuery = document.getElementById("orders-q").value.trim();
+  document.getElementById("orders-filter-label").textContent = ordersQuery ? ("بحث: " + ordersQuery) : "النهاردة";
+  refreshAll();
+}
+function clearOrdersSearch() {
+  ordersQuery = "";
+  document.getElementById("orders-q").value = "";
+  quickFilterOrders(orderFilterMode);
+}
+function toggleCleanView() {
+  cleanView = !cleanView;
+  localStorage.setItem("abukabir_admin_clean_view", cleanView ? "1" : "0");
+  paintCleanViewBtn();
+  refreshAll();
+}
+function paintCleanViewBtn() {
+  const b = document.getElementById("clean-view-btn");
+  if (b) b.textContent = cleanView ? "🧹 العرض نضيف (دوس ترجع الخالص)" : "🧹 نضّف العرض";
+}
+async function saveAdminOrdersControls() {
+  const msg = document.getElementById("ao-msg");
+  try {
+    const r = await adminApi("save_settings", { key: "admin_orders_controls", value: {
+      doneShowHours: Number(document.getElementById("ao-done-hours").value),
+      pageLimit: Number(document.getElementById("ao-page-limit").value || 50),
+      staleMinutes: Number(document.getElementById("ao-stale-min").value || 30) } });
+    if (!r.ok) throw new Error(r.error || "تعذر الحفظ");
+    msg.style.color = "var(--ok)"; msg.textContent = "✅ اتحفظت إعدادات العرض";
+    aoControlsLoaded = false;
+    refreshAll();
+  } catch (e) { msg.style.color = "#f87171"; msg.textContent = "⚠ " + (e.message || "مفيش اتصال"); }
+}
+async function adminCloseOrder(id) {
+  if (!confirm("إنهاء الطلب #" + id + " وإخفاؤه من التتبع؟\nالمفتوح للعرض هيتقفل «انتهت المهلة»، والشغال هيتلغي ويرجع أي رصيد محجوز للعميل. الطلب نفسه ما بيتمسحش من السجل.")) return;
+  try {
+    const r = await adminApi("admin_close_order", { orderId: id });
+    if (!r.ok) { alert(r.error || "تعذر الإنهاء"); return; }
+  } catch (e) { alert(netMsg(e)); return; }
+  refreshAll();
+}
+async function adminCloseStale() {
+  const n = orderCountsCache ? orderCountsCache.stale : 0;
+  if (!confirm("إغلاق " + n + " طلب مفتوح معلّق قديم مرة واحدة؟\nهيتقفل «انتهت المهلة» ويختفي من التتبع، ومن غير مسح من السجل.")) return;
+  try {
+    const r = await adminApi("admin_close_stale", { confirm: true, max: 50 });
+    if (!r.ok) { alert(r.error || "تعذر الإغلاق الجماعي"); return; }
+    alert("✅ اتقفل " + r.closed + " طلب معلّق");
+  } catch (e) { alert(netMsg(e)); return; }
+  refreshAll();
 }
 
 function isOrderClosed(o) {
@@ -2167,17 +3552,12 @@ function updateStats() {
   const regCount = drvs.filter(d => d.status === "نشط").length;
   document.getElementById("st-active-drv").innerHTML = `${window.__onlineNow === undefined ? "—" : window.__onlineNow} <span style="font-size:.7rem;color:var(--muted);font-weight:600;">من ${regCount} مسجل</span>`;
 
-  let pending = 0, active = 0, done = 0;
-  allOrdersCache.forEach(o => {
-    if (isOrderClosed(o)) return;
-    if (isOrderDone(o)) done++;
-    else if (isOrderActive(o)) active++;
-    else pending++;
-  });
-  document.getElementById("st-pending").textContent = pending;
-  document.getElementById("st-active").textContent = active;
-  document.getElementById("st-done").textContent = done;
-  document.getElementById("st-orders").textContent = allOrdersCache.length;
+  if (orderCountsCache) {
+    document.getElementById("st-pending").textContent = orderCountsCache.open;
+    document.getElementById("st-active").textContent = orderCountsCache.active;
+    document.getElementById("st-done").textContent = orderCountsCache.doneToday;
+    document.getElementById("st-orders").textContent = orderCountsCache.today;
+  }
 }
 
 function translateStatusAr(st) {
@@ -3267,22 +4647,48 @@ async function savePrompt(key) {
 
 
 async function refreshAll() {
-  if (!ADMIN_KEY) return;
+  if (!ADMIN_KEY && !SUP_PHONE) return;
   try {
     const on = await adminApi("admin_online", {});
     if (on.ok) { window.__onlineNow = on.total; window.__onlineBy = on.byVehicle; window.__onlineUsers = on.users; }
   } catch (e) {}
   try {
-    const data = await adminApi("admin_orders", {});
+    const srvFilter = orderFilterMode === "pending" ? "open" : orderFilterMode;
+    const data = await adminApi("admin_orders", { filter: srvFilter, q: ordersQuery, hideClosed: cleanView });
     if (!data.ok) return;
-    allOrdersCache = data.orders;
+    allOrdersCache = data.orders || [];
+    liveOrdersCache = data.live || [];
+    orderCountsCache = data.counts || null;
+    if (data.controls && !aoControlsLoaded) {
+      aoControlsLoaded = true;
+      const sel = document.getElementById("ao-done-hours");
+      if (sel) sel.value = String([0,2,6,24].includes(Number(data.controls.doneShowHours)) ? Number(data.controls.doneShowHours) : 6);
+      const pl = document.getElementById("ao-page-limit"); if (pl) pl.value = data.controls.pageLimit;
+      const sm = document.getElementById("ao-stale-min"); if (sm) sm.value = data.controls.staleMinutes;
+    }
+    paintCleanViewBtn();
+    const cc = document.getElementById("orders-counts");
+    if (cc && data.counts) cc.innerHTML =
+      "⏳ مفتوحة للعرض: <b>" + data.counts.open + "</b> · 🚀 شغالة: <b>" + data.counts.active +
+      "</b> · 🏁 خلصت النهاردة: <b>" + data.counts.doneToday + "</b> · ✖ ملغية النهاردة: <b>" + data.counts.cancelledToday +
+      "</b> · 📋 المعروض: <b>" + data.shown + "</b> من " + data.totalMatched + " مطابق" +
+      (data.counts.stale ? " · ⚠️ معلّق قديم: <b>" + data.counts.stale + "</b>" : "");
+    const sa = document.getElementById("stale-alert");
+    if (sa) {
+      if (data.counts && data.counts.stale > 0) {
+        sa.style.display = "";
+        sa.innerHTML = "⚠️ فيه <b>" + data.counts.stale + "</b> طلب مفتوح للعرض معلّق من أكتر من " +
+          (data.controls ? data.controls.staleMinutes : 30) + " دقيقة وما تمش. " +
+          "<button class=\"btn btn-sm btn-warn\" onclick=\"adminCloseStale()\">⏹ اقفل المعلّق القديم كله</button>";
+      } else sa.style.display = "none";
+    }
     document.getElementById("sync-status").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG");
   } catch (e) {
     document.getElementById("sync-status").textContent = "تعذر الاتصال — بيانات آخر تحديث معروضة";
   }
   updateStats();
   renderOrders(allOrdersCache);
-  populateRadarSelectors(allOrdersCache);
+  populateRadarSelectors(liveOrdersCache);
   selectRadarOrder();
 }
 
@@ -3291,11 +4697,11 @@ function populateRadarSelectors(orders) {
   const dSel = document.getElementById("dispatch-order-select");
   const curVal = rSel.value;
   const curDisp = dSel.value;
-  const rev = orders.slice().reverse();
+  const rev = orders.slice();
 
   rSel.innerHTML = rev.length
-    ? rev.map(o => `<option value="${esc(o.ID)}">#${esc(o.ID)} • ${esc(o.Vehicle || '')} (${esc(o.DriverUser || 'بانتظار عروض')})</option>`).join("")
-    : `<option value="">لا توجد طلبات حالياً</option>`;
+    ? rev.map(o => `<option value="${esc(o.ID)}">#${esc(o.ID)} • ${esc(o.Vehicle || '')} (${esc(o.DriverUser || 'مفتوح للعرض')}) — ${esc(translateStatusAr(o.Status))}${o.Stale ? " ⚠️ معلّق" : ""}</option>`).join("")
+    : `<option value="">مفيش رحلات مفتوحة أو شغالة دلوقتي</option>`;
 
   if (curVal && rev.some(o => String(o.ID) === String(curVal))) rSel.value = curVal;
 
@@ -3306,7 +4712,7 @@ function populateRadarSelectors(orders) {
 
 function selectRadarOrder() {
   const id = document.getElementById("radar-order-select").value;
-  const ord = allOrdersCache.find(o => String(o.ID) === String(id));
+  const ord = liveOrdersCache.find(o => String(o.ID) === String(id)) || allOrdersCache.find(o => String(o.ID) === String(id));
   if (!ord) return;
 
   const st = String(ord.Status || "");
@@ -3353,19 +4759,14 @@ async function adminSetOrderStage(stageCode) {
 
 function renderOrders(orders) {
   const tbody = document.getElementById("orders-tbody");
-  const filtered = orders.filter(o => {
-    if (orderFilterMode === "pending") return isOrderPending(o);
-    if (orderFilterMode === "active") return isOrderActive(o);
-    if (orderFilterMode === "done") return isOrderDone(o);
-    return true;
-  });
-
+  const filtered = orders;
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="11">لا توجد طلبات مطابقة للفلتر الحالي.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="12">لا توجد طلبات مطابقة للفلتر الحالي.</td></tr>`;
     return;
   }
-  tbody.innerHTML = filtered.slice().reverse().map(o => {
-    const bidsCount = Array.isArray(o.Bids) ? o.Bids.length : 0;
+  tbody.innerHTML = filtered.map(o => {
+    const bidsCount = o.BidsCount != null ? o.BidsCount : (Array.isArray(o.Bids) ? o.Bids.length : 0);
+    const finalSt = ["completed", "cancelled", "expired"].includes(String(o.Status || ""));
     return `
       <tr>
         <td><strong>${esc(o.ID || "")}</strong>${o.Mode === "direct" ? " ⚡" : ""}</td>
@@ -3377,8 +4778,9 @@ function renderOrders(orders) {
         <td><span class="badge b-review">${bidsCount} عروض</span></td>
         <td>${esc(o.Price || "")}</td>
         <td>${esc(o.DriverUser || "")}</td>
-        <td>${esc(translateStatusAr(o.Status))}</td>
+        <td>${esc(translateStatusAr(o.Status))}${o.Stale ? ' ⚠️ معلّق ' + esc(o.AgeMin) + ' د' : ''}</td>
         <td>${o.Rating ? '⭐ ' + esc(o.Rating) : '—'}</td>
+        <td>${finalSt ? '—' : `<button class="btn btn-sm btn-warn" onclick="adminCloseOrder('${esc(o.ID)}')">⏹ إنهاء وإخفاء</button>`}</td>
       </tr>
     `;
   }).join("");

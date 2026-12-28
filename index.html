@@ -612,6 +612,22 @@ html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-the
 html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
 html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
  background:#fff!important;color:#14202e!important}
+
+/* تباين الوضعين: إصلاح عناصر كانت مش باينة */
+html[data-theme="dark"] th{background:#1e3355!important;color:#fbbf24!important}
+html[data-theme="dark"] .stat-sub,html[data-theme="dark"] .presence,html[data-theme="dark"] small{color:#b6c6da!important}
+html[data-theme="dark"] .preview-box,html[data-theme="dark"] .radar-box{background:#101f38!important;color:#e2e8f0!important}
+html[data-theme="dark"] [style*="background:#fff"],html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:white"],html[data-theme="dark"] [style*="background:#ffffff"]{background:#16233a!important;color:#f1f5f9!important}
+html[data-theme="dark"] [style*="color:#14202e"],html[data-theme="dark"] [style*="color:#0f2a4a"],
+html[data-theme="dark"] [style*="color:#334155"],html[data-theme="dark"] [style*="color:#475569"]{color:#e2e8f0!important}
+html[data-theme="dark"] a{color:#93c5fd}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fa6bf!important}
+html[data-theme="light"] th{background:#e8eef7!important;color:#0f2a4a!important}
+html[data-theme="light"] .stat-sub,html[data-theme="light"] .presence,html[data-theme="light"] small{color:#475569!important}
+html[data-theme="light"] [style*="color:#e2e8f0"],html[data-theme="light"] [style*="color:#cbd5e1"],
+html[data-theme="light"] [style*="color:#f1f5f9"]{color:#14202e!important}
+html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{background:#eef3fa!important;color:#14202e!important}
 </style>
 <script id="abukabir-theme-js">
 (function(){try{
@@ -2150,6 +2166,9 @@ function resetTripMap() {
 }
 function updateTripMap(order) {
   const st = String(order.Status || "");
+  __pollBusy = false;
+  if (st !== "cancelled" && st !== "expired" && st !== "completed")
+    scheduleTripPoll(["assigned", "arrived", "in_progress"].includes(st) ? 5000 : 8000);
   const live = ["assigned", "arrived", "in_progress"].includes(st);
   const mapEl = document.getElementById("trip-map"), eta = document.getElementById("trip-eta");
   const ask = document.getElementById("route-ask-btn"), warn = document.getElementById("route-warn");
@@ -2564,7 +2583,7 @@ function onLessonsToggle() {
 }
 function newTrip() {
   try { localStorage.removeItem(CUR_KEY); } catch (e) {}
-  clearInterval(tripPollTimer);
+  clearTimeout(tripPollTimer);
   currentOrderId = "";
   window.__lastStatus = undefined;
   ["new-trip-btn", "bids-card", "direct-card", "cancel-order-btn", "manual-rate-btn"].forEach(id => { document.getElementById(id).style.display = "none"; });
@@ -2783,7 +2802,7 @@ function setBidsSort(mode) {
 }
 
 function startTripMonitor(pickup, dropoff, price) {
-  clearInterval(tripPollTimer);
+  clearTimeout(tripPollTimer);
   const cb = document.getElementById("chat-box"); if (cb) { cb.dataset.n = ""; cb.innerHTML = ""; }
   window.__lastStatus = undefined; window.__lastBidCount = 0;
   resetTripMap();
@@ -2796,7 +2815,6 @@ function startTripMonitor(pickup, dropoff, price) {
   document.getElementById("trip-driver-info").textContent = `رقم الطلب: ${currentOrderId} • المركبة: ${selectedVehicle}`;
 
   pollOrderState();
-  tripPollTimer = setInterval(pollOrderState, 4000);
 }
 
 function translateStatusLabel(st) {
@@ -2811,17 +2829,26 @@ function translateStatusLabel(st) {
   return s || "جديد";
 }
 
+let __pollBusy = false;
+function scheduleTripPoll(ms) {
+  clearTimeout(tripPollTimer);
+  if (!currentOrderId) return;
+  tripPollTimer = setTimeout(pollOrderState, ms || 8000);
+}
 async function pollOrderState() {
-  if (!currentOrderId || document.hidden) return;
+  if (__pollBusy) return;
+  if (!currentOrderId) return;
+  if (document.hidden) { scheduleTripPoll(8000); return; }
+  __pollBusy = true;
   const token = tokenFor(currentOrderId);
-  if (!token) return;
+  if (!token) { __pollBusy = false; return; }
   let order = null;
   try {
     const data = await apiPost("read_order", { orderId: currentOrderId, orderToken: token });
     if (data.ok) order = data.order;
-    else if (data.code === "auth" || data.code === "not_found") { clearInterval(tripPollTimer); return; }
-  } catch (e) { return; }
-  if (!order) return;
+    else if (data.code === "auth" || data.code === "not_found") { clearTimeout(tripPollTimer); __pollBusy = false; return; }
+  } catch (e) { __pollBusy = false; scheduleTripPoll(8000); return; }
+  if (!order) { __pollBusy = false; scheduleTripPoll(8000); return; }
   window.__lastOrder = order;
   renderRideAlong(order);
   const pn = document.getElementById("pay-note") || (() => { const el = document.createElement("div"); el.id = "pay-note"; el.className = "presence"; document.getElementById("trip-driver-info").insertAdjacentElement("afterend", el); return el; })();
@@ -2833,7 +2860,7 @@ async function pollOrderState() {
 
   /* طلب اتلغى أو خلصت مهلته: نوقف المتابعة ونوضح للعميل */
   if (st === "cancelled" || st === "expired") {
-    clearInterval(tripPollTimer);
+    clearTimeout(tripPollTimer);
     document.getElementById("ridealong-card").style.display = "none";
     document.getElementById("bids-card").style.display = "none";
     document.getElementById("direct-card").style.display = "none";
@@ -4282,6 +4309,22 @@ function raceDraw() {
   ctx.fillStyle = "#f59e0b"; ctx.fillRect(36, 0, 5, RACE_H); ctx.fillRect(RACE_W - 41, 0, 5, RACE_H);
   ctx.fillStyle = "#f8fafc";
   [135, 225].forEach(x => { for (let y = -72; y < RACE_H; y += 72) ctx.fillRect(x, y + s.roadOffset, 5, 38); });
+  /* معالم البلد على جنب الطريق: جامع ومزلقان وسوق ومدرسة ومحطة، بتتبدل مع المراحل */
+  const landmarks = ["🕌 الجامع الكبير", "🚧 المزلقان", "🏪 سوق البلد", "🎓 حي المدارس", "🚏 محطة البلد", "🌉 الكوبري"];
+  for (let i = -1; i < 3; i++) {
+    const y = i * 240 + (s.roadOffset % 240);
+    const label = landmarks[Math.abs(i + s.stage * 2) % landmarks.length];
+    const left = i % 2 === 0, x = left ? 2 : RACE_W - 34;
+    ctx.fillStyle = "#fff7ed"; ctx.fillRect(x, y, 32, 46);
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, 30, 44);
+    ctx.fillStyle = "#92400e"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(label.split(" ")[0], x + 16, y + 20);
+    ctx.save(); ctx.translate(x + 20, y + 43); ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = "#1d4e79"; ctx.font = "bold 8px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(label.slice(label.indexOf(" ") + 1), 1, 3); ctx.restore();
+    if (label.indexOf("مزلقان") >= 0) { ctx.fillStyle = "#dc2626"; ctx.fillRect(x, y + 46, 32, 5); ctx.fillStyle = "#fff"; ctx.fillRect(x + 8, y + 46, 6, 5); ctx.fillRect(x + 20, y + 46, 6, 5); }
+    if (label.indexOf("الجامع") >= 0) { ctx.fillStyle = "#0f766e"; ctx.fillRect(x + 13, y - 18, 6, 18); ctx.beginPath(); ctx.arc(x + 16, y - 20, 6, 0, Math.PI * 2); ctx.fill(); }
+  }
   /* لافتات الراعي على جنب الطريق */
   const signText = c.sponsor ? c.sponsor : "أبوكبير أسهل بكتير";
   for (let i = -1; i < 3; i++) {

@@ -13,7 +13,12 @@
   button{width:100%;padding:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;margin:6px 0;}
   .secondary{background:#eef2f7;color:var(--navy);}
   .wa{background:#25d366;color:#fff;}
-  .student{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;}
+  .student{border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin:6px 0;}
+  .stu-head{display:flex;justify-content:space-between;gap:8px;align-items:center;}
+  .stu-meta{font-size:.78rem;color:var(--muted);line-height:1.5;margin:2px 0 6px;}
+  .stu-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+  .stu-actions button{padding:7px 2px!important;font-size:.76rem!important;min-width:0!important;border-radius:9px;}
+  @media(max-width:420px){.stu-actions{grid-template-columns:repeat(4,1fr);}}
   .muted{color:var(--muted);font-size:.88rem;}
   .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
   .tab{width:auto;padding:9px 14px;border-radius:999px;background:#eef2f7;color:var(--navy);margin:0;}
@@ -227,6 +232,22 @@ html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-the
 html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
 html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
  background:#fff!important;color:#14202e!important}
+
+/* تباين الوضعين: إصلاح عناصر كانت مش باينة */
+html[data-theme="dark"] th{background:#1e3355!important;color:#fbbf24!important}
+html[data-theme="dark"] .stat-sub,html[data-theme="dark"] .presence,html[data-theme="dark"] small{color:#b6c6da!important}
+html[data-theme="dark"] .preview-box,html[data-theme="dark"] .radar-box{background:#101f38!important;color:#e2e8f0!important}
+html[data-theme="dark"] [style*="background:#fff"],html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:white"],html[data-theme="dark"] [style*="background:#ffffff"]{background:#16233a!important;color:#f1f5f9!important}
+html[data-theme="dark"] [style*="color:#14202e"],html[data-theme="dark"] [style*="color:#0f2a4a"],
+html[data-theme="dark"] [style*="color:#334155"],html[data-theme="dark"] [style*="color:#475569"]{color:#e2e8f0!important}
+html[data-theme="dark"] a{color:#93c5fd}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fa6bf!important}
+html[data-theme="light"] th{background:#e8eef7!important;color:#0f2a4a!important}
+html[data-theme="light"] .stat-sub,html[data-theme="light"] .presence,html[data-theme="light"] small{color:#475569!important}
+html[data-theme="light"] [style*="color:#e2e8f0"],html[data-theme="light"] [style*="color:#cbd5e1"],
+html[data-theme="light"] [style*="color:#f1f5f9"]{color:#14202e!important}
+html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{background:#eef3fa!important;color:#14202e!important}
 </style>
 <script id="abukabir-theme-js">
 (function(){try{
@@ -508,22 +529,21 @@ function renderGroups() {
     "👥 «" + activeGroup + "»: الكل " + list.length + " · ✅ حاضر " + present + " · ❌ غايب " + absent +
     (absent ? " · الغايبين: " + list.filter(s => s.status === "غايب").map(s => s.child).join("، ") : "");
   document.getElementById("students").innerHTML = list.length ? list.map(s => `
-    <div class="student"><b class="name-link" onclick="openReport('${s.id}')">${esc(s.child)}</b> — ${esc(s.status || "")}
-      ${s.grade ? `<br>📝 الدرجة: <b>${esc(s.grade)}</b>` : ""}
-      <br><span class="muted">ولي الأمر/الطالب: ${esc(s.parentPhone || "مش مسجل")}<br>${esc(subLabel(s))}${s.note ? "<br>" + esc(s.note) : ""}</span>
-      <div class="row">
+    <div class="student">
+      <div class="stu-head"><b class="name-link" onclick="openReport('${s.id}')">${esc(s.child)}</b>
+        <span>${esc(s.status || "")}${s.grade ? " · 📝 " + esc(s.grade) : ""}</span></div>
+      <div class="stu-meta">${esc(s.parentPhone || "رقم ولي الأمر مش مسجل")} · ${esc(subLabel(s))}${s.note ? " · " + esc(s.note) : ""}</div>
+      <div class="stu-actions">
         <button class="secondary" onclick="quickStatus('${s.id}','حاضر')">✅ حاضر</button>
         <button class="secondary" onclick="quickStatus('${s.id}','غايب')">❌ غايب</button>
         <button class="secondary" onclick="gradeStudent('${s.id}')">📝 درجة</button>
-      </div>
-      <div class="row">
         <button class="secondary" onclick="noteStudent('${s.id}')">✉️ ملاحظة</button>
-        <button class="secondary" onclick="editStudent('${s.id}')">✏️ تعديل بياناته</button>
-        <button class="secondary" onclick="editStudent('${s.id}')">💳 الاشتراك</button>
+        <button class="secondary" onclick="editStudent('${s.id}')">✏️ تعديل</button>
+        <button class="secondary" onclick="editStudent('${s.id}')">💳 اشتراك</button>
+        <button class="secondary" onclick="openReport('${s.id}')">📊 تقييم الشهر</button>
         <button class="secondary" onclick="deleteStudent('${s.id}')">🗑️ حذف</button>
       </div>
-      <button class="secondary" onclick="openReport('${s.id}')">📊 تقييم الشهر الكامل</button>
-      ${s.parentPhone ? `<button class="wa" onclick="waStudent('${s.id}')">💬 ابعت واتساب لولي الأمر</button>` : ""}
+      ${s.parentPhone ? `<button class="wa" style="margin-top:5px;padding:7px;" onclick="waStudent('${s.id}')">💬 واتساب ولي الأمر</button>` : ""}
     </div>`).join("")
     : '<p class="muted">المجموعة دي لسه فاضية، ضيف أول طالب من تبويب الإعدادات.</p>';
 }

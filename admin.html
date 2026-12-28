@@ -369,6 +369,22 @@ html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-the
 html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
 html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
  background:#fff!important;color:#14202e!important}
+
+/* تباين الوضعين: إصلاح عناصر كانت مش باينة */
+html[data-theme="dark"] th{background:#1e3355!important;color:#fbbf24!important}
+html[data-theme="dark"] .stat-sub,html[data-theme="dark"] .presence,html[data-theme="dark"] small{color:#b6c6da!important}
+html[data-theme="dark"] .preview-box,html[data-theme="dark"] .radar-box{background:#101f38!important;color:#e2e8f0!important}
+html[data-theme="dark"] [style*="background:#fff"],html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:white"],html[data-theme="dark"] [style*="background:#ffffff"]{background:#16233a!important;color:#f1f5f9!important}
+html[data-theme="dark"] [style*="color:#14202e"],html[data-theme="dark"] [style*="color:#0f2a4a"],
+html[data-theme="dark"] [style*="color:#334155"],html[data-theme="dark"] [style*="color:#475569"]{color:#e2e8f0!important}
+html[data-theme="dark"] a{color:#93c5fd}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fa6bf!important}
+html[data-theme="light"] th{background:#e8eef7!important;color:#0f2a4a!important}
+html[data-theme="light"] .stat-sub,html[data-theme="light"] .presence,html[data-theme="light"] small{color:#475569!important}
+html[data-theme="light"] [style*="color:#e2e8f0"],html[data-theme="light"] [style*="color:#cbd5e1"],
+html[data-theme="light"] [style*="color:#f1f5f9"]{color:#14202e!important}
+html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{background:#eef3fa!important;color:#14202e!important}
 </style>
 <script id="abukabir-theme-js">
 (function(){try{
@@ -430,13 +446,15 @@ html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="
       <div class="stat-val" style="color:var(--ok);" id="st-done">0</div>
       <div class="stat-sub">اضغط لعرض المكتملة</div>
     </button>
-    <button type="button" class="stat-card" id="kpi-card-all" onclick="quickFilterOrders('all')">
+    <button type="button" class="stat-card" id="kpi-card-all" onclick="showOnlineDrivers()">
       <div style="color:var(--muted);font-size:.8rem;">🟢 سواقين متصلين الآن</div>
       <div class="stat-val" style="color:#e2e8f0;" id="st-active-drv">0</div>
-      <div class="stat-sub">طلبات النهاردة: <span id="st-orders">0</span> (عرض الكل)</div>
+      <div class="stat-sub">اضغط لعرض مين متصل · طلبات النهاردة: <span id="st-orders">0</span></div>
     </button>
   </div>
 
+  <div id="online-drivers-box" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;line-height:1.9;"></div>
+  <div id="admin-group-nav" class="stats" style="margin-bottom:10px;"></div>
   <div id="admin-summary" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;line-height:2;"></div>
   <input id="admin-tab-search" placeholder="🔎 دور على تبويب في الأدمن..." oninput="filterAdminTabs(this.value)" style="width:100%;margin-bottom:8px;" />
   <div class="tabs" style="display:block;">
@@ -1749,9 +1767,56 @@ async function loadFeatures() {
     </div>`;
   }).join("");
 }
+let __adminGroup = "ops";
+const ADMIN_GROUPS = [
+  ["ops", "🚦", "التشغيل اليومي"], ["ads", "📢", "الإعلانات والمحلات"],
+  ["drivers", "🛺", "السواقين"], ["radio", "📻", "الراديو"], ["settings", "🎛", "التحكم والإعدادات"]];
+function organizeAdminGroups() {
+  const tabs = document.querySelector(".tabs"); if (!tabs || tabs.dataset.grouped) return;
+  tabs.dataset.grouped = "1";
+  let cur = "ops";
+  [...tabs.children].forEach(el => {
+    if (el.tagName === "DIV") {
+      const t = el.textContent;
+      cur = t.includes("السواقين") ? "drivers" : t.includes("الإعلانات") ? "ads" :
+        t.includes("راديو") ? "radio" : t.includes("التحكم") ? "settings" : "ops";
+      el.style.display = "none"; return;
+    }
+    if (el.classList && el.classList.contains("tab-btn")) el.dataset.group = cur;
+  });
+  const nav = document.getElementById("admin-group-nav");
+  nav.innerHTML = ADMIN_GROUPS.map(g =>
+    `<button type="button" class="stat-card${g[0] === __adminGroup ? " active-filter" : ""}" data-gnav="${g[0]}" onclick="setAdminGroup('${g[0]}')">
+       <div style="font-size:1.25rem;">${g[1]}</div><div style="font-weight:900;">${g[2]}</div></button>`).join("");
+  setAdminGroup(__adminGroup);
+}
+function setAdminGroup(g) {
+  __adminGroup = g;
+  document.querySelectorAll("[data-gnav]").forEach(b => b.classList.toggle("active-filter", b.dataset.gnav === g));
+  const q = (document.getElementById("admin-tab-search") || {}).value || "";
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.style.display = q ? (b.textContent.includes(q) ? "" : "none") : (b.dataset.group === g ? "" : "none");
+  });
+}
 function filterAdminTabs(q) {
   q = String(q || "").trim();
-  document.querySelectorAll(".tab-btn").forEach(b => { b.style.display = !q || b.textContent.includes(q) ? "" : "none"; });
+  if (!q) { setAdminGroup(__adminGroup); return; }
+  document.querySelectorAll(".tab-btn").forEach(b => { b.style.display = b.textContent.includes(q) ? "" : "none"; });
+}
+async function showOnlineDrivers() {
+  const box = document.getElementById("online-drivers-box");
+  box.style.display = ""; box.innerHTML = "جاري جلب السواقين المتصلين...";
+  try {
+    const on = await adminApi("admin_online", {});
+    if (!on.ok) { box.textContent = on.error || "تعذر الجلب"; return; }
+    window.__onlineUsers = on.users || [];
+    box.innerHTML = "<b>🟢 السواقين المتصلين الآن (" + on.total + ")</b>" +
+      (on.users && on.users.length ? on.users.map(u => {
+        const mins = u.lastSeenMs ? Math.max(0, Math.round((Date.now() - u.lastSeenMs) / 60000)) : null;
+        const loc = (u.lat !== "" && u.lng !== "") ? ` · <a href="https://maps.google.com/?q=${u.lat},${u.lng}" target="_blank">📍 موقعه</a>` : "";
+        return `<div>${u.busy ? "🚀" : "🟢"} <b>${esc(u.name || u.user)}</b> (${esc(u.user)}) · ${esc(u.vehicle || "")} · ${u.busy ? "في رحلة شغالة" : "فاضي"}${mins !== null ? " · آخر نشاط من " + mins + " د" : ""}${loc}</div>`;
+      }).join("") : "<div>مفيش سواق متصل دلوقتي.</div>");
+  } catch (e) { box.textContent = "تعذر الاتصال — جرّب تاني."; }
 }
 async function saveFeatureControls() {
   const g = id => document.getElementById(id).value;
@@ -4647,6 +4712,7 @@ async function savePrompt(key) {
 
 
 async function refreshAll() {
+  organizeAdminGroups();
   if (!ADMIN_KEY && !SUP_PHONE) return;
   try {
     const on = await adminApi("admin_online", {});

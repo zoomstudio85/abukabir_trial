@@ -3634,13 +3634,19 @@ async function loadRadio() {
     if (!d.ok || (!d.episodes.length && !d.lost.length)) {
     document.getElementById("radio-body").innerHTML = "<div style=\"padding:8px 0;opacity:.9;\">أول حلقة من راديو البلد جاية قريب 📻</div>"; const rl=document.getElementById("radio-live"); if(rl) rl.textContent="⏳ أول حلقة جاية قريب"; return; }
     document.getElementById("radio-card").style.display = "block";
-    const fixAudio = u => { const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);
+    const fixAudio = u => { u = String(u || "");
+      if (u.indexOf("action=media") >= 0) return u;   // رابط موقّع خاص: ما يتحولش لDrive غير مشترك (كان سبب 0:00)
+      const m = u.match(/[?&]id=([\w-]+)/) || u.match(/\/d\/([\w-]+)/);
       return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : u; };
+    window.__radioEpisodes = {}; d.episodes.forEach(e => { window.__radioEpisodes[e.id] = e.audio || ""; });
     const epHtml = e => `<div style="margin:6px 0;"><b>🎙️ ${e.title}</b>
         ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
         <div>${e.text || ""}</div>
-        ${e.audio ? `<div style="font-size:.78rem;opacity:.85;margin-top:4px;">🎧 حلقة صوتية جاهزة <span class="radio-dur"></span></div><audio controls preload="metadata" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;" onloadedmetadata="const s=this.parentElement.querySelector('.radio-dur');if(s&&isFinite(this.duration))s.textContent='· المدة '+Math.floor(this.duration/60)+':'+String(Math.floor(this.duration%60)).padStart(2,'0')"></audio>` : "<div style=\"font-size:.78rem;opacity:.85;\">نص الحلقة بس، من غير صوت</div>"}</div>`;
-    const today = d.episodes[0]; const rl2=document.getElementById("radio-live"); if(rl2) rl2.textContent=today ? (today.audio ? "▶ حلقة النهاردة جاهزة للتشغيل" : "📝 حلقة النهاردة نصية") : "⏳ أول حلقة جاية قريب"; window.__radioTodayUrl = today ? (String(today.audio||"").match(/[?&]id=([\w-]+)/) ? "https://drive.usercontent.google.com/download?id=" + String(today.audio).match(/[?&]id=([\w-]+)/)[1] + "&export=download" : today.audio) : "";
+        ${e.audio ? (String(e.audio).indexOf("action=media") >= 0
+          ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="playRadioEpisode('${e.id}', this)">▶ اسمع الحلقة</button>`
+          : `<div style="font-size:.78rem;opacity:.85;margin-top:4px;">🎧 حلقة صوتية جاهزة <span class="radio-dur"></span></div><audio controls preload="metadata" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;" onloadedmetadata="const s=this.parentElement.querySelector('.radio-dur');if(s&&isFinite(this.duration))s.textContent='· المدة '+Math.floor(this.duration/60)+':'+String(Math.floor(this.duration%60)).padStart(2,'0')"></audio>`)
+          : "<div style=\"font-size:.78rem;opacity:.85;\">نص الحلقة بس، من غير صوت</div>"}</div>`;
+    const today = d.episodes[0]; const rl2=document.getElementById("radio-live"); if(rl2) rl2.textContent=today ? (today.audio ? "▶ حلقة النهاردة جاهزة للتشغيل" : "📝 حلقة النهاردة نصية") : "⏳ أول حلقة جاية قريب"; window.__radioTodayUrl = today ? fixAudio(today.audio) : "";
     const archive = d.episodes.slice(1);
     document.getElementById("radio-body").innerHTML =
       (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:12px;padding:9px 11px;margin-top:6px;">
@@ -4833,21 +4839,56 @@ async function submitLost() {
     text: document.getElementById("lost-text").value.trim() });
   document.getElementById("lost-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
 }
-let radioAudio = null;
-function toggleRadioPlay() {
-  const btn = document.getElementById("radio-play");
-  const url = window.__radioTodayUrl || "";
-  if (!url) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
-  if (radioAudio && !radioAudio.paused) { radioAudio.pause(); btn.textContent = "▶"; return; }
-  btn.textContent = "⏳";
-  const start = src => { radioAudio = new Audio(src); radioAudio.play(); btn.textContent = "⏸"; };
-  if (url.indexOf("action=media") >= 0) {
+let radioAudio = null, radioAudioUrl = "";
+function radioPlayUrl(url, btn, idleLabel) {
+  const done = ok => { if (btn) btn.textContent = ok ? "⏸ وقّف" : idleLabel; };
+  const start = src => {
+    if (radioAudio) radioAudio.pause();
+    radioAudio = new Audio(src); radioAudioUrl = url;
+    radioAudio.onended = () => { if (btn) btn.textContent = idleLabel; const b = document.getElementById("radio-play"); if (b) b.textContent = "▶"; };
+    radioAudio.onloadedmetadata = () => {
+      const now = document.getElementById("radio-now");
+      if (now && isFinite(radioAudio.duration))
+        now.textContent = "▶ شغالة دلوقتي · المدة " + Math.floor(radioAudio.duration / 60) + ":" + String(Math.floor(radioAudio.duration % 60)).padStart(2, "0");
+    };
+    radioAudio.play().then(() => done(true)).catch(() => {
+      done(false);
+      const now = document.getElementById("radio-now");
+      if (now) now.textContent = "⚠ الصوت ما اشتغلش — دوس تشغيل تاني";
+    });
+  };
+  if (btn) btn.textContent = "⏳ بيحمّل...";
+  if (String(url).indexOf("action=media") >= 0) {
     fetch(url).then(r => r.json()).then(d => {
       if (!d.ok) throw new Error(d.error || "media");
       const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
       start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
-    }).catch(() => { btn.textContent = "▶"; document.getElementById("radio-now").textContent = "الصوت ما حملش، جرّب تاني"; });
+    }).catch(() => { done(false); const now = document.getElementById("radio-now"); if (now) now.textContent = "⚠ الصوت ما حملش، جرّب تاني"; });
   } else start(url);
+}
+function playRadioEpisode(id, btn) {
+  const url = (window.__radioEpisodes || {})[id] || "";
+  if (!url) { btn.textContent = "⚠ مفيش صوت للحلقة دي"; return; }
+  if (radioAudio && radioAudioUrl === url && !radioAudio.paused) {
+    radioAudio.pause(); btn.textContent = "▶ اسمع الحلقة"; return;
+  }
+  radioPlayUrl(url, btn, "▶ اسمع الحلقة");
+}
+function toggleRadioPlay() {
+  const btn = document.getElementById("radio-play");
+  const url = window.__radioTodayUrl || "";
+  if (!url) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
+  if (radioAudio && radioAudioUrl === url && !radioAudio.paused) { radioAudio.pause(); btn.textContent = "▶"; return; }
+  if (radioAudio && radioAudioUrl === url && radioAudio.paused && radioAudio.currentTime > 0) {
+    radioAudio.play().then(() => { btn.textContent = "⏸"; }).catch(() => { btn.textContent = "▶"; });
+    return;
+  }
+  btn.textContent = "⏳";
+  radioPlayUrl(url, null, "▶");
+  const iv = setInterval(() => {
+    if (radioAudio && !radioAudio.paused) { btn.textContent = "⏸"; clearInterval(iv); }
+  }, 300);
+  setTimeout(() => { clearInterval(iv); if (!radioAudio || radioAudio.paused) btn.textContent = "▶"; }, 15000);
 }
 const BALAD_SERVICES = [
   ["lesson-safety-card","lesson_safety","🎒","أمان الدرس","t-violet"],

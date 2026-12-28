@@ -348,11 +348,12 @@ tbody tr:hover{background:#fffaf0}
     <input id="ex-date" type="date" />
     <label class="muted">موعد النشر (اختياري — سيبه فاضي للنشر فور الاعتماد)</label>
     <input id="ex-publish" type="datetime-local" />
-    <label class="muted">ملف المراجعة الصوتي (قصير وخفيف)</label>
-    <input id="ex-file" type="file" accept="audio/*" />
+    <label class="muted">ملف المراجعة الصوتي (اختره من جهازك — المنصة ترفعه وتعمل رابط تشغيله لوحدها، حتى 8MB)</label>
+    <input id="ex-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.webm,.flac" onchange="previewAudioFile('ex-file','ex-file-preview')" />
+    <div id="ex-file-preview"></div>
     <input id="ex-audio" placeholder="أو رابط صوت مباشر https://..." />
     <input id="ex-note" placeholder="ملاحظة لأولياء الأمور (اختياري)" />
-    <button onclick="submitExamReview()">🌙 ابعت المراجعة</button>
+    <button onclick="submitExamReview(this)">🌙 ارفع وابعت المراجعة</button>
     <p id="exam-msg" class="muted"></p>
     <b>🎙️ مراجعاتي</b>
     <div id="exam-reviews"><p class="muted">جاري التحميل...</p></div>
@@ -667,26 +668,64 @@ async function saveExamPrice() {
   document.getElementById("exam-msg").textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
   if (d.ok) loadExamTeacher();
 }
-async function submitExamReview() {
+
+const AUDIO_MAX_BYTES = 8 * 1024 * 1024;
+function audioFileProblem(f) {
+  if (!f) return "";
+  if (f.size > AUDIO_MAX_BYTES)
+    return "ملف الصوت كبير (" + (Math.round(f.size / 104857.6) / 10) + "MB) — الحد 8MB، قلّل مدته أو جودته";
+  const okType = /^audio\//.test(f.type || "") || /\.(mp3|m4a|wav|ogg|opus|aac|webm|flac)$/i.test(f.name || "");
+  if (!okType) return "ده مش ملف صوت — اختر MP3 أو M4A أو WAV أو OGG";
+  return "";
+}
+function previewAudioFile(inputId, boxId) {
+  const f = document.getElementById(inputId).files[0];
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  if (!f) { box.innerHTML = ""; return; }
+  const problem = audioFileProblem(f);
+  if (problem) { box.innerHTML = "<span style=\"color:#dc2626;font-weight:800;\">⚠ " + problem + "</span>"; return; }
+  const url = URL.createObjectURL(f);
+  box.innerHTML = "<div style=\"font-size:.85rem;font-weight:800;margin:6px 0;\">🎧 " + f.name +
+    " · " + (Math.round(f.size / 104857.6) / 10) + "MB <span class=\"muted\"></span></div>" +
+    "<audio controls preload=\"metadata\" src=\"" + url + "\" style=\"width:100%;\"></audio>" +
+    "<div class=\"muted\" style=\"font-size:.8rem;\">اسمعه هنا الأول — لو شغال هنا هيترفع ويشتغل عند العملاء بنفس الملف.</div>";
+  const a = box.querySelector("audio"), span = box.querySelector("span.muted");
+  a.onloadedmetadata = () => { if (isFinite(a.duration)) span.textContent = "· المدة " + Math.floor(a.duration / 60) + ":" + String(Math.floor(a.duration % 60)).padStart(2, "0"); };
+  a.onerror = () => { box.innerHTML = "<span style=\"color:#dc2626;font-weight:800;\">⚠ المتصفح مش قادر يشغل الملف ده — حوّله MP3 وجرّب تاني</span>"; };
+}
+async function readAudioDataUrl(f) {
+  const problem = audioFileProblem(f);
+  if (problem) throw new Error(problem);
+  return await new Promise((res, rej) => {
+    const rd = new FileReader();
+    rd.onload = () => res(rd.result);
+    rd.onerror = () => rej(new Error("الملف ما اتقراش من جهازك — اختره من جديد وجرّب تاني"));
+    rd.readAsDataURL(f);
+  });
+}
+async function submitExamReview(btn) {
   const msg = document.getElementById("exam-msg");
-  let audioData = "";
   const f = document.getElementById("ex-file").files[0];
-  if (f) {
-    if (f.size > 1400000) { msg.textContent = "⚠ ملف الصوت كبير — المراجعة تكون قصيرة وخفيفة (حوالي عشر دقايق بجودة عادية)"; return; }
-    audioData = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
-  }
-  msg.textContent = "جاري إرسال المراجعة...";
-  const d = await api("teacher_exam_submit", { ...creds, title: g("ex-title"),
-    subject: g("ex-subject"), gradeLevel: g("ex-grade"),
-    examDate: document.getElementById("ex-date").value,
-    publishAt: document.getElementById("ex-publish").value,
-    audio: g("ex-audio"), audioData, note: g("ex-note") });
-  msg.textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) {
-    ["ex-title", "ex-audio", "ex-note"].forEach(id => document.getElementById(id).value = "");
-    document.getElementById("ex-file").value = "";
-    loadExamTeacher();
-  }
+  if (btn) btn.disabled = true;
+  try {
+    const audioData = f ? await readAudioDataUrl(f) : "";
+    msg.textContent = f ? "⏳ جاري رفع صوت المراجعة وإرسالها..." : "جاري إرسال المراجعة...";
+    const d = await api("teacher_exam_submit", { ...creds, title: g("ex-title"),
+      subject: g("ex-subject"), gradeLevel: g("ex-grade"),
+      examDate: document.getElementById("ex-date").value,
+      publishAt: document.getElementById("ex-publish").value,
+      audio: f ? "" : g("ex-audio"), audioData, note: g("ex-note") });
+    msg.textContent = d.ok ? "✅ " + d.message : "⚠ " + (d.error || "حصل خطأ");
+    if (d.ok) {
+      ["ex-title", "ex-audio", "ex-note"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("ex-file").value = "";
+      document.getElementById("ex-file-preview").innerHTML = "";
+      loadExamTeacher();
+    }
+  } catch (e) {
+    msg.textContent = "⚠ " + (e.message || "الرفع فشل — جرّب تاني");
+  } finally { if (btn) btn.disabled = false; }
 }
 async function examBookingUpdate(id, status) {
   const d = await api("teacher_exam_booking_update", { ...creds, id, status });

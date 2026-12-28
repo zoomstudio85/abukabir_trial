@@ -615,10 +615,11 @@ tbody tr:hover{background:#fffaf0}
     <h4>🎙️ نشر حلقة جديدة</h4>
     <label>عنوان الحلقة</label><input id="radio-title" placeholder="مثال: نشرة الصبح — الثلاثاء" />
     <label>نص الحلقة</label><textarea id="radio-text" rows="4" placeholder="حالة الطريق، أسعار السوق، عروض النهاردة..."></textarea>
-    <label>ملف الحلقة الصوتي (ارفع من جهازك)</label><input id="radio-file" type="file" accept="audio/*" />
+    <label>ملف الحلقة الصوتي (اختره من جهازك — المنصة ترفعه وتعمل رابط تشغيله لوحدها، حتى 8MB)</label><input id="radio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.webm,.flac" onchange="previewAudioFile('radio-file','radio-file-preview')" /><div id="radio-file-preview"></div>
     <label>أو رابط تسجيل صوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
+    <label>موعد النشر (اختياري — سيبه فاضي للنشر فوراً)</label><input id="radio-publish" type="datetime-local" />
     <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
-    <button class="btn btn-sm" onclick="addRadio()">📻 انشر الحلقة</button>
+    <button class="btn btn-sm" onclick="addRadio(this)">📻 ارفع وانشر الحلقة</button>
     <div id="radio-episodes"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h4>💬 شريط رسائل الراديو</h4>
@@ -1840,14 +1841,63 @@ function radioMsg(text, ok) {
   const el = document.getElementById("radio-panel-msg");
   if (el) { el.style.color = ok ? "var(--ok)" : "#f87171"; el.textContent = text; }
 }
-async function addRadio() {
+
+const AUDIO_MAX_BYTES = 8 * 1024 * 1024;
+function audioFileProblem(f) {
+  if (!f) return "";
+  if (f.size > AUDIO_MAX_BYTES)
+    return "ملف الصوت كبير (" + (Math.round(f.size / 104857.6) / 10) + "MB) — الحد 8MB، قلّل مدته أو جودته";
+  const okType = /^audio\//.test(f.type || "") || /\.(mp3|m4a|wav|ogg|opus|aac|webm|flac)$/i.test(f.name || "");
+  if (!okType) return "ده مش ملف صوت — اختر MP3 أو M4A أو WAV أو OGG";
+  return "";
+}
+function previewAudioFile(inputId, boxId) {
+  const f = document.getElementById(inputId).files[0];
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  if (!f) { box.innerHTML = ""; return; }
+  const problem = audioFileProblem(f);
+  if (problem) { box.innerHTML = "<span style=\"color:#dc2626;font-weight:800;\">⚠ " + problem + "</span>"; return; }
+  const url = URL.createObjectURL(f);
+  box.innerHTML = "<div style=\"font-size:.85rem;font-weight:800;margin:6px 0;\">🎧 " + f.name +
+    " · " + (Math.round(f.size / 104857.6) / 10) + "MB <span class=\"muted\"></span></div>" +
+    "<audio controls preload=\"metadata\" src=\"" + url + "\" style=\"width:100%;\"></audio>" +
+    "<div class=\"muted\" style=\"font-size:.8rem;\">اسمعه هنا الأول — لو شغال هنا هيترفع ويشتغل عند العملاء بنفس الملف.</div>";
+  const a = box.querySelector("audio"), span = box.querySelector("span.muted");
+  a.onloadedmetadata = () => { if (isFinite(a.duration)) span.textContent = "· المدة " + Math.floor(a.duration / 60) + ":" + String(Math.floor(a.duration % 60)).padStart(2, "0"); };
+  a.onerror = () => { box.innerHTML = "<span style=\"color:#dc2626;font-weight:800;\">⚠ المتصفح مش قادر يشغل الملف ده — حوّله MP3 وجرّب تاني</span>"; };
+}
+async function readAudioDataUrl(f) {
+  const problem = audioFileProblem(f);
+  if (problem) throw new Error(problem);
+  return await new Promise((res, rej) => {
+    const rd = new FileReader();
+    rd.onload = () => res(rd.result);
+    rd.onerror = () => rej(new Error("الملف ما اتقراش من جهازك — اختره من جديد وجرّب تاني"));
+    rd.readAsDataURL(f);
+  });
+}
+async function addRadio(btn) {
   const g = id => document.getElementById(id).value;
-  let audioData = "";
   const f = document.getElementById("radio-file").files[0];
-  if (f) audioData = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
-  const r = await adminApi("admin_radio_add", { title: g("radio-title"), text: g("radio-text"), audio: g("radio-audio"), audioData: audioData, sponsor: g("radio-sponsor") });
-  radioMsg(r.ok ? "✅ الحلقة اتنشرت في راديو أبو كبير" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
-  if (r.ok) loadRadioPanel();
+  if (btn) btn.disabled = true;
+  try {
+    if (!g("radio-title").trim()) { radioMsg("⚠ اكتب عنوان الحلقة الأول", false); return; }
+    const audioData = f ? await readAudioDataUrl(f) : "";
+    radioMsg(f ? "⏳ جاري رفع الصوت ونشر الحلقة..." : "⏳ جاري نشر الحلقة...", true);
+    const r = await adminApi("admin_radio_add", { title: g("radio-title"), text: g("radio-text"),
+      audio: f ? "" : g("radio-audio"), audioData: audioData, sponsor: g("radio-sponsor"),
+      publishAt: g("radio-publish") });
+    radioMsg(r.ok ? "✅ " + (r.message || "الحلقة اتنشرت في راديو أبو كبير") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+    if (r.ok) {
+      ["radio-title","radio-text","radio-audio","radio-sponsor","radio-publish"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("radio-file").value = "";
+      document.getElementById("radio-file-preview").innerHTML = "";
+      loadRadioPanel();
+    }
+  } catch (e) {
+    radioMsg("⚠ " + (e.message || "الرفع فشل — جرّب تاني"), false);
+  } finally { if (btn) btn.disabled = false; }
 }
 let radioPanelData = null;
 async function loadRadioPanel() {

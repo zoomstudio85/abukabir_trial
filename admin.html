@@ -400,6 +400,7 @@ tbody tr:hover{background:#fffaf0}
   <input id="admin-tab-search" placeholder="🔎 دور على تبويب في الأدمن..." oninput="filterAdminTabs(this.value)" style="width:100%;margin-bottom:8px;" />
   <div class="tabs" style="display:block;">
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🚦 التشغيل اليومي</div>
+    <button data-group="ops" class="tab-btn" onclick="openPanel('p-platform-requests', this); loadPlatformRequests()">📥 طلبات المنصة <span id="platform-req-badge" class="adreq-badge" style="display:none;"></span></button>
     <button data-group="ops" class="tab-btn active" onclick="openPanel('p-radar', this)">📡 الرادار الحي</button>
     <button data-group="ops" class="tab-btn" onclick="openPanel('p-orders', this)">📋 الطلبات والعروض</button>
     <button data-group="ops" class="tab-btn" onclick="openPanel('p-dash', this); loadDashboard()">📊 لوحة الأرقام</button>
@@ -434,6 +435,22 @@ tbody tr:hover{background:#fffaf0}
     <button data-group="settings" class="tab-btn" onclick="openPanel('p-supervisors', this); loadSupervisors()">👥 المشرفون والصلاحيات</button>
     <button data-group="settings" class="tab-btn" onclick="openPanel('p-system', this); loadSystemPanel()">🧰 وضع الصيانة ونسخ الإعدادات والسجل</button>
     <button data-group="settings" class="tab-btn" onclick="openPanel('p-voice', this); renderPrompts()">🔊 التسجيلات الصوتية للعميل</button>
+  </div>
+
+
+  <div id="p-platform-requests" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">📥 طلبات المنصة</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">كل طلبات المنصة في مكان واحد: انضمام محل ومدرس وصنايعي وفرح وصيدلية وسواق، زيادات حدود، عقارات وتمييزها، إعلانات ورعاية وحجز مساحة، رسائل راديو ومفقودات، عيون البلد، مناسبات، مراجعات امتحان، وحجوزات وطلبات الخدمات الجديدة. الموافقة بتنفّذ أثرها على طول (حساب يتفعل، حد يزيد، إعلان يتنشر)، والرفض ما بينفّذش حاجة. المشرف بيشوف بس أنواع صلاحيته.</p>
+    <div id="platform-req-types" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+      <button class="btn btn-sm" data-prstatus="pending" onclick="loadPlatformRequests(null,'pending')">🆕 مستنية قرار</button>
+      <button class="btn btn-sm" data-prstatus="approved" onclick="loadPlatformRequests(null,'approved')">✅ اتوافق عليها</button>
+      <button class="btn btn-sm" data-prstatus="rejected" onclick="loadPlatformRequests(null,'rejected')">❌ اترفضت</button>
+      <button class="btn btn-sm" data-prstatus="all" onclick="loadPlatformRequests(null,'all')">الكل</button>
+      <button class="btn btn-sm" onclick="loadPlatformRequests()">🔄 تحديث</button>
+    </div>
+    <div id="platform-req-msg" style="margin:8px 0;font-weight:800;font-size:.86rem;"></div>
+    <div id="platform-req-list">جاري التحميل...</div>
   </div>
 
   <div id="p-provider-pages" class="panel">
@@ -2591,30 +2608,97 @@ async function loadAdminSummary() {
     const box = document.getElementById("admin-summary");
     if (!r.ok || !box) return;
     const pend = [
-      ["craftsmen", "🔧 صنايعية مستنيين اعتماد", "p-craftsmen"],
-      ["weddings", "💍 مقدمو فرح مستنيين اعتماد", "p-weddings"],
-      ["adRequests", "📥 طلبات إعلان", "p-adreq"],
-      ["lost", "🔎 مفقودات معلقة", "p-radio"],
-      ["oyoun", "👀 عيون البلد", "p-features"],
-      ["driverRequests", "🛺 طلبات سواقين", "p-drvreq"],
-      ["occasions", "🕊️ مناسبات مستنية اعتماد", "p-occasions"],
-      ["examReviews", "🌙 مراجعات ليلة امتحان مستنية اعتماد", "p-exam"],
-      ["examBookings", "🎓 حجوزات حصص مراجعة جديدة", "p-exam"],
-      ["nightOrders", "🌙 طلبات دواء ليلي جديدة", "p-night"],
-      ["nightPharmacies", "💊 صيدليات مستنية اعتماد", "p-night"],
-      ["pollMissing", "❓ مفيش سؤال بلد شغال النهاردة", "p-poll"],
-      ["guessMissing", "🕵️ مفيش لعبة مين ده شغالة أو مجدولة", "p-guess"],
-      ["realEstate", "🏠 إعلانات عقارات مستنية اعتماد", "p-realestate"],
-      ["realEstateViewings", "📅 طلبات معاينة عقارات جديدة", "p-realestate"]
+      ["platformRequests", "📥 طلبات المنصة الجديدة كلها", ""],
+      ["craftsmen", "🔧 صنايعية مستنيين اعتماد", "craftsman_join"],
+      ["weddings", "💍 مقدمو فرح مستنيين اعتماد", "wedding_join"],
+      ["teachers", "🎓 مدرسين مستنيين اعتماد", "teacher_join"],
+      ["adRequests", "📢 طلبات إعلان ورعاية", "ad_request"],
+      ["lost", "🔎 مفقودات معلقة", "lost"],
+      ["radioMsgs", "📻 رسائل راديو مستنية اعتماد", "radio_msg"],
+      ["oyoun", "👀 عيون البلد", "oyoun"],
+      ["driverRequests", "🛺 طلبات سواقين", "driver_join"],
+      ["courierLimits", "🛵 زيادات فريق دليفري", "courier_limit"],
+      ["weddingFeatures", "⭐ تمييز فرح", "wedding_feature"],
+      ["occasions", "🕊️ مناسبات مستنية اعتماد", "occasion"],
+      ["examReviews", "🌙 مراجعات ليلة امتحان مستنية اعتماد", "exam_review"],
+      ["examBookings", "🎓 حجوزات حصص مراجعة جديدة", "exam_booking"],
+      ["nightOrders", "🌙 طلبات دواء ليلي جديدة", "night_order"],
+      ["nightPharmacies", "💊 صيدليات مستنية اعتماد", "pharmacy_join"],
+      ["realEstate", "🏠 إعلانات عقارات مستنية اعتماد", "realestate"],
+      ["realEstateViewings", "📅 طلبات معاينة عقارات جديدة", "viewing"],
+      ["pollMissing", "❓ مفيش سؤال بلد شغال النهاردة", "panel:p-poll"],
+      ["guessMissing", "🕵️ مفيش لعبة مين ده شغالة أو مجدولة", "panel:p-guess"]
     ].filter(([k]) => (r.pending || {})[k] > 0);
+    const prBadge = document.getElementById("platform-req-badge");
+    if (prBadge) { const n = (r.pending || {}).platformRequests || 0;
+      prBadge.textContent = n; prBadge.style.display = n ? "" : "none"; }
     box.style.display = "block";
     box.innerHTML = `<b>👋 ${r.actor || ""}</b> · 📋 طلبات النهاردة: <b>${r.todayOrders}</b> · 🟢 سواقين أونلاين: <b>${r.onlineDrivers}</b>` +
       (r.maintenance && r.maintenance.on ? ` · <span style="color:#f87171;font-weight:900;">🛠️ وضع الصيانة شغال</span>` : "") +
-      (pend.length ? "<br>" + pend.map(([k, label, panel]) =>
-        `<button class="btn btn-sm" style="margin:2px;" onclick="gotoPanel('${panel}')">${label}: <b style="color:#f87171;">${r.pending[k]}</b></button>`).join("")
+      (pend.length ? "<br>" + pend.map(([k, label, target]) =>
+        `<button class="btn btn-sm" style="margin:2px;" onclick="${target.startsWith("panel:") ? `gotoPanel('${target.slice(6)}')` : `gotoPlatformRequests('${target}')`}">${label}: <b style="color:#f87171;">${r.pending[k]}</b></button>`).join("")
         : "<br><span style='color:var(--muted);'>مفيش حاجة مستنية اعتمادك دلوقتي ✅</span>");
   } catch (e) {}
 }
+
+/* 📥 طلبات المنصة — تبويب واحد لكل الطلبات */
+let platformReqFilter = { type: "", status: "pending" };
+function gotoPlatformRequests(type) {
+  platformReqFilter = { type: type || "", status: "pending" };
+  gotoPanel("p-platform-requests");
+  loadPlatformRequests();
+}
+async function loadPlatformRequests(type, status) {
+  if (type !== undefined && type !== null) platformReqFilter.type = type;
+  if (status) platformReqFilter.status = status;
+  const list = document.getElementById("platform-req-list");
+  const msg = document.getElementById("platform-req-msg");
+  if (list) list.textContent = "جاري التحميل...";
+  const r = await adminApi("admin_platform_requests",
+    { type: platformReqFilter.type, status: platformReqFilter.status });
+  if (!r.ok) { if (msg) { msg.textContent = r.error || "خطأ"; msg.style.color = "#f87171"; } return; }
+  const badge = document.getElementById("platform-req-badge");
+  if (badge) { badge.textContent = r.pendingTotal || 0; badge.style.display = r.pendingTotal ? "" : "none"; }
+  const typesBox = document.getElementById("platform-req-types");
+  if (typesBox) typesBox.innerHTML =
+    `<button class="btn btn-sm${!platformReqFilter.type ? " active-filter" : ""}" onclick="loadPlatformRequests('')">📥 كل الأنواع${r.pendingTotal ? " (" + r.pendingTotal + ")" : ""}</button>` +
+    (r.types || []).map(t =>
+      `<button class="btn btn-sm${platformReqFilter.type === t.type ? " active-filter" : ""}" onclick="loadPlatformRequests('${t.type}')">${esc(t.label)}${t.pending ? " (" + t.pending + ")" : ""}</button>`).join("");
+  document.querySelectorAll("[data-prstatus]").forEach(b =>
+    b.classList.toggle("active-filter", b.dataset.prstatus === platformReqFilter.status));
+  const stLabel = { pending: "🆕 مستني قرار", approved: "✅ اتوافق", rejected: "❌ اترفض" };
+  if (list) list.innerHTML = (r.items || []).length ? r.items.map(x => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;line-height:1.9;">
+      <div><b>${esc(x.typeLabel)}</b> · ${stLabel[x.status] || esc(x.status)}${x.time ? " · 🕐 " + esc(x.time) : ""}</div>
+      <div>👤 <b>${esc(x.name || "—")}</b>${x.phone ? " · 📱 " + esc(x.phone) : ""}</div>
+      ${x.details ? `<div style="color:var(--muted);">${esc(x.details)}</div>` : ""}
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+        ${x.phone ? `<a class="btn btn-sm" target="_blank" href="https://wa.me/2${esc(x.phone)}">💬 واتساب</a>
+        <a class="btn btn-sm" href="tel:${esc(x.phone)}">📞 اتصال</a>` : ""}
+        ${x.status === "pending" ? `
+        <button class="btn btn-sm" onclick="decidePlatformRequest('${esc(x.type)}','${esc(x.id)}',true,'${esc(x.source || "")}')">✅ موافقة وتنفيذ</button>
+        <button class="btn btn-sm" onclick="decidePlatformRequest('${esc(x.type)}','${esc(x.id)}',false,'${esc(x.source || "")}')">❌ رفض</button>` : ""}
+      </div>
+    </div>`).join("")
+    : "<div style='color:var(--muted);'>مفيش طلبات في الفلتر ده دلوقتي ✅</div>";
+}
+const PR_PASSWORD_TYPES = ["teacher_join","craftsman_join","wedding_join","pharmacy_join","driver_join"];
+async function decidePlatformRequest(type, id, approve, source) {
+  const msg = document.getElementById("platform-req-msg");
+  let password = "";
+  if (approve && PR_PASSWORD_TYPES.includes(type) && (source === "generic" || type === "driver_join")) {
+    password = prompt("حدد كلمة سر الحساب اللي هيتفعّل (هتبعتها لصاحبه واتساب):") || "";
+    if (!password) { if (msg) { msg.textContent = "اتلغت الموافقة — لازم كلمة سر للحساب"; msg.style.color = "#f87171"; } return; }
+  } else if (approve && type === "shop_join" && source === "generic") {
+    password = prompt("كلمة سر صفحة المحل (اختياري — سيبها فاضية لو هتحددها بعدين من دليل البلد):") || "";
+  }
+  if (!approve && !confirm("متأكد من رفض الطلب ده؟ الرفض ما بينفّذش أي أثر.")) return;
+  const r = await adminApi("admin_platform_request_decide", { type, id, approve, password });
+  if (msg) { msg.textContent = r.ok ? (r.message || "تم ✅") : (r.error || "حصل خطأ");
+    msg.style.color = r.ok ? "var(--ok,#10b981)" : "#f87171"; }
+  if (r.ok) { loadPlatformRequests(); loadAdminSummary(); }
+}
+
 /* أسهم فتح/قفل لكل قسم، والحالة تتحفظ على الجهاز */
 function initPanelCollapses() {
   let saved = {};

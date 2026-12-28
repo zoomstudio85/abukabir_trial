@@ -1265,6 +1265,30 @@ tbody tr:hover{background:#fffaf0}
       </div>
     </div>
 
+
+    <div class="card" id="join-card">
+      <div class="section-title">🤝 انضم للمنصة — طلبك يوصل للإدارة على طول</div>
+      <p class="muted" style="margin:4px 0;">عندك محل أو نشاط؟ مدرس؟ صنايعي؟ بتشتغل في الأفراح؟ صيدلية؟ ابعت طلب انضمام والإدارة تراجعه وتتواصل معاك، ومش هتظهر للناس قبل الاعتماد.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+        <button type="button" class="btn-secondary" onclick="openJoinForm('shop_join','🏪 ضيف محلك','اسم المحل','النشاط (مطعم / بقالة / حلويات...)')">🏪 ضيف محلك</button>
+        <button type="button" class="btn-secondary" onclick="openJoinForm('teacher_join','🎓 انضم كمدرس','اسم المدرس','المادة والصفوف')">🎓 انضم كمدرس</button>
+        <button type="button" class="btn-secondary" onclick="openJoinForm('craftsman_join','🔧 انضم كصنايعي معتمد','اسم الصنايعي','الصنعة (سباكة / كهرباء / تكييف...)')">🔧 انضم كصنايعي</button>
+        <button type="button" class="btn-secondary" onclick="openJoinForm('wedding_join','💍 انضم لمقدمي فرح البلد','اسم النشاط','الفئة (تصوير / قاعة / كوافير...)')">💍 انضم لفرح البلد</button>
+        <button type="button" class="btn-secondary" onclick="openJoinForm('pharmacy_join','💊 انضم كصيدلية ليل','اسم الصيدلية','صيدلية — مواعيد الشغل')">💊 صيدلية ليل</button>
+      </div>
+      <div id="join-form" style="display:none;">
+        <b id="join-title"></b>
+        <input type="hidden" id="join-type" />
+        <input type="text" id="join-name" placeholder="الاسم" />
+        <input type="tel" id="join-phone" placeholder="رقم الموبايل / واتساب" />
+        <input type="text" id="join-activity" placeholder="النشاط" />
+        <input type="text" id="join-address" placeholder="العنوان أو الحي والشارع" />
+        <textarea id="join-note" rows="2" placeholder="ملاحظة للإدارة (اختياري)"></textarea>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="submitJoinRequest()">📥 ابعت طلب الانضمام للإدارة</button>
+        <div id="join-msg" style="margin-top:8px;font-size:.86rem;font-weight:800;"></div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="section-title">احجز مساحة إعلانية لنشاطك</div>
       <input type="text" id="ad-biz-name" placeholder="اسم النشاط التجاري (مطعم / صيدلية / سنتر / معرض...)" />
@@ -4104,6 +4128,7 @@ async function loadReMine() {
           <span class="muted">${RE_STATUS_LABEL[x.status] || x.status}${x.featured ? " · ⭐ مميز" : ""}${x.expired ? " · ⏰ صلاحيته خلصت، عدّله عشان يتجدد" : ""}</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
             <button class="btn-secondary" style="flex:1;" onclick="editRealEstate('${x.id}')">✏️ عدّل الإعلان</button>
+            ${x.status === "approved" && !x.featured ? `<button class="btn-secondary" style="flex:1;" onclick="requestReFeature('${x.id}')">⭐ اطلب تمييز الإعلان</button>` : ""}
             ${x.status === "approved" || x.status === "pending" ? `
               <button class="btn-secondary" style="flex:1;" onclick="closeRealEstate('${x.id}','${x.type === "إيجار" ? "rented" : "sold"}')">🎉 ${x.type === "إيجار" ? "اتأجر" : "اتباع"}</button>
               <button class="btn-secondary" style="flex:1;" onclick="closeRealEstate('${x.id}','hidden')">🙈 اخفيه</button>` : ""}
@@ -5704,6 +5729,39 @@ function goToPlace(place) {
   dropoffVoiceData = ""; destSkipped = false; renderFieldStatus("dropoff");
   updateEstimatedPrice();
   switchTab("tab-order");
+}
+
+
+/* 🤝 طلبات انضمام المنصة + تمييز عقار */
+function openJoinForm(type, title, namePh, activityPh) {
+  document.getElementById("join-form").style.display = "block";
+  document.getElementById("join-type").value = type;
+  document.getElementById("join-title").textContent = title;
+  document.getElementById("join-name").placeholder = namePh;
+  document.getElementById("join-activity").placeholder = activityPh;
+  const ph = document.getElementById("join-phone");
+  if (!ph.value && typeof lsPhone === "function") ph.value = lsPhone() || "";
+  document.getElementById("join-msg").textContent = "";
+  document.getElementById("join-form").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function submitJoinRequest() {
+  const msg = document.getElementById("join-msg");
+  const g = id => document.getElementById(id).value.trim();
+  msg.textContent = "بنبعت طلبك للإدارة..."; msg.style.color = "";
+  try {
+    const d = await apiPost("join_request_submit", { type: g("join-type"), name: g("join-name"),
+      phone: g("join-phone"), activity: g("join-activity"), address: g("join-address"), note: g("join-note") });
+    msg.textContent = d.ok ? d.message : (d.error || "حصل خطأ — جرّب تاني");
+    msg.style.color = d.ok ? "var(--ok)" : "#dc2626";
+    if (d.ok) ["join-name","join-activity","join-address","join-note"].forEach(id => document.getElementById(id).value = "");
+  } catch (e) { msg.textContent = "تعذر الاتصال — جرّب تاني"; msg.style.color = "#dc2626"; }
+}
+async function requestReFeature(id) {
+  if (!confirm("تبعت طلب تمييز إعلانك للإدارة؟ التمييز بيظهر إعلانك فوق، وسعره ومدته عند الإدارة وهيتواصلوا معاك للتفعيل.")) return;
+  try {
+    const d = await apiPost("realestate_feature_request", { id: id, phone: lsPhone() });
+    alert(d.ok ? d.message : (d.error || "حصل خطأ — جرّب تاني"));
+  } catch (e) { alert("تعذر الاتصال — جرّب تاني"); }
 }
 
 async function submitAdRequest() {

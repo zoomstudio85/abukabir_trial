@@ -292,6 +292,11 @@ tbody tr:hover{background:#fffaf0}
     <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
     <b>مجموعاتي ومواعيدها</b>
     <div class="muted" id="groups-info2"></div>
+    <div class="row">
+      <input id="group-limit-wanted" type="number" min="1" max="50" placeholder="عايز حدك يبقى كام مجموعة؟" />
+      <button class="secondary" onclick="requestGroupLimit()">🎓 اطلب زيادة مجموعاتي من الإدارة</button>
+    </div>
+    <p id="group-limit-msg" class="muted"></p>
     <div id="groups-edit"></div>
     <div class="row">
       <input id="new-group" placeholder="اسم مجموعة جديدة" />
@@ -417,7 +422,7 @@ function useTeacherGps() {
 async function register() {
   const d = await api("teacher_register", { name: g("t-name"), subject: g("t-subject"), place: g("t-place"), phone: g("t-phone"), password: g("t-pass") });
   document.getElementById("auth-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) login();
+  if (d.ok && !d.pending) login();
 }
 async function login() {
   creds = { phone: g("t-phone"), password: g("t-pass") };
@@ -557,6 +562,17 @@ function renderSettings() {
   document.getElementById("s-group").innerHTML = groups.map(n =>
     `<option${n === activeGroup ? " selected" : ""}>${esc(n)}</option>`).join("");
 }
+
+async function requestGroupLimit() {
+  const msg = document.getElementById("group-limit-msg");
+  const wanted = Number(document.getElementById("group-limit-wanted").value) || 0;
+  msg.textContent = "بنبعت طلبك للإدارة...";
+  try {
+    const d = await api("teacher_group_limit_request", { ...creds, wanted: wanted });
+    msg.textContent = d.ok ? d.message : (d.error || "حصل خطأ — جرّب تاني");
+  } catch (e) { msg.textContent = "تعذر الاتصال — جرّب تاني"; }
+}
+
 async function saveProfile() {
   const d = await api("teacher_profile_update", { ...creds, name: g("p-name"), subject: g("p-subject"), place: g("p-place"),
     address: g("p-address"), lat: g("p-lat"), lng: g("p-lng") });

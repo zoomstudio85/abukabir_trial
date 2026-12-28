@@ -961,7 +961,7 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
 
     <div class="card" id="race-card" style="border:2px solid #f59e0b;">
       <div class="section-title" onclick="toggleRaceCard(this)" style="cursor:pointer;"><span>🛺 سباق توكتوك البلد</span><span data-arrow> ◀</span></div>
-      <p class="muted" style="margin:4px 0;">لعبة سباق في شوارع البلد: عدّي الأحياء، اجمع عملات وعملاء، واتصدر جدول أبطال الأسبوع.</p>
+      <p class="muted" style="margin:4px 0;">لعبة سباق في شوارع البلد بمعالمها: الجامع والمزلقان والسوق والمدارس والمحطة والكوبري. عدّي الأحياء، اجمع عملات وعملاء، واتصدر جدول أبطال الأسبوع. <b>نسخة معالم البلد الجديدة</b></p>
       <div id="race-body-wrap" style="display:none;">
         <div id="race-hud" style="font-weight:900;text-align:center;margin:6px 0;">دوس «ابدأ السباق» وعدّي أحياء البلد 🛺</div>
         <canvas id="race-canvas" width="360" height="480" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;border:2px solid #1d4e79;touch-action:none;background:#334155;"></canvas>
@@ -2243,6 +2243,7 @@ function checkRouteReply(order) {
 
 
 function switchTab(tabId) {
+  if (tabId !== "tab-pay" && typeof racePause === "function") racePause(true);
   document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
   document.getElementById(tabId).classList.add("active");
@@ -4158,7 +4159,7 @@ function raceNewState(controls) {
       sponsor: c.sponsor || "", prize: c.prize || "", points: Number(c.points) || 0 },
     lane: 1, x: RACE_LANES[1], distance: 0, coins: 0, customers: 0, stage: 1,
     hearts: 3, durationMs: 0, entities: [], roadOffset: 0, signOffset: 0,
-    spawnObstacle: 0.7, spawnCoin: 0.4, spawnCustomer: 2.5, invincible: 0,
+    spawnObstacle: 0.7, spawnCoin: 0.4, spawnCustomer: 2.5, invincible: 0, sceneryOffset: 0,
     stageBanner: 2.2, over: false, hitFlash: 0 };
 }
 function raceSpawn(s, kind, rand) {
@@ -4190,6 +4191,7 @@ function raceStep(s, dt, dir, rand) {
   const pxPerSec = 210 + c.speed * 26 + s.stage * 20;
   s.roadOffset = (s.roadOffset + pxPerSec * dt) % 72;
   s.signOffset = (s.signOffset + pxPerSec * dt) % 300;
+  s.sceneryOffset = ((s.sceneryOffset || 0) + pxPerSec * dt) % 720;
   if (s.invincible > 0) s.invincible -= dt;
   if (s.hitFlash > 0) s.hitFlash -= dt;
   if (s.stageBanner > 0) s.stageBanner -= dt;
@@ -4224,7 +4226,8 @@ function raceStep(s, dt, dir, rand) {
 let raceData = { controls: { stages: ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"], speed: 4, stageLength: 500, sponsor: "", prize: "", points: 0 },
   board: [], prevChampion: null, myBest: null, weekKey: "" };
 let raceLoaded = false, raceOpen = false, raceState = null, raceRunning = false,
-  racePaused = false, raceRaf = 0, raceLastTs = 0, raceSubmitted = false, raceHudAt = 0;
+  racePaused = false, raceRaf = 0, raceLastTs = 0, raceSubmitted = false, raceHudAt = 0,
+  raceCtx = null, raceHudEl = null, raceHudText = "", raceScenery = null, raceSceneryKey = "", raceLastDraw = 0;
 function raceBestLocal() {
   try { return JSON.parse(localStorage.getItem("abukabir_race_best") || "null"); } catch (e) { return null; }
 }
@@ -4279,64 +4282,81 @@ function renderRaceInfo() {
     : `<div class="muted">لسه مفيش أبطال الأسبوع ده — العب أول جولة واتصدر الجدول 🛺</div>`;
   box.innerHTML = html;
 }
-function raceHud() {
-  const el = document.getElementById("race-hud"); if (!el) return;
-  const s = raceState;
-  if (!s) { el.textContent = "دوس «ابدأ السباق» وعدّي أحياء البلد 🛺"; return; }
-  const score = raceScoreCalc(Math.floor(s.distance), s.coins, s.customers, s.stage);
-  el.innerHTML = `⭐ <b>${score}</b> · 📏 ${Math.floor(s.distance)}م · 🪙 ${s.coins} · 🧍 ${s.customers} · ` +
-    `🏘️ ${esc(s.controls.stages[s.stage - 1] || "")} (${s.stage}/${s.controls.stages.length}) · ${"❤️".repeat(Math.max(0, s.hearts))}`;
+function raceHud(force) {
+  if (!raceHudEl) raceHudEl = document.getElementById("race-hud");
+  if (!raceHudEl) return;
+  const now = Date.now();
+  /* كتابة DOM كل إطار كانت سبباً رئيسياً للتهنيج؛ الشريط يتحدث ٤ مرات بالثانية فقط */
+  if (!force && now - raceHudAt < 250) return;
+  raceHudAt = now;
+  const st = raceState;
+  const text = !st ? "دوس «ابدأ السباق» وعدّي أحياء البلد 🛺" :
+    "⭐ " + raceScoreCalc(Math.floor(st.distance), st.coins, st.customers, st.stage) +
+    " · 📏 " + Math.floor(st.distance) + "م · 🪙 " + st.coins + " · 🧍 " + st.customers +
+    " · 🏘️ " + (st.controls.stages[st.stage - 1] || "") + " (" + st.stage + "/" + st.controls.stages.length + ") · " +
+    "❤️".repeat(Math.max(0, st.hearts));
+  if (text !== raceHudText) { raceHudText = text; raceHudEl.textContent = text; }
+}
+/* خلفية معالم البلد تُرسم مرة واحدة في لوحة جانبية، وبعدها تتحرك كصورة واحدة.
+   كده المعالم كبيرة وواضحة من غير عشرات النصوص والأشكال في كل إطار. */
+function raceSceneryCanvas(sponsor) {
+  const key = sponsor || "";
+  if (raceScenery && raceSceneryKey === key) return raceScenery;
+  const tile = document.createElement("canvas"); tile.width = RACE_W; tile.height = 720;
+  const x = tile.getContext("2d");
+  const landmarks = [
+    ["🕌", "الجامع", "الكبير", "#0f766e"], ["🚧", "المزلقان", "", "#dc2626"],
+    ["🏪", "سوق", "البلد", "#b45309"], ["🎓", "حي", "المدارس", "#2563eb"],
+    ["🚏", "محطة", "البلد", "#7c3aed"], ["🌉", "الكوبري", "", "#0369a1"]
+  ];
+  x.fillStyle = "#fde8c8"; x.fillRect(0, 0, RACE_W, 720);
+  x.fillStyle = "#334155"; x.fillRect(54, 0, RACE_W - 108, 720);
+  x.fillStyle = "#f59e0b"; x.fillRect(54, 0, 5, 720); x.fillRect(RACE_W - 59, 0, 5, 720);
+  x.fillStyle = "#f8fafc";
+  [135, 225].forEach(lx => { for (let y = 0; y < 720; y += 72) x.fillRect(lx, y, 5, 38); });
+  const sign = sponsor || "أبوكبير أسهل بكتير";
+  landmarks.forEach((lm, i) => {
+    const y = i * 120, left = i % 2 === 0;
+    const px = left ? 2 : RACE_W - 52, sx = left ? RACE_W - 52 : 2;
+    /* واجهة المعلم: أيقونة كبيرة واسم أفقي واضح */
+    x.fillStyle = "#fff7ed"; x.fillRect(px, y + 8, 50, 104);
+    x.strokeStyle = lm[3]; x.lineWidth = 3; x.strokeRect(px + 2, y + 10, 46, 100);
+    x.fillStyle = lm[3]; x.fillRect(px, y + 8, 50, 10);
+    x.textAlign = "center"; x.font = "28px sans-serif"; x.fillText(lm[0], px + 25, y + 52);
+    x.fillStyle = "#1d4e79"; x.font = "bold 12px sans-serif";
+    x.fillText(lm[1], px + 25, y + 76);
+    if (lm[2]) x.fillText(lm[2], px + 25, y + 94);
+    if (lm[1] === "الجامع") { x.fillStyle = "#0f766e"; x.fillRect(px + 37, y - 8, 6, 24); x.beginPath(); x.arc(px + 40, y - 10, 7, 0, Math.PI * 2); x.fill(); }
+    if (lm[1] === "المزلقان") { x.fillStyle = "#dc2626"; x.fillRect(px, y + 104, 50, 7); x.fillStyle = "#fff"; x.fillRect(px + 10, y + 104, 8, 7); x.fillRect(px + 31, y + 104, 8, 7); }
+    /* الجهة المقابلة: محلات ولافتة راعٍ لا تغطي المعلم */
+    x.fillStyle = i % 2 ? "#f5c97b" : "#eab308"; x.fillRect(sx, y + 8, 50, 104);
+    x.fillStyle = "#1d4e79"; x.fillRect(sx + 7, y + 18, 14, 16); x.fillRect(sx + 29, y + 18, 14, 16);
+    x.fillStyle = "#92400e"; x.fillRect(sx + 4, y + 42, 42, 8);
+    x.fillStyle = "#1d4e79"; x.fillRect(sx + 3, y + 58, 44, 46);
+    x.strokeStyle = "#f59e0b"; x.lineWidth = 2; x.strokeRect(sx + 5, y + 60, 40, 42);
+    x.fillStyle = "#fbbf24"; x.font = "bold 9px sans-serif"; x.fillText(sponsor ? "برعاية" : "البلد", sx + 25, y + 74);
+    x.fillStyle = "#fff"; x.font = "bold 10px sans-serif";
+    const words = sign.split(/\s+/); let line = "", lines = [];
+    words.forEach(w => { if ((line + " " + w).trim().length > 9 && line) { lines.push(line); line = w; } else line = (line + " " + w).trim(); });
+    if (line) lines.push(line);
+    lines.slice(0, 2).forEach((ln, j) => x.fillText(ln, sx + 25, y + 88 + j * 12));
+  });
+  raceScenery = tile; raceSceneryKey = key;
+  return tile;
 }
 function raceDraw() {
   const cv = document.getElementById("race-canvas"); if (!cv) return;
-  const ctx = cv.getContext("2d");
-  if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  if (!raceCtx) {
+    raceCtx = cv.getContext("2d", { alpha: false });
+    if (raceCtx && !raceCtx.roundRect) raceCtx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  }
+  const ctx = raceCtx; if (!ctx) return;
   const s = raceState || raceNewState(raceData.controls);
   const c = s.controls;
-  ctx.clearRect(0, 0, RACE_W, RACE_H);
-  /* جوانب الشارع ومباني */
-  ctx.fillStyle = "#fde8c8"; ctx.fillRect(0, 0, RACE_W, RACE_H);
-  for (let i = -1; i < 6; i++) {
-    const y = i * 96 + (s.roadOffset % 96);
-    ctx.fillStyle = i % 2 ? "#f5c97b" : "#eab308";
-    ctx.fillRect(2, y, 30, 62); ctx.fillRect(RACE_W - 32, y + 30, 30, 62);
-    ctx.fillStyle = "#1d4e79";
-    ctx.fillRect(8, y + 10, 8, 10); ctx.fillRect(18, y + 28, 8, 10);
-    ctx.fillRect(RACE_W - 26, y + 40, 8, 10); ctx.fillRect(RACE_W - 16, y + 58, 8, 10);
-  }
-  /* الطريق */
-  ctx.fillStyle = "#334155"; ctx.fillRect(36, 0, RACE_W - 72, RACE_H);
-  ctx.fillStyle = "#f59e0b"; ctx.fillRect(36, 0, 5, RACE_H); ctx.fillRect(RACE_W - 41, 0, 5, RACE_H);
-  ctx.fillStyle = "#f8fafc";
-  [135, 225].forEach(x => { for (let y = -72; y < RACE_H; y += 72) ctx.fillRect(x, y + s.roadOffset, 5, 38); });
-  /* معالم البلد على جنب الطريق: جامع ومزلقان وسوق ومدرسة ومحطة، بتتبدل مع المراحل */
-  const landmarks = ["🕌 الجامع الكبير", "🚧 المزلقان", "🏪 سوق البلد", "🎓 حي المدارس", "🚏 محطة البلد", "🌉 الكوبري"];
-  for (let i = -1; i < 3; i++) {
-    const y = i * 240 + (s.roadOffset % 240);
-    const label = landmarks[Math.abs(i + s.stage * 2) % landmarks.length];
-    const left = i % 2 === 0, x = left ? 2 : RACE_W - 34;
-    ctx.fillStyle = "#fff7ed"; ctx.fillRect(x, y, 32, 46);
-    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, 30, 44);
-    ctx.fillStyle = "#92400e"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(label.split(" ")[0], x + 16, y + 20);
-    ctx.save(); ctx.translate(x + 20, y + 43); ctx.rotate(-Math.PI / 2);
-    ctx.fillStyle = "#1d4e79"; ctx.font = "bold 8px sans-serif"; ctx.textAlign = "left";
-    ctx.fillText(label.slice(label.indexOf(" ") + 1), 1, 3); ctx.restore();
-    if (label.indexOf("مزلقان") >= 0) { ctx.fillStyle = "#dc2626"; ctx.fillRect(x, y + 46, 32, 5); ctx.fillStyle = "#fff"; ctx.fillRect(x + 8, y + 46, 6, 5); ctx.fillRect(x + 20, y + 46, 6, 5); }
-    if (label.indexOf("الجامع") >= 0) { ctx.fillStyle = "#0f766e"; ctx.fillRect(x + 13, y - 18, 6, 18); ctx.beginPath(); ctx.arc(x + 16, y - 20, 6, 0, Math.PI * 2); ctx.fill(); }
-  }
-  /* لافتات الراعي على جنب الطريق */
-  const signText = c.sponsor ? c.sponsor : "أبوكبير أسهل بكتير";
-  for (let i = -1; i < 3; i++) {
-    const y = i * 300 + s.signOffset;
-    [[4, y], [RACE_W - 34, y + 150]].forEach(([x, yy]) => {
-      ctx.fillStyle = "#1d4e79"; ctx.fillRect(x, yy, 30, 64);
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.strokeRect(x + 1, yy + 1, 28, 62);
-      ctx.save(); ctx.translate(x + 19, yy + 60); ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "left";
-      ctx.fillText(signText.slice(0, 18), 2, 4); ctx.restore();
-    });
-  }
+  const tile = raceSceneryCanvas(c.sponsor);
+  const off = Math.floor((s.sceneryOffset || 0) % 720);
+  ctx.drawImage(tile, 0, off - 720);
+  ctx.drawImage(tile, 0, off);
   /* الكيانات */
   for (const e of s.entities) {
     if (e.kind === "coin") {
@@ -4387,31 +4407,36 @@ function raceDraw() {
   }
   if (s.hitFlash > 0) { ctx.fillStyle = "rgba(220,38,38,.28)"; ctx.fillRect(0, 0, RACE_W, RACE_H); }
   if (s.stageBanner > 0 && raceRunning) {
-    ctx.fillStyle = "rgba(29,78,121,.88)"; ctx.fillRect(30, 54, RACE_W - 60, 58);
+    ctx.fillStyle = "rgba(29,78,121,.88)"; ctx.fillRect(55, 54, RACE_W - 110, 58);
     ctx.fillStyle = "#f59e0b"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center";
     ctx.fillText("مرحلة " + s.stage + " من " + c.stages.length, RACE_W / 2, 78);
     ctx.fillStyle = "#fff"; ctx.font = "bold 21px sans-serif";
     ctx.fillText(c.stages[s.stage - 1] || "", RACE_W / 2, 103);
   }
   if (!raceRunning && !s.over) {
-    ctx.fillStyle = "rgba(15,23,42,.55)"; ctx.fillRect(0, 0, RACE_W, RACE_H);
-    ctx.fillStyle = "#fff"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
+    /* لوحة بداية في النص فقط، فالمعالم تفضل باينة قبل اللعب */
+    ctx.fillStyle = "rgba(15,23,42,.82)"; ctx.beginPath(); ctx.roundRect(58, 164, RACE_W - 116, 142, 18); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
     ctx.fillText("🛺 سباق توكتوك البلد", RACE_W / 2, 205);
-    ctx.font = "bold 15px sans-serif";
-    ctx.fillText("يمين وشمال باللمس أو الأسهم", RACE_W / 2, 238);
-    ctx.fillText("اجمع 🪙 و🧍 وعدّي العربيات والمطبات", RACE_W / 2, 264);
+    ctx.fillStyle = "#fbbf24"; ctx.font = "bold 14px sans-serif";
+    ctx.fillText("معالم البلد الجديدة", RACE_W / 2, 230);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif";
+    ctx.fillText("يمين وشمال باللمس أو الأسهم", RACE_W / 2, 258);
+    ctx.fillText("اجمع 🪙 و🧍 وعدّي العربيات والمطبات", RACE_W / 2, 282);
   }
   if (racePaused && raceRunning) {
-    ctx.fillStyle = "rgba(15,23,42,.55)"; ctx.fillRect(0, 0, RACE_W, RACE_H);
-    ctx.fillStyle = "#fff"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("⏸ واقفين شوية", RACE_W / 2, 240);
+    ctx.fillStyle = "rgba(15,23,42,.82)"; ctx.beginPath(); ctx.roundRect(78, 196, RACE_W - 156, 76, 18); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 25px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("⏸ واقفين شوية", RACE_W / 2, 242);
   }
   raceHud();
 }
 function raceLoop(ts) {
-  if (!raceRunning || racePaused) return;
-  const dt = raceLastTs ? (ts - raceLastTs) / 1000 : 0.016;
-  raceLastTs = ts;
+  if (!raceRunning || racePaused || !raceOpen || document.hidden) { raceRaf = 0; return; }
+  /* ٣٠ إطاراً بالثانية كفاية للعبة خفيفة وبيخفف الضغط على تبويب البلد */
+  if (raceLastDraw && ts - raceLastDraw < 32) { raceRaf = requestAnimationFrame(raceLoop); return; }
+  const dt = raceLastTs ? (ts - raceLastTs) / 1000 : 0.033;
+  raceLastTs = ts; raceLastDraw = ts;
   const events = raceStep(raceState, dt, 0);
   raceDraw();
   if (events.indexOf("over") >= 0) { raceFinish(); return; }
@@ -4420,7 +4445,7 @@ function raceLoop(ts) {
 function raceStart() {
   if (!svcOn("race_game")) return;
   raceState = raceNewState(raceData.controls);
-  raceRunning = true; racePaused = false; raceSubmitted = false; raceLastTs = 0;
+  raceRunning = true; racePaused = false; raceSubmitted = false; raceLastTs = 0; raceLastDraw = 0; raceHudAt = 0; raceHud(true);
   document.getElementById("race-msg").textContent = "";
   document.getElementById("race-start-btn").textContent = "🔄 جولة جديدة";
   document.getElementById("race-pause-btn").textContent = "⏸ إيقاف";
@@ -4431,8 +4456,9 @@ function racePause(force) {
   if (!raceRunning) return;
   racePaused = force === true ? true : !racePaused;
   document.getElementById("race-pause-btn").textContent = racePaused ? "▶ كمّل" : "⏸ إيقاف";
-  if (!racePaused) { raceLastTs = 0; cancelAnimationFrame(raceRaf); raceRaf = requestAnimationFrame(raceLoop); }
-  else raceDraw();
+  cancelAnimationFrame(raceRaf); raceRaf = 0;
+  if (!racePaused) { raceLastTs = 0; raceLastDraw = 0; raceRaf = requestAnimationFrame(raceLoop); }
+  else { raceHud(true); raceDraw(); }
 }
 function raceMove(dir) {
   if (!raceRunning || racePaused || !raceState) return;
@@ -5332,7 +5358,15 @@ async function installPwaApp() {
 }
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((err) => { console.error("SW registration failed:", err); });
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || sessionStorage.getItem("abk_sw_reloaded")) return;
+      sessionStorage.setItem("abk_sw_reloaded", "1");
+      location.reload();
+    });
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+      .then((reg) => reg.update())
+      .catch((err) => { console.error("SW registration failed:", err); });
   });
 }
 /* 🔧 صنايعي البلد المعتمد */

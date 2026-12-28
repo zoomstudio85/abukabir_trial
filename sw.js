@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abukabir-pwa-v3';
+const CACHE_NAME = 'abukabir-pwa-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,19 +9,21 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    /* لو ملف مش موجود مش بنفشّل التثبيت كله */
-    caches.open(CACHE_NAME).then((cache) => Promise.all(ASSETS_TO_CACHE.map((a) => cache.add(a).catch(() => null))))
+    /* reload يتجاوز كاش HTTP، فالنسخة الجديدة لا تتخزن فوقها نسخة قديمة */
+    caches.open(CACHE_NAME).then((cache) => Promise.all(
+      ASSETS_TO_CACHE.map((a) => cache.add(new Request(a, { cache: 'reload' })).catch(() => null))
+    ))
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
+  event.waitUntil(Promise.all([
     caches.keys().then((keys) =>
       Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
-    )
-  );
-  self.clients.claim();
+    ),
+    self.clients.claim()
+  ]));
 });
 
 self.addEventListener('fetch', (event) => {
@@ -33,8 +35,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isPage = request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
   event.respondWith(
-    fetch(request)
+    /* الصفحات من الشبكة دائماً ومن غير كاش HTTP؛ الكاش للطوارئ أوفلاين فقط */
+    fetch(request, isPage ? { cache: 'no-store' } : undefined)
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
@@ -45,7 +49,6 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(request).then((cached) => {
           if (cached) return cached;
-          /* أوفلاين: صفحة السواق ترجع لصفحة السواق، وغيرها لصفحة العميل */
           if (request.mode === 'navigate') {
             return caches.match(url.pathname.endsWith('driver.html') ? './driver.html' : './index.html');
           }

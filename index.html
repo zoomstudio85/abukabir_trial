@@ -1605,6 +1605,27 @@ async function voiceObjectUrl(src) {
   _voiceBlobs.set(src, obj);
   return obj;
 }
+const _audioObjCache = new Map();
+function audioObjectUrl(url) {
+  const u = String(url || "");
+  if (!u) return Promise.reject(new Error("no-audio"));
+  if (u.indexOf("action=media") < 0) return Promise.resolve(u);
+  if (_audioObjCache.has(u)) return _audioObjCache.get(u);
+  const job = fetch(u).then(r => {
+    if (!r.ok) throw new Error("media-http-" + r.status);
+    return r.json();
+  }).then(d => {
+    if (!d.ok || !d.data) throw new Error(d.error || "media-empty");
+    const bin = atob(d.data), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" }));
+  }).catch(e => { _audioObjCache.delete(u); throw e; });
+  _audioObjCache.set(u, job);
+  return job;
+}
+function fmtAudioDur(sec) {
+  return isFinite(sec) && sec > 0 ? Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, "0") : "";
+}
 function prefetchVoices(root) {
   (root || document).querySelectorAll(".vn-btn").forEach(b => { voiceObjectUrl(b.dataset.src).catch(() => {}); });
 }
@@ -3627,35 +3648,34 @@ visibleInterval(() => { if (document.getElementById("tab-pay").classList.contain
 async function loadRadio() {
   if (!svcOn("radio")) return;
   try {
-    const d = await apiCached("radio_list", {}, 60);
+    const d = await apiCached("radio_list", { v: 2 }, 60);
     document.getElementById("radio-card").style.display = "block";
     if (d.ok && d.messages && d.messages.length)
       document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
     if (!d.ok || (!d.episodes.length && !d.lost.length)) {
     document.getElementById("radio-body").innerHTML = "<div style=\"padding:8px 0;opacity:.9;\">أول حلقة من راديو البلد جاية قريب 📻</div>"; const rl=document.getElementById("radio-live"); if(rl) rl.textContent="⏳ أول حلقة جاية قريب"; return; }
     document.getElementById("radio-card").style.display = "block";
-    const fixAudio = u => { u = String(u || "");
-      if (u.indexOf("action=media") >= 0) return u;   // رابط موقّع خاص: ما يتحولش لDrive غير مشترك (كان سبب 0:00)
-      const m = u.match(/[?&]id=([\w-]+)/) || u.match(/\/d\/([\w-]+)/);
-      return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : u; };
+    const fixAudio = u => String(u || "");   // السيرفر يحوّل Drive لرابط موقّع؛ رابط Drive المباشر يرد 403 داخل المشغل
     window.__radioEpisodes = {}; d.episodes.forEach(e => { window.__radioEpisodes[e.id] = e.audio || ""; });
-    const epHtml = e => `<div style="margin:6px 0;"><b>🎙️ ${e.title}</b>
-        ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
-        <div>${e.text || ""}</div>
-        ${e.audio ? (String(e.audio).indexOf("action=media") >= 0
-          ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="playRadioEpisode('${e.id}', this)">▶ اسمع الحلقة</button>`
-          : `<div style="font-size:.78rem;opacity:.85;margin-top:4px;">🎧 حلقة صوتية جاهزة <span class="radio-dur"></span></div><audio controls preload="metadata" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;" onloadedmetadata="const s=this.parentElement.querySelector('.radio-dur');if(s&&isFinite(this.duration))s.textContent='· المدة '+Math.floor(this.duration/60)+':'+String(Math.floor(this.duration%60)).padStart(2,'0')"></audio>`)
+    const epHtml = e => `<div style="margin:6px 0;"><b>🎙️ ${esc(e.title)}</b>
+        ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${esc(e.sponsor)}</div>` : ""}
+        <div>${esc(e.text || "")}</div>
+        ${e.audio ? `<div class="radio-ep-audio" data-radio-ep="${esc(e.id)}">
+          <button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="playRadioEpisode('${esc(e.id)}', this)">▶ اسمع الحلقة</button>
+          <div class="radio-ep-status" style="font-size:.78rem;opacity:.9;margin-top:4px;">🎧 حلقة صوتية جاهزة</div>
+          <audio controls preload="metadata" style="width:100%;margin-top:6px;display:none;"></audio></div>`
           : "<div style=\"font-size:.78rem;opacity:.85;\">نص الحلقة بس، من غير صوت</div>"}</div>`;
-    const today = d.episodes[0]; const rl2=document.getElementById("radio-live"); if(rl2) rl2.textContent=today ? (today.audio ? "▶ حلقة النهاردة جاهزة للتشغيل" : "📝 حلقة النهاردة نصية") : "⏳ أول حلقة جاية قريب"; window.__radioTodayUrl = today ? fixAudio(today.audio) : "";
+    const today = d.episodes[0]; const rl2=document.getElementById("radio-live"); if(rl2) rl2.textContent=today ? (today.audio ? "▶ حلقة النهاردة جاهزة للتشغيل" : "📝 حلقة النهاردة نصية") : "⏳ أول حلقة جاية قريب"; window.__radioTodayUrl = today ? fixAudio(today.audio) : ""; window.__radioTodayId = today ? today.id : "";
     const archive = d.episodes.slice(1);
     document.getElementById("radio-body").innerHTML =
       (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:12px;padding:9px 11px;margin-top:6px;">
         <b>⭐ حلقة النهاردة</b>${epHtml(today)}</div>` : "") +
       (archive.length ? `<div style="margin-top:12px;">
-        <button class="btn-secondary" style="width:100%;" onclick="const a=document.getElementById('radio-archive');a.style.display=a.style.display==='none'?'block':'none';">🗂️ الحلقات السابقة (${archive.length}) ◀</button>
+        <button class="btn-secondary" style="width:100%;" onclick="toggleRadioArchive(this)">🗂️ الحلقات السابقة (${archive.length}) ◀</button>
         <div id="radio-archive" style="display:none;">${archive.map(epHtml).join("")}</div></div>` : "") +
       (d.lost.length ? "<b>🔎 مفقودات وموجودات البلد</b>" + d.lost.map(l =>
-        `<div>${l.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${l.text}</div>`).join("") : "");
+        `<div>${l.kind === "found" ? "✅ اتلقت" : "❓ ضايعة"}: ${esc(l.text)}</div>`).join("") : "");
+    if (today && today.audio) prepareRadioEpisode(today.id);
   } catch (e) {}
 }
 
@@ -3756,12 +3776,7 @@ function toggleExamCard(head) {
     examLoaded = true; loadExamNight();
   }
 }
-function examFixAudio(u) {
-  const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);
-  if (m && String(u).indexOf("action=media") < 0)
-    return "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download";
-  return u;
-}
+function examFixAudio(u) { return String(u || ""); }   // Drive يتحول لرابط موقّع على السيرفر
 function playExamReview(id, btn) {
   const r = examData.reviews.find(x => x.id === id); if (!r || !r.audio) return;
   if (examAudio && examAudioId === id && !examAudio.paused) {
@@ -3770,20 +3785,14 @@ function playExamReview(id, btn) {
   document.querySelectorAll(".exam-play").forEach(b => { b.textContent = "▶ اسمع المراجعة"; });
   btn.textContent = "⏳ بيحمّل...";
   const url = examFixAudio(r.audio);
-  const start = src => {
+  audioObjectUrl(url).then(src => {
     if (examAudio) examAudio.pause();
     examAudio = new Audio(src); examAudioId = id;
     examAudio.onended = () => { btn.textContent = "▶ اسمع المراجعة"; };
-    examAudio.play().then(() => { btn.textContent = "⏸ وقّف"; })
-      .catch(() => { btn.textContent = "▶ اسمع المراجعة"; });
-  };
-  if (url.indexOf("action=media") >= 0) {
-    fetch(url).then(x => x.json()).then(d => {
-      if (!d.ok) throw new Error(d.error || "media");
-      const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
-      start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
-    }).catch(() => { btn.textContent = "⚠ الصوت ما حملش، جرّب تاني"; });
-  } else start(url);
+    examAudio.onloadedmetadata = () => { const d = fmtAudioDur(examAudio.duration); if (d && examAudio.paused) btn.textContent = "▶ اسمع المراجعة · " + d; };
+    return examAudio.play();
+  }).then(() => { btn.textContent = "⏸ وقّف"; })
+    .catch(e => { btn.textContent = (e && e.name === "NotAllowedError") ? "▶ اضغط تاني للتشغيل" : "⚠ تعذر تحميل الصوت — جرّب تاني"; });
 }
 function renderExamNight() {
   const list = document.getElementById("exam-list");
@@ -3804,7 +3813,7 @@ function renderExamNight() {
 async function loadExamNight() {
   if (!svcOn("exam_night")) return;
   try {
-    const d = await apiCached("exam_list", {}, 60);
+    const d = await apiCached("exam_list", { v: 2 }, 60);
     if (!d.ok) return;
     if (d.enabled === false) {
       document.getElementById("exam-list").innerHTML = d.state === "soon"
@@ -4382,7 +4391,7 @@ async function loadGuess() {
   try {
     const phone = lsPhone();
     const d = phone ? await apiPost("guess_list", { phone: phone })
-      : await apiCached("guess_list", {}, 30);
+      : await apiCached("guess_list", { v: 2 }, 30);
     if (!d.ok) { guessLoaded = false; return; }
     if (d.enabled === false) {
       document.getElementById("guess-body").innerHTML = d.state === "soon"
@@ -4402,19 +4411,12 @@ function playGuessAudio(btn) {
   if (guessAudio && !guessAudio.paused) { guessAudio.pause(); btn.textContent = "▶ اسمع صوت الشخصية"; return; }
   btn.textContent = "⏳ بيحمّل...";
   const url = examFixAudio(g.audioUrl);
-  const start = src => {
+  audioObjectUrl(url).then(src => {
     guessAudio = new Audio(src);
     guessAudio.onended = () => { btn.textContent = "▶ اسمع صوت الشخصية"; };
-    guessAudio.play().then(() => { btn.textContent = "⏸ وقّف"; })
-      .catch(() => { btn.textContent = "▶ اسمع صوت الشخصية"; });
-  };
-  if (url.indexOf("action=media") >= 0) {
-    fetch(url).then(x => x.json()).then(d => {
-      if (!d.ok) throw new Error(d.error || "media");
-      const bytes = Uint8Array.from(atob(d.data), ch => ch.charCodeAt(0));
-      start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
-    }).catch(() => { btn.textContent = "⚠ الصوت ما حملش، جرّب تاني"; });
-  } else start(url);
+    return guessAudio.play();
+  }).then(() => { btn.textContent = "⏸ وقّف"; })
+    .catch(e => { btn.textContent = (e && e.name === "NotAllowedError") ? "▶ اضغط تاني للتشغيل" : "⚠ تعذر تحميل الصوت — جرّب تاني"; });
 }
 async function submitGuess() {
   const g = guessData.current; if (!g) return;
@@ -4840,55 +4842,99 @@ async function submitLost() {
   document.getElementById("lost-msg").textContent = d.ok ? d.message : "⚠ " + (d.error || "حصل خطأ");
 }
 let radioAudio = null, radioAudioUrl = "";
-function radioPlayUrl(url, btn, idleLabel) {
-  const done = ok => { if (btn) btn.textContent = ok ? "⏸ وقّف" : idleLabel; };
-  const start = src => {
-    if (radioAudio) radioAudio.pause();
-    radioAudio = new Audio(src); radioAudioUrl = url;
-    radioAudio.onended = () => { if (btn) btn.textContent = idleLabel; const b = document.getElementById("radio-play"); if (b) b.textContent = "▶"; };
-    radioAudio.onloadedmetadata = () => {
-      const now = document.getElementById("radio-now");
-      if (now && isFinite(radioAudio.duration))
-        now.textContent = "▶ شغالة دلوقتي · المدة " + Math.floor(radioAudio.duration / 60) + ":" + String(Math.floor(radioAudio.duration % 60)).padStart(2, "0");
-    };
-    radioAudio.play().then(() => done(true)).catch(() => {
-      done(false);
-      const now = document.getElementById("radio-now");
-      if (now) now.textContent = "⚠ الصوت ما اشتغلش — دوس تشغيل تاني";
-    });
-  };
-  if (btn) btn.textContent = "⏳ بيحمّل...";
-  if (String(url).indexOf("action=media") >= 0) {
-    fetch(url).then(r => r.json()).then(d => {
-      if (!d.ok) throw new Error(d.error || "media");
-      const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
-      start(URL.createObjectURL(new Blob([bytes], { type: d.mime || "audio/mpeg" })));
-    }).catch(() => { done(false); const now = document.getElementById("radio-now"); if (now) now.textContent = "⚠ الصوت ما حملش، جرّب تاني"; });
-  } else start(url);
+function radioEpBox(id) {
+  return Array.from(document.querySelectorAll(".radio-ep-audio")).find(x => x.dataset.radioEp === String(id)) || null;
 }
-function playRadioEpisode(id, btn) {
+function radioSetStatus(box, text) {
+  const st = box && box.querySelector(".radio-ep-status");
+  if (st) st.textContent = text;
+  const now = document.getElementById("radio-now");
+  if (now && box && window.__radioTodayId === box.dataset.radioEp) now.textContent = text;
+}
+async function prepareRadioEpisode(id) {
+  const box = radioEpBox(id), url = (window.__radioEpisodes || {})[id] || "";
+  if (!box || !url) return null;
+  const audio = box.querySelector("audio");
+  if (audio.dataset.readyUrl === url && audio.src) return audio;
+  if (box.__preparing) return box.__preparing;
+  radioSetStatus(box, "⏳ بيحمّل الصوت...");
+  box.__preparing = audioObjectUrl(url).then(src => {
+    audio.onloadedmetadata = () => {
+      const d = fmtAudioDur(audio.duration);
+      radioSetStatus(box, d ? "🎧 حلقة صوتية جاهزة · المدة " + d : "🎧 حلقة صوتية جاهزة");
+    };
+    audio.onplay = () => {
+      radioAudio = audio; radioAudioUrl = url;
+      const b = document.getElementById("radio-play"); if (b) b.textContent = "⏸";
+      const btn = box.querySelector("button"); if (btn) btn.textContent = "⏸ وقّف";
+      const d = fmtAudioDur(audio.duration);
+      radioSetStatus(box, d ? "▶ شغالة دلوقتي · المدة " + d : "▶ شغالة دلوقتي");
+    };
+    audio.onpause = () => {
+      const b = document.getElementById("radio-play"); if (b) b.textContent = "▶";
+      const btn = box.querySelector("button"); if (btn) btn.textContent = "▶ اسمع الحلقة";
+    };
+    audio.onended = audio.onpause;
+    audio.onerror = () => {
+      // بديل تلقائي: لو رابط خارجي فشل داخل المشغل، نجرب جلبه كملف وتشغيله Blob مرة واحدة.
+      if (!audio.dataset.fallbackTried && url.indexOf("action=media") < 0) {
+        audio.dataset.fallbackTried = "1";
+        fetch(url).then(r => { if (!r.ok) throw new Error("http"); return r.blob(); }).then(blob => {
+          audio.src = URL.createObjectURL(blob); audio.load();
+        }).catch(() => radioSetStatus(box, "⚠ تعذر تشغيل الصوت — دوس اسمع الحلقة للمحاولة تاني"));
+      } else radioSetStatus(box, "⚠ تعذر تشغيل الصوت — دوس اسمع الحلقة للمحاولة تاني");
+    };
+    audio.src = src; audio.dataset.readyUrl = url; audio.style.display = "block"; audio.load();
+    return audio;
+  }).catch(() => {
+    radioSetStatus(box, "⚠ تعذر تحميل الصوت من السيرفر — دوس اسمع الحلقة للمحاولة تاني");
+    return null;
+  }).finally(() => { box.__preparing = null; });
+  return box.__preparing;
+}
+function toggleRadioArchive(btn) {
+  const a = document.getElementById("radio-archive");
+  if (!a) return;
+  const open = a.style.display === "none";
+  a.style.display = open ? "block" : "none";
+  if (open) a.querySelectorAll(".radio-ep-audio").forEach(box => prepareRadioEpisode(box.dataset.radioEp));
+}
+async function playRadioEpisode(id, btn) {
   const url = (window.__radioEpisodes || {})[id] || "";
   if (!url) { btn.textContent = "⚠ مفيش صوت للحلقة دي"; return; }
-  if (radioAudio && radioAudioUrl === url && !radioAudio.paused) {
-    radioAudio.pause(); btn.textContent = "▶ اسمع الحلقة"; return;
+  const box = radioEpBox(id), audio = box && box.querySelector("audio");
+  if (audio && audio.dataset.readyUrl === url && audio.src) {
+    if (!audio.paused) { audio.pause(); return; }
+    try { await audio.play(); }
+    catch (e) { radioSetStatus(box, (e && e.name === "NotAllowedError") ? "⚠ المتصفح منع التشغيل — دوس تشغيل تاني" : "⚠ تعذر تشغيل الصوت — جرّب تاني"); }
+    return;
   }
-  radioPlayUrl(url, btn, "▶ اسمع الحلقة");
+  btn.textContent = "⏳ بيحمّل...";
+  const ready = await prepareRadioEpisode(id);
+  if (!ready) { btn.textContent = "▶ اسمع الحلقة"; return; }
+  try { await ready.play(); }
+  catch (e) {
+    btn.textContent = "▶ اسمع الحلقة";
+    radioSetStatus(box, (e && e.name === "NotAllowedError") ? "⚠ الصوت جاهز — دوس تشغيل تاني" : "⚠ تعذر تشغيل الصوت — جرّب تاني");
+  }
 }
-function toggleRadioPlay() {
+async function toggleRadioPlay() {
   const btn = document.getElementById("radio-play");
+  const id = window.__radioTodayId || "";
   const url = window.__radioTodayUrl || "";
-  if (!url) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
-  if (radioAudio && radioAudioUrl === url && !radioAudio.paused) { radioAudio.pause(); btn.textContent = "▶"; return; }
-  if (radioAudio && radioAudioUrl === url && radioAudio.paused && radioAudio.currentTime > 0) {
-    radioAudio.play().then(() => { btn.textContent = "⏸"; }).catch(() => { btn.textContent = "▶"; });
+  if (!url || !id) { document.getElementById("radio-now").textContent = "أول حلقة جاية قريب 📻"; return; }
+  const box = radioEpBox(id), audio = box && box.querySelector("audio");
+  if (audio && audio.dataset.readyUrl === url && audio.src) {
+    if (!audio.paused) { audio.pause(); btn.textContent = "▶"; return; }
+    try { await audio.play(); btn.textContent = "⏸"; }
+    catch (e) { btn.textContent = "▶"; radioSetStatus(box, "⚠ المتصفح منع التشغيل — دوس تشغيل تاني"); }
     return;
   }
   btn.textContent = "⏳";
-  radioPlayUrl(url, null, "▶");
-  const iv = setInterval(() => {
-    if (radioAudio && !radioAudio.paused) { btn.textContent = "⏸"; clearInterval(iv); }
-  }, 300);
-  setTimeout(() => { clearInterval(iv); if (!radioAudio || radioAudio.paused) btn.textContent = "▶"; }, 15000);
+  const ready = await prepareRadioEpisode(id);
+  if (!ready) { btn.textContent = "▶"; return; }
+  try { await ready.play(); btn.textContent = "⏸"; }
+  catch (e) { btn.textContent = "▶"; radioSetStatus(box, "⚠ الصوت جاهز — دوس تشغيل تاني"); }
 }
 const BALAD_SERVICES = [
   ["lesson-safety-card","lesson_safety","🎒","أمان الدرس","t-violet"],

@@ -645,6 +645,45 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
  });
 }catch(e){}})();
 </script>
+
+<style id="review-ask-css">
+  .container{box-sizing:border-box;width:100%}
+  #theme-toggle{top:72px!important;inset-inline-end:max(12px,calc((100vw - 580px)/2 + 12px))!important}
+  .hdr-ticker{-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+  .bottom-nav{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;max-width:580px;margin:0 auto;left:0;right:0;box-sizing:border-box}
+  .nav-btn{width:100%;min-width:0;padding:8px 2px!important}
+  .nav-btn span:last-child{white-space:nowrap}
+  .order-sticky{bottom:82px}
+  #tab-order{padding-bottom:18px}
+  .real-map{width:100%;height:280px;min-height:280px;background:#dbe7f3;border-radius:16px;overflow:hidden}
+  .real-map .leaflet-container{width:100%;height:100%;background:#dbe7f3}
+  .dir-chips-wrap{position:relative}
+  .dir-chips-wrap:after{content:"مرّر ‹›";position:absolute;inset-inline-end:0;top:-18px;font-size:.72rem;color:var(--muted);font-weight:800}
+  #dir-chips{scrollbar-width:thin;padding-inline-end:8px!important}
+  #dir-chips button{flex:0 0 auto}
+  .dir-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .trip-empty-note{background:#fffbeb;border:1px dashed #f59e0b;border-radius:14px;padding:12px;text-align:center;font-weight:800;margin:10px 0}
+  .city-fold{margin-bottom:14px}
+  .city-fold>summary{cursor:pointer;list-style:none;background:var(--card,#fff);border:1px solid var(--border);border-radius:16px;padding:14px;font-weight:1000;color:var(--navy);box-shadow:var(--lux-shadow,0 4px 16px rgba(15,42,74,.08))}
+  .city-fold>summary::-webkit-details-marker{display:none}
+  .city-fold[open]>summary{border-radius:16px 16px 0 0}
+  .city-fold>.card{border-radius:0 0 16px 16px;margin-bottom:0}
+  #profile-payment label{display:flex;align-items:center;gap:8px;text-align:start;justify-content:flex-start}
+  #profile-payment input[type="radio"]{width:auto;margin:0;flex:0 0 auto}
+  #ask-town-card{background:linear-gradient(145deg,#0f2a4a,#1d4e79);color:#fff;border:0}
+  #ask-town-card .section-title{color:#fff}
+  .ask-row{display:flex;gap:8px;align-items:stretch}
+  .ask-row input{flex:1;min-width:0;margin:0!important}
+  .ask-mic{flex:0 0 58px;border:0;border-radius:16px;background:#f59e0b;color:#fff;font-size:1.55rem;cursor:pointer;box-shadow:0 4px 0 #b45309}
+  .ask-mic.listening{background:#dc2626;box-shadow:0 0 0 6px rgba(220,38,38,.22)}
+  .ask-examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .ask-examples button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 10px;font-family:inherit;font-weight:800;cursor:pointer}
+  .ask-result{display:none;background:#fff;color:#14202e;border-radius:14px;padding:12px;margin-top:12px;line-height:1.8}
+  .ask-result .ask-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  html[data-theme="dark"] .ask-result{background:#16233a;color:#f1f5f9}
+  html[data-theme="dark"] .city-fold>summary{background:#16233a;color:#f1f5f9}
+  @media(max-width:420px){.real-map{height:240px;min-height:240px}.ask-row{flex-direction:row}}
+</style>
 </head>
 <body>
 
@@ -670,6 +709,25 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
       </div>
     </div>
 
+
+    <div class="card" id="ask-town-card">
+      <div class="section-title"><span>🎤 اسأل البلد</span><span style="font-size:.78rem;opacity:.85;">اتكلم أو اكتب بمصري</span></div>
+      <p style="margin:0 0 10px;line-height:1.8;opacity:.94;">قول طلبك على طول، وهنفتح الخدمة الصح ونجهز اللي فهمناه. مفيش طلب بيتبعت غير لما تأكد بنفسك.</p>
+      <div class="ask-row">
+        <button type="button" class="ask-mic" id="ask-mic-btn" onclick="askTownListen()" aria-label="اتكلم واسأل البلد">🎤</button>
+        <input type="text" id="ask-town-input" placeholder="مثال: عايز توكتوك للمزلقان" onkeydown="if(event.key==='Enter')askTownUnderstand()" />
+        <button type="button" class="btn-primary" style="width:auto;padding-inline:16px;" onclick="askTownUnderstand()">افهم</button>
+      </div>
+      <div id="ask-town-status" style="font-size:.82rem;margin-top:8px;opacity:.9;"></div>
+      <div class="ask-examples">
+        <button type="button" onclick="askTownExample(this)">عايز توكتوك للمزلقان</button>
+        <button type="button" onclick="askTownExample(this)">صيدلية فاتحة دلوقتي</button>
+        <button type="button" onclick="askTownExample(this)">مدرس رياضيات تالتة إعدادي</button>
+        <button type="button" onclick="askTownExample(this)">شقة للإيجار</button>
+        <button type="button" onclick="askTownExample(this)">سباك يصلح الحنفية</button>
+      </div>
+      <div class="ask-result" id="ask-town-result"></div>
+    </div>
     <div class="adx" id="ad-banner" style="display:none;"></div>
 
 
@@ -858,13 +916,14 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;margin-bottom:12px;">
         <button type="button" class="btn-secondary" id="share-parent-btn" style="display:none;" onclick="shareOnWhatsApp()">📲 شارك الرحلة مع أهلك</button>
-        <button type="button" class="btn-secondary" id="route-change-btn" onclick="requestRouteChange()">🔀 عايز أغيّر الوجهة (+10 ج)</button>
+        <button type="button" class="btn-secondary" id="route-change-btn" style="display:none;" onclick="requestRouteChange()">🔀 عايز أغيّر الوجهة (+10 ج)</button>
         <button type="button" class="btn-secondary" id="manual-rate-btn" style="display:none;background:#fef3c7;border-color:#f59e0b;" onclick="openRatingModalManual()">⭐ تقييم الرحلة الآن</button>
         <button type="button" class="btn-secondary" id="cancel-order-btn" style="display:none;background:#fee2e2;border-color:#f87171;" onclick="cancelCurrentOrder()">✖ إلغاء الطلب</button>
       </div>
 
       <!-- الشات المباشر (كتابة + فويس نوت) يفتح بمجرد اختيار سائق -->
-      <div id="trip-chat-wrapper">
+      <div id="trip-empty-note" class="trip-empty-note">🛺 لسه مفيش رحلة شغالة — ابعت طلبك من تبويب الطلب، والشات وتغيير الوجهة هيظهروا هنا بعد اختيار السواق.</div>
+      <div id="trip-chat-wrapper" style="display:none;">
         <div class="section-title">💬 الشات المباشر مع السائق (كتابة + فويس نوت)</div>
         <div class="chat-box" id="chat-box">
           <div class="msg msg-other">بمجرد اختيارك لأحد عروض السائقين، يفتح الشات المباشر (كتابة + تسجيل صوتي) للتواصل الفوري.</div>
@@ -915,7 +974,7 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
           <b>📻 راديو أبو كبير · صوت أبو كبير</b>
           <span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <div id="radio-now" style="font-size:.85rem;opacity:.9;">نشرة راديو أبو كبير</div>
-          <div id="radio-live" style="font-size:.75rem;opacity:.8;">🔴 دوس تشغيل واسمع آخر حلقة</div>
+          <div id="radio-live" style="font-size:.75rem;opacity:.8;">▶ جاهز للتشغيل — دوس واسمع آخر حلقة</div>
         </div>
       </div>
       <div style="overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 0;margin:8px 0 4px;font-size:.85rem;">
@@ -1094,7 +1153,7 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
         <button type="button" class="btn-secondary" onclick="surpriseShop()">🎲 اختار لي محل على ذوقك</button>
         <button type="button" class="btn-secondary" onclick="nearestShops()">📍 الأقرب ليك</button>
       </div>
-      <div id="dir-chips" style="display:flex;gap:6px;overflow-x:auto;padding:8px 0;"></div>
+      <div class="dir-chips-wrap"><div id="dir-chips" style="display:flex;gap:6px;overflow-x:auto;padding:8px 0;"></div></div>
       <div id="directory-list"></div>
 
     <div class="card" id="craftsmen-card">
@@ -1705,7 +1764,7 @@ async function loadSettings() {
       const bn = document.getElementById("abukabir-day-banner");
       if (bn) { bn.style.display = "block"; bn.textContent = "🎉 النهاردة يوم أبو كبير! " + (s.abukabir_day.text || "") + (s.abukabir_day.discountPct ? " خصم " + s.abukabir_day.discountPct + "% على المشاوير وعروض من محلات البلد" : " عروض من محلات البلد"); }
     }
-    window.__features = s.features || {}; window.__competitions = s.competitions || {}; window.__settingsLoaded = true; applyServiceStates(s); ensureTabData(document.querySelector(".tab-panel.active")?.id || "tab-order");
+    window.__features = s.features || {}; window.__askControls = s.ask_controls || {}; window.__competitions = s.competitions || {}; window.__settingsLoaded = true; applyServiceStates(s); ensureTabData(document.querySelector(".tab-panel.active")?.id || "tab-order");
     renderCompetitions();
     if (s.voice_town && (s.voice_town.text || s.voice_town.url)) {
       const vc = document.getElementById("voice-town-card");
@@ -1723,7 +1782,7 @@ async function loadSettings() {
 }
 
 const NEW_SERVICE_DEFAULT = "on"; /* حزمة الإنتاج تقلبها "soon" */
-const NEW_SERVICES = ["radio", "occasions", "teachers", "craftsmen", "weddings", "exam_night", "night_pharmacy", "daily_poll", "guess_game", "race_game", "real_estate"];
+const NEW_SERVICES = ["radio", "occasions", "teachers", "craftsmen", "weddings", "exam_night", "night_pharmacy", "daily_poll", "guess_game", "race_game", "real_estate", "ask_town"];
 function svcState(key) {
   const v = (window.__features || {})[key];
   if (v === false || v === "off") return "off";
@@ -1784,7 +1843,8 @@ function applyServiceStates(s) {
     ["champ-card", "championship", "🏆 بطولة البلد الأسبوعية"],
     ["livemap-card", "live_map", "🗺️ خريطة البلد الحية"],
     ["honor-card", "honor_board", "🏆 لوحة شرف البلد"],
-    ["ridealong-card", "ride_along", "🍔 اطلب وانت راكب"]
+    ["ridealong-card", "ride_along", "🍔 اطلب وانت راكب"],
+    ["ask-town-card", "ask_town", "🎤 اسأل البلد"]
   ];
   map.forEach(([id, key, label]) => {
     const el = document.getElementById(id); if (!el) return;
@@ -1795,7 +1855,7 @@ function applyServiceStates(s) {
     if (st === "soon" && !soon) {
       soon = document.createElement("div");
       soon.id = "soon-" + id; soon.className = "card";
-      soon.style.cssText = "text-align:center;padding:18px 14px;";
+      soon.style.cssText = "text-align:center;padding:12px 14px;"; soon.dataset.soonKey = key;
       soon.innerHTML = `<div style="font-size:1.15rem;font-weight:900;">${label}</div><div class="muted" style="margin-top:4px;">⏳ قريباً في أبو كبير — بنجهزها ليك</div>`;
       el.parentNode.insertBefore(soon, el.nextSibling);
     }
@@ -1820,6 +1880,172 @@ function applyServiceStates(s) {
     ov.innerHTML = `<div style="font-size:3rem;">🛠️</div><div style="font-size:1.4rem;font-weight:900;margin:10px 0;">أبوكبير أسهل بكتير</div><div style="font-size:1.05rem;line-height:1.9;max-width:420px;">${esc(m.message || "بنعمل تحديث سريع على التطبيق، ارجع لنا بعد شوية 🙏")}</div>`;
     ov.style.display = "flex";
   } else if (ov) ov.style.display = "none";
+}
+
+/* ===== 🎤 اسأل البلد: فهم محلي على جهاز العميل، بلا إرسال صوت للسيرفر ===== */
+const ASK_LABELS = {ride:"مشوار",night_pharmacy:"صيدلية ليل البلد",teachers:"المدرسين",real_estate:"عقارات بدون وسيط",directory_shops:"الدليل والمحلات",craftsmen:"صنايعي معتمد",weddings:"فرح البلد",occasions:"مناسبات البلد",radio:"راديو البلد",daily_poll:"سؤال البلد",guess_game:"مين ده يا بلد؟",race_game:"سباق توكتوك البلد",lesson_safety:"أمان الدرس",exam_night:"مراجعة ليلة الامتحان"};
+function normalizeAsk(v) {
+  return String(v || "").toLowerCase()
+    .replace(/[ً-ٰٟ]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/[^\u0600-\u06FF0-9a-z ]+/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function askHas(t, words) { return words.some(w => t.includes(normalizeAsk(w))); }
+function parseAskTown(raw, controls) {
+  const original = String(raw || "").trim();
+  const t = normalizeAsk(original);
+  if (!t) return null;
+  const c = controls || (typeof window !== "undefined" ? window.__askControls : null) || {};
+  const enabled = Array.isArray(c.enabledServices) && c.enabledServices.length ? c.enabledServices : Object.keys(ASK_LABELS);
+  const syn = c.synonyms || {};
+  const hit = (key, words) => enabled.includes(key) && askHas(t, words.concat(Array.isArray(syn[key]) ? syn[key] : []));
+  const out = (service, fields, summary) => ({ service, label: ASK_LABELS[service], fields: fields || {}, summary, text: original });
+  let m;
+  if (hit("exam_night", ["مراجعة ليلة الامتحان","ليلة الامتحان","مراجعه امتحان","مراجعة امتحان"]))
+    return out("exam_night", {}, "مراجعة ليلة الامتحان");
+  if (hit("lesson_safety", ["امان الدرس","أمان الدرس","جدول دروس ابني","دروس ابني","ابني فين","مشوار الدرس","توصيل ابني للدرس"]))
+    return out("lesson_safety", {}, "أمان الدرس وجدول ابنك");
+  if (hit("night_pharmacy", ["صيدلية ليل","صيدليه ليل","صيدلية مناوبة","صيدليه مناوبه","صيدلية فاتحة دلوقتي","صيدليه فاتحه دلوقتي","دواء بالليل","روشتة بالليل","صيدلية دلوقتي","صيدليه دلوقتي"]))
+    return out("night_pharmacy", {}, "صيدلية الليلة المناوبة");
+  if (hit("teachers", ["مدرس","مدرسة","استاذ","أستاذ","سنتر","حصه","حصة"])) {
+    const subjects = ["رياضيات","عربي","انجليزي","إنجليزي","علوم","فيزياء","كيمياء","احياء","أحياء","دراسات","تاريخ","جغرافيا","فرنساوي","دين"];
+    const subject = subjects.find(x => t.includes(normalizeAsk(x))) || "";
+    m = original.match(/(أولى|اولى|تانية|تانيه|تالتة|تالته|رابعة|رابعه|خامسة|خامسه|ساتة|سادسة|سادسه)\s+(ابتدائي|اعدادي|إعدادي|ثانوي)/);
+    const grade = m ? (m[1] + " " + m[2]) : "";
+    return out("teachers", { subject, grade }, "مدرس" + (subject ? " " + subject : "") + (grade ? " " + grade : ""));
+  }
+  if (hit("real_estate", ["شقة","شقه","بيت للبيع","بيت للايجار","ارض","أرض","عقار","ايجار","إيجار","للبيع","محل للبيع","محل للايجار","مخزن للايجار"])) {
+    const type = askHas(t,["ايجار","إيجار","للايجار","للإيجار"]) ? "إيجار" : (askHas(t,["شراء","اشتري","عايز اشتري"]) ? "شراء" : "بيع");
+    const cat = askHas(t,["شقة","شقه"]) ? "شقة" : askHas(t,["ارض","أرض"]) ? "أرض" : askHas(t,["محل"]) ? "محل" : askHas(t,["مخزن"]) ? "مخزن" : askHas(t,["بيت"]) ? "بيت" : "";
+    return out("real_estate", { type, cat, query: original }, (cat || "عقار") + " " + type);
+  }
+  if (hit("craftsmen", ["صنايعي","سباك","كهربائي","نجار","فني تكييف","تكييف","نقاش","حداد","حنفية","حنفيه","تصليح","صيانة","صيانه"])) {
+    const trades = ["سباك","كهربائي","نجار","نقاش","حداد"];
+    const trade = trades.find(x => t.includes(normalizeAsk(x))) || (t.includes("تكييف") ? "فني تكييف" : "");
+    return out("craftsmen", { trade, desc: original }, "صنايعي معتمد" + (trade ? " — " + trade : ""));
+  }
+  if (hit("weddings", ["قاعة فرح","قاعه فرح","كوافير","دي جي","مصور فرح","فستان فرح","حجز فرح","فرح البلد","خطوبة في قاعة","مناسبة في قاعة"]))
+    return out("weddings", { query: original }, "فرح البلد وحجز مقدمي المناسبات");
+  if (hit("occasions", ["مناسبات","مناسبة","مناسبه","عزاء","مولود","نجاح فلان","فرح فلان","خطوبة فلان","خطوبه فلان"]))
+    return out("occasions", {}, "مناسبات البلد");
+  if (hit("radio", ["راديو","نشرة البلد","نشره البلد","حلقة الراديو","حلقه الراديو"]))
+    return out("radio", {}, "راديو أبو كبير");
+  if (hit("daily_poll", ["سؤال البلد","سوال البلد","تصويت البلد"]))
+    return out("daily_poll", {}, "سؤال البلد اليومي");
+  if (hit("guess_game", ["مين ده","لعبة تخمين","لعبه تخمين"]))
+    return out("guess_game", {}, "مين ده يا بلد؟");
+  if (hit("race_game", ["سباق","لعبة التوكتوك","لعبه التوكتوك","العب"]))
+    return out("race_game", {}, "سباق توكتوك البلد");
+  if (hit("directory_shops", ["مطعم","اكل","أكل","محل","سوبر ماركت","كافيه","قهوة","قهوه","عيادة","عياده","دكتور","صيدلية","صيدليه","مكتبة","مكتبه","ورشة","ورشه","دليل"])) {
+    const q = original.replace(/^(عايز|عاوز|محتاج|دور على|دورلي على|فين)\s+/i, "").trim();
+    return out("directory_shops", { query: q || original }, "الدليل: " + (q || original));
+  }
+  if (hit("ride", ["توكتوك","توك توك","مشوار","وديني","وصلني","عربية","عربيه","موتوسيكل","تروسيكل","رايح"])) {
+    let dest = "";
+    m = original.match(/(?:^|\s)ل([\u0600-\u06FF].*)$/) || original.match(/(?:إلى|الى|عند|رايح(?:ة)?|وديني|وصلني)\s+(.+)$/i);
+    if (m) dest = m[1].replace(/^(توكتوك|توك توك|عربية|عربيه|موتوسيكل|تروسيكل)\s+/i, "").replace(/^ل(?=[^ا\s])/, "ال").trim();
+    const vehicle = t.includes("موتوسيكل") ? "motorcycle" : t.includes("تروسيكل") ? "tuktukCargo" : (t.includes("عربيه") || t.includes("عربية")) ? "car" : "toktok";
+    return out("ride", { destination: dest, vehicle }, "مشوار" + (dest ? " إلى " + dest : ""));
+  }
+  return null;
+}
+let __askParsed = null;
+function askTownExample(btn) {
+  const inp = document.getElementById("ask-town-input");
+  inp.value = btn.textContent.trim(); askTownUnderstand();
+}
+function askTownUnderstand() {
+  const inp = document.getElementById("ask-town-input"), box = document.getElementById("ask-town-result"), status = document.getElementById("ask-town-status");
+  const parsed = parseAskTown(inp.value, window.__askControls || {});
+  __askParsed = parsed;
+  box.style.display = "block";
+  if (!parsed) {
+    box.innerHTML = "<b>مش فاهم قصدك لسه 🤔</b><br>جرّب تقولها ببساطة زي: «عايز توكتوك للمزلقان» أو «صيدلية فاتحة دلوقتي» أو «مدرس رياضيات».";
+    status.textContent = ""; return;
+  }
+  const st = parsed.service === "ride" ? "on" : svcState(parsed.service);
+  const stateText = st === "soon" ? "<br><b>⏳ الخدمة دي قريباً لسه، هنوريك مكانها بس مش هتشتغل دلوقتي.</b>"
+    : st === "off" ? "<br><b>🔴 الخدمة دي مقفولة من الإدارة دلوقتي.</b>" : "";
+  box.innerHTML = `<b>فهمتك ✅</b><br>انت عايز: <b>${esc(parsed.summary)}</b>${stateText}
+    <div class="ask-actions">
+      <button type="button" class="btn-primary" style="width:auto;padding-inline:16px;" onclick="askTownGo()" ${st === "off" ? "disabled" : ""}>${parsed.service === "ride" ? "جهّز المشوار" : "افتح الخدمة"}</button>
+      <button type="button" class="btn-secondary" onclick="document.getElementById('ask-town-input').focus()">عدّل كلامك</button>
+    </div>
+    <div style="font-size:.8rem;opacity:.8;">مش هنبعت أي طلب غير لما تأكد بنفسك جوه الخدمة.</div>`;
+  status.textContent = "";
+}
+function askOpenBalad(id, key) {
+  switchTab("tab-pay");
+  setTimeout(() => { if (typeof openBaladService === "function") openBaladService(id, key); }, 80);
+}
+function askTownGo() {
+  const p = __askParsed; if (!p) return;
+  const st = p.service === "ride" ? "on" : svcState(p.service);
+  if (st === "off") { alert("الخدمة دي مقفولة من الإدارة دلوقتي"); return; }
+  if (p.service === "ride") {
+    switchTab("tab-order");
+    const vb = document.getElementById("vbtn-" + (p.fields.vehicle || "toktok"));
+    if (vb && typeof selectVehicle === "function") selectVehicle(vb);
+    if (p.fields.destination) {
+      const d = document.getElementById("dropoff-input");
+      d.value = p.fields.destination; destSkipped = false;
+      if (typeof onPlaceTyped === "function") onPlaceTyped("dropoff");
+      if (typeof updateEstimatedPrice === "function") updateEstimatedPrice();
+    }
+    setTimeout(() => document.getElementById("pickup-input").scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+    return;
+  }
+  if (st === "soon") {
+    const cityKeys = ["directory_shops","real_estate","craftsmen","weddings"];
+    switchTab(cityKeys.includes(p.service) ? "tab-city" : "tab-pay");
+    alert("⏳ الخدمة دي قريباً في أبو كبير — بنجهزها ليك");
+    return;
+  }
+  const balad = {radio:["radio-card","radio"],daily_poll:["poll-card","daily_poll"],guess_game:["guess-card","guess_game"],race_game:["race-card","race_game"],occasions:["occasions-card","occasions"],exam_night:["exam-night-card","exam_night"],night_pharmacy:["night-pharmacy-card","night_pharmacy"],lesson_safety:["lesson-safety-card","lesson_safety"]};
+  if (balad[p.service]) { askOpenBalad(balad[p.service][0], balad[p.service][1]); return; }
+  if (p.service === "teachers") { askOpenBalad("lesson-safety-card", "lesson_safety"); return; }
+  switchTab("tab-city");
+  setTimeout(() => {
+    if (p.service === "directory_shops") {
+      const q = document.getElementById("dir-search"); q.value = p.fields.query || "";
+      if (typeof renderDirectory === "function") renderDirectory();
+      document.getElementById("directory-card").scrollIntoView({ behavior: "smooth" });
+    } else if (p.service === "real_estate") {
+      const body = document.getElementById("re-body");
+      if (body && body.style.display === "none" && typeof toggleRealEstateCard === "function") toggleRealEstateCard(document.querySelector("#realestate-card .section-title"));
+      const search = document.getElementById("re-search"); if (search) search.value = p.fields.cat || "";
+      document.querySelectorAll("#re-type-chips button").forEach(b => { if (b.textContent.includes(p.fields.type)) b.click(); });
+      if (typeof renderRealEstate === "function") renderRealEstate();
+      document.getElementById("realestate-card").scrollIntoView({ behavior: "smooth" });
+    } else if (p.service === "craftsmen") {
+      const body = document.getElementById("craft-body"); if (body) body.style.display = "block";
+      if (typeof loadCraftsmen === "function") loadCraftsmen();
+      document.getElementById("craftsmen-card").scrollIntoView({ behavior: "smooth" });
+    } else if (p.service === "weddings") {
+      const body = document.getElementById("wedding-body"); if (body) body.style.display = "block";
+      if (typeof loadWeddings === "function") loadWeddings();
+      document.getElementById("weddings-card").scrollIntoView({ behavior: "smooth" });
+    }
+  }, 100);
+}
+function askTownListen() {
+  const btn = document.getElementById("ask-mic-btn"), status = document.getElementById("ask-town-status"), inp = document.getElementById("ask-town-input");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    status.textContent = "المايك مش متاح في المتصفح ده — اكتب طلبك هنا وهنفهمه بنفس الطريقة.";
+    inp.focus(); return;
+  }
+  const rec = new SR();
+  rec.lang = "ar-EG"; rec.interimResults = false; rec.maxAlternatives = 1;
+  btn.classList.add("listening"); status.textContent = "🎤 سامعك… قول طلبك";
+  rec.onresult = e => {
+    const text = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "";
+    inp.value = text; btn.classList.remove("listening"); status.textContent = "";
+    askTownUnderstand();
+  };
+  rec.onerror = () => { btn.classList.remove("listening"); status.textContent = "ما سمعتش كويس — جرّب تاني أو اكتب طلبك."; inp.focus(); };
+  rec.onend = () => btn.classList.remove("listening");
+  try { rec.start(); } catch (e) { btn.classList.remove("listening"); status.textContent = "المايك مش جاهز — اكتب طلبك هنا."; inp.focus(); }
 }
 /* شريط الأخبار المتحرك */
 function setTicker(html) {
@@ -2068,7 +2294,7 @@ async function recordFieldVoice(field) {
 }
 
 /* ===== الخريطة الحقيقية (v11): OpenStreetMap + موقع السواق الحي ===== */
-const TOWN = [30.7258, 31.6660];
+const TOWN = [30.7300, 31.8500]; /* مركز أبو كبير */
 const VEH_EMOJI = { toktok: "🛺", motorcycle: "🏍️", tuktukCargo: "🛵", van: "🚚", car: "🚗" };
 let dropGPS = null, orderMap = null, pickMk = null, dropMk = null, nearLayer = null, mapMode = "pickup";
 let tripMap = null, tripDrvMk = null, tripPickMk = null, tripDropMk = null, tripTrail = null, tripPlanLine = null, tripFitted = "";
@@ -2077,7 +2303,7 @@ let _planFor = "", _planPts = null, _offCount = 0, _warned = false, _lastRR = nu
 function hasMaps() { return !!window.L; }
 function dotIcon(emoji, bg) { return L.divIcon({ className: "", html: `<div class="mk" style="background:${bg}">${emoji}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }); }
 function makeMap(id) {
-  const m = L.map(id).setView(TOWN, 14);
+  const m = L.map(id, { zoomControl: true }).setView(TOWN, 15);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
   return m;
 }
@@ -2087,6 +2313,7 @@ function ensureOrderMap() {
   orderMap = makeMap("order-map");
   nearLayer = L.layerGroup().addTo(orderMap);
   orderMap.on("click", e => setMapPoint(e.latlng.lat, e.latlng.lng));
+  setTimeout(() => { if (orderMap) { orderMap.invalidateSize(); if (!pickupGPS && !dropGPS) orderMap.setView(TOWN, 15); } }, 250);
   syncOrderMarkers();
   loadNearDrivers();
 }
@@ -2627,10 +2854,13 @@ async function loadPresence() {
 }
 function renderPresence() {
   const el = document.getElementById("presence-line");
-  if (!el || !presenceData) return;
-  const n = (presenceData.byVehicle && presenceData.byVehicle[selectedVehicle]) || 0;
+  if (!el) return;
+  const n = presenceData ? ((presenceData.byVehicle && presenceData.byVehicle[selectedVehicle]) || 0) : null;
+  const shown = document.querySelectorAll("#drivers-list .driver-card").length;
   el.className = "presence" + (n ? "" : " none");
-  el.textContent = n ? `🟢 ${n === 1 ? "سواق واحد متاح" : n + " سواقين متاحين"} دلوقتي` : "⚪ مفيش سواقين متصلين دلوقتي — ابعت الطلب وهيوصل أول سواق يفتح";
+  if (n === null) { el.textContent = shown ? "السواقين اللي فوق مسجلين في المنصة — حالة الاتصال بتتحدث دلوقتي" : ""; return; }
+  if (n > 0) el.textContent = `🟢 ${n === 1 ? "سواق واحد متصل" : n + " سواقين متصلين"} دلوقتي بوسيلة ${selectedVehicle}`;
+  else el.textContent = shown ? "⚪ السواقين اللي فوق مسجلين، بس مفيش حد متصل دلوقتي — ابعت الطلب وهيوصل أول سواق يفتح" : "⚪ مفيش سواقين متصلين دلوقتي — ابعت الطلب وهيوصل أول سواق يفتح";
 }
 function updateEstimatedPrice() {
   const price = getCalcPrice();
@@ -2646,7 +2876,7 @@ function renderDrivers() {
 
   if (!list.length) {
     selectedDriver = null;
-    document.getElementById("drivers-list").innerHTML = `<div style="padding:12px;text-align:center;color:var(--muted);">لا يوجد سائقو (${esc(selectedVehicle)}) متاحون حالياً — يمكنك إرسال الطلب وسيتلقى السائقون إشعاراً لتقديم عروضهم.</div>`;
+    document.getElementById("drivers-list").innerHTML = `<div style="padding:12px;text-align:center;color:var(--muted);">مفيش سواقين ${esc(selectedVehicle)} مسجلين ظاهرين دلوقتي — ابعت الطلب وهيوصل أول سواق يفتح.</div>`;
     updateEstimatedPrice();
     return;
   }
@@ -2802,7 +3032,22 @@ function setBidsSort(mode) {
   pollOrderState();
 }
 
+
+function setTripControlsState(st) {
+  const live = ["assigned","arrived","in_progress"].includes(String(st || ""));
+  const waiting = String(st || "") === "pending_offers";
+  const chat = document.getElementById("trip-chat-wrapper");
+  const route = document.getElementById("route-change-btn");
+  const empty = document.getElementById("trip-empty-note");
+  if (chat) chat.style.display = live ? "" : "none";
+  if (route) route.style.display = live ? "inline-flex" : "none";
+  if (empty) {
+    empty.style.display = (live || waiting) ? "none" : "";
+    if (waiting) empty.textContent = "";
+  }
+}
 function startTripMonitor(pickup, dropoff, price) {
+  setTripControlsState("pending_offers");
   clearTimeout(tripPollTimer);
   const cb = document.getElementById("chat-box"); if (cb) { cb.dataset.n = ""; cb.innerHTML = ""; }
   window.__lastStatus = undefined; window.__lastBidCount = 0;
@@ -2856,6 +3101,7 @@ async function pollOrderState() {
   if (order.Discount > 0 && order.PayNow !== "") { pn.style.display = "block"; pn.textContent = `🎁 خصم ${order.Discount} ج من رصيدك — هتدفع ${order.PayNow} ج بدل ${order.Price}`; } else pn.style.display = "none";
 
   const st = String(order.Status || "");
+  setTripControlsState(st);
   const cancelBtn = document.getElementById("cancel-order-btn");
   cancelBtn.style.display = ["pending_offers", "assigned", "arrived"].includes(st) ? "inline-flex" : "none";
 
@@ -2865,7 +3111,7 @@ async function pollOrderState() {
     document.getElementById("ridealong-card").style.display = "none";
     document.getElementById("bids-card").style.display = "none";
     document.getElementById("direct-card").style.display = "none";
-    updateTripMap({ Status: "" });
+    setTripControlsState(""); updateTripMap({ Status: "" });
     document.getElementById("new-trip-btn").style.display = "block";
     try { localStorage.removeItem(CUR_KEY); } catch (e) {}
     document.getElementById("trip-status-pill").className = "pill pill-warn";
@@ -3342,15 +3588,15 @@ async function loadRadio() {
     if (d.ok && d.messages && d.messages.length)
       document.getElementById("radio-ticker").textContent = d.messages.map(m => "📻 " + m).join("   •   ");
     if (!d.ok || (!d.episodes.length && !d.lost.length)) {
-    document.getElementById("radio-body").innerHTML = "<div class=muted>أول حلقة من راديو البلد جاية قريب 📻</div>"; return; }
+    document.getElementById("radio-body").innerHTML = "<div style=\"padding:8px 0;opacity:.9;\">أول حلقة من راديو البلد جاية قريب 📻</div>"; const rl=document.getElementById("radio-live"); if(rl) rl.textContent="⏳ أول حلقة جاية قريب"; return; }
     document.getElementById("radio-card").style.display = "block";
     const fixAudio = u => { const m = String(u || "").match(/[?&]id=([\w-]+)/) || String(u || "").match(/\/d\/([\w-]+)/);
       return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : u; };
     const epHtml = e => `<div style="margin:6px 0;"><b>🎙️ ${e.title}</b>
         ${e.sponsor ? `<div style="opacity:.85;font-size:.85rem;">برعاية ${e.sponsor}</div>` : ""}
         <div>${e.text || ""}</div>
-        ${e.audio ? `<audio controls preload="none" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;"></audio>` : ""}</div>`;
-    const today = d.episodes[0]; window.__radioTodayUrl = today ? (String(today.audio||"").match(/[?&]id=([\w-]+)/) ? "https://drive.usercontent.google.com/download?id=" + String(today.audio).match(/[?&]id=([\w-]+)/)[1] + "&export=download" : today.audio) : "";
+        ${e.audio ? `<div style="font-size:.78rem;opacity:.85;margin-top:4px;">🎧 حلقة صوتية جاهزة <span class="radio-dur"></span></div><audio controls preload="metadata" src="${fixAudio(e.audio)}" style="width:100%;margin-top:6px;" onloadedmetadata="const s=this.parentElement.querySelector('.radio-dur');if(s&&isFinite(this.duration))s.textContent='· المدة '+Math.floor(this.duration/60)+':'+String(Math.floor(this.duration%60)).padStart(2,'0')"></audio>` : "<div style=\"font-size:.78rem;opacity:.85;\">نص الحلقة بس، من غير صوت</div>"}</div>`;
+    const today = d.episodes[0]; const rl2=document.getElementById("radio-live"); if(rl2) rl2.textContent=today ? (today.audio ? "▶ حلقة النهاردة جاهزة للتشغيل" : "📝 حلقة النهاردة نصية") : "⏳ أول حلقة جاية قريب"; window.__radioTodayUrl = today ? (String(today.audio||"").match(/[?&]id=([\w-]+)/) ? "https://drive.usercontent.google.com/download?id=" + String(today.audio).match(/[?&]id=([\w-]+)/)[1] + "&export=download" : today.audio) : "";
     const archive = d.episodes.slice(1);
     document.getElementById("radio-body").innerHTML =
       (today ? `<div style="background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);border-radius:12px;padding:9px 11px;margin-top:6px;">
@@ -4633,6 +4879,26 @@ function organizeBalad() {
   });
   buildBaladGrid();
 }
+
+function organizeCity() {
+  const city = document.getElementById("tab-city"); if (!city || city.dataset.organized) return;
+  city.dataset.organized = "1";
+  const loyalty = document.getElementById("loyalty-box");
+  if (loyalty && !document.getElementById("city-loyalty-fold")) {
+    const d = document.createElement("details"); d.className = "city-fold"; d.id = "city-loyalty-fold";
+    d.innerHTML = "<summary>🎁 هداياك ونقاطك في البلد ◀</summary>";
+    loyalty.before(d); d.appendChild(loyalty);
+  }
+  const cards = [...city.querySelectorAll(":scope > .card")].filter(el =>
+    /ليه الإعلان|احجز مساحة إعلانية/.test(el.textContent || ""));
+  if (cards.length && !document.getElementById("city-ads-fold")) {
+    const d = document.createElement("details"); d.className = "city-fold"; d.id = "city-ads-fold";
+    d.innerHTML = "<summary>📢 الإعلان وباقات المحلات ◀</summary>";
+    cards[0].before(d); cards.forEach(el => d.appendChild(el));
+  }
+}
+document.addEventListener("DOMContentLoaded", organizeCity);
+setTimeout(organizeCity, 1200);
 document.addEventListener("DOMContentLoaded", organizeBalad);
 setTimeout(organizeBalad, 1500);
 function toggleCard(id, head) {
@@ -4897,7 +5163,7 @@ async function initLiveMap() {
   const el = document.getElementById("live-map");
   if (!el || el.dataset.done || typeof L === "undefined") return;
   el.dataset.done = "1";
-  const map = L.map(el).setView([30.73, 31.85], 13);
+  const map = L.map(el).setView(TOWN, 14); setTimeout(() => map.invalidateSize(), 250);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
   try {
     const d = await apiPost("directory_list", { q: "", cat: "", page: 0 });
@@ -4954,13 +5220,25 @@ function dirButtons(d) {
   return { order: b.order !== false, call: b.call !== false, go: b.go !== false,
     courier: b.courier === true, menuPhoto: b.menuPhoto === true, whatsapp: b.whatsapp === true };
 }
+
+function cleanPlaceText(v) {
+  return String(v || "").replace(/📍/g, " ").replace(/\s+/g, " ").trim();
+}
+function dirStatusHtml(d) {
+  if (!d || !d.hasShop) return "";
+  return d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>' : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>';
+}
+function dirDescHtml(v) {
+  const t = String(v || "").trim();
+  return t ? `<div class="dir-desc" style="font-size:.82rem;color:#475569;margin-top:4px;line-height:1.7;">${esc(t)}</div>` : "";
+}
 function dirCard(d) {
   return `<div class="dir-item">
       <div style="font-weight:800;">${esc(d.name)} ${d.official ? '<span class="pill pill-ok">🏆 محل الحي الرسمي</span>' : ""} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
-      <div style="font-size:.8rem;color:#475569;margin-top:3px;">${catIcon(d.cat)} 📍 ${esc(d.place)}${d.offer ? " • 🎁 " + esc(d.offer) : ""}</div>
+      ${cleanPlaceText(d.place) ? `<div style="font-size:.8rem;color:#475569;margin-top:3px;">${catIcon(d.cat)} 📍 ${esc(cleanPlaceText(d.place))}</div>` : ""}${dirDescHtml(d.offer ? "🎁 " + d.offer : (d.desc || d.description || ""))}
       ${d.quietOffer ? `<div style="background:#fef3c7;border:1px dashed #f59e0b;border-radius:10px;padding:8px;margin-top:6px;font-weight:900;">🎁 عرض الساعة الهادية: ${esc(d.quietOffer)}</div>` : ""}
       ${d._dist && d._dist < 1e9 ? `<div style="font-size:.8rem;margin-top:3px;font-weight:900;color:#0369a1;">📍 على بعد ${d._dist < 1000 ? d._dist + " متر" : (d._dist / 1000).toFixed(1) + " كم"} منك</div>` : ""}
-      <div style="font-size:.8rem;margin-top:3px;font-weight:800;">${d.hasShop ? (d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>' : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>') : ""}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>
+      ${(dirStatusHtml(d) || d.shopHours) ? `<div style="font-size:.8rem;margin-top:3px;font-weight:800;">${dirStatusHtml(d)}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>` : ""}
       <div class="dir-actions">
         ${(() => { const B = dirButtons(d); return `
         ${B.order && d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-cat="${esc(d.cat || "")}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {cat:this.dataset.cat, photo:this.dataset.photo})">${activityOrderLabel(d.cat, d.hasMenu)}</button>` : ""}
@@ -5006,7 +5284,7 @@ function renderDirectoryLocal() {
   document.getElementById("directory-list").innerHTML = items.map(d => `
     <div class="dir-item">
       <div style="font-weight:800;">${esc(d.name)} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
-      <div style="font-size:.8rem;color:#475569;margin-top:3px;">📍 ${esc(d.place)} • ${esc(d.offer)}</div>
+      ${cleanPlaceText(d.place) ? `<div style="font-size:.8rem;color:#475569;margin-top:3px;">📍 ${esc(cleanPlaceText(d.place))}</div>` : ""}${dirDescHtml(d.offer)}
       <div class="dir-actions">
         ${safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
         ${d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}

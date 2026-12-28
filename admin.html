@@ -615,11 +615,15 @@ tbody tr:hover{background:#fffaf0}
     <h4>🎙️ نشر حلقة جديدة</h4>
     <label>عنوان الحلقة</label><input id="radio-title" placeholder="مثال: نشرة الصبح — الثلاثاء" />
     <label>نص الحلقة</label><textarea id="radio-text" rows="4" placeholder="حالة الطريق، أسعار السوق، عروض النهاردة..."></textarea>
+    <div style="border:2px solid var(--brand);border-radius:14px;padding:10px 12px;margin:10px 0;background:rgba(245,158,11,.08);">
+      <label for="radio-publish" style="font-weight:900;">🗓️ موعد نشر الحلقة — التاريخ والساعة</label>
+      <input id="radio-publish" type="datetime-local" />
+      <div class="muted" style="font-size:.82rem;margin-top:4px;">سيبه فاضي = الحلقة تنشر فوراً. اختر معاد جاي = الحلقة تتجدول وما تظهرش للعملاء قبل معادها، وبعدين تظهر لوحدها.</div>
+    </div>
     <label>ملف الحلقة الصوتي (اختره من جهازك — المنصة ترفعه وتعمل رابط تشغيله لوحدها، حتى 8MB)</label><input id="radio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.webm,.flac" onchange="previewAudioFile('radio-file','radio-file-preview')" /><div id="radio-file-preview"></div>
     <label>أو رابط تسجيل صوتي (اختياري)</label><input id="radio-audio" placeholder="https://..." />
-    <label>موعد النشر (اختياري — سيبه فاضي للنشر فوراً)</label><input id="radio-publish" type="datetime-local" />
     <label>راعي الحلقة (اختياري)</label><input id="radio-sponsor" placeholder="مثال: سوبر ماركت النور" />
-    <button class="btn btn-sm" onclick="addRadio(this)">📻 ارفع وانشر الحلقة</button>
+    <button class="btn btn-sm" onclick="addRadio(this)">📻 ارفع الحلقة وانشرها أو جدولها</button>
     <div id="radio-episodes"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h4>💬 شريط رسائل الراديو</h4>
@@ -1914,11 +1918,20 @@ function renderRadioPanel() {
   const epBox = document.getElementById("radio-episodes");
   const episodes = (r.episodes || []).filter(e => !shownOnly || !e.hidden);
   epBox.innerHTML = episodes.length
-    ? "<b>🎙️ الحلقات</b>" + episodes.map(e =>
-      `<div style="border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin:6px 0;${e.hidden ? "opacity:.55;" : ""}">${e.title}${e.sponsor ? " · برعاية " + e.sponsor : ""}
-      <span class="muted">${e.hidden ? "🔴 مخفية من العملاء" : "🟢 ظاهرة للعملاء"}</span><br>
+    ? "<b>🎙️ الحلقات ومواعيد نشرها</b>" + episodes.map(e => {
+      const state = e.hidden ? "🔴 مخفية من العملاء"
+        : e.scheduled ? "🗓️ مجدولة — هتظهر للعملاء في " + e.publishAt
+        : "🟢 ظاهرة للعملاء" + (e.publishAt ? " من " + e.publishAt : " دلوقتي");
+      return `<div style="border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin:6px 0;${e.hidden ? "opacity:.55;" : ""}"><b>${esc(e.title)}</b>${e.sponsor ? " · برعاية " + esc(e.sponsor) : ""}
+      <span class="muted">${state}</span>
+      <label for="rep-publish-${e.id}" style="font-weight:800;">🗓️ موعد النشر (تاريخ وساعة)</label>
+      <input id="rep-publish-${e.id}" type="datetime-local" value="${esc((e.publishAt || "").replace(" ", "T"))}" />
+      <div class="muted" style="font-size:.8rem;">غيّر المعاد واحفظه من غير إعادة رفع الصوت. سيبه فاضي وانشر دلوقتي = تظهر فوراً.</div>
+      <button class="btn btn-sm" onclick="saveEpisodeSchedule('${e.id}')">💾 احفظ موعد النشر</button>
+      <button class="btn btn-sm" onclick="publishEpisodeNow('${e.id}')">📻 انشر دلوقتي</button>
       <button class="btn btn-sm" onclick="toggleEpisode('${e.id}', ${e.hidden ? "false" : "true"})">${e.hidden ? "👁️ اظهرها" : "🙈 اخفيها"}</button>
-      <button class="btn btn-sm" onclick="deleteRadioItem('admin_radio_episode_delete','${e.id}','الحلقة')">🗑️ حذف نهائي</button></div>`).join("")
+      <button class="btn btn-sm" onclick="deleteRadioItem('admin_radio_episode_delete','${e.id}','الحلقة')">🗑️ حذف نهائي</button></div>`;
+    }).join("")
     : "<p class=muted>مفيش حلقات في العرض ده.</p>";
   const messages = (r.messages || []).filter(m => !shownOnly || m.status !== "hidden");
   box.innerHTML = messages.length ? messages.map(m => {
@@ -1943,6 +1956,17 @@ function renderRadioPanel() {
 async function toggleEpisode(id, hide) {
   const r = await adminApi("admin_radio_episode_update", { id: id, hidden: hide });
   radioMsg(r.ok ? (hide ? "🙈 الحلقة اتخفت من العملاء ولسه موجودة عندك" : "✅ الحلقة رجعت ظاهرة للعملاء") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
+}
+async function saveEpisodeSchedule(id) {
+  const el = document.getElementById("rep-publish-" + id);
+  const r = await adminApi("admin_radio_episode_update", { id: id, publishAt: el ? el.value : "" });
+  radioMsg(r.ok ? "✅ " + (r.message || "موعد النشر اتحفظ") : "⚠ " + (r.error || "حصل خطأ"), r.ok);
+  if (r.ok) loadRadioPanel();
+}
+async function publishEpisodeNow(id) {
+  const r = await adminApi("admin_radio_episode_update", { id: id, publishAt: "", hidden: false });
+  radioMsg(r.ok ? "✅ الحلقة ظاهرة للعملاء دلوقتي 📻" : "⚠ " + (r.error || "حصل خطأ"), r.ok);
   if (r.ok) loadRadioPanel();
 }
 async function deleteRadioItem(action, id, label) {

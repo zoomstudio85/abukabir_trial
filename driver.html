@@ -417,20 +417,58 @@ html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{backgr
 </style>
 <script id="abukabir-theme-js">
 (function(){try{
- var saved=localStorage.getItem("abukabir_theme");
+ var saved=localStorage.getItem("abukabir_theme_v2");
  var darkPage=/(admin|driver)\.html/.test(location.pathname);
- document.documentElement.dataset.theme=saved||(darkPage?"dark":"light");
+ document.documentElement.dataset.theme=(saved==="dark"||saved==="light")?saved:"light";
  document.addEventListener("DOMContentLoaded",function(){
   if(document.getElementById("theme-toggle"))return;
   var b=document.createElement("button");b.id="theme-toggle";b.type="button";
   b.title="الوضع الليلي / النهاري";b.setAttribute("aria-label","الوضع الليلي أو النهاري");
   var paint=function(){b.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";};
   b.onclick=function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
-   document.documentElement.dataset.theme=next;try{localStorage.setItem("abukabir_theme",next);}catch(e){}paint();};
+   document.documentElement.dataset.theme=next;try{localStorage.setItem("abukabir_theme_v2",next);}catch(e){}paint();};
   paint();document.body.appendChild(b);
  });
 }catch(e){}})();
 </script>
+
+<style id="urgent-theme-contrast">
+/* تباين صارم للوضعين: لا أبيض على أبيض ولا غامق على غامق */
+html[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--card:#fff;--surface:#fff;--surface2:#eef3fa;--ink:#14202e;--muted:#43566d;--border:#cbd8e8;--line:#cbd8e8;--navy:#0f2a4a;--navy-2:#1d4e79;--brand-soft:#fef3c7;--link:#075985}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#16233a;--surface:#16233a;--surface2:#1e3355;--ink:#f8fafc;--muted:#c3d2e5;--border:#3a557c;--line:#3a557c;--navy:#dbeafe;--navy-2:#93c5fd;--brand-soft:#3a2c07;--link:#93c5fd}
+html body{background:var(--bg)!important;color:var(--ink)!important}
+html body :where(p,span,div,label,li,td,th,h1,h2,h3,h4,h5,h6,small,strong,b,summary){color:inherit!important}
+html body :where(.muted,.stat-sub,.presence,.fld-status,.map-hint2,.legal-note,.stu-meta,.dir-meta){color:var(--muted)!important}
+html body :where(.card,.panel,.modal-box,.student,.dir-item,.lux-svc,.vcard,.table-wrap,.big-point,.lessons-box,.ridealong-card,.profile-bar,.order-rect,.bid-card,.shop-order,.job,.banner,.sponsor-card,.dispatch-card,.adreq-card,.stat-card,.kpi,.box,.lock-box,.city-fold>summary,.ask-result,.trip-empty-note){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
+html body :where(input,select,textarea){background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--border)!important}
+html body :where(input,textarea)::placeholder{color:var(--muted)!important;opacity:1!important}
+html body :where(.btn-secondary,.secondary,.tab,.tab-btn,.sort-pill,.chip,.mm,.icon-btn,.btn-hdr,.vc-speak,.btn-cv,.speak-btn){background:var(--surface2)!important;color:var(--ink)!important;border-color:var(--border)!important}
+html body :where(.btn-primary,.btn-brand,.adx-btn.go,.offer-accept){background:#c2410c!important;color:#fff!important;border-color:#9a3412!important}
+html body :where(.btn-primary,.btn-brand,.adx-btn.go,.offer-accept) :where(span,strong,b){color:#fff!important}
+html body :where(.offer-reject,.btn-danger){background:#b91c1c!important;color:#fff!important}
+html body :where(.wa,.btn-ok){background:#15803d!important;color:#fff!important}
+html body a{color:var(--link)!important}
+html body :where(.bottom-nav,.shop-tabs,.drv-tabs,.order-sticky,.tabs){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
+html body :where(.nav-btn,.tab,.tab-btn){color:var(--ink)!important}
+html body :where(.nav-btn.active,.tab.active,.tab-btn.active,.sort-pill.active,.mm.active){background:#c2410c!important;color:#fff!important}
+html body :where(.nav-btn.active,.tab.active,.tab-btn.active,.sort-pill.active,.mm.active) :where(span,strong,b){color:#fff!important}
+html body th{background:var(--surface2)!important;color:var(--ink)!important}
+html body td{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
+html body :where(.pill,.badge,.t-chip,.ad-tag,.status-pill-btn){background:var(--surface2)!important;color:var(--ink)!important;border:1px solid var(--border)!important}
+html body [style*="background:#fff"],html body [style*="background: #fff"],html body [style*="background:white"],html body [style*="background:#ffffff"],html body [style*="background:#f8"],html body [style*="background:#f1"],html body [style*="background:#eef"],html body [style*="background:#fef"],html body [style*="background:#fffbeb"],html body [style*="background:#ecfdf5"],html body [style*="background:#e0f2fe"]{background:var(--surface)!important;color:var(--ink)!important}
+html[data-theme="light"] body [style*="background:#0"],html[data-theme="light"] body [style*="background:#1"],html[data-theme="light"] body [style*="background:#16233a"],html[data-theme="light"] body [style*="background:#1e3355"],html[data-theme="light"] body [style*="background:#334155"],html[data-theme="light"] body [style*="background:#052e16"]{background:var(--surface)!important;color:var(--ink)!important}
+html body [style*="color:#fff"],html body [style*="color: #fff"],html body [style*="color:#f1f5f9"],html body [style*="color:#e2e8f0"],html body [style*="color:#cbd5e1"],html body [style*="color:#94a3b8"]{color:var(--ink)!important}
+html body [style*="color:#14202e"],html body [style*="color:#0f2a4a"],html body [style*="color:#0f172a"],html body [style*="color:#334155"],html body [style*="color:#475569"],html body [style*="color:#64748b"]{color:var(--ink)!important}
+html body :where(header,.lux-hero,#radio-card,#ask-town-card,.maintenance-overlay){background:linear-gradient(135deg,#0f2a4a,#1d4e79)!important;color:#fff!important}
+html body :where(header,.lux-hero,#radio-card,#ask-town-card) :where(p,span,div,label,li,h1,h2,h3,h4,small,strong,b){color:#fff!important}
+html body :where(header,.lux-hero,#radio-card,#ask-town-card) :where(input,select,textarea){background:#fff!important;color:#14202e!important}
+html body :where(header,.lux-hero,#radio-card,#ask-town-card) :where(input,textarea)::placeholder{color:#43566d!important}
+html body :where(header,.lux-hero,#radio-card,#ask-town-card) .btn-secondary{background:#fff!important;color:#0f2a4a!important}
+html body #theme-toggle{background:var(--surface)!important;color:var(--ink)!important;border:2px solid var(--border)!important}
+html body :where(button,input,select,textarea,a):focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
+html body :where(button:disabled,input:disabled,select:disabled,textarea:disabled){opacity:.72!important;color:var(--muted)!important}
+html body .tab-panel{animation:none!important;transition:none!important}
+</style>
 </head>
 <body>
 
@@ -1275,7 +1313,8 @@ async function fetchOrders(manual) {
   tc.style.display = "none"; tc.dataset.active = "";
   document.getElementById("incoming-card").style.display = (driverTab === "stats" || driverTab === "account") ? "none" : "block";
 
-  const pending = orders.filter(o => o.Status === "pending_offers").reverse();
+  const seenOrderIds = new Set();
+  const pending = orders.filter(o => o.Status === "pending_offers" && !seenOrderIds.has(String(o.ID)) && seenOrderIds.add(String(o.ID))).reverse();
   const offers = pending.filter(o => o.Mode === "direct");
   const bidding = pending.filter(o => o.Mode !== "direct");
   const list = offers.concat(bidding);
@@ -1313,7 +1352,8 @@ async function fetchOrders(manual) {
         <div class="order-route">🟢 من: ${pickupH}<br>🏁 إلى: ${dropH}</div>
         <div class="offer-actions">
           <button type="button" class="offer-accept" data-id="${esc(o.ID)}" onclick="acceptDirect(this.dataset.id)">✅ قبول</button>
-          ${forMe ? `<button type="button" class="offer-reject" data-id="${esc(o.ID)}" onclick="rejectDirect(this.dataset.id)">❌ رفض</button>` : ""}
+          <button type="button" class="offer-reject" data-id="${esc(o.ID)}" onclick="rejectDirect(this.dataset.id)">❌ رفض</button>
+          <button type="button" class="btn btn-brand" data-id="${esc(o.ID)}" data-price="${esc(parseInt(String(o.Price || "20").replace(/[^0-9]/g, ""), 10) || 20)}" onclick="negotiateDirect(this.dataset.id,this.dataset.price)">💬 تفاوض</button>
         </div>
       </div>`;
     }
@@ -1357,6 +1397,18 @@ async function acceptDirect(orderId) {
   fetchOrders(false);
 }
 
+async function negotiateDirect(orderId, basePrice) {
+  const v = prompt("اكتب السعر اللي يناسبك (ج)", basePrice || 20);
+  if (v === null) return;
+  const offerPrice = Math.round(Number(v));
+  if (!offerPrice || offerPrice < 1 || offerPrice > 5000) { alert("اكتب سعر صحيح"); return; }
+  try {
+    const data = await apiPost("submit_bid", { token: driverToken, orderId, offerPrice, note: "عرض تفاوض من السواق" });
+    if (!data.ok) alert(data.error || "تعذر إرسال التفاوض");
+    else speakArabic("تم إرسال عرضك للعميل");
+  } catch (e) { alert(netMsg(e)); return; }
+  lastOpenSig = ""; fetchOrders(false);
+}
 async function rejectDirect(orderId) {
   try {
     const data = await apiPost("reject_direct", { token: driverToken, orderId });

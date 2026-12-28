@@ -343,103 +343,6 @@ tbody tr:hover{background:#fffaf0}
 .t-violet{background:#ece7fb}.t-cyan{background:#e0f4f7}.t-orange{background:#fdeadb}.t-slate{background:#e8edf3}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style id="abukabir-theme-css">
-#theme-toggle{position:fixed;top:64px;inset-inline-end:10px;z-index:9997;width:42px;height:42px;border-radius:50%;
- border:1px solid var(--border,#cbd5e1);background:var(--card,#fff);color:var(--ink,#0f172a);font-size:1.15rem;
- box-shadow:0 8px 20px rgba(15,42,74,.2);cursor:pointer}
-html[data-theme="dark"]{--bg:#0b1220;--card:#16233a;--ink:#f1f5f9;--muted:#a8b8cc;--border:#2b3d5c;--line:#2b3d5c;--navy:#dbeafe;--navy-2:#1d4e79;--brand-soft:#3a2c07}
-html[data-theme="dark"] body{background:#0b1220!important;color:#f1f5f9!important}
-html[data-theme="dark"] .card,html[data-theme="dark"] .modal-box,html[data-theme="dark"] .dir-item,
-html[data-theme="dark"] .student,html[data-theme="dark"] .panel,html[data-theme="dark"] .lux-svc,
-html[data-theme="dark"] .vcard,html[data-theme="dark"] .table-wrap{background:#16233a!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
-html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
- background:#0f1c30!important;color:#f1f5f9!important;border-color:#2b3d5c!important}
-html[data-theme="dark"] .btn-secondary,html[data-theme="dark"] .secondary,html[data-theme="dark"] .tab,
-html[data-theme="dark"] .tab-btn,html[data-theme="dark"] .sort-pill,html[data-theme="dark"] .chip{
- background:#1e3355!important;color:#e2e8f0!important;border-color:#2b3d5c!important}
-html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .shop-tabs,html[data-theme="dark"] .drv-tabs,
-html[data-theme="dark"] .order-sticky{background:rgba(15,28,48,.96)!important;color:#f1f5f9!important}
-html[data-theme="dark"] .muted,html[data-theme="dark"] label{color:#a8b8cc!important}
-html[data-theme="dark"] .lux-svc b,html[data-theme="dark"] .vc-name,html[data-theme="dark"] h1,
-html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#f1f5f9!important}
-html[data-theme="dark"] td{color:#e2e8f0;border-color:#2b3d5c}
-html[data-theme="light"]{--bg:#f4f6f9;--card:#ffffff;--ink:#14202e;--muted:#5b6b7f;--border:#dbe4ef;--line:#dbe4ef;--navy:#0f2a4a;--brand-soft:#fef3c7}
-html[data-theme="light"] body{background:#f4f6f9!important;color:#14202e!important}
-html[data-theme="light"] .card,html[data-theme="light"] .modal-box,html[data-theme="light"] .panel,
-html[data-theme="light"] .student,html[data-theme="light"] .dir-item{background:#fff!important;color:#14202e!important}
-html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
- background:#fff!important;color:#14202e!important}
-
-/* تباين الوضعين: إصلاح عناصر كانت مش باينة */
-html[data-theme="dark"] th{background:#1e3355!important;color:#fbbf24!important}
-html[data-theme="dark"] .stat-sub,html[data-theme="dark"] .presence,html[data-theme="dark"] small{color:#b6c6da!important}
-html[data-theme="dark"] .preview-box,html[data-theme="dark"] .radar-box{background:#101f38!important;color:#e2e8f0!important}
-html[data-theme="dark"] [style*="background:#fff"],html[data-theme="dark"] [style*="background: #fff"],
-html[data-theme="dark"] [style*="background:white"],html[data-theme="dark"] [style*="background:#ffffff"]{background:#16233a!important;color:#f1f5f9!important}
-html[data-theme="dark"] [style*="color:#14202e"],html[data-theme="dark"] [style*="color:#0f2a4a"],
-html[data-theme="dark"] [style*="color:#334155"],html[data-theme="dark"] [style*="color:#475569"]{color:#e2e8f0!important}
-html[data-theme="dark"] a{color:#93c5fd}
-html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fa6bf!important}
-html[data-theme="light"] th{background:#e8eef7!important;color:#0f2a4a!important}
-html[data-theme="light"] .stat-sub,html[data-theme="light"] .presence,html[data-theme="light"] small{color:#475569!important}
-html[data-theme="light"] [style*="color:#e2e8f0"],html[data-theme="light"] [style*="color:#cbd5e1"],
-html[data-theme="light"] [style*="color:#f1f5f9"]{color:#14202e!important}
-html[data-theme="light"] .radar-box,html[data-theme="light"] .preview-box{background:#eef3fa!important;color:#14202e!important}
-</style>
-<script id="abukabir-theme-js">
-(function(){try{
- var saved=localStorage.getItem("abukabir_theme_v2");
- var darkPage=/(admin|driver)\.html/.test(location.pathname);
- document.documentElement.dataset.theme=(saved==="dark"||saved==="light")?saved:"light";
- document.addEventListener("DOMContentLoaded",function(){
-  if(document.getElementById("theme-toggle"))return;
-  var b=document.createElement("button");b.id="theme-toggle";b.type="button";
-  b.title="الوضع الليلي / النهاري";b.setAttribute("aria-label","الوضع الليلي أو النهاري");
-  var paint=function(){b.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";};
-  b.onclick=function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
-   document.documentElement.dataset.theme=next;try{localStorage.setItem("abukabir_theme_v2",next);}catch(e){}paint();};
-  paint();document.body.appendChild(b);
- });
-}catch(e){}})();
-</script>
-
-<style id="urgent-theme-contrast">
-/* تباين صارم للوضعين: لا أبيض على أبيض ولا غامق على غامق */
-html[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--card:#fff;--surface:#fff;--surface2:#eef3fa;--ink:#14202e;--muted:#43566d;--border:#cbd8e8;--line:#cbd8e8;--navy:#0f2a4a;--navy-2:#1d4e79;--brand-soft:#fef3c7;--link:#075985}
-html[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#16233a;--surface:#16233a;--surface2:#1e3355;--ink:#f8fafc;--muted:#c3d2e5;--border:#3a557c;--line:#3a557c;--navy:#dbeafe;--navy-2:#93c5fd;--brand-soft:#3a2c07;--link:#93c5fd}
-html body{background:var(--bg)!important;color:var(--ink)!important}
-html body :where(p,span,div,label,li,td,th,h1,h2,h3,h4,h5,h6,small,strong,b,summary){color:inherit!important}
-html body :where(.muted,.stat-sub,.presence,.fld-status,.map-hint2,.legal-note,.stu-meta,.dir-meta){color:var(--muted)!important}
-html body :where(.card,.panel,.modal-box,.student,.dir-item,.lux-svc,.vcard,.table-wrap,.big-point,.lessons-box,.ridealong-card,.profile-bar,.order-rect,.bid-card,.shop-order,.job,.banner,.sponsor-card,.dispatch-card,.adreq-card,.stat-card,.kpi,.box,.lock-box,.city-fold>summary,.ask-result,.trip-empty-note){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
-html body :where(input,select,textarea){background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--border)!important}
-html body :where(input,textarea)::placeholder{color:var(--muted)!important;opacity:1!important}
-html body :where(.btn-secondary,.secondary,.tab,.tab-btn,.sort-pill,.chip,.mm,.icon-btn,.btn-hdr,.vc-speak,.btn-cv,.speak-btn){background:var(--surface2)!important;color:var(--ink)!important;border-color:var(--border)!important}
-html body :where(.btn-primary,.btn-brand,.adx-btn.go,.offer-accept){background:#c2410c!important;color:#fff!important;border-color:#9a3412!important}
-html body :where(.btn-primary,.btn-brand,.adx-btn.go,.offer-accept) :where(span,strong,b){color:#fff!important}
-html body :where(.offer-reject,.btn-danger){background:#b91c1c!important;color:#fff!important}
-html body :where(.wa,.btn-ok){background:#15803d!important;color:#fff!important}
-html body a{color:var(--link)!important}
-html body :where(.bottom-nav,.shop-tabs,.drv-tabs,.order-sticky,.tabs){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
-html body :where(.nav-btn,.tab,.tab-btn){color:var(--ink)!important}
-html body :where(.nav-btn.active,.tab.active,.tab-btn.active,.sort-pill.active,.mm.active){background:#c2410c!important;color:#fff!important}
-html body :where(.nav-btn.active,.tab.active,.tab-btn.active,.sort-pill.active,.mm.active) :where(span,strong,b){color:#fff!important}
-html body th{background:var(--surface2)!important;color:var(--ink)!important}
-html body td{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}
-html body :where(.pill,.badge,.t-chip,.ad-tag,.status-pill-btn){background:var(--surface2)!important;color:var(--ink)!important;border:1px solid var(--border)!important}
-html body [style*="background:#fff"],html body [style*="background: #fff"],html body [style*="background:white"],html body [style*="background:#ffffff"],html body [style*="background:#f8"],html body [style*="background:#f1"],html body [style*="background:#eef"],html body [style*="background:#fef"],html body [style*="background:#fffbeb"],html body [style*="background:#ecfdf5"],html body [style*="background:#e0f2fe"]{background:var(--surface)!important;color:var(--ink)!important}
-html[data-theme="light"] body [style*="background:#0"],html[data-theme="light"] body [style*="background:#1"],html[data-theme="light"] body [style*="background:#16233a"],html[data-theme="light"] body [style*="background:#1e3355"],html[data-theme="light"] body [style*="background:#334155"],html[data-theme="light"] body [style*="background:#052e16"]{background:var(--surface)!important;color:var(--ink)!important}
-html body [style*="color:#fff"],html body [style*="color: #fff"],html body [style*="color:#f1f5f9"],html body [style*="color:#e2e8f0"],html body [style*="color:#cbd5e1"],html body [style*="color:#94a3b8"]{color:var(--ink)!important}
-html body [style*="color:#14202e"],html body [style*="color:#0f2a4a"],html body [style*="color:#0f172a"],html body [style*="color:#334155"],html body [style*="color:#475569"],html body [style*="color:#64748b"]{color:var(--ink)!important}
-html body :where(header,.lux-hero,#radio-card,#ask-town-card,.maintenance-overlay){background:linear-gradient(135deg,#0f2a4a,#1d4e79)!important;color:#fff!important}
-html body :where(header,.lux-hero,#radio-card,#ask-town-card) :where(p,span,div,label,li,h1,h2,h3,h4,small,strong,b){color:#fff!important}
-html body :where(header,.lux-hero,#radio-card,#ask-town-card) :where(input,select,textarea){background:#fff!important;color:#14202e!important}
-html body :where(header,.lux-hero,#radio-card,#ask-town-card) :where(input,textarea)::placeholder{color:#43566d!important}
-html body :where(header,.lux-hero,#radio-card,#ask-town-card) .btn-secondary{background:#fff!important;color:#0f2a4a!important}
-html body #theme-toggle{background:var(--surface)!important;color:var(--ink)!important;border:2px solid var(--border)!important}
-html body :where(button,input,select,textarea,a):focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
-html body :where(button:disabled,input:disabled,select:disabled,textarea:disabled){opacity:.72!important;color:var(--muted)!important}
-html body .tab-panel{animation:none!important;transition:none!important}
-</style>
 </head>
 <body>
 
@@ -486,7 +389,7 @@ html body .tab-panel{animation:none!important;transition:none!important}
     </button>
     <button type="button" class="stat-card" id="kpi-card-all" onclick="showOnlineDrivers()">
       <div style="color:var(--muted);font-size:.8rem;">🟢 سواقين متصلين الآن</div>
-      <div class="stat-val" style="color:#e2e8f0;" id="st-active-drv">0</div>
+      <div class="stat-val" style="color:var(--navy);" id="st-active-drv">0</div>
       <div class="stat-sub">اضغط لعرض مين متصل · طلبات النهاردة: <span id="st-orders">0</span></div>
     </button>
   </div>
@@ -496,38 +399,41 @@ html body .tab-panel{animation:none!important;transition:none!important}
   <div id="admin-summary" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;line-height:2;"></div>
   <input id="admin-tab-search" placeholder="🔎 دور على تبويب في الأدمن..." oninput="filterAdminTabs(this.value)" style="width:100%;margin-bottom:8px;" />
   <div class="tabs" style="display:block;">
-    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:10px 0 6px;">🚦 التشغيل اليومي</div>
-    <button class="tab-btn active" onclick="openPanel('p-radar', this)">📡 الرادار الحي</button>
-    <button class="tab-btn" onclick="openPanel('p-orders', this)">📋 الطلبات والعروض</button>
-    <button class="tab-btn" onclick="openPanel('p-dash', this); loadDashboard()">📊 لوحة الأرقام</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🚦 التشغيل اليومي</div>
+    <button data-group="ops" class="tab-btn active" onclick="openPanel('p-radar', this)">📡 الرادار الحي</button>
+    <button data-group="ops" class="tab-btn" onclick="openPanel('p-orders', this)">📋 الطلبات والعروض</button>
+    <button data-group="ops" class="tab-btn" onclick="openPanel('p-dash', this); loadDashboard()">📊 لوحة الأرقام</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📢 الإعلانات</div>
+    <button data-group="ads" class="tab-btn" onclick="openPanel('p-ads', this)">البانر الإعلاني والراعي</button>
+    <button data-group="ads" class="tab-btn" onclick="openPanel('p-adreq', this)">📥 طلبات الإعلان <span id="adreq-badge" class="adreq-badge" style="display:none;"></span></button>
+    <button data-group="ads" class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
+    <button data-group="ads" class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط الأخبار</button>
+    <button data-group="ads" class="tab-btn" onclick="openPanel('p-directory', this); renderAdminDirectory()">📒 دليل البلد</button>
+    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🗂️ إدارة الصفحات</div>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-teachers', this); loadTeachers()">🎓 المدرسين وصفحة المدرس</button>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-exam', this); loadExamAdmin()">🌙 مراجعة ليلة الامتحان — مراجعات وحصص خاصة</button>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-craftsmen', this); loadCraftsmen()">🔧 الصنايعية المعتمدين وصيانة البيوت</button>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-weddings', this); loadWeddings()">💍 فرح البلد — مناسبات البلد</button>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-night', this); loadNightAdmin()">🌙 صيدلية ليل البلد — مناوبة وطلبات دواء</button>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-realestate', this); loadRealEstateAdmin()">🏠 عقارات البلد بدون وسيط — بيع وشراء وإيجار</button>
+    <button data-group="pages" class="tab-btn" onclick="openPanel('p-provider-pages', this); renderProviderPages()">🔗 صفحات مقدمي الخدمة — روابط جاهزة</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🛺 السواقين</div>
-    <button class="tab-btn" onclick="openPanel('p-drivers', this)">إدارة السائقين والـ CV</button>
-    <button class="tab-btn" onclick="openPanel('p-drvreq', this); loadDrvRequests()">طلبات السواقين <span id="drvreq-badge" class="adreq-badge" style="display:none;"></span></button>
-    <button class="tab-btn" onclick="openPanel('p-ratings', this); loadRatings()">⭐ تقييمات السائقين</button>
-    <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📢 الإعلانات والمحلات</div>
-    <button class="tab-btn" onclick="openPanel('p-ads', this)">البانر الإعلاني والراعي</button>
-    <button class="tab-btn" onclick="openPanel('p-adreq', this)">📥 طلبات الإعلان <span id="adreq-badge" class="adreq-badge" style="display:none;"></span></button>
-    <button class="tab-btn" onclick="openPanel('p-booking', this); loadBooking()">📅 حجز المساحات</button>
-    <button class="tab-btn" onclick="openPanel('p-news', this)">📰 شريط الأخبار</button>
-    <button class="tab-btn" onclick="openPanel('p-teachers', this); loadTeachers()">🎓 المدرسين وصفحة المدرس</button>
-    <button class="tab-btn" onclick="openPanel('p-exam', this); loadExamAdmin()">🌙 مراجعة ليلة الامتحان — مراجعات وحصص خاصة</button>
-    <button class="tab-btn" onclick="openPanel('p-craftsmen', this); loadCraftsmen()">🔧 الصنايعية المعتمدين وصيانة البيوت</button>
-    <button class="tab-btn" onclick="openPanel('p-weddings', this); loadWeddings()">💍 فرح البلد — مناسبات البلد</button>
-    <button class="tab-btn" onclick="openPanel('p-night', this); loadNightAdmin()">🌙 صيدلية ليل البلد — مناوبة وطلبات دواء</button>
-    <button class="tab-btn" onclick="openPanel('p-realestate', this); loadRealEstateAdmin()">🏠 عقارات البلد بدون وسيط — بيع وشراء وإيجار</button>
-    <button class="tab-btn" onclick="openPanel('p-provider-pages', this); renderProviderPages()">🔗 صفحات مقدمي الخدمة — روابط جاهزة</button>
+    <button data-group="drivers" class="tab-btn" onclick="openPanel('p-drivers', this)">إدارة السائقين والـ CV</button>
+    <button data-group="drivers" class="tab-btn" onclick="openPanel('p-drvreq', this); loadDrvRequests()">طلبات السواقين <span id="drvreq-badge" class="adreq-badge" style="display:none;"></span></button>
+    <button data-group="drivers" class="tab-btn" onclick="openPanel('p-ratings', this); loadRatings()">⭐ تقييمات السائقين</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">📻 راديو أبو كبير</div>
-    <button class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
-    <button class="tab-btn" onclick="openPanel('p-occasions', this); loadOccasionsAdmin()">🕊️ مناسبات البلد — أفراح وعزاء ومولود ونجاح</button>
-    <button class="tab-btn" onclick="openPanel('p-poll', this); loadPollAdmin()">❓ سؤال البلد اليومي — تصويت وراعي وجائزة</button>
-    <button class="tab-btn" onclick="openPanel('p-guess', this); loadGuessAdmin()">🕵️ مين ده يا بلد؟ — لعبة تخمين أسبوعية</button>
-    <button class="tab-btn" onclick="openPanel('p-race', this); loadRaceAdmin()">🛺 سباق توكتوك البلد — لعبة وجدول أبطال</button>
+    <button data-group="radio" class="tab-btn" onclick="openPanel('p-radio', this); loadRadioPanel()">📻 راديو أبو كبير — الحلقات والرسائل والمفقودات</button>
+    <button data-group="radio" class="tab-btn" onclick="openPanel('p-occasions', this); loadOccasionsAdmin()">🕊️ مناسبات البلد — أفراح وعزاء ومولود ونجاح</button>
+    <button data-group="radio" class="tab-btn" onclick="openPanel('p-poll', this); loadPollAdmin()">❓ سؤال البلد اليومي — تصويت وراعي وجائزة</button>
+    <button data-group="radio" class="tab-btn" onclick="openPanel('p-guess', this); loadGuessAdmin()">🕵️ مين ده يا بلد؟ — لعبة تخمين أسبوعية</button>
+    <button data-group="radio" class="tab-btn" onclick="openPanel('p-race', this); loadRaceAdmin()">🛺 سباق توكتوك البلد — لعبة وجدول أبطال</button>
     <div style="color:var(--muted);font-size:.8rem;font-weight:800;margin:12px 0 6px;">🎛 التحكم والإعدادات</div>
-    <button class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 مفاتيح الخدمات وتحكم المزايا</button>
-    <button class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
-    <button class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
-    <button class="tab-btn" onclick="openPanel('p-supervisors', this); loadSupervisors()">👥 المشرفون والصلاحيات</button>
-    <button class="tab-btn" onclick="openPanel('p-system', this); loadSystemPanel()">🧰 وضع الصيانة ونسخ الإعدادات والسجل</button>
+    <button data-group="settings" class="tab-btn" onclick="openPanel('p-features', this); loadFeatures()">🎛 مفاتيح الخدمات وتحكم المزايا</button>
+    <button data-group="settings" class="tab-btn" onclick="openPanel('p-pricing', this)">💰 التسعيرة</button>
+    <button data-group="settings" class="tab-btn" onclick="openPanel('p-maint', this); loadMaint()">🛠 الصيانة</button>
+    <button data-group="settings" class="tab-btn" onclick="openPanel('p-supervisors', this); loadSupervisors()">👥 المشرفون والصلاحيات</button>
+    <button data-group="settings" class="tab-btn" onclick="openPanel('p-system', this); loadSystemPanel()">🧰 وضع الصيانة ونسخ الإعدادات والسجل</button>
+    <button data-group="settings" class="tab-btn" onclick="openPanel('p-voice', this); renderPrompts()">🔊 التسجيلات الصوتية للعميل</button>
   </div>
 
   <div id="p-provider-pages" class="panel">
@@ -1049,8 +955,8 @@ html body .tab-panel{animation:none!important;transition:none!important}
     <div id="features-msg" style="margin-top:10px;font-weight:800;font-size:.86rem;"></div>
     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 14px;" />
     <h3 style="margin-top:0;color:var(--brand);">🏪 اختصارات المحلات والدليل</h3>
-    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">إدارة المحلات والدليل وحسابات المحلات وعدد المندوبين المسموح وسجل توصيلات المحلات موجودة في تبويب «البانر الإعلاني والراعي» تحت قسم دليل الأنشطة.</p>
-    <button class="btn btn-sm" onclick="[...document.querySelectorAll('.tab-btn')].find(b=>b.textContent.includes('البانر الإعلاني')).click()">🏪 روح لإدارة المحلات والدليل</button>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">إدارة المحلات والدليل وحسابات المحلات وعدد المندوبين المسموح وسجل توصيلات المحلات موجودة في تبويب الإعلانات داخل «دليل البلد».</p>
+    <button class="btn btn-sm" onclick="gotoPanel('p-directory')">🏪 روح لإدارة المحلات والدليل</button>
   </div>
 
   <!-- تبويب الرادار التفاعلي والتوجيه الصوتي لسائق محدد -->
@@ -1210,9 +1116,9 @@ html body .tab-panel{animation:none!important;transition:none!important}
 
         <div class="preview-box">
           <img id="prev-drv-img" class="thumb" src="" alt="سائق" />
-          <span style="font-size:.78rem;color:#cbd5e1;">صورة السائق</span>
+          <span style="font-size:.78rem;color:var(--muted);">صورة السائق</span>
           <img id="prev-veh-img" class="thumb" src="" alt="مركبة" />
-          <span style="font-size:.78rem;color:#cbd5e1;">صورة المركبة</span>
+          <span style="font-size:.78rem;color:var(--muted);">صورة المركبة</span>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1388,7 +1294,7 @@ html body .tab-panel{animation:none!important;transition:none!important}
       <button class="btn btn-sm" style="margin-top:8px;" onclick="adjustCredit()">تنفيذ</button>
       <button class="btn btn-sm btn-ghost" style="margin-top:8px;" onclick="loadCreditLog()">📜 السجل</button>
       <div id="cr-msg" style="font-size:.82rem;margin-top:6px;"></div>
-      <div id="cr-log" style="font-size:.78rem;color:#cbd5e1;margin-top:6px;"></div>
+      <div id="cr-log" style="font-size:.78rem;color:var(--muted);margin-top:6px;"></div>
     </details>
   </div>
 
@@ -1548,20 +1454,18 @@ html body .tab-panel{animation:none!important;transition:none!important}
       </div>
     </div>
 
-    <hr style="border:0;border-top:1px solid var(--border);margin:22px 0 14px;" />
-    <h3 style="margin-top:0;color:var(--brand);">🔊 التسجيلات الصوتية للعميل</h3>
-    <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">سجّل كل جملة بصوتك (من موبايلك) واضغط «حفظ ونشر». أي جملة مش مسجّلة بتتقرا بصوت الموبايل الآلي.</div>
-    <div id="prm-list"></div>
-    <div id="prm-msg" style="color:var(--ok);font-weight:700;font-size:.84rem;"></div>
+  </div>
 
-    <hr style="border:0;border-top:1px solid var(--border);margin:22px 0 14px;" />
+  <div id="p-directory" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">📒 دليل البلد</h3>
+    <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">تبويب داخلي منفصل داخل الإعلانات: إدارة أنشطة ومحلات الدليل وحسابات المحلات وسجل توصيلاتها.</p>
     <h3 style="margin-top:0;color:var(--brand);">🛵 سجل توصيلات المحلات ومستحقاتها</h3>
     <input type="month" id="mo-month" style="width:170px;" /> <button class="btn btn-sm" onclick="loadMerchantOrders()">عرض</button>
     <div id="mo-sum" style="margin-top:8px;font-size:.84rem;"></div>
-    <div id="mo-list" style="margin-top:6px;font-size:.78rem;color:#cbd5e1;"></div>
+    <div id="mo-list" style="margin-top:6px;font-size:.78rem;color:var(--muted);"></div>
 
     <hr style="border:0;border-top:1px solid var(--border);margin:22px 0 14px;" />
-    <h3 style="margin-top:0;color:var(--brand);">📒 دليل أنشطة أبوكبير (بيظهر للعملاء في تاب «المدينة»)</h3>
+    <h3 style="margin-top:0;color:var(--brand);">📒 دليل البلد — أنشطة أبوكبير (بيظهر للعملاء في تاب «المدينة»)</h3>
     <label>اسم النشاط</label>
     <input type="text" id="dir-new-name" placeholder="مثال: صيدلية النور" />
     <label>التصنيف (مطاعم / صيدليات / عيادات / تعليم ...)</label>
@@ -1598,6 +1502,13 @@ html body .tab-panel{animation:none!important;transition:none!important}
     <h4 style="margin-top:16px;">الأنشطة المضافة</h4>
     <input type="text" id="admin-dir-q" placeholder="🔍 ابحث في الأنشطة" oninput="clearTimeout(window.__dq);window.__dq=setTimeout(renderAdminDirectory,300)" style="margin-bottom:8px;" />
     <div id="admin-dir-list"></div>
+  </div>
+
+  <div id="p-voice" class="panel">
+    <h3 style="margin-top:0;color:var(--brand);">🔊 التسجيلات الصوتية للعميل</h3>
+    <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">سجّل كل جملة بصوتك (من موبايلك) واضغط «حفظ ونشر». أي جملة مش مسجّلة بتتقرا بصوت الموبايل الآلي.</div>
+    <div id="prm-list"></div>
+    <div id="prm-msg" style="color:var(--ok);font-weight:700;font-size:.84rem;"></div>
   </div>
 </div>
 
@@ -1842,8 +1753,9 @@ async function saveAskControls() {
 }
 let __adminGroup = "ops";
 const ADMIN_GROUPS = [
-  ["ops", "🚦", "التشغيل اليومي"], ["ads", "📢", "الإعلانات والمحلات"],
-  ["drivers", "🛺", "السواقين"], ["radio", "📻", "الراديو"], ["settings", "🎛", "التحكم والإعدادات"]];
+  ["ops", "🚦", "التشغيل اليومي"], ["ads", "📢", "الإعلانات"],
+  ["pages", "🗂️", "إدارة الصفحات"], ["drivers", "🛺", "السواقين"],
+  ["radio", "📻", "الراديو"], ["settings", "🎛", "التحكم والإعدادات"]];
 function organizeAdminGroups() {
   const tabs = document.querySelector(".tabs"); if (!tabs || tabs.dataset.grouped) return;
   tabs.dataset.grouped = "1";
@@ -1851,11 +1763,11 @@ function organizeAdminGroups() {
   [...tabs.children].forEach(el => {
     if (el.tagName === "DIV") {
       const t = el.textContent;
-      cur = t.includes("السواقين") ? "drivers" : t.includes("الإعلانات") ? "ads" :
+      cur = t.includes("إدارة الصفحات") ? "pages" : t.includes("السواقين") ? "drivers" : t.includes("الإعلانات") ? "ads" :
         t.includes("راديو") ? "radio" : t.includes("التحكم") ? "settings" : "ops";
       el.style.display = "none"; return;
     }
-    if (el.classList && el.classList.contains("tab-btn")) el.dataset.group = cur;
+    if (el.classList && el.classList.contains("tab-btn") && !el.dataset.group) el.dataset.group = cur;
   });
   const nav = document.getElementById("admin-group-nav");
   nav.innerHTML = ADMIN_GROUPS.map(g =>
@@ -1863,19 +1775,23 @@ function organizeAdminGroups() {
        <div style="font-size:1.25rem;">${g[1]}</div><div style="font-weight:900;">${g[2]}</div></button>`).join("");
   setAdminGroup(__adminGroup);
 }
+function adminTabAllowed(b) {
+  const m = (b.getAttribute("onclick") || "").match(/openPanel\('([^']+)'/);
+  return !m || !PANEL_PERM[m[1]] || hasPerm(PANEL_PERM[m[1]]);
+}
+function paintAdminTabs() {
+  const q = ((document.getElementById("admin-tab-search") || {}).value || "").trim();
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const inView = q ? b.textContent.includes(q) : b.dataset.group === __adminGroup;
+    b.style.display = inView && adminTabAllowed(b) ? "" : "none";
+  });
+}
 function setAdminGroup(g) {
   __adminGroup = g;
   document.querySelectorAll("[data-gnav]").forEach(b => b.classList.toggle("active-filter", b.dataset.gnav === g));
-  const q = (document.getElementById("admin-tab-search") || {}).value || "";
-  document.querySelectorAll(".tab-btn").forEach(b => {
-    b.style.display = q ? (b.textContent.includes(q) ? "" : "none") : (b.dataset.group === g ? "" : "none");
-  });
+  paintAdminTabs();
 }
-function filterAdminTabs(q) {
-  q = String(q || "").trim();
-  if (!q) { setAdminGroup(__adminGroup); return; }
-  document.querySelectorAll(".tab-btn").forEach(b => { b.style.display = b.textContent.includes(q) ? "" : "none"; });
-}
+function filterAdminTabs(q) { paintAdminTabs(); }
 async function showOnlineDrivers() {
   const box = document.getElementById("online-drivers-box");
   box.style.display = ""; box.innerHTML = "جاري جلب السواقين المتصلين...";
@@ -2410,7 +2326,7 @@ async function renderAdminDirectory() {
     <div style="background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <div>
         <div style="font-weight:800;color:var(--brand);">${esc(d.name)} <span style="font-size:.74rem;color:var(--muted);">(${esc(d.cat)})</span></div>
-        <div style="font-size:.78rem;color:#cbd5e1;">📍 ${esc(d.place)} • 📞 ${esc(d.phone)}${d.whatsapp ? " • 💬 " + esc(d.whatsapp) : ""} • ${esc(d.offer)}${d.delivery ? " • 🛵" : ""}${d.counter ? " • 🔳" : ""} • ${d.billingMode === "monthly" ? "شهري " + esc(d.monthlyFee) + " ج" : "لكل طلب"}${d.defaultDriver ? " • " + esc(d.defaultDriver) : ""}${d.active ? "" : " • ⛔ موقوف"} • 🛵 مندوبين مسموح: ${d.courierLimit || 0}${d.courierLimitRequest ? " • 🔔 طالب زيادة لـ " + d.courierLimitRequest : ""}</div>
+        <div style="font-size:.78rem;color:var(--muted);">📍 ${esc(d.place)} • 📞 ${esc(d.phone)}${d.whatsapp ? " • 💬 " + esc(d.whatsapp) : ""} • ${esc(d.offer)}${d.delivery ? " • 🛵" : ""}${d.counter ? " • 🔳" : ""} • ${d.billingMode === "monthly" ? "شهري " + esc(d.monthlyFee) + " ج" : "لكل طلب"}${d.defaultDriver ? " • " + esc(d.defaultDriver) : ""}${d.active ? "" : " • ⛔ موقوف"} • 🛵 مندوبين مسموح: ${d.courierLimit || 0}${d.courierLimitRequest ? " • 🔔 طالب زيادة لـ " + d.courierLimitRequest : ""}</div>
       </div>
       <span style="display:flex;gap:6px;flex-shrink:0;">
         <button class="btn btn-sm" onclick="editDirectoryItem(${i})">✏️ تعديل</button>
@@ -2580,24 +2496,20 @@ async function unlock() {
 const PANEL_PERM = {
   "p-radar":"ops","p-orders":"ops","p-dash":"ops",
   "p-drivers":"drivers","p-drvreq":"drivers","p-ratings":"drivers",
-  "p-ads":"ads_shops","p-adreq":"ads_shops","p-booking":"ads_shops","p-news":"ads_shops",
+  "p-ads":"ads_shops","p-adreq":"ads_shops","p-booking":"ads_shops","p-news":"ads_shops","p-directory":"ads_shops",
   "p-provider-pages":"ads_shops","p-teachers":"teachers","p-exam":"teachers","p-craftsmen":"craftsmen","p-weddings":"weddings","p-night":"night","p-realestate":"realestate","p-radio":"radio","p-occasions":"occasions","p-poll":"radio","p-guess":"radio","p-race":"radio",
   "p-features":"settings","p-pricing":"settings","p-maint":"settings",
-  "p-supervisors":"settings","p-system":"settings"
+  "p-supervisors":"settings","p-system":"settings","p-voice":"settings"
 };
-const PERM_LABELS = { ops:"🚦 التشغيل اليومي والطلبات", drivers:"🛺 السواقين", ads_shops:"📢 الإعلانات والمحلات والدليل",
+const PERM_LABELS = { ops:"🚦 التشغيل اليومي والطلبات", drivers:"🛺 السواقين", ads_shops:"📢 الإعلانات ودليل البلد",
   teachers:"🎓 المدرسين", radio:"📻 الراديو وسؤال البلد ومين ده يا بلد؟ وسباق توكتوك البلد", craftsmen:"🔧 الصنايعية", weddings:"💍 فرح البلد", occasions:"🕊️ مناسبات البلد", night:"🌙 صيدلية ليل البلد", realestate:"🏠 عقارات البلد بدون وسيط",
   settings:"🎛 الإعدادات العامة", finance:"💰 الحسابات والعمولات" };
 function hasPerm(p) { return ACTOR_PERMS.includes("*") || ACTOR_PERMS.includes(p); }
-function applyPermVisibility() {
-  document.querySelectorAll(".tab-btn").forEach(b => {
-    const m = (b.getAttribute("onclick") || "").match(/openPanel\('([^']+)'/);
-    if (m && PANEL_PERM[m[1]]) b.style.display = hasPerm(PANEL_PERM[m[1]]) ? "" : "none";
-  });
-}
+function applyPermVisibility() { paintAdminTabs(); }
 function gotoPanel(id) {
   const btn = [...document.querySelectorAll(".tab-btn")].find(b => (b.getAttribute("onclick") || "").includes("'" + id + "'"));
-  if (btn) btn.click(); else openPanel(id, null);
+  if (btn) { if (btn.dataset.group) setAdminGroup(btn.dataset.group); btn.click(); }
+  else openPanel(id, null);
 }
 async function loadAdminSummary() {
   try {
@@ -3595,6 +3507,7 @@ async function loadAdminLog() {
 }
 
 function openPanel(id, btn) {
+  if (btn && btn.dataset && btn.dataset.group && btn.dataset.group !== __adminGroup) setAdminGroup(btn.dataset.group);
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(id).classList.add("active");
@@ -4575,7 +4488,7 @@ function renderAdminAds() {
       ${th ? `<img class="th" src="${th}" alt="" />` : ""}
       <div style="flex:1;min-width:150px;">
         <div style="font-weight:800;color:var(--brand);">${a.pinned ? "📌 مثبّت • " : ""}${esc(a.title || "(صورة فقط)")}</div>
-        <div style="font-size:.76rem;color:#cbd5e1;">${esc(adState(a))} • ${esc(adWhere(a))} • ${a.mode === "image" ? "صورة كاملة" : "بطاقة"}${a.start || a.end ? ` • ${esc(a.start || "…")} → ${esc(a.end || "…")}` : ""}</div>
+        <div style="font-size:.76rem;color:var(--muted);">${esc(adState(a))} • ${esc(adWhere(a))} • ${a.mode === "image" ? "صورة كاملة" : "بطاقة"}${a.start || a.end ? ` • ${esc(a.start || "…")} → ${esc(a.end || "…")}` : ""}</div>
         <div class="ad-stat">👁 ${st.views} ظهور • 👆 ${st.clicks} ضغطة • نسبة التفاعل ${ctr}%</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">

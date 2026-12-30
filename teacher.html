@@ -31,6 +31,13 @@
   .stat{display:inline-block;background:#eef2f7;border-radius:12px;padding:10px 14px;margin:4px;text-align:center;}
   .stat b{display:block;font-size:1.25rem;color:var(--navy);}
   .name-link{color:var(--navy);cursor:pointer;text-decoration:underline;}
+
+  .fold-sec{border:1px solid var(--border,#e7edf3);border-radius:16px;padding:12px;margin:12px 0;background:#fff;}
+  .fold-head{cursor:pointer;font-weight:900;display:flex;justify-content:space-between;gap:8px;user-select:none;}
+  .fold-body.closed{display:none;}
+  .inv-box{background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:14px;padding:11px;margin-top:10px;}
+  .inv-line{display:grid;grid-template-columns:1fr 64px 84px 34px;gap:6px;margin-bottom:6px;}
+  .inv-line input{margin:0;padding:8px;font-size:.85rem;}
 </style>
 <style id="abukabir-lux">
 /* ===== AbuKabir Lux design layer (visual only) ===== */
@@ -639,6 +646,7 @@ async function loadExamTeacher() {
   const msg = document.getElementById("exam-msg");
   if (!d.ok) { msg.textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
   examTeacherData = d;
+  provQrCard();
   if (d.enabled === false) {
     msg.textContent = d.state === "soon"
       ? "⏳ مراجعة ليلة الامتحان قريباً — لسه ما اتفتحتش لأولياء الأمور"
@@ -669,13 +677,14 @@ async function loadExamTeacher() {
     <div class="student"><b>🎓 ${esc(x.student)}</b> — ${esc(x.subject)} ${esc(x.gradeLevel)}<br>
       <span class="muted">${esc(x.label)} · السعر ${x.price} جنيه (عمولة المنصة ${x.commission} جنيه)${x.preferredTime ? "<br>الوقت المطلوب: " + esc(x.preferredTime) : ""}<br>
       ولي الأمر: ${esc(x.parentPhone || "مش مسجل")}</span>
+      ${provInvoiceHtml(x, [{ name: "حصة مراجعة خاصة", qty: 1, price: x.price }], 0)}
       <div class="row">
-        ${x.status === "new" ? `<button class="secondary" onclick="examBookingUpdate('${x.id}','accepted')">✅ أكد الحصة</button>
+        ${x.status === "new" ? `${provPending(x) ? "" : `<button class="secondary" onclick="examBookingUpdate('${x.id}','accepted')">✅ أكد الحصة</button>`}
         <button class="secondary" onclick="examBookingUpdate('${x.id}','rejected')">اعتذر</button>` : ""}
-        ${x.status === "accepted" ? `<button class="secondary" onclick="examBookingUpdate('${x.id}','done')">🎓 الحصة تمت</button>
+        ${x.status === "accepted" ? `${provPending(x) ? "" : `<button class="secondary" onclick="examBookingUpdate('${x.id}','done')">🎓 الحصة تمت</button>`}
         <button class="secondary" onclick="examBookingUpdate('${x.id}','cancelled')">إلغاء</button>` : ""}
       </div>
-      ${x.parentPhone ? `<button class="wa" onclick="waExamBooking('${x.id}')">💬 ابعت واتساب لولي الأمر</button>` : ""}
+      ${x.parentPhone ? `<button class="wa" onclick="waExamBooking('${x.id}')">💬 حوّل لواتساب ولي الأمر</button>` : ""}
     </div>`).join("")
     : '<p class="muted">لسه مفيش حجوزات حصص خاصة. أول ما ولي أمر يحجز هيظهر هنا.</p>';
 }
@@ -754,7 +763,7 @@ function waExamBooking(id) {
   const text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ".\n" +
     "بخصوص حصة المراجعة الخاصة لـ" + x.student + " في " + x.subject + " (" + x.gradeLevel + ")" +
     (x.preferredTime ? " — الوقت المطلوب: " + x.preferredTime : "") +
-    ".\nسعر الحصة " + x.price + " جنيه. " +
+    ".\nسعر الحصة " + x.price + " جنيه. " + provInvoiceText(x) + "\n" +
     (x.status === "accepted" ? "أكدت الحجز، في انتظاركم في الموعد 🌙" :
      x.status === "done" ? "الحصة تمت، بالتوفيق في الامتحان 🎓" :
      "هأكد لحضرتك الموعد هنا على واتساب 🌙");
@@ -839,6 +848,149 @@ function waStudent(id) {
       "\nحالة الاشتراك: " + subLabel(s);
   }
   window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
+}
+
+/* ===== فاتورة قبل التنفيذ + أقسام قابلة للطي + QR (مشترك) ===== */
+const PROV_KIND = "exam", PROV_RELOAD = "loadExamTeacher";
+const PROV_INVOICE_LABEL = { needs_invoice: "🧾 مستني فاتورتك", sent: "🧾 الفاتورة اتبعتت ومستنية موافقة العميل",
+  changes_requested: "✏️ العميل طلب تعديل الفاتورة", approved: "✅ العميل وافق على الفاتورة" };
+function provPending(x) { return ["needs_invoice","sent","changes_requested"].includes(x.invoiceStatus || ""); }
+function provInvoiceText(x) {
+  const inv = x.invoice;
+  if (!inv || !Array.isArray(inv.lines)) return "";
+  return "\n🧾 فاتورة طلب " + x.id + ":\n" +
+    inv.lines.map(l => "• " + l.name + " × " + l.qty + " = " + l.lineTotal + " ج").join("\n") +
+    (Number(inv.deliveryFee) ? "\n🛵 توصيل: " + inv.deliveryFee + " ج" : "") +
+    "\n💰 الإجمالي: " + inv.total + " ج" +
+    "\nحالة الفاتورة على المنصة: " + (PROV_INVOICE_LABEL[x.invoiceStatus] || x.invoiceStatus || "");
+}
+function provInvLine(l) {
+  return `<div class="inv-line">
+    <input class="inv-name" placeholder="اسم البند" value="${esc(l.name || "")}" />
+    <input class="inv-qty" type="number" min="1" max="50" value="${esc(l.qty || 1)}" oninput="provInvTotal(this.closest('.inv-box'))" />
+    <input class="inv-price" type="number" min="0" placeholder="السعر" value="${l.price === "" || l.price == null ? "" : esc(l.price)}" oninput="provInvTotal(this.closest('.inv-box'))" />
+    <button type="button" class="secondary" onclick="const b=this.closest('.inv-box');this.parentElement.remove();provInvTotal(b)">✖</button>
+  </div>`;
+}
+function provInvoiceHtml(x, defaultLines, feeDefault) {
+  const closed = ["done","delivered","cancelled","rejected"].includes(x.status);
+  if (closed && !x.invoice) return "";
+  let h = "";
+  if (x.invoiceStatus) h += `<div style="font-weight:900;margin-top:8px;">${esc(PROV_INVOICE_LABEL[x.invoiceStatus] || "")}</div>`;
+  if (x.invoice && Array.isArray(x.invoice.lines)) {
+    h += `<div class="inv-box"><b>🧾 فاتورة الطلب ${esc(x.id)}</b>` +
+      x.invoice.lines.map(l => `<div style="display:flex;justify-content:space-between;gap:8px;">
+        <span>${esc(l.name)} × ${esc(l.qty)}</span><span>${esc(l.lineTotal)} ج</span></div>`).join("") +
+      (Number(x.invoice.deliveryFee) ? `<div style="display:flex;justify-content:space-between;gap:8px;">
+        <span>🛵 توصيل</span><span>${esc(x.invoice.deliveryFee)} ج</span></div>` : "") +
+      `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:900;border-top:1.5px dashed #f59e0b;margin-top:5px;padding-top:5px;">
+        <span>الإجمالي</span><span>${esc(x.invoice.total)} ج</span></div>` +
+      (x.invoice.customerNote ? `<div style="color:#991b1b;font-weight:800;">✏️ العميل طلب: ${esc(x.invoice.customerNote)}</div>` : "") +
+      `</div>`;
+  }
+  if (!closed) {
+    const lines = (x.invoice && x.invoice.lines && x.invoice.lines.length) ? x.invoice.lines : defaultLines;
+    const fee = x.invoice ? x.invoice.deliveryFee : (feeDefault || 0);
+    h += `<div class="inv-box" id="pinv-${esc(x.id)}">
+      <b>🧾 ${x.invoice ? "عدّل الفاتورة وابعتها تاني" : "ابعت فاتورة للعميل يوافق قبل التنفيذ"}</b>
+      <div class="inv-lines" style="margin-top:8px;">${lines.map(provInvLine).join("")}</div>
+      <button type="button" class="secondary" onclick="provAddLine('${esc(x.id)}')">➕ بند تاني</button>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap;">
+        <label style="margin:0;">🛵 توصيل</label>
+        <input type="number" class="inv-fee" min="0" value="${esc(fee)}" style="width:90px;margin:0;" oninput="provInvTotal(this.closest('.inv-box'))" />
+        <b class="inv-total"></b>
+      </div>
+      <button type="button" onclick="provSendInvoice('${esc(x.id)}', this)">🧾 ابعت الفاتورة للعميل</button>
+      <div class="muted">أزرار التنفيذ مقفولة لحد ما العميل يوافق على الفاتورة.</div>
+    </div>`;
+  }
+  return h;
+}
+function provAddLine(id) {
+  const box = document.querySelector("#pinv-" + CSS.escape(id) + " .inv-lines");
+  if (box) box.insertAdjacentHTML("beforeend", provInvLine({ name: "", qty: 1, price: "" }));
+}
+function provInvTotal(box) {
+  if (!box) return 0;
+  let total = Number(box.querySelector(".inv-fee").value) || 0;
+  box.querySelectorAll(".inv-line").forEach(r => {
+    total += (Number(r.querySelector(".inv-qty").value) || 0) *
+             (Number(r.querySelector(".inv-price").value) || 0);
+  });
+  box.querySelector(".inv-total").textContent = "الإجمالي: " + total + " ج";
+  return total;
+}
+async function provSendInvoice(id, btn) {
+  const box = document.getElementById("pinv-" + id);
+  const lines = [...box.querySelectorAll(".inv-line")].map(r => ({
+    name: r.querySelector(".inv-name").value.trim(),
+    qty: Number(r.querySelector(".inv-qty").value) || 0,
+    price: r.querySelector(".inv-price").value === "" ? NaN : Number(r.querySelector(".inv-price").value)
+  })).filter(l => l.name);
+  if (!lines.length || lines.some(l => !(l.qty >= 1) || !(l.price >= 0))) {
+    alert("اكتب كل بند باسمه وكميته وسعره قبل ما تبعت الفاتورة"); return;
+  }
+  btn.disabled = true;
+  const d = await api("provider_invoice_save", { ...creds, kind: PROV_KIND, id,
+    lines, deliveryFee: Number(box.querySelector(".inv-fee").value) || 0 });
+  alert(d.ok ? d.message : (d.error || "حصل خطأ"));
+  if (d.ok && window[PROV_RELOAD]) window[PROV_RELOAD](); else btn.disabled = false;
+}
+function provFold(title, nodes, open) {
+  const sec = document.createElement("div"); sec.className = "fold-sec";
+  const head = document.createElement("div"); head.className = "fold-head";
+  head.innerHTML = "<span>" + title + "</span><span class='fold-arrow'></span>";
+  const body = document.createElement("div"); body.className = "fold-body";
+  nodes.forEach(n => { if (n) body.appendChild(n); });
+  const setOpen = o => { body.classList.toggle("closed", !o);
+    head.querySelector(".fold-arrow").textContent = o ? "▲ اقفل" : "▼ افتح"; };
+  setOpen(!!open);
+  head.addEventListener("click", e => {
+    if (e.target.closest("button,input,select,textarea,a")) return;
+    setOpen(body.classList.contains("closed"));
+  });
+  sec.appendChild(head); sec.appendChild(body);
+  return sec;
+}
+function provQrCard() {
+  const main = document.getElementById("main-card");
+  if (!main || document.getElementById("prov-qr-card")) return;
+  const link = new URL("index.html", location.href).href;
+  const card = document.createElement("div");
+  card.id = "prov-qr-card";
+  card.innerHTML = `<b>🔳 رابط وQR المنصة</b>
+    <p class="muted">اطبع الكود وحطه عندك، العميل يمسحه يوصل للمنصة على طول.</p>
+    <button type="button" class="secondary" onclick="window.open(new URL('index.html', location.href).href,'_blank')">👀 شوف المنصة زي ولي الأمر</button>
+    <div id="prov-qr-box" style="width:200px;height:200px;margin:12px auto;">⏳</div>
+    <div style="font-size:.78rem;word-break:break-all;text-align:center;">${link}</div>
+    <div class="row" style="justify-content:center;margin-top:8px;">
+      <button type="button" class="secondary" onclick="navigator.clipboard&&navigator.clipboard.writeText('${link}').then(()=>alert('✅ اتنسخ الرابط'))">📋 نسخ الرابط</button>
+      <button type="button" class="secondary" onclick="provQrDownload()">⬇ تنزيل صورة QR</button>
+      <button type="button" class="secondary" onclick="provQrPrint()">🖨️ طباعة الكود</button>
+    </div>`;
+  main.appendChild(provFold("🔳 رابط وQR المنصة", [card], false));
+  const draw = () => { const b = document.getElementById("prov-qr-box");
+    if (b && window.QRCode) { b.innerHTML = ""; new QRCode(b, { text: link, width: 200, height: 200 }); } };
+  if (window.QRCode) draw();
+  else { const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    sc.onload = draw; document.head.appendChild(sc); }
+}
+function provQrDownload() {
+  const c = document.querySelector("#prov-qr-box canvas");
+  if (!c) { alert("استنى الكود يحمل الأول"); return; }
+  const a = document.createElement("a");
+  a.href = c.toDataURL("image/png"); a.download = "abukabir-qr.png"; a.click();
+}
+function provQrPrint() {
+  const c = document.querySelector("#prov-qr-box canvas");
+  if (!c) { alert("استنى الكود يحمل الأول"); return; }
+  const w = window.open("", "_blank");
+  if (!w) { alert("اسمح بالنوافذ المنبثقة عشان تطبع الكود"); return; }
+  w.document.write("<html dir='rtl'><body style='text-align:center;font-family:sans-serif;padding:30px;'>" +
+    "<h2>أبوكبير أسهل بكتير</h2><p>امسح الكود وادخل المنصة</p>" +
+    "<img src='" + c.toDataURL("image/png") + "' style='width:320px;height:320px;' /></body></html>");
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 350);
 }
 </script>
 </body>

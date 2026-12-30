@@ -3538,6 +3538,19 @@ async function sendMerchantOrder() {
     switchTab("tab-trip");
   } catch (e) { msg.textContent = "⚠ " + netMsg(e); btn.disabled = false; }
 }
+/* شوف محلك زي العميل: index.html?shop=PLACEID يفتح الدليل على المحل */
+async function initShopPreview() {
+  const q = new URLSearchParams(location.search);
+  const pid = (q.get("shop") || "").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40);
+  if (!pid) return;
+  try {
+    const d = await apiPost("directory_get", { placeId: pid });
+    if (!d.ok) return;
+    switchTab("tab-city");
+    const inp = document.getElementById("dir-search");
+    if (inp) { inp.value = d.place.name || ""; renderDirectory(); }
+  } catch (e) {}
+}
 /* QR الكاونتر: index.html?place=ID&pickup=...&mode=counter */
 async function initCounterMode() {
   const q = new URLSearchParams(location.search);
@@ -3653,6 +3666,61 @@ async function loadHonorBoard() {
     document.getElementById("honor-card").style.display = "block";
   } catch (e) {}
 }
+const CUST_INVOICE_LABEL = { needs_invoice: "🧾 مستني فاتورة من مقدم الخدمة",
+  sent: "🧾 الفاتورة وصلت — راجعها ووافق عشان التنفيذ يبدأ",
+  changes_requested: "✏️ طلبت تعديل الفاتورة ومستني المعدلة",
+  approved: "✅ وافقت على الفاتورة" };
+function custInvoiceHtml(kind, x, providerPhone, providerName) {
+  const inv = x.invoice, st = x.invoiceStatus || "";
+  if (!st && !inv) return "";
+  let h = `<div style="background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:12px;padding:10px;margin-top:8px;">`;
+  h += `<b>${esc(CUST_INVOICE_LABEL[st] || "🧾 فاتورة")}</b>`;
+  if (inv && Array.isArray(inv.lines)) {
+    h += inv.lines.map(l => `<div style="display:flex;justify-content:space-between;gap:8px;">
+      <span>${esc(l.name)} × ${esc(l.qty)}</span><span>${fmtMoney(l.lineTotal)}</span></div>`).join("");
+    if (Number(inv.deliveryFee)) h += `<div style="display:flex;justify-content:space-between;gap:8px;">
+      <span>🛵 توصيل</span><span>${fmtMoney(inv.deliveryFee)}</span></div>`;
+    h += `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:900;border-top:1.5px dashed #f59e0b;margin-top:5px;padding-top:5px;">
+      <span>الإجمالي</span><span>${fmtMoney(inv.total)}</span></div>`;
+    if (inv.note) h += `<div class="muted">📝 ${esc(inv.note)}</div>`;
+  }
+  if (st === "sent") {
+    h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
+      <button type="button" class="btn-primary" style="flex:1;" onclick="decideInvoice('${kind}','${esc(x.id)}','approve')">✅ أوافق على الفاتورة</button>
+      <button type="button" class="btn-secondary" onclick="decideInvoice('${kind}','${esc(x.id)}','changes')">✏️ اطلب تعديل</button>
+      <button type="button" class="btn-secondary" style="color:#991b1b;" onclick="decideInvoice('${kind}','${esc(x.id)}','cancel')">✖ إلغاء الطلب</button>
+    </div>
+    <div class="muted" style="margin-top:5px;">التنفيذ مش هيبدأ غير بعد موافقتك.</div>`;
+  }
+  if (providerPhone) {
+    const lines = inv && inv.lines
+      ? "\n" + inv.lines.map(l => "• " + l.name + " × " + l.qty + " = " + l.lineTotal + " ج").join("\n") +
+        "\n💰 الإجمالي: " + inv.total + " ج" : "";
+    const text = "أهلاً " + (providerName || "") + " 👋\nطلب " + x.id + lines +
+      "\nحالة الفاتورة على المنصة: " + (CUST_INVOICE_LABEL[st] || st);
+    h += `<a class="btn-secondary" style="margin-top:8px;background:#128c4a;color:#fff;border:none;"
+      target="_blank" rel="noopener" href="${adWaUrl(providerPhone)}?text=${encodeURIComponent(text)}">💬 حوّل لواتساب</a>`;
+  }
+  return h + "</div>";
+}
+async function decideInvoice(kind, id, action) {
+  let note = "";
+  if (action === "changes") {
+    note = prompt("عايز تعديل إيه في الفاتورة؟ (مثال: شيل صنف كذا / قلل الكمية)") || "";
+    if (!note.trim()) return;
+  }
+  if (action === "cancel" && !confirm("متأكد؟ إلغاء الطلب كله؟")) return;
+  const phone = lsPhone() || normalizeDigits((document.getElementById("so-phone") || {}).value || "") ||
+    normalizeDigits((document.getElementById("client-phone") || {}).value || "") ||
+    normalizeDigits((document.getElementById("phone-input") || {}).value || "");
+  const d = await apiPost("customer_invoice_decide", { kind, id, action, note, phone });
+  alert(d.ok ? d.message : (d.error || "حصل خطأ"));
+  if (kind === "shop") loadMyShopOrders();
+  else if (kind === "craft") loadCraftMyJobs();
+  else if (kind === "wedding") loadWeddingMyBookings();
+  else if (kind === "night") loadNightMyOrders();
+  else if (kind === "exam") loadExamMyBookings();
+}
 async function loadMyShopOrders() {
   if (!svcOn("directory_shops") || document.hidden) return;
   const phone = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || "";
@@ -3663,9 +3731,11 @@ async function loadMyShopOrders() {
     document.getElementById("my-shop-orders-card").style.display = "block";
     document.getElementById("my-shop-orders").innerHTML = d.orders.map(o =>
       `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
-        <b>${o.shop}</b> — طلب ${o.id}<br>${o.label}
-        ${o.total ? `<br>الإجمالي: ${o.total} ج عند الاستلام` : ""}
-        ${o.courier ? `<br>🛵 المندوب: ${o.courier}` : ""}</div>`).join("");
+        <b>${esc(o.shop)}</b> — طلب ${esc(o.id)}<br>${esc(o.label)}
+        ${o.total ? `<br>الإجمالي: ${esc(o.total)} ج عند الاستلام` : ""}
+        ${o.courier ? `<br>🛵 المندوب: ${esc(o.courier)}` : ""}
+        ${custInvoiceHtml("shop", o, o.shopWhatsapp || o.shopPhone, o.shop)}
+      </div>`).join("");
   } catch (e) {}
 }
 visibleInterval(() => { if (document.getElementById("tab-pay").classList.contains("active")) loadMyShopOrders(); }, 60000);
@@ -3859,6 +3929,7 @@ async function loadExamMyBookings() {
       <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
         <b>${esc(x.student)}</b> — ${esc(x.subject)} ${esc(x.gradeLevel)} مع أستاذ ${esc(x.teacherName)}<br>
         <span class="muted">${esc(x.label)} · السعر ${x.price} جنيه${x.preferredTime ? " · الوقت المطلوب: " + esc(x.preferredTime) : ""}</span>
+        ${custInvoiceHtml("exam", x, x.teacherPhone, x.teacherName)}
         ${(x.status === "new" || x.status === "accepted")
           ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="cancelExamBooking('${x.id}')">إلغاء الحجز</button>` : ""}
       </div>`).join("");
@@ -3955,6 +4026,7 @@ async function loadNightMyOrders() {
       <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
         <b>${esc(x.pharmacyName)}</b> — ${esc(x.note || "روشتة بالصورة")}<br>
         <span class="muted">${esc(x.label)} · رسم التوصيل ${x.deliveryFee} جنيه${x.urgency === "مستعجل" ? " · 🚨 مستعجل" : ""}</span>
+        ${custInvoiceHtml("night", x, x.pharmacyPhone, x.pharmacyName)}
         ${(x.status === "new" || x.status === "accepted")
           ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="cancelNightOrder('${x.id}')">إلغاء الطلب</button>` : ""}
       </div>`).join("");
@@ -5463,14 +5535,24 @@ function renderDirectoryLocal() {
 /* ===== طلب من محل + اطلب وانت راكب ===== */
 let shopOrderCtx = { placeId: "", name: "", rideAlong: false, linkedTripId: "", etaText: "" };
 let shopVoiceData = "", shopVoiceCtl = null;
-let shopMenu = null, shopCart = {};   /* shopMenu: رد menu_list أو null — shopCart: itemId -> qty */
+let shopMenu = null, shopCart = {};   /* shopCart: "itemId|extra1,extra2" -> {itemId, extras, qty} */
 function fmtMoney(n) { const x = Math.round((Number(n) || 0) * 100) / 100; return (x % 1 ? x.toFixed(2) : String(x)) + " ج"; }
 function cartLines() {
   if (!shopMenu) return [];
   const byId = {};
   (shopMenu.categories || []).forEach(c => (c.items || []).forEach(it => { byId[it.id] = it; }));
-  return Object.keys(shopCart).filter(id => shopCart[id] > 0 && byId[id])
-    .map(id => ({ item: byId[id], qty: shopCart[id], lineTotal: Math.round(byId[id].price * shopCart[id] * 100) / 100 }));
+  return Object.values(shopCart).filter(l => l.qty > 0 && byId[l.itemId]).map(l => {
+    const item = byId[l.itemId];
+    const extras = (l.extras || []).map(nm =>
+      (item.extras || []).find(e => e.name === nm)).filter(Boolean);
+    const unit = Math.round((item.price + extras.reduce((s2, e) => s2 + e.price, 0)) * 100) / 100;
+    return { item, extras, qty: l.qty, unitPrice: unit,
+      lineTotal: Math.round(unit * l.qty * 100) / 100 };
+  });
+}
+function cartQtyOf(itemId) {
+  return Object.values(shopCart).filter(l => l.itemId === itemId)
+    .reduce((s2, l) => s2 + l.qty, 0);
 }
 function renderShopMenu() {
   const box = document.getElementById("so-menu-box");
@@ -5479,8 +5561,9 @@ function renderShopMenu() {
   box.innerHTML = (shopMenu.categories || []).map(c => `
     <div class="menu-cat">🍽 ${esc(c.category)}</div>
     ${(c.items || []).map(it => {
-      const q = shopCart[it.id] || 0;
-      return `<div class="menu-item${q ? " in-cart" : ""}">
+      const q = cartQtyOf(it.id);
+      const sel = window.__cartExtras && window.__cartExtras[it.id] || [];
+      return `<div class="menu-item${q ? " in-cart" : ""}" style="flex-wrap:wrap;">
         ${/^https:\/\//.test(it.photoUrl || "") ? `<img src="${esc(it.photoUrl)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
         <div class="mi-main">
           <div class="mi-name">${esc(it.name)}</div>
@@ -5492,13 +5575,34 @@ function renderShopMenu() {
           <span class="qty-num">${q}</span>
           <button type="button" class="qty-btn plus" ${q >= 50 ? "disabled" : ""} onclick="changeCartQty('${esc(it.id)}',1)" aria-label="إضافة">+</button>
         </div>
+        ${(it.extras && it.extras.length) ? `<div style="width:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
+          <span style="font-weight:900;font-size:.8rem;">➕ إضافات:</span>
+          ${it.extras.map(e => `<button type="button" class="btn-secondary" style="padding:6px 11px;border-radius:999px;${sel.includes(e.name) ? "background:#f59e0b;color:#0f172a;border-color:#f59e0b;" : ""}"
+            data-item="${esc(it.id)}" data-extra="${esc(e.name)}" onclick="toggleCartExtra(this.dataset.item,this.dataset.extra)">${sel.includes(e.name) ? "✅ " : ""}${esc(e.name)} +${fmtMoney(e.price)}</button>`).join("")}
+        </div>` : ""}
       </div>`;
     }).join("")}`).join("");
   renderCartSummary();
 }
+function toggleCartExtra(itemId, name) {
+  window.__cartExtras = window.__cartExtras || {};
+  const sel = window.__cartExtras[itemId] || (window.__cartExtras[itemId] = []);
+  const i = sel.indexOf(name);
+  if (i >= 0) sel.splice(i, 1); else sel.push(name);
+  renderShopMenu();
+}
 function changeCartQty(id, delta) {
-  const q = Math.max(0, Math.min(50, (shopCart[id] || 0) + delta));
-  if (q) shopCart[id] = q; else delete shopCart[id];
+  const extras = [...((window.__cartExtras || {})[id] || [])].sort();
+  const key = id + "|" + extras.join(",");
+  if (delta > 0) {
+    const cur = shopCart[key] || { itemId: id, extras, qty: 0 };
+    cur.qty = Math.min(50, cur.qty + 1); shopCart[key] = cur;
+  } else {
+    /* التقليل من آخر سطر لنفس الصنف */
+    const keys = Object.keys(shopCart).filter(k => shopCart[k].itemId === id && shopCart[k].qty > 0);
+    const k = shopCart[key] && shopCart[key].qty ? key : keys[keys.length - 1];
+    if (k) { shopCart[k].qty--; if (!shopCart[k].qty) delete shopCart[k]; }
+  }
   renderShopMenu();
 }
 function renderCartSummary() {
@@ -5513,13 +5617,13 @@ function renderCartSummary() {
   box.className = "cart-summary";
   box.style.display = "block";
   box.innerHTML = `<div style="font-weight:900;">🛒 سلة طلبك</div>` +
-    lines.map(l => `<div class="cs-line"><span>${esc(l.item.name)} × ${l.qty}</span><span>${fmtMoney(l.lineTotal)}</span></div>`).join("") +
+    lines.map(l => `<div class="cs-line"><span>${esc(l.item.name)}${l.extras.length ? " (+ " + l.extras.map(e => esc(e.name)).join("، ") + ")" : ""} × ${l.qty}</span><span>${fmtMoney(l.lineTotal)}</span></div>`).join("") +
     `<div class="cs-line"><span>المجموع</span><span>${fmtMoney(subtotal)}</span></div>` +
     (fee ? `<div class="cs-line"><span>🛵 رسوم التوصيل</span><span>${fmtMoney(fee)}</span></div>` : "") +
     `<div class="cs-total"><span>الإجمالي عند الاستلام</span><span>${fmtMoney(subtotal + fee)}</span></div>`;
 }
 async function loadShopMenu(pid) {
-  shopMenu = null; shopCart = {};
+  shopMenu = null; shopCart = {}; window.__cartExtras = {};
   const box = document.getElementById("so-menu-box");
   box.style.display = "block";
   box.innerHTML = `<div style="padding:10px;text-align:center;color:var(--muted);font-weight:700;">⏳ بنجيب منيو المحل...</div>`;
@@ -5618,7 +5722,7 @@ function openShopOrder(pid, name, opts) {
   }
   document.getElementById("shop-order-modal").classList.add("open");
   if (shopOrderCtx.activity) {
-    shopMenu = null; shopCart = {};
+    shopMenu = null; shopCart = {}; window.__cartExtras = {};
     document.getElementById("so-menu-box").style.display = "none";
     document.getElementById("so-menu-box").innerHTML = "";
     document.getElementById("so-cart-summary").style.display = "none";
@@ -5650,7 +5754,8 @@ async function sendShopOrder() {
   const phone = normalizeDigits(v("so-phone"));
   msg.style.color = "#b91c1c";
   if (!/^01[0125][0-9]{8}$/.test(phone)) { msg.textContent = "رقم الموبايل غير صحيح"; return; }
-  const cart = shopOrderCtx.activity ? [] : cartLines().map(l => ({ itemId: l.item.id, qty: l.qty }));
+  const cart = shopOrderCtx.activity ? []
+    : cartLines().map(l => ({ itemId: l.item.id, qty: l.qty, extras: l.extras.map(e => e.name) }));
   const actVals = ["act-when","act-reason","act-rx","act-urgent","act-grade","act-list","act-device","act-fault","act-pickup"]
     .map(id => { const el = document.getElementById(id); return el && el.value.trim() ? el.previousElementSibling.textContent + ": " + el.value.trim() : ""; })
     .filter(Boolean);
@@ -5674,8 +5779,10 @@ async function sendShopOrder() {
     if (!data.ok) throw new Error(data.error || "تعذر الإرسال");
     msg.style.color = "var(--ok)";
     msg.textContent = `✅ وصل طلبك لـ${data.shopName || shopOrderCtx.name} — رقم الطلب ${data.orderId}` +
-      (data.total != null ? ` — الإجمالي ${fmtMoney(data.total)} عند الاستلام` : "") +
-      `. المحل هيجهزه ويتواصل معاك لو احتاج حاجة.`;
+      (data.total != null ? ` — الإجمالي النهائي ${fmtMoney(data.total)} عند الاستلام` : "") +
+      (data.invoiceStatus === "needs_invoice"
+        ? `. المحل هيبعتلك فاتورة بالسعر في «طلباتي من المحلات» توافق عليها قبل التنفيذ 🧾`
+        : `. المحل هيجهزه ويتواصل معاك لو احتاج حاجة.`);
     btn.textContent = "✅ تم الإرسال";
     setTimeout(() => closeModal("shop-order-modal"), 2600);
   } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "⚠ " + netMsg(e); btn.disabled = false; }
@@ -5793,7 +5900,7 @@ async function submitAdRequest() {
   sync();
 })();
 loadNewsTicker();
-initCounterMode();
+initCounterMode(); initShopPreview();
 syncDriversFromRemote();
 visibleInterval(loadNewsTicker, 60000);
 loadSettings();
@@ -5907,6 +6014,7 @@ async function loadCraftMyJobs() {
         <b>🔧 ${esc(j.trade)} — ${esc(j.craftsmanName)}</b><br>
         <span class="muted">${esc(j.desc)} · أجر الزيارة ${j.visitFee} جنيه</span><br>
         <b>${esc(j.label)}</b>
+        ${custInvoiceHtml("craft", j, j.craftsmanPhone, j.craftsmanName)}
         ${j.status === "done" && !j.rating ? `<div style="margin-top:8px;">قيّم الشغلانة: ` +
           [1,2,3,4,5].map(n => `<button class="btn-secondary" onclick="rateCraftJob('${j.id}',${n})">${n}⭐</button>`).join(" ") + `</div>` : ""}
         ${j.status === "done" && j.rating ? `<div class="muted">تقييمك: ${j.rating}⭐</div>` : ""}
@@ -6008,6 +6116,7 @@ async function loadWeddingMyBookings() {
         <b>💍 ${esc(bk.eventType)} — ${esc(bk.vendorName)}</b><br>
         <span class="muted">${esc(bk.packageName)} · ${bk.price} جنيه · يوم ${esc(bk.eventDate)}</span><br>
         <b>${esc(bk.label)}</b>
+        ${custInvoiceHtml("wedding", bk, bk.vendorPhone, bk.vendorName)}
         ${bk.status === "done" && !bk.rating ? `<div style="margin-top:8px;">قيّم الخدمة: ` +
           [1,2,3,4,5].map(n => `<button class="btn-secondary" onclick="rateWeddingBooking('${bk.id}',${n})">${n}⭐</button>`).join(" ") + `</div>` : ""}
         ${bk.status === "done" && bk.rating ? `<div class="muted">تقييمك: ${bk.rating}⭐</div>` : ""}

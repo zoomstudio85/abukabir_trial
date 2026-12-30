@@ -2123,7 +2123,7 @@ async function loadCraftsmen() {
     `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
       <b>${esc(j.label)}</b> — ${esc(j.trade)} · ${esc(j.craftsmanName)}<br>
       <span class="muted">${esc(j.desc)}<br>العميل ${esc(j.customerPhone)} · ${esc(j.address)}${j.preferredTime ? " · " + esc(j.preferredTime) : ""}<br>
-      أجر الزيارة ${j.visitFee} جنيه · عمولة المنصة ${j.commission} جنيه${j.rating ? " · التقييم " + j.rating + "⭐" : ""}</span><br>
+      أجر الزيارة ${j.visitFee} جنيه · عمولة المنصة ${j.commission} جنيه${j.rating ? " · التقييم " + j.rating + "⭐" : ""}${adminInvoiceLine(j)}</span><br>
       ${j.status !== "cancelled" && j.status !== "done" ? `<button class="btn btn-sm" onclick="adminCraftJob('${j.id}','cancelled')">✖ إلغاء إداري</button>` : ""}
       ${j.status === "warranty" ? `<button class="btn btn-sm" onclick="adminCraftJob('${j.id}','done')">✅ الضمان اتنفذ</button>` : ""}
     </div>`).join("")
@@ -2223,7 +2223,7 @@ async function loadWeddings() {
     `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
       <b>${esc(bk.label)}</b> — ${esc(bk.eventType)} · ${esc(bk.vendorName)}<br>
       <span class="muted">${esc(bk.packageName)} · يوم ${esc(bk.eventDate)} · العميل ${esc(bk.customerName || "")} ${esc(bk.customerPhone)}${bk.note ? "<br>" + esc(bk.note) : ""}<br>
-      سعر الباقة ${bk.price} جنيه · عمولة المنصة ${bk.commission} جنيه${bk.rating ? " · التقييم " + bk.rating + "⭐" : ""}</span><br>
+      سعر الباقة ${bk.price} جنيه · عمولة المنصة ${bk.commission} جنيه${bk.rating ? " · التقييم " + bk.rating + "⭐" : ""}${adminInvoiceLine(bk)}</span><br>
       ${bk.status !== "cancelled" && bk.status !== "done" && bk.status !== "rejected" ? `<button class="btn btn-sm" onclick="adminWeddingBooking('${bk.id}','cancelled')">✖ إلغاء إداري</button>` : ""}
     </div>`).join("")
     : "<p class=muted>لسه مفيش حجوزات.</p>";
@@ -2427,13 +2427,24 @@ async function renderAdminDirectory() {
       </span>
     </div>`).join("") : `<div style="color:var(--muted);font-size:.84rem;">لا توجد أنشطة بعد — أضف أول نشاط من النموذج.</div>`;
 }
+function adminInvoiceLine(x) {
+  if (!x.invoiceStatus && !x.invoice) return "";
+  return "<br>🧾 الفاتورة: " + esc(x.invoiceLabel || x.invoiceStatus || "") +
+    (x.invoice ? " · الإجمالي " + esc(x.invoice.total) + " ج" : "");
+}
 async function loadMerchantOrders() {
   try {
     const m = document.getElementById("mo-month").value;
     const d = await adminApi("admin_merchant_orders", m ? { month: m } : {});
     if (!d.ok) return;
     document.getElementById("mo-sum").innerHTML = d.summary.length ? d.summary.map(s => `<div>🏪 <b>${esc(s.name)}</b> • ${s.orders} توصيلة (${s.completed} مكتملة) • ${s.billingMode === "monthly" ? "اشتراك شهري" : "لكل طلب"} • المستحق: <b>${s.due} ج</b></div>`).join("") : "لا توجد توصيلات في " + esc(d.month);
-    document.getElementById("mo-list").innerHTML = d.orders.map(o => `<div>${esc(o.date)} • ${esc(o.id)} • ${esc(o.place)} • ${o.type === "delivery" ? "توصيل" : "كاونتر"} • ${esc(o.driver || "—")} • ${esc(o.status)} • ${o.price} ج</div>`).join("");
+    document.getElementById("mo-list").innerHTML =
+      ((d.shopOrders && d.shopOrders.length)
+        ? "<b>🧾 طلبات المحلات وفواتيرها</b>" + d.shopOrders.map(o =>
+            `<div>${esc(o.date)} • ${esc(o.id)} • ${esc(o.shop)} • العميل ${esc(o.customerPhone)} • ${esc(o.status)}${o.total !== "" && o.total != null ? " • " + esc(o.total) + " ج" : ""}${adminInvoiceLine(o)}</div>`).join("") +
+          "<b>🛵 توصيلات المحلات</b>"
+        : "") +
+      d.orders.map(o => `<div>${esc(o.date)} • ${esc(o.id)} • ${esc(o.place)} • ${o.type === "delivery" ? "توصيل" : "كاونتر"} • ${esc(o.driver || "—")} • ${esc(o.status)} • ${o.price} ج</div>`).join("");
   } catch (e) {}
 }
 async function addDirectoryItem() {
@@ -3247,7 +3258,7 @@ async function loadNightAdmin() {
     <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;${x.status === "new" ? "border-color:#f59e0b;" : ""}">
       <b>💊 ${x.pharmacyName}</b> — ${x.label}${x.urgency === "مستعجل" ? " 🚨 مستعجل" : ""}<br>
       <span class="muted">${x.note || "روشتة بالصورة"} · العميل ${x.customerPhone || ""} · العنوان: ${x.address}<br>
-      رسم التوصيل ${x.deliveryFee} جنيه · عمولة المنصة ${x.commission} جنيه</span>
+      رسم التوصيل ${x.deliveryFee} جنيه · عمولة المنصة ${x.commission} جنيه${adminInvoiceLine(x)}</span>
       ${x.photo ? `<br><a href="${x.photo}" target="_blank" rel="noopener">📸 صورة الروشتة</a>` : ""}
       <div style="margin-top:6px;">
         ${x.status === "new" ? `<button class="btn btn-sm" onclick="nightOrderAdminUpdate('${x.id}','accepted')">✅ تأكيد</button>` : ""}
@@ -3377,7 +3388,7 @@ async function loadExamAdmin() {
   document.getElementById("exam-bookings-list").innerHTML = r.bookings.length ? r.bookings.map(x => `
     <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
       <b>🎓 ${x.student}</b> — ${x.subject} ${x.gradeLevel} مع أستاذ ${x.teacherName}<br>
-      <span class="muted">${x.label} · السعر ${x.price} جنيه · عمولة المنصة ${x.commission} جنيه · ولي الأمر ${x.parentPhone || ""}${x.preferredTime ? " · الوقت المطلوب: " + x.preferredTime : ""}</span>
+      <span class="muted">${x.label} · السعر ${x.price} جنيه · عمولة المنصة ${x.commission} جنيه · ولي الأمر ${x.parentPhone || ""}${x.preferredTime ? " · الوقت المطلوب: " + x.preferredTime : ""}${adminInvoiceLine(x)}</span>
       <div style="margin-top:6px;">
         ${x.status === "new" ? `<button class="btn btn-sm" onclick="examBookingAdminUpdate('${x.id}','accepted')">✅ تأكيد</button>` : ""}
         ${x.status === "accepted" ? `<button class="btn btn-sm" onclick="examBookingAdminUpdate('${x.id}','done')">🎓 تمت</button>` : ""}

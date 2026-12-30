@@ -279,7 +279,7 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 async function apiPost(action, payload) {
-  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+  const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ ...(payload || {}), action }) });
   return res.json();
 }
 let creds = null, vendorData = null;

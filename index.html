@@ -1135,7 +1135,7 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
       <div class="section-title"><span>🗺️ خريطة البلد الحية</span></div>
       <div id="livemap-note" style="font-weight:800;margin-bottom:8px;"></div>
       <div id="live-map" style="height:320px;border-radius:14px;overflow:hidden;"></div>
-      <div style="font-size:.82rem;color:var(--muted);margin-top:6px;">🟢 محل مفتوح وبيستقبل طلبات • 🎁 عرض ساعة هادية شغال</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:6px;">🟢 محل مفتوح وبيستقبل طلبات • 🎁 عرض الساعة شغال</div>
     </div>
     <div class="card" id="my-shop-orders-card" style="display:none;">
         <h3 style="margin:4px 0;">🛍️ طلباتي من المحلات</h3>
@@ -1726,7 +1726,7 @@ function speakFallback(text) {
 const SAFE_READS = /(_list$|_get$|honor_board|customer_info|my_|lesson_list|parent_teacher_notes|presence)/;
 async function apiPost(action, payload) {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ ...(payload || {}), action }) });
     const d = await res.json();
     /* «مشغول» على قراءة آمنة: إعادة تلقائية بتباعد بدل خطأ للمستخدم */
     if (d && d.code === "busy" && SAFE_READS.test(action) && attempt < 2) {
@@ -1763,6 +1763,14 @@ function cacheBust(prefix) {
 function visibleInterval(fn, ms) {
   return setInterval(() => { if (!document.hidden) fn(); }, ms);
 }
+setInterval(() => {
+  document.querySelectorAll("[data-quiet-until]").forEach(el => {
+    const left = Number(el.dataset.quietUntil || 0) - Date.now();
+    if (left <= 0) { el.textContent = ""; return; }
+    const sec = Math.ceil(left / 1000);
+    el.textContent = "⏳ باقي " + String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  });
+}, 1000);
 async function apiGet(action) {
   const res = await fetch(`${SCRIPT_URL}?action=${encodeURIComponent(action)}`);
   return await res.json();
@@ -3752,7 +3760,7 @@ async function decideInvoice(kind, id, action) {
   const phone = lsPhone() || normalizeDigits((document.getElementById("so-phone") || {}).value || "") ||
     normalizeDigits((document.getElementById("client-phone") || {}).value || "") ||
     normalizeDigits((document.getElementById("phone-input") || {}).value || "");
-  const d = await apiPost("customer_invoice_decide", { kind, id, action, note, phone });
+  const d = await apiPost("customer_invoice_decide", { kind, id, decision: action, note, phone });
   alert(d.ok ? d.message : (d.error || "حصل خطأ"));
   if (kind === "shop") loadMyShopOrders();
   else if (kind === "craft") loadCraftMyJobs();
@@ -5454,7 +5462,7 @@ async function initLiveMap() {
   try {
     const d = await apiPost("directory_list", { q: "", cat: "", page: 0 });
     (d.items || []).filter(x => x.lat && x.lng).forEach(x => {
-      L.marker([x.lat, x.lng]).addTo(map).bindPopup(`<b>${esc(x.name)}</b><br>${x.shopAccepting ? "🟢 مفتوح وبيستقبل طلبات" : "🔴 مقفول"}${x.quietOffer ? "<br>🎁 " + esc(x.quietOffer) : ""}<br>${esc(x.place)}`);
+      L.marker([x.lat, x.lng]).addTo(map).bindPopup(`<b>${esc(x.name)}</b><br>${x.shopAccepting ? "🟢 مفتوح وبيستقبل طلبات" : "🔴 مقفول"}${x.quietOffer ? "<br>🎁 " + esc(x.quietOfferName || "عرض الساعة") + ": " + esc(x.quietOffer) : ""}<br>${esc(x.place)}`);
     });
   } catch (e) {}
 }
@@ -5522,7 +5530,7 @@ function dirCard(d) {
   return `<div class="dir-item">
       <div style="font-weight:800;">${esc(d.name)} ${d.official ? '<span class="pill pill-ok">🏆 محل الحي الرسمي</span>' : ""} <span class="pill pill-warn">${esc(d.cat)}</span> ${d.delivery ? '<span class="pill pill-ok">🛵 توصيل متاح</span>' : ""} ${d.counter ? '<span class="pill pill-info">🔳 كاونتر QR</span>' : ""}</div>
       ${cleanPlaceText(d.place) ? `<div style="font-size:.8rem;color:#475569;margin-top:3px;">${catIcon(d.cat)} 📍 ${esc(cleanPlaceText(d.place))}</div>` : ""}${dirDescHtml(d.offer ? "🎁 " + d.offer : (d.desc || d.description || ""))}
-      ${d.quietOffer ? `<div style="background:#fef3c7;border:1px dashed #f59e0b;border-radius:10px;padding:8px;margin-top:6px;font-weight:900;">🎁 عرض الساعة الهادية: ${esc(d.quietOffer)}</div>` : ""}
+      ${d.quietOffer ? `<div style="background:#fef3c7;border:1px dashed #f59e0b;border-radius:10px;padding:8px;margin-top:6px;font-weight:900;">🎁 ${esc(d.quietOfferName || "عرض الساعة")}: ${esc(d.quietOffer)} <span data-quiet-until="${esc(d.quietOfferUntil || 0)}" style="color:#991b1b;"></span></div>` : ""}
       ${d._dist && d._dist < 1e9 ? `<div style="font-size:.8rem;margin-top:3px;font-weight:900;color:#0369a1;">📍 على بعد ${d._dist < 1000 ? d._dist + " متر" : (d._dist / 1000).toFixed(1) + " كم"} منك</div>` : ""}
       ${(dirStatusHtml(d) || d.shopHours) ? `<div style="font-size:.8rem;margin-top:3px;font-weight:800;">${dirStatusHtml(d)}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>` : ""}
       <div class="dir-actions">
@@ -5583,7 +5591,8 @@ function renderDirectoryLocal() {
 /* ===== طلب من محل + اطلب وانت راكب ===== */
 let shopOrderCtx = { placeId: "", name: "", rideAlong: false, linkedTripId: "", etaText: "" };
 let shopVoiceData = "", shopVoiceCtl = null;
-let shopMenu = null, shopCart = {};   /* shopCart: "itemId|extra1,extra2" -> {itemId, extras, qty} */
+let shopMenu = null, shopCart = {};   /* shopCart: "itemId|size|extra1,extra2" -> {itemId, size, extras, qty} */
+let shopMenuCat = "__all", shopMenuQuery = "";
 function fmtMoney(n) { const x = Math.round((Number(n) || 0) * 100) / 100; return (x % 1 ? x.toFixed(2) : String(x)) + " ج"; }
 function cartLines() {
   if (!shopMenu) return [];
@@ -5593,43 +5602,86 @@ function cartLines() {
     const item = byId[l.itemId];
     const extras = (l.extras || []).map(nm =>
       (item.extras || []).find(e => e.name === nm)).filter(Boolean);
-    const unit = Math.round((item.price + extras.reduce((s2, e) => s2 + e.price, 0)) * 100) / 100;
-    return { item, extras, qty: l.qty, unitPrice: unit,
+    const size = (item.sizes || []).find(z => z.name === l.size) || null;
+    const base = size ? size.price : item.price;
+    const unit = Math.round((base + extras.reduce((s2, e) => s2 + e.price, 0)) * 100) / 100;
+    return { item, size, extras, qty: l.qty, unitPrice: unit,
       lineTotal: Math.round(unit * l.qty * 100) / 100 };
   });
 }
+function selectedSizeOf(it) {
+  window.__cartSizes = window.__cartSizes || {};
+  if (!(it.sizes || []).length) return null;
+  return it.sizes.find(z => z.name === window.__cartSizes[it.id]) || it.sizes[0];
+}
 function cartQtyOf(itemId) {
-  return Object.values(shopCart).filter(l => l.itemId === itemId)
+  const it = (shopMenu.categories || []).flatMap(c => c.items || []).find(x => x.id === itemId);
+  const size = it ? selectedSizeOf(it) : null;
+  const extras = [...(((window.__cartExtras || {})[itemId]) || [])].sort().join(",");
+  return Object.values(shopCart)
+    .filter(l => l.itemId === itemId && (l.size || "") === (size ? size.name : "") &&
+      [...(l.extras || [])].sort().join(",") === extras)
     .reduce((s2, l) => s2 + l.qty, 0);
+}
+function selectShopMenuCat(cat) { shopMenuCat = cat; renderShopMenu(); }
+function selectCartSize(itemId, size) {
+  window.__cartSizes = window.__cartSizes || {};
+  window.__cartSizes[itemId] = size;
+  renderShopMenu();
 }
 function renderShopMenu() {
   const box = document.getElementById("so-menu-box");
   if (!shopMenu || !shopMenu.hasMenu) { box.style.display = "none"; box.innerHTML = ""; renderCartSummary(); return; }
+  const oldSearch = document.getElementById("so-menu-search");
+  const hadFocus = oldSearch && document.activeElement === oldSearch;
+  const selStart = hadFocus ? oldSearch.selectionStart : null;
   box.style.display = "block";
-  box.innerHTML = (shopMenu.categories || []).map(c => `
+  const cats = shopMenu.categories || [];
+  if (shopMenuCat !== "__all" && !cats.some(c => c.category === shopMenuCat)) shopMenuCat = "__all";
+  const total = cats.reduce((n, c) => n + (c.items || []).length, 0);
+  const tabs = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
+      <button type="button" class="btn-secondary" style="border-radius:999px;${shopMenuCat === "__all" ? "background:#f59e0b;color:#0f172a;border-color:#f59e0b;" : ""}" onclick="selectShopMenuCat('__all')">الكل (${total})</button>
+      ${cats.map(c => `<button type="button" class="btn-secondary" style="border-radius:999px;${shopMenuCat === c.category ? "background:#f59e0b;color:#0f172a;border-color:#f59e0b;" : ""}" data-cat="${esc(c.category)}" onclick="selectShopMenuCat(this.dataset.cat)">${esc(c.category)} (${(c.items || []).length})</button>`).join("")}
+    </div>
+    <input type="search" id="so-menu-search" placeholder="🔎 ابحث في المنيو..." value="${esc(shopMenuQuery)}" oninput="shopMenuQuery=this.value;renderShopMenu()" style="margin-bottom:6px;" />`;
+  const shownCats = cats
+    .filter(c => shopMenuCat === "__all" || c.category === shopMenuCat)
+    .map(c => ({ category: c.category, items: (c.items || []).filter(it => !shopMenuQuery.trim() || it.name.includes(shopMenuQuery.trim())) }))
+    .filter(c => c.items.length);
+  box.innerHTML = tabs + (shownCats.length ? shownCats.map(c => `
     <div class="menu-cat">🍽 ${esc(c.category)}</div>
     ${(c.items || []).map(it => {
       const q = cartQtyOf(it.id);
       const sel = window.__cartExtras && window.__cartExtras[it.id] || [];
+      const size = selectedSizeOf(it);
       return `<div class="menu-item${q ? " in-cart" : ""}" style="flex-wrap:wrap;">
         ${/^https:\/\//.test(it.photoUrl || "") ? `<img src="${esc(it.photoUrl)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
         <div class="mi-main">
           <div class="mi-name">${esc(it.name)}</div>
           ${it.desc ? `<div class="mi-desc">${esc(it.desc)}</div>` : ""}
-          <div class="mi-price">${fmtMoney(it.price)}</div>
+          <div class="mi-price">${fmtMoney(size ? size.price : it.price)}</div>
         </div>
         <div class="qty-ctl">
           <button type="button" class="qty-btn" ${q ? "" : "disabled"} onclick="changeCartQty('${esc(it.id)}',-1)" aria-label="تقليل">−</button>
           <span class="qty-num">${q}</span>
           <button type="button" class="qty-btn plus" ${q >= 50 ? "disabled" : ""} onclick="changeCartQty('${esc(it.id)}',1)" aria-label="إضافة">+</button>
         </div>
+        ${(it.sizes && it.sizes.length) ? `<div style="width:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
+          <span style="font-weight:900;font-size:.8rem;">📏 الحجم:</span>
+          ${it.sizes.map(z => `<button type="button" class="btn-secondary" style="padding:6px 11px;border-radius:999px;${size && size.name === z.name ? "background:#f59e0b;color:#0f172a;border-color:#f59e0b;" : ""}"
+            data-item="${esc(it.id)}" data-size="${esc(z.name)}" onclick="selectCartSize(this.dataset.item,this.dataset.size)">${size && size.name === z.name ? "✅ " : ""}${esc(z.name)} ${fmtMoney(z.price)}</button>`).join("")}
+        </div>` : ""}
         ${(it.extras && it.extras.length) ? `<div style="width:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
           <span style="font-weight:900;font-size:.8rem;">➕ إضافات:</span>
           ${it.extras.map(e => `<button type="button" class="btn-secondary" style="padding:6px 11px;border-radius:999px;${sel.includes(e.name) ? "background:#f59e0b;color:#0f172a;border-color:#f59e0b;" : ""}"
             data-item="${esc(it.id)}" data-extra="${esc(e.name)}" onclick="toggleCartExtra(this.dataset.item,this.dataset.extra)">${sel.includes(e.name) ? "✅ " : ""}${esc(e.name)} +${fmtMoney(e.price)}</button>`).join("")}
         </div>` : ""}
       </div>`;
-    }).join("")}`).join("");
+    }).join("")}`).join("") : `<div class="empty">مفيش صنف بالاسم ده في التبويب المختار.</div>`);
+  if (hadFocus) {
+    const inp = document.getElementById("so-menu-search");
+    if (inp) { inp.focus(); try { inp.setSelectionRange(selStart, selStart); } catch (e) {} }
+  }
   renderCartSummary();
 }
 function toggleCartExtra(itemId, name) {
@@ -5641,9 +5693,11 @@ function toggleCartExtra(itemId, name) {
 }
 function changeCartQty(id, delta) {
   const extras = [...((window.__cartExtras || {})[id] || [])].sort();
-  const key = id + "|" + extras.join(",");
+  const it = (shopMenu.categories || []).flatMap(c => c.items || []).find(x => x.id === id);
+  const size = it ? selectedSizeOf(it) : null;
+  const key = id + "|" + (size ? size.name : "") + "|" + extras.join(",");
   if (delta > 0) {
-    const cur = shopCart[key] || { itemId: id, extras, qty: 0 };
+    const cur = shopCart[key] || { itemId: id, size: size ? size.name : "", extras, qty: 0 };
     cur.qty = Math.min(50, cur.qty + 1); shopCart[key] = cur;
   } else {
     /* التقليل من آخر سطر لنفس الصنف */
@@ -5665,13 +5719,13 @@ function renderCartSummary() {
   box.className = "cart-summary";
   box.style.display = "block";
   box.innerHTML = `<div style="font-weight:900;">🛒 سلة طلبك</div>` +
-    lines.map(l => `<div class="cs-line"><span>${esc(l.item.name)}${l.extras.length ? " (+ " + l.extras.map(e => esc(e.name)).join("، ") + ")" : ""} × ${l.qty}</span><span>${fmtMoney(l.lineTotal)}</span></div>`).join("") +
+    lines.map(l => `<div class="cs-line"><span>${esc(l.item.name)}${l.size ? " — " + esc(l.size.name) : ""}${l.extras.length ? " (+ " + l.extras.map(e => esc(e.name)).join("، ") + ")" : ""} × ${l.qty}</span><span>${fmtMoney(l.lineTotal)}</span></div>`).join("") +
     `<div class="cs-line"><span>المجموع</span><span>${fmtMoney(subtotal)}</span></div>` +
     (fee ? `<div class="cs-line"><span>🛵 رسوم التوصيل</span><span>${fmtMoney(fee)}</span></div>` : "") +
     `<div class="cs-total"><span>الإجمالي عند الاستلام</span><span>${fmtMoney(subtotal + fee)}</span></div>`;
 }
 async function loadShopMenu(pid) {
-  shopMenu = null; shopCart = {}; window.__cartExtras = {};
+  shopMenu = null; shopCart = {}; window.__cartExtras = {}; window.__cartSizes = {}; shopMenuCat = "__all"; shopMenuQuery = "";
   const box = document.getElementById("so-menu-box");
   box.style.display = "block";
   box.innerHTML = `<div style="padding:10px;text-align:center;color:var(--muted);font-weight:700;">⏳ بنجيب منيو المحل...</div>`;
@@ -5770,7 +5824,7 @@ function openShopOrder(pid, name, opts) {
   }
   document.getElementById("shop-order-modal").classList.add("open");
   if (shopOrderCtx.activity) {
-    shopMenu = null; shopCart = {}; window.__cartExtras = {};
+    shopMenu = null; shopCart = {}; window.__cartExtras = {}; window.__cartSizes = {}; shopMenuCat = "__all"; shopMenuQuery = "";
     document.getElementById("so-menu-box").style.display = "none";
     document.getElementById("so-menu-box").innerHTML = "";
     document.getElementById("so-cart-summary").style.display = "none";
@@ -5803,7 +5857,7 @@ async function sendShopOrder() {
   msg.style.color = "#b91c1c";
   if (!/^01[0125][0-9]{8}$/.test(phone)) { msg.textContent = "رقم الموبايل غير صحيح"; return; }
   const cart = shopOrderCtx.activity ? []
-    : cartLines().map(l => ({ itemId: l.item.id, qty: l.qty, extras: l.extras.map(e => e.name) }));
+    : cartLines().map(l => ({ itemId: l.item.id, size: l.size ? l.size.name : "", qty: l.qty, extras: l.extras.map(e => e.name) }));
   const actVals = ["act-when","act-reason","act-rx","act-urgent","act-grade","act-list","act-device","act-fault","act-pickup"]
     .map(id => { const el = document.getElementById(id); return el && el.value.trim() ? el.previousElementSibling.textContent + ": " + el.value.trim() : ""; })
     .filter(Boolean);

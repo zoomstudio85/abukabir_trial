@@ -204,26 +204,59 @@ tbody tr:hover{background:#fffaf0}
 .t-violet{background:#ece7fb}.t-cyan{background:#e0f4f7}.t-orange{background:#fdeadb}.t-slate{background:#e8edf3}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style id="abukabir-contrast-fix">
+/* تباين واضح: برتقالي/كحلي أصلي، لا أبيض على فاتح ولا كحلي على كحلي */
+:root{--brand:#f59e0b!important;--brand-dark:#9a4a00!important;--navy:#0f2a4a!important;--navy-2:#163a63!important;--ink:#101c2a!important;--muted:#3f5268!important;--border:#b8c6d6!important;--line:#b8c6d6!important;--card:#ffffff!important;--surface:#ffffff!important;--surface2:#e8eff7!important;--ok:#067647!important}
+body{color:#101c2a!important}
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.student,.job,.banner,.fold-sec,.stu-row,.shop-order,.driver-card,.offer-card,.dispatch-card,.adreq-card,.sponsor-card,.lessons-box,.preview-box,.qr-box,.notice-box,.stat-box,.dstat,.table-wrap,.modal-box,.dialog{background:#fff!important;color:#101c2a!important;border-color:#9fb3c8!important}
+.card *, .panel *, .box *, .student *, .job *, .fold-sec *{text-shadow:none!important}
+.muted,.stu-meta,.hint,.help,.small,.sub,.desc{color:#3f5268!important;opacity:1!important}
+h1,h2,h3,h4,b,strong,label,.section-title,.fold-head{color:#0f2a4a}
+header,body>h1,.news-ticker-bar,.earn-strip,th,.tab.active,.tab-btn.active,.chip.sel,.sort-pill.active{background:#0f2a4a!important;color:#fff!important}
+header *,body>h1 *,th *,.tab.active *,.tab-btn.active *{color:#fff!important}
+body>h1 .muted,header .muted{color:#dceaff!important}
+button:not([class]),.btn,.btn-primary,.brand-badge{background:#f59e0b!important;color:#201203!important;border:2px solid #9a4a00!important;font-weight:900!important}
+.btn-secondary,.secondary,.btn-ghost,.tab:not(.active),.tab-btn:not(.active),.chip:not(.sel),.sort-pill:not(.active){background:#fff!important;color:#0f2a4a!important;border:2px solid #7d97b1!important;font-weight:900!important}
+.btn-ok,.offer-accept{background:#067647!important;color:#fff!important;border-color:#054f31!important}
+.btn-warn,.danger,.btn-danger{background:#b42318!important;color:#fff!important;border-color:#7a271a!important}
+.btn-info{background:#175cd3!important;color:#fff!important;border-color:#0b3b8f!important}
+.wa{background:#087f3f!important;color:#fff!important;border-color:#055c2d!important}
+button:disabled{opacity:.72!important;filter:grayscale(.25)}
+input,select,textarea{background:#fff!important;color:#101c2a!important;border:2px solid #7d97b1!important}
+input::placeholder,textarea::placeholder{color:#526b84!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{border-color:#9a4a00!important;box-shadow:0 0 0 4px rgba(245,158,11,.35)!important;outline:2px solid #0f2a4a!important}
+a{color:#8a3d00!important;text-decoration:underline;text-underline-offset:2px}
+header a,body>h1 a{color:#ffd27a!important}
+table{background:#fff!important;color:#101c2a!important}td{background:#fff!important;color:#101c2a!important;border-color:#b8c6d6!important}tbody tr:nth-child(even) td{background:#f2f6fb!important}tbody tr:hover td{background:#fff3d6!important}
+.badge,.pill,.t-chip,.ad-tag,.status-pill-btn{border:1.5px solid currentColor!important;font-weight:900!important}
+.pill-ok,.b-active{background:#d3f8df!important;color:#054f31!important}.pill-warn,.b-review{background:#fef0c7!important;color:#7a2e0e!important}.pill-bad,.b-frozen{background:#fee4e2!important;color:#912018!important}
+.alert{background:#fffaeb!important;color:#7a2e0e!important;border:2px solid #dc6803!important}.alert *{color:#7a2e0e!important}.alert button{background:#fff!important;color:#7a2e0e!important;border-color:#dc6803!important}
+.inv-box{background:#fff8e6!important;color:#101c2a!important;border-color:#9a4a00!important}
+[style*="background:#0f172a"],[style*="background: #0f172a"],[style*="background:#1e293b"],[style*="background: #1e293b"],[style*="background:#334155"],[style*="background: #334155"],[style*="background:var(--navy)"],[style*="background: var(--navy)"]{color:#fff!important}
+[style*="background:#0f172a"] *,[style*="background: #0f172a"] *,[style*="background:#1e293b"] *,[style*="background: #1e293b"] *,[style*="background:#334155"] *,[style*="background: #334155"] *,[style*="background:var(--navy)"] *,[style*="background: var(--navy)"] *{color:#fff!important}
+[style*="color:#f87171"],[style*="color: #f87171"]{color:#b42318!important}[style*="color:#f59e0b"],[style*="color: #f59e0b"],[style*="color:var(--brand)"]{color:#8a3d00!important}
+:focus-visible{outline:3px solid #175cd3!important;outline-offset:2px}
+</style></head>
 <body>
 <h1>🌙 صفحة الصيدلية<br><span class="muted">صيدلية ليل البلد — أبوكبير أسهل بكتير</span></h1>
 
 <div class="card" id="auth-card">
-  <b>دخول الصيدلية</b>
+  <div class="tabs"><button class="tab active" id="auth-tab-login" onclick="authTab('login')">دخول الصيدلية</button><button class="tab" id="auth-tab-register" onclick="authTab('register')">صيدلية جديدة</button></div>
+  <b id="auth-title">دخول الصيدلية</b>
   <p class="muted">حسابك بيتعمل أو يتعتمد من إدارة المنصة، وجدول مناوبتك ورسم التوصيل الليلي متحددين من عندها. لو لسه مفيش حساب، سجّل وهنراجع طلبك ونعتمدك قبل ما تظهر للعملاء في ليالي مناوبتك.</p>
-  <input id="n-name" placeholder="اسم الصيدلية (للتسجيل الجديد) — مثال: صيدلية النور" />
+  <div id="register-fields" style="display:none;"><input id="n-name" placeholder="اسم الصيدلية (للتسجيل الجديد) — مثال: صيدلية النور" />
   <input id="n-area" placeholder="العنوان أو المنطقة (للتسجيل الجديد) — مثال: شارع السوق، جنب الجامع الكبير" />
-  <input id="n-phone" type="tel" placeholder="رقم موبايل الصيدلية" />
+  </div><input id="n-phone" type="tel" placeholder="رقم موبايل الصيدلية" />
   <input id="n-pass" type="password" placeholder="كلمة السر" />
   <button onclick="login()">🌙 دخول صفحتي</button>
-  <button class="secondary" onclick="register()">صيدلية جديدة — سجّل واطلب الاعتماد</button>
+  <button class="secondary" id="register-btn" style="display:none;" onclick="register()">سجّل واطلب الاعتماد</button>
   <p id="auth-msg" class="muted"></p>
 </div>
 
 <div class="card" id="main-card" style="display:none;">
   <b id="night-title">طلبات الدواء الليلي</b>
   <div id="pending-note"></div>
-  <div id="stats"></div>
+  <div id="stock-box"></div><div id="stats"></div>
   <div id="rota"></div>
   <button class="secondary" onclick="loadOrders()">🔄 حدّث الطلبات</button>
   <div id="orders"></div>
@@ -237,7 +270,7 @@ async function apiPost(action, payload) {
   const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action, ...payload }) });
   return res.json();
 }
-let creds = null;
+let creds = null, nightControlsData={}, knownOrderIds=new Set(), firstOrdersLoad=true; function authTab(k){document.getElementById("register-fields").style.display=k==="register"?"block":"none";document.getElementById("register-btn").style.display=k==="register"?"block":"none";document.getElementById("auth-title").textContent=k==="register"?"تسجيل صيدلية جديدة":"دخول الصيدلية";document.getElementById("auth-tab-login").className="tab"+(k==="login"?" active":"");document.getElementById("auth-tab-register").className="tab"+(k==="register"?" active":"");}
 function g(id) { return document.getElementById(id).value.trim(); }
 function hourLabel(h) {
   h = Number(h) || 0;
@@ -262,8 +295,7 @@ async function login() {
   document.getElementById("night-title").textContent = "🌙 " + d.name + (d.area ? " — " + d.area : "");
   document.getElementById("pending-note").innerHTML = d.certified ? "" :
     `<div class="alert">⏳ حسابك لسه مستني اعتماد الإدارة. أول ما يتعتمد وتتحط في جدول المناوبة هتظهر للعملاء بالليل وتوصلك طلبات الدواء هنا.</div>`;
-  renderStats(d.stats);
-  renderRota(d.rota);
+  renderStats(d.stats); renderRota(d.rota); nightControlsData=d.controls||{}; renderStock(d.stock||[]); const fresh=d.orders.filter(o=>!knownOrderIds.has(o.id)&&["new","reviewing"].includes(o.status)); if(!firstOrdersLoad&&fresh.length)nightBeep(fresh.length); d.orders.forEach(o=>knownOrderIds.add(o.id)); firstOrdersLoad=false;
   organizeNight();
   provQrCard();
   loadOrders();
@@ -275,9 +307,11 @@ function organizeNight() {
   const stats = document.getElementById("stats"), rota = document.getElementById("rota");
   const btn = [...main.querySelectorAll("button")].find(b => b.textContent.includes("حدّث الطلبات"));
   const orders = document.getElementById("orders"), msg = document.getElementById("orders-msg");
-  main.appendChild(provFold("📊 أرقامك", [stats], true));
-  main.appendChild(provFold("🧾 طلبات الدواء", [btn, orders, msg], true));
+  const stock=document.getElementById("stock-box");
+  main.appendChild(provFold("🚨 طلبات الدواء العاجلة", [btn, orders, msg], true));
+  main.appendChild(provFold("💊 مخزون الأدوية الظاهر للعملاء", [stock], false));
   main.appendChild(provFold("📅 جدول مناوبتك", [rota], false));
+  main.appendChild(provFold("📊 أرقامك", [stats], false));
 }
 function renderStats(st) {
   if (!st) return;
@@ -304,26 +338,33 @@ async function loadOrders() {
   renderStats(d.stats);
   renderRota(d.rota);
   document.getElementById("orders").innerHTML = d.orders.length ? d.orders.map(o => {
-    const btns = [];
-    if (o.status === "new" && !provPending(o)) btns.push(`<button onclick="orderUpdate('${o.id}','accepted')">✅ قبول الطلب</button>`);
-    if (o.status === "new" || o.status === "accepted" || o.status === "preparing")
-      btns.push(`<button class="secondary" onclick="orderUpdate('${o.id}','cancelled')">اعتذار / إلغاء</button>`);
-    if (o.status === "accepted" && !provPending(o)) btns.push(`<button onclick="orderUpdate('${o.id}','preparing')">💊 بنحضّر الدواء</button>`);
-    if (o.status === "preparing" && !provPending(o)) btns.push(`<button onclick="orderUpdate('${o.id}','out_for_delivery')">🛵 طلع التوصيل</button>`);
-    if (o.status === "out_for_delivery" && !provPending(o)) btns.push(`<button onclick="orderUpdate('${o.id}','delivered')">🎉 اتسلم للعميل</button>`);
-    const wa = "https://wa.me/2" + o.customerPhone + "?text=" +
-      encodeURIComponent("أهلاً، معاك الصيدلية من أبوكبير أسهل بكتير بخصوص طلب الدواء الليلي: " + (o.note || "الروشتة اللي بعتها") + provInvoiceText(o));
-    return `<div class="job ${o.urgency === "مستعجل" ? "urgent" : ""}">
-      <b>${esc(o.label)}</b>${o.urgency === "مستعجل" ? " 🚨 مستعجل" : ""}<br>
-      ${o.note ? esc(o.note) + "<br>" : ""}
-      ${o.photo ? `<img class="rx" src="${esc(o.photo)}" alt="صورة الروشتة" />` : ""}
-      <span class="muted">العميل: ${esc(o.customerPhone)} · العنوان: ${esc(o.address)}<br>
-      رسم التوصيل ${o.deliveryFee} جنيه · عمولة المنصة ${o.commission} جنيه</span>
-      ${provInvoiceHtml(o, [{ name: "الدواء", qty: 1, price: "" }], o.deliveryFee)}
-      <div class="row">${btns.join("")}<button class="wa" onclick="window.open('${wa}','_blank')">💬 حوّل لواتساب العميل</button></div>
-    </div>`;
-  }).join("") : `<div class="muted">لسه مفيش طلبات دواء واصلة. أول ما عميل يطلب في ليلة مناوبتك هيظهر هنا.</div>`;
+    const btns = [], ageMin=Math.max(0,Math.floor((Date.now()-(o.createdMs||Date.now()))/60000)), escMin=nightControlsData.escalateMinutes||10;
+    if(o.status==="new")btns.push(`<button onclick="orderUpdate('${o.id}','reviewing')">🔎 ابدأ مراجعة الروشتة</button>`);
+    if(["new","reviewing","invoice_sent"].includes(o.status))btns.push(`<button class="secondary" onclick="clarifyOrder('${o.id}')">❓ اطلب توضيح من العميل</button><button class="secondary" onclick="rejectOrder('${o.id}')">اعتذر وارفض بسبب</button>`);
+    if(o.status==="accepted"&&!provPending(o))btns.push(`<button onclick="orderUpdate('${o.id}','preparing')">💊 ابدأ تحضير الدواء</button>`);
+    if(o.status==="preparing"&&!provPending(o))btns.push(`<button onclick="orderUpdate('${o.id}','out_for_delivery')">🛵 اخرج للتوصيل</button>`);
+    if(o.status==="out_for_delivery"&&!provPending(o))btns.push(`<button onclick="deliverOrder('${o.id}')">🎉 سلّم واثبت التسليم والكاش</button>`);
+    if(["new","reviewing","clarify","invoice_sent","accepted","preparing"].includes(o.status))btns.push(`<button class="secondary" onclick="orderUpdate('${o.id}','cancelled')">إلغاء الطلب</button>`);
+    const det=o.detail||{}, wa="https://wa.me/2"+o.customerPhone+"?text="+encodeURIComponent("أهلاً، معاك الصيدلية من أبوكبير أسهل بكتير بخصوص طلب الدواء "+o.id+": "+(det.medicine||o.note||"الروشتة")+provInvoiceText(o));
+    return `<div class="job ${o.urgency==="مستعجل"||ageMin>=escMin?"urgent":""}"><b>${esc(o.label)}</b>${o.urgency==="مستعجل"?" 🚨 مستعجل":""}<br>
+    <span style="font-weight:900;color:${ageMin>=escMin?"#991b1b":"#0f2a4a"}">⏱️ عدى ${ageMin} دقيقة${ageMin>=escMin?" — تصعيد: الطلب مستني أكتر من "+escMin+" دقايق":""}</span><br>
+    ${det.medicine?`💊 ${esc(det.medicine)} ${esc(det.strength||"")} · ${esc(det.form||"")} · كمية ${esc(det.qty||1)}<br>`:""}${o.note?esc(o.note)+"<br>":""}
+    ${det.patientAge||det.allergy||det.otherMeds?`<span class="muted">سن المريض: ${esc(det.patientAge||"مش مكتوب")} · حساسية: ${esc(det.allergy||"مش مكتوب")} · أدوية تانية: ${esc(det.otherMeds||"مش مكتوب")}</span><br>`:""}
+    ${det.customerReply?`<div class="alert">💬 توضيح العميل: ${esc(det.customerReply)}</div>`:""}${o.clarifyNote?`<div class="alert">❓ طلبت توضيح: ${esc(o.clarifyNote)}</div>`:""}${o.rejectReason?`<div class="alert">سبب الاعتذار: ${esc(o.rejectReason)}</div>`:""}
+    ${o.photo?`<img class="rx" src="${esc(o.photo)}" alt="صورة الروشتة" />`:""}
+    <span class="muted">العميل: ${esc(o.customerName||"")} ${esc(o.customerPhone)} · رجوع: ${esc(det.callbackPhone||o.customerPhone)} · العنوان: ${esc(o.address)}<br>رسم التوصيل ${o.deliveryFee} ج · عمولة المنصة ${o.commission} ج · الوقت المتوقع ${esc(o.etaText||((nightControlsData.etaMinutes||45)+" دقيقة"))}${o.courierName?" · المندوب "+esc(o.courierName):""}${o.proof?" · إثبات: "+esc(o.proof):""}${o.cashCollected?" · الكاش اتحصل":""}</span>
+    <div class="row"><input id="courier-${o.id}" placeholder="اسم المندوب" value="${esc(o.courierName||"")}" /><input id="eta-${o.id}" placeholder="وقت الوصول المتوقع" value="${esc(o.etaText||"")}" /><button class="secondary" onclick="saveDeliveryMeta('${o.id}')">احفظ المندوب والوقت</button></div>
+    ${provInvoiceHtml(o,[{name:det.medicine||"الدواء",qty:det.qty||1,price:""}],o.deliveryFee)}
+    <div class="row">${btns.join("")}<button class="wa" onclick="window.open('${wa}','_blank')">💬 حوّل لواتساب العميل</button></div></div>`;
+  }).join("") : `<div class="muted">لسه مفيش طلبات دواء واصلة.</div>`;
 }
+function nightBeep(n){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.18;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),700);}catch(e){} if(navigator.vibrate)navigator.vibrate([250,100,250]); document.title="🚨 طلب دواء جديد ("+n+") — صيدلية ليل البلد";}
+function renderStock(stock){const box=document.getElementById("stock-box");box.innerHTML=`<p class="muted">اكتب كل دواء في سطر: الاسم | التركيز | الشكل | متوفر أو غير متوفر. العميل يقدر يبحث ويشوف التوفر قبل الطلب.</p><textarea id="stock-text" style="width:100%;min-height:120px;box-sizing:border-box">${esc(stock.map(x=>[x.name,x.strength,x.form,x.available?"متوفر":"غير متوفر"].join(" | ")).join("\n"))}</textarea><button class="secondary" onclick="saveStock()">💾 احفظ المخزون الظاهر</button><p id="stock-msg" class="muted"></p>`;}
+async function saveStock(){const items=document.getElementById("stock-text").value.split(/\n+/).map(line=>{const p=line.split("|").map(x=>x.trim());return{name:p[0]||"",strength:p[1]||"",form:p[2]||"",available:! /غير|مش متوفر/.test(p[3]||"")};}).filter(x=>x.name);const d=await apiPost("night_stock_save",{...creds,items});document.getElementById("stock-msg").textContent=d.ok?d.message:"⚠ "+d.error;if(d.ok)loadOrders();}
+async function clarifyOrder(id){const q=prompt("اكتب التوضيح المطلوب من العميل (تركيز/شكل/بديل/صورة أوضح)");if(!q)return;const d=await apiPost("night_order_update",{...creds,id,status:"clarify",clarifyNote:q});alert(d.ok?"وصل طلب التوضيح للعميل":d.error);loadOrders();}
+async function rejectOrder(id){const q=prompt("سبب الاعتذار عن الطلب");if(!q)return;const d=await apiPost("night_order_update",{...creds,id,status:"rejected",rejectReason:q});alert(d.ok?"اتسجل الاعتذار وسببه للعميل":d.error);loadOrders();}
+async function saveDeliveryMeta(id){const d=await apiPost("night_order_update",{...creds,id,status:"meta",courierName:g("courier-"+id),etaText:g("eta-"+id)});alert(d.ok?d.message:d.error);loadOrders();}
+async function deliverOrder(id){const proof=prompt("إثبات التسليم (اسم المستلم أو كود/ملاحظة)");if(proof==null)return;const cash=confirm("الكاش اتحصل من العميل؟");const d=await apiPost("night_order_update",{...creds,id,status:"delivered",proof,cashCollected:cash,courierName:g("courier-"+id),etaText:g("eta-"+id)});alert(d.ok?"اتقفل الطلب بالتسليم":d.error);loadOrders();}
 async function orderUpdate(id, status) {
   const d = await apiPost("night_order_update", { ...creds, id: id, status: status });
   document.getElementById("orders-msg").textContent = d.ok ? "✅ اتحدثت حالة الطلب" : "⚠ " + (d.error || "حصل خطأ");
@@ -337,7 +378,7 @@ try {
     login();
   }
 } catch (e) {}
-setInterval(() => { if (!document.hidden && creds && document.getElementById("main-card").style.display !== "none") loadOrders(); }, 30000);
+setInterval(() => { if (!document.hidden && creds && document.getElementById("main-card").style.display !== "none") loadOrders(); }, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && creds) loadOrders(); });
 
 /* ===== فاتورة قبل التنفيذ + أقسام قابلة للطي + QR (مشترك) ===== */
@@ -349,7 +390,7 @@ function provInvoiceText(x) {
   const inv = x.invoice;
   if (!inv || !Array.isArray(inv.lines)) return "";
   return "\n🧾 فاتورة طلب " + x.id + ":\n" +
-    inv.lines.map(l => "• " + l.name + " × " + l.qty + " = " + l.lineTotal + " ج").join("\n") +
+    inv.lines.map(l => "• " + (l.alternative?"بديل: ":"") + l.name + (l.original?" (بديل عن "+l.original+")":"") + " × " + l.qty + " = " + l.lineTotal + " ج").join("\n") +
     (Number(inv.deliveryFee) ? "\n🛵 توصيل: " + inv.deliveryFee + " ج" : "") +
     "\n💰 الإجمالي: " + inv.total + " ج" +
     "\nحالة الفاتورة على المنصة: " + (PROV_INVOICE_LABEL[x.invoiceStatus] || x.invoiceStatus || "");
@@ -358,7 +399,7 @@ function provInvLine(l) {
   return `<div class="inv-line">
     <input class="inv-name" placeholder="اسم البند" value="${esc(l.name || "")}" />
     <input class="inv-qty" type="number" min="1" max="50" value="${esc(l.qty || 1)}" oninput="provInvTotal(this.closest('.inv-box'))" />
-    <input class="inv-price" type="number" min="0" placeholder="السعر" value="${l.price === "" || l.price == null ? "" : esc(l.price)}" oninput="provInvTotal(this.closest('.inv-box'))" />
+    <label style="font-size:.75rem"><input class="inv-alt" type="checkbox" style="width:auto" ${l.alternative?"checked":""} /> بديل</label><input class="inv-original" placeholder="بديل عن إيه؟" value="${esc(l.original||"")}" /><input class="inv-price" type="number" min="0" placeholder="السعر" value="${l.price === "" || l.price == null ? "" : esc(l.price)}" oninput="provInvTotal(this.closest('.inv-box'))" />
     <button type="button" class="secondary" onclick="const b=this.closest('.inv-box');this.parentElement.remove();provInvTotal(b)">✖</button>
   </div>`;
 }
@@ -370,7 +411,7 @@ function provInvoiceHtml(x, defaultLines, feeDefault) {
   if (x.invoice && Array.isArray(x.invoice.lines)) {
     h += `<div class="inv-box"><b>🧾 فاتورة الطلب ${esc(x.id)}</b>` +
       x.invoice.lines.map(l => `<div style="display:flex;justify-content:space-between;gap:8px;">
-        <span>${esc(l.name)} × ${esc(l.qty)}</span><span>${esc(l.lineTotal)} ج</span></div>`).join("") +
+        <span>${l.alternative?"🔁 بديل: ":""}${esc(l.name)}${l.original?" (بديل عن "+esc(l.original)+")":""} × ${esc(l.qty)}</span><span>${esc(l.lineTotal)} ج</span></div>`).join("") +
       (Number(x.invoice.deliveryFee) ? `<div style="display:flex;justify-content:space-between;gap:8px;">
         <span>🛵 توصيل</span><span>${esc(x.invoice.deliveryFee)} ج</span></div>` : "") +
       `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:900;border-top:1.5px dashed #f59e0b;margin-top:5px;padding-top:5px;">
@@ -415,7 +456,7 @@ async function provSendInvoice(id, btn) {
   const lines = [...box.querySelectorAll(".inv-line")].map(r => ({
     name: r.querySelector(".inv-name").value.trim(),
     qty: Number(r.querySelector(".inv-qty").value) || 0,
-    price: r.querySelector(".inv-price").value === "" ? NaN : Number(r.querySelector(".inv-price").value)
+    price: r.querySelector(".inv-price").value === "" ? NaN : Number(r.querySelector(".inv-price").value), alternative: !!r.querySelector(".inv-alt")?.checked, original: r.querySelector(".inv-original")?.value.trim()||""
   })).filter(l => l.name);
   if (!lines.length || lines.some(l => !(l.qty >= 1) || !(l.price >= 0))) {
     alert("اكتب كل بند باسمه وكميته وسعره قبل ما تبعت الفاتورة"); return;
@@ -445,11 +486,11 @@ function provFold(title, nodes, open) {
 function provQrCard() {
   const main = document.getElementById("main-card");
   if (!main || document.getElementById("prov-qr-card")) return;
-  const link = new URL("index.html", location.href).href;
+  const link = new URL("index.html#night-pharmacy-card", location.href).href;
   const card = document.createElement("div");
   card.id = "prov-qr-card";
-  card.innerHTML = `<b>🔳 رابط وQR المنصة</b>
-    <p class="muted">اطبع الكود وحطه عندك، العميل يمسحه يوصل للمنصة على طول.</p>
+  card.innerHTML = `<b>طلب الدواء الليلي</b>
+    <p class="muted">اطبع الكود وحطه عندك، العميل يمسحه يوصل لطلب الدواء الليلي على طول.</p>
     <button type="button" class="secondary" onclick="window.open(new URL('index.html', location.href).href,'_blank')">👀 شوف المنصة زي العميل</button>
     <div id="prov-qr-box" style="width:200px;height:200px;margin:12px auto;">⏳</div>
     <div style="font-size:.78rem;word-break:break-all;text-align:center;">${link}</div>
@@ -458,7 +499,7 @@ function provQrCard() {
       <button type="button" class="secondary" onclick="provQrDownload()">⬇ تنزيل صورة QR</button>
       <button type="button" class="secondary" onclick="provQrPrint()">🖨️ طباعة الكود</button>
     </div>`;
-  main.appendChild(provFold("🔳 رابط وQR المنصة", [card], false));
+  main.appendChild(provFold("🔳 رابط وQR طلب الصيدلية", [card], false));
   const draw = () => { const b = document.getElementById("prov-qr-box");
     if (b && window.QRCode) { b.innerHTML = ""; new QRCode(b, { text: link, width: 200, height: 200 }); } };
   if (window.QRCode) draw();

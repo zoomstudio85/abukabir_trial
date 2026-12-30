@@ -224,7 +224,39 @@ tbody tr:hover{background:#fffaf0}
 .stu-details.open{display:block}
 @media(max-width:420px){.stu-line{grid-template-columns:30px 1fr auto auto auto;gap:4px;padding:7px}.stu-line .secondary{padding:7px 8px!important;font-size:.86rem}}
 </style>
-</head>
+<style id="abukabir-contrast-fix">
+/* تباين واضح: برتقالي/كحلي أصلي، لا أبيض على فاتح ولا كحلي على كحلي */
+:root{--brand:#f59e0b!important;--brand-dark:#9a4a00!important;--navy:#0f2a4a!important;--navy-2:#163a63!important;--ink:#101c2a!important;--muted:#3f5268!important;--border:#b8c6d6!important;--line:#b8c6d6!important;--card:#ffffff!important;--surface:#ffffff!important;--surface2:#e8eff7!important;--ok:#067647!important}
+body{color:#101c2a!important}
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.student,.job,.banner,.fold-sec,.stu-row,.shop-order,.driver-card,.offer-card,.dispatch-card,.adreq-card,.sponsor-card,.lessons-box,.preview-box,.qr-box,.notice-box,.stat-box,.dstat,.table-wrap,.modal-box,.dialog{background:#fff!important;color:#101c2a!important;border-color:#9fb3c8!important}
+.card *, .panel *, .box *, .student *, .job *, .fold-sec *{text-shadow:none!important}
+.muted,.stu-meta,.hint,.help,.small,.sub,.desc{color:#3f5268!important;opacity:1!important}
+h1,h2,h3,h4,b,strong,label,.section-title,.fold-head{color:#0f2a4a}
+header,body>h1,.news-ticker-bar,.earn-strip,th,.tab.active,.tab-btn.active,.chip.sel,.sort-pill.active{background:#0f2a4a!important;color:#fff!important}
+header *,body>h1 *,th *,.tab.active *,.tab-btn.active *{color:#fff!important}
+body>h1 .muted,header .muted{color:#dceaff!important}
+button:not([class]),.btn,.btn-primary,.brand-badge{background:#f59e0b!important;color:#201203!important;border:2px solid #9a4a00!important;font-weight:900!important}
+.btn-secondary,.secondary,.btn-ghost,.tab:not(.active),.tab-btn:not(.active),.chip:not(.sel),.sort-pill:not(.active){background:#fff!important;color:#0f2a4a!important;border:2px solid #7d97b1!important;font-weight:900!important}
+.btn-ok,.offer-accept{background:#067647!important;color:#fff!important;border-color:#054f31!important}
+.btn-warn,.danger,.btn-danger{background:#b42318!important;color:#fff!important;border-color:#7a271a!important}
+.btn-info{background:#175cd3!important;color:#fff!important;border-color:#0b3b8f!important}
+.wa{background:#087f3f!important;color:#fff!important;border-color:#055c2d!important}
+button:disabled{opacity:.72!important;filter:grayscale(.25)}
+input,select,textarea{background:#fff!important;color:#101c2a!important;border:2px solid #7d97b1!important}
+input::placeholder,textarea::placeholder{color:#526b84!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{border-color:#9a4a00!important;box-shadow:0 0 0 4px rgba(245,158,11,.35)!important;outline:2px solid #0f2a4a!important}
+a{color:#8a3d00!important;text-decoration:underline;text-underline-offset:2px}
+header a,body>h1 a{color:#ffd27a!important}
+table{background:#fff!important;color:#101c2a!important}td{background:#fff!important;color:#101c2a!important;border-color:#b8c6d6!important}tbody tr:nth-child(even) td{background:#f2f6fb!important}tbody tr:hover td{background:#fff3d6!important}
+.badge,.pill,.t-chip,.ad-tag,.status-pill-btn{border:1.5px solid currentColor!important;font-weight:900!important}
+.pill-ok,.b-active{background:#d3f8df!important;color:#054f31!important}.pill-warn,.b-review{background:#fef0c7!important;color:#7a2e0e!important}.pill-bad,.b-frozen{background:#fee4e2!important;color:#912018!important}
+.alert{background:#fffaeb!important;color:#7a2e0e!important;border:2px solid #dc6803!important}.alert *{color:#7a2e0e!important}.alert button{background:#fff!important;color:#7a2e0e!important;border-color:#dc6803!important}
+.inv-box{background:#fff8e6!important;color:#101c2a!important;border-color:#9a4a00!important}
+[style*="background:#0f172a"],[style*="background: #0f172a"],[style*="background:#1e293b"],[style*="background: #1e293b"],[style*="background:#334155"],[style*="background: #334155"],[style*="background:var(--navy)"],[style*="background: var(--navy)"]{color:#fff!important}
+[style*="background:#0f172a"] *,[style*="background: #0f172a"] *,[style*="background:#1e293b"] *,[style*="background: #1e293b"] *,[style*="background:#334155"] *,[style*="background: #334155"] *,[style*="background:var(--navy)"] *,[style*="background: var(--navy)"] *{color:#fff!important}
+[style*="color:#f87171"],[style*="color: #f87171"]{color:#b42318!important}[style*="color:#f59e0b"],[style*="color: #f59e0b"],[style*="color:var(--brand)"]{color:#8a3d00!important}
+:focus-visible{outline:3px solid #175cd3!important;outline-offset:2px}
+</style></head>
 <body>
 <h1>🎓 صفحة المدرس<br><span class="muted">أبوكبير أسهل بكتير</span></h1>
 
@@ -241,17 +273,27 @@ tbody tr:hover{background:#fffaf0}
   <p id="auth-msg" class="muted"></p>
 </div>
 
+<div class="card" id="public-join-card" style="display:none;">
+ <b id="public-teacher-title">طلب انضمام لمجموعة</b><p class="muted">ولي الأمر يقدر يطلب انضمام ابنه أو يبعت رسالة للمدرس من هنا، والطلب يوصل صفحة المدرس للمراجعة.</p>
+ <input id="pj-child" placeholder="اسم الطالب" /><select id="pj-group"></select>
+ <input id="pj-parent" type="tel" placeholder="رقم موبايل ولي الأمر" /><textarea id="pj-note" placeholder="ملاحظة أو رسالة للمدرس" style="width:100%;box-sizing:border-box;"></textarea>
+ <button onclick="publicJoin()">🎓 ابعت طلب الانضمام</button><button class="secondary" onclick="publicMsg()">✉️ ابعت رسالة للمدرس</button><p id="pj-msg" class="muted"></p>
+</div>
 <div class="card" id="main-card" style="display:none;">
   <b id="teacher-title">طلابي</b>
   <div id="alerts"></div>
   <div class="tabs">
-    <button class="tab active" id="mtab-groups" onclick="mainTab('groups')">👥 المجموعات</button>
+    <button class="tab active" id="mtab-today" onclick="mainTab('today')">📅 النهاردة</button><button class="tab" id="mtab-groups" onclick="mainTab('groups')">👥 المجموعات</button>
     <button class="tab" id="mtab-settings" onclick="mainTab('settings')">⚙️ الإعدادات</button>
     <button class="tab" id="mtab-subs" onclick="mainTab('subs')">💳 الاشتراكات والدخل</button>
     <button class="tab" id="mtab-exam" onclick="mainTab('exam')">🌙 مراجعة ليلة الامتحان</button>
   </div>
 
-  <div id="pane-groups">
+  <div class="row"><input id="student-search" placeholder="🔎 ابحث باسم الطالب أو رقم ولي الأمر أو المجموعة أو اكتب: ما دفعش" oninput="renderGroups();renderSubs();renderToday()" /><select id="search-filter" onchange="renderGroups();renderSubs()"><option value="">كل الطلاب</option><option value="unpaid">اللي ما دفعش</option><option value="late">اشتراكه خلص</option><option value="absent">الغايبين</option></select></div>
+  <div id="pane-today"><div id="today-box"></div><div id="inbox-box"></div><div id="day-summary"></div></div>
+  <div id="pane-groups" style="display:none;">
+    <div class="row"><label>تاريخ الحضور<input id="att-date" type="date" onchange="renderGroups()" /></label><button class="secondary" onclick="markAllPresent()">✅ علّم الكل حاضر</button><button class="secondary" id="undo-att" onclick="undoAttendance()" disabled>↩️ تراجع عن آخر تعليم</button></div>
+    <div id="att-complete" style="font-weight:900;margin:6px 0;"></div>
     <button class="secondary" onclick="mainTab('settings')">⚙️ إعداداتي ومجموعاتي ومواعيدها وتعديل بيانات الطلاب</button>
     <div class="muted" id="groups-info"></div>
     <div id="group-counters" style="font-weight:900;margin:6px 0;"></div>
@@ -282,7 +324,7 @@ tbody tr:hover{background:#fffaf0}
     </div>
     <div class="tabs" id="group-tabs"></div>
     <div id="students"></div>
-    <div id="report"></div>
+    <div id="record-form" style="display:none;border:2px solid var(--brand);border-radius:14px;padding:12px;margin:10px 0;"></div><div id="wa-preview" style="display:none;border:2px solid #128c4a;border-radius:14px;padding:12px;margin:10px 0;"></div><div id="report"></div>
   </div>
 
   <div id="pane-settings" style="display:none;">
@@ -307,7 +349,7 @@ tbody tr:hover{background:#fffaf0}
     <div id="groups-edit"></div>
     <div class="row">
       <input id="new-group" placeholder="اسم مجموعة جديدة" />
-      <input id="new-group-schedule" placeholder="مواعيدها (السبت والتلات ٤ عصراً)" />
+      <input id="new-group-schedule" placeholder="وصف المواعيد (السبت والتلات ٤ عصراً)" /><input id="new-group-days" placeholder="أيام الحصة (السبت،الثلاثاء)" /><input id="new-group-time" type="time" aria-label="وقت الحصة" />
     </div>
     <button class="secondary" onclick="addGroup()">➕ ضيف مجموعة</button>
     <p id="group-msg" class="muted"></p>
@@ -383,7 +425,7 @@ tbody tr:hover{background:#fffaf0}
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
 let creds = null, teacherName = "", groups = [], groupsDetailed = [], groupLimit = 2,
-    students = [], activeGroup = "", alerts = [], subs = null;
+    students = [], activeGroup = "", alerts = [], subs = null, extra = {}, teacherId = "", teacherPhone = "", lastAttendanceUndo = null, settingsDirty = false;
 async function api(action, payload) {
   for (let attempt = 0; ; attempt++) {
     const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
@@ -445,18 +487,18 @@ async function login() {
   loadStudents();
 }
 function mainTab(which) {
-  ["groups", "settings", "subs", "exam"].forEach(k => {
+  ["today","groups", "settings", "subs", "exam"].forEach(k => {
     document.getElementById("pane-" + k).style.display = k === which ? "block" : "none";
     document.getElementById("mtab-" + k).className = "tab" + (k === which ? " active" : "");
   });
-  if (which === "exam" && creds) loadExamTeacher();
+  if (which === "exam" && creds) loadExamTeacher(); if(which==="today")renderToday();
 }
 async function loadStudents() {
   const d = await api("teacher_students", creds);
   if (!d.ok) { document.getElementById("s-msg").textContent = "⚠ " + (d.error || "حصل خطأ"); return; }
   students = d.students || []; groups = d.groups || groups;
   groupsDetailed = d.groupsDetailed || groups.map(n => ({ name: n, schedule: "", count: 0 }));
-  groupLimit = d.groupLimit || groupLimit; alerts = d.alerts || []; subs = d.subs || null;
+  groupLimit = d.groupLimit || groupLimit; alerts = d.alerts || []; subs = d.subs || null; extra=d.extra||{}; teacherId=d.teacherId||teacherId; teacherPhone=d.teacherPhone||creds.phone;
   if (d.name) {
     teacherName = d.name;
     document.getElementById("teacher-title").textContent = "🎓 طلاب أستاذ " + d.name + " — " + (d.subject || "");
@@ -466,14 +508,11 @@ async function loadStudents() {
   }
   if (!groups.length) groups = ["المجموعة الأولى"];
   if (!activeGroup || groups.indexOf(activeGroup) < 0) activeGroup = groups[0];
-  renderAlerts(); renderGroups(); renderSettings(); renderSubs();
+  if(!document.getElementById("att-date").value)document.getElementById("att-date").value=new Date().toISOString().slice(0,10); renderAlerts(); renderGroups(); renderSettings(); renderSubs(); renderToday(); renderInbox(); organizeTeacherSettings(); provQrCard();
 }
-function renderAlerts() {
-  document.getElementById("alerts").innerHTML = alerts.length
-    ? "<b>🔔 تنبيهات</b>" + alerts.map(a => `<div class="alert">⚠ ${esc(a.text)}
-        ${a.parentPhone ? `<br><button class="wa" onclick="waAlert('${a.studentId}','${a.kind}')">💬 ابعت واتساب لولي الأمر</button>` : ""}</div>`).join("")
-    : "";
-}
+function visibleAlerts(){const st=(extra&&extra.alertStates)||{};return alerts.filter(a=>{const x=st[a.key]||{};return x.state!=="done"&&x.state!=="closed"&&!(x.state==="snoozed"&&x.untilMs>Date.now());});}
+function renderAlerts(){const list=visibleAlerts();document.getElementById("alerts").innerHTML=list.length?"<b>🔔 تنبيهات مستنية متابعة</b>"+list.map(a=>`<div class="alert">⚠ ${esc(a.text)}<div class="row">${a.parentPhone?`<button class="wa" onclick="waAlert('${a.studentId}','${a.kind}')">💬 عاين وابعت واتساب</button>`:""}<button class="secondary" onclick="alertAction('${esc(a.key)}','done')">✅ اتعملت</button><button class="secondary" onclick="alertAction('${esc(a.key)}','snoozed')">⏰ أجّل لبكرة</button><button class="secondary" onclick="alertAction('${esc(a.key)}','closed')">✖ اقفل التنبيه</button></div></div>`).join(""):"";}
+async function alertAction(key,state){const d=await api("teacher_alert_action",{...creds,key,state});if(!d.ok)alert(d.error||"حصل خطأ");loadStudents();}
 function waAlert(id, kind) {
   const s = findStudent(id); if (!s || !s.parentPhone) return;
   const text = kind === "absent"
@@ -481,36 +520,38 @@ function waAlert(id, kind) {
     : "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". اشتراك " + s.child + " في مجموعة «" + (s.groupName || activeGroup) + "» " +
       (s.subState === "late" ? "خلص" + (s.subEnd ? " من " + s.subEnd : "") : "بيخلص" + (s.subEnd ? " يوم " + s.subEnd : " قريب")) +
       (s.subAmount ? "، وقيمته " + s.subAmount + " جنيه" : "") + ". شكراً لحضرتك.";
-  window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
+  waPreview(s.parentPhone,s.child,text);
 }
+function studentMatches(s){const q=(document.getElementById("student-search")?.value||"").trim(),f=document.getElementById("search-filter")?.value||"";if(f==="unpaid"&&s.subPaid)return false;if(f==="late"&&s.subState!=="late")return false;if(f==="absent"&&s.status!=="غايب")return false;if(!q)return true;if(/ما دفع|مدفعش|لم يدفع/.test(q))return !s.subPaid;return (s.child+" "+s.parentPhone+" "+s.groupName).includes(q);}
+function attendanceOn(id,date){const x=((extra&&extra.recentLog)||[]).find(r=>String(r.studentId)===String(id)&&r.type==="attendance"&&r.date===date);return x?x.value:"";}
 function renderGroups() {
   const info = "مجموعاتك: " + groups.length + " من " + groupLimit + " مسموح بيها من المنصة";
   document.getElementById("groups-info").textContent = info;
   document.getElementById("group-tabs").innerHTML = groupsDetailed.map(gr =>
     `<button class="tab${gr.name === activeGroup ? " active" : ""}" onclick="openGroup('${esc(gr.name).replace(/'/g, "\\'")}')">${esc(gr.name)} (${gr.count})${gr.schedule ? " · " + esc(gr.schedule) : ""}</button>`).join("");
-  const list = students.filter(s => (s.groupName || "المجموعة الأولى") === activeGroup);
-  const present = list.filter(s => s.status === "حاضر").length, absent = list.filter(s => s.status === "غايب").length;
+  const attDate=document.getElementById("att-date")?.value||new Date().toISOString().slice(0,10); const allGroup=students.filter(s => (s.groupName || "المجموعة الأولى") === activeGroup); const list = allGroup.filter(studentMatches);
+  const present = allGroup.filter(s => attendanceOn(s.id,attDate)==="حاضر").length, absent = allGroup.filter(s => attendanceOn(s.id,attDate)==="غايب").length;
   document.getElementById("group-counters").textContent =
     "👥 «" + activeGroup + "»: الكل " + list.length + " · ✅ حاضر " + present + " · ❌ غايب " + absent +
-    (absent ? " · الغايبين: " + list.filter(s => s.status === "غايب").map(s => s.child).join("، ") : "");
+    (absent ? " · الغايبين: " + allGroup.filter(s => attendanceOn(s.id,attDate)==="غايب").map(s => s.child).join("، ") : ""); const doneCount=present+absent; document.getElementById("att-complete").textContent=allGroup.length&&doneCount>=allGroup.length?"✅ حضور المجموعة اكتمل واتحفظ يوم "+attDate:"⏳ حضور "+attDate+": اتعلّم "+doneCount+" من "+allGroup.length;
   document.getElementById("students").innerHTML = list.length ? list.map((s, i) => `
     <div class="stu-row">
       <div class="stu-line">
         <span class="stu-num">${i + 1}</span>
-        <span class="stu-name">${esc(s.child)}${s.status ? ` <small>· ${esc(s.status)}</small>` : ""}</span>
+        <span class="stu-name">${esc(s.child)} <small>· ${esc(attendanceOn(s.id,attDate)||"لسه ما اتعلّمش")}</small></span>
         <button class="secondary" onclick="quickStatus('${s.id}','حاضر')">✅ حاضر</button>
         <button class="secondary" onclick="quickStatus('${s.id}','غايب')">❌ غايب</button>
-        <button class="secondary stu-arrow" aria-label="باقي إعدادات الطالب" onclick="toggleStudentDetails('${s.id}',this)">◀</button>
+        <button class="secondary stu-arrow" aria-label="افتح إجراءات الطالب" onclick="toggleStudentDetails('${s.id}',this)">◀</button>
       </div>
       <div class="stu-details" id="stu-details-${s.id}">
         <div class="stu-meta">${esc(s.parentPhone || "رقم ولي الأمر مش مسجل")} · ${esc(subLabel(s))}${s.grade ? " · 📝 " + esc(s.grade) : ""}${s.note ? " · " + esc(s.note) : ""}</div>
         <div class="stu-actions">
-          <button class="secondary" onclick="gradeStudent('${s.id}')">📝 درجة</button>
-          <button class="secondary" onclick="noteStudent('${s.id}')">✉️ ملاحظة</button>
+          <button class="secondary" onclick="gradeStudent('${s.id}')">📝 سجّل درجة</button>
+          <button class="secondary" onclick="noteStudent('${s.id}')">✉️ اكتب ملاحظة</button>
           <button class="secondary" onclick="editStudent('${s.id}')">✏️ تعديل بياناته</button>
-          <button class="secondary" onclick="editStudent('${s.id}')">💳 اشتراك</button>
+          <button class="secondary" onclick="editStudent('${s.id}')">💳 عدّل الاشتراك</button>
           <button class="secondary" onclick="openReport('${s.id}')">📊 تقييم الشهر كامل</button>
-          <button class="secondary" onclick="deleteStudent('${s.id}')">🗑️ حذف</button>
+          <button class="secondary" onclick="homeworkStudent('${s.id}')">📚 سجّل واجب</button><button class="secondary" onclick="paymentStudent('${s.id}')">💵 سجّل دفع</button><button class="secondary" onclick="deleteStudent('${s.id}')">🗑️ احذف ${esc(s.child)}</button>
         </div>
         ${s.parentPhone ? `<button class="wa" style="margin-top:5px;padding:7px;" onclick="waStudent('${s.id}')">💬 واتساب ولي الأمر</button>` : ""}
       </div>
@@ -538,7 +579,7 @@ async function openReport(id) {
     ✅ حضر ${d.presentDays.length} مرة${d.presentDays.length ? ": " + d.presentDays.join("، ") : ""}<br>
     ❌ غاب ${d.absentDays.length} مرة${d.absentDays.length ? ": " + d.absentDays.join("، ") : ""}<br>
     📝 الدرجات: ${d.grades.length ? d.grades.map(x => esc(x.date) + ": <b>" + esc(x.value) + "</b>").join(" · ") : "لسه مفيش درجات مسجلة الشهر ده"}
-    ${d.notes.length ? "<br>✉️ ملاحظات: " + d.notes.map(x => esc(x.date) + ": " + esc(x.value)).join(" · ") : ""}
+    ${d.notes.length ? "<br>✉️ ملاحظات: " + d.notes.map(x => esc(x.date) + ": " + esc(x.value)).join(" · ") : ""}${d.homework&&d.homework.length?"<br>📚 واجب: "+d.homework.map(x=>esc(x.date)+": "+esc(x.value)).join(" · "):""}
     ${s.parentPhone ? `<button class="wa" onclick="waReport()">💬 ابعت التقرير الكامل واتساب لولي الأمر</button>` : '<p class="muted">سجّل رقم ولي الأمر عشان تبعت التقرير واتساب.</p>'}
   </div>`;
   box.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -553,7 +594,7 @@ function waReport() {
     "📝 الدرجات: " + (d.grades.length ? d.grades.map(x => x.date + ": " + x.value).join(" · ") : "لسه مفيش درجات مسجلة") + "\n" +
     (d.notes.length ? "✉️ ملاحظات: " + d.notes.map(x => x.value).join(" · ") + "\n" : "") +
     "💳 الاشتراك: " + subLabel(s) + "\nشكراً لمتابعة حضرتك 🌟";
-  window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
+  waPreview(s.parentPhone,s.child,text);
 }
 function renderSettings() {
   document.getElementById("groups-info2").textContent =
@@ -562,10 +603,11 @@ function renderSettings() {
     <div class="student"><b>${esc(gr.name)}</b> <span class="muted">(${gr.count} طالب)</span>
       <div class="row">
         <input id="ge-name-${i}" value="${esc(gr.name)}" placeholder="اسم المجموعة" />
-        <input id="ge-schedule-${i}" value="${esc(gr.schedule || "")}" placeholder="المواعيد (السبت والتلات ٤ عصراً)" />
+        <input id="ge-schedule-${i}" value="${esc(gr.schedule || "")}" placeholder="وصف المواعيد" /><input id="ge-days-${i}" value="${esc(gr.days||"")}" placeholder="أيام الحصة (السبت،الثلاثاء)" /><input id="ge-time-${i}" type="time" value="${esc(gr.time||"")}" aria-label="وقت الحصة" />
       </div>
       <button class="secondary" onclick="saveGroup(${i})">💾 احفظ اسم ومواعيد المجموعة</button>
     </div>`).join("");
+  if(!document.getElementById("settings-fold-note")){const n=document.createElement("p");n.id="settings-fold-note";n.className="muted";n.textContent="الإعدادات متقسمة: بياناتي، مجموعاتي ومواعيدها، إدخال طالب. أي تعديل مش محفوظ هيظهر تنبيه قبل ما تسيب الصفحة.";document.getElementById("pane-settings").prepend(n);}
   document.getElementById("s-group").innerHTML = groups.map(n =>
     `<option${n === activeGroup ? " selected" : ""}>${esc(n)}</option>`).join("");
 }
@@ -584,12 +626,12 @@ async function saveProfile() {
   const d = await api("teacher_profile_update", { ...creds, name: g("p-name"), subject: g("p-subject"), place: g("p-place"),
     address: g("p-address"), lat: g("p-lat"), lng: g("p-lng") });
   document.getElementById("profile-msg").textContent = d.ok ? "✅ بياناتك اتحفظت" : "⚠ " + (d.error || "حصل خطأ");
-  if (d.ok) loadStudents();
+  if (d.ok) {settingsDirty=false;loadStudents();}
 }
 async function saveGroup(i) {
   const oldName = groupsDetailed[i].name;
   const d = await api("teacher_group_update", { ...creds, oldName,
-    name: g("ge-name-" + i), schedule: g("ge-schedule-" + i) });
+    name: g("ge-name-" + i), schedule: g("ge-schedule-" + i), days:g("ge-days-"+i), time:document.getElementById("ge-time-"+i).value });
   document.getElementById("group-msg").textContent = d.ok ? "✅ المجموعة اتحفظت" : "⚠ " + (d.error || "حصل خطأ");
   if (d.ok) { if (activeGroup === oldName) activeGroup = g("ge-name-" + i) || oldName; loadStudents(); }
 }
@@ -597,7 +639,7 @@ async function addGroup() {
   const name = g("new-group");
   const msg = document.getElementById("group-msg");
   if (!name) { msg.textContent = "اكتب اسم المجموعة الأول"; return; }
-  const d = await api("teacher_group_add", { ...creds, name, schedule: g("new-group-schedule") });
+  const d = await api("teacher_group_add", { ...creds, name, schedule: g("new-group-schedule"), days:g("new-group-days"), time:document.getElementById("new-group-time").value });
   msg.textContent = d.ok ? "✅ اتضافت مجموعة «" + name + "»" : "⚠ " + (d.error || "حصل خطأ");
   if (d.ok) { document.getElementById("new-group").value = ""; document.getElementById("new-group-schedule").value = ""; activeGroup = name; loadStudents(); }
 }
@@ -627,9 +669,9 @@ function renderSubs() {
     `<span class="stat"><b>${subs.expected} ج</b>إجمالي متوقع</span>` +
     `<span class="stat"><b>${subs.collected} ج</b>اتحصّل</span>` +
     `<span class="stat"><b>${subs.outstanding} ج</b>لسه بره</span>` +
-    '<p class="muted">الإجماليات بتتحسب من قيمة اشتراك كل طالب وحالة دفعه. سجّل القيمة وتاريخ الانتهاء والمدفوع من تبويب الإعدادات أو زرار «الاشتراك» جنب الطالب.</p>';
+    paymentsLedgerHtml();
   const order = { late: 0, ending: 1, active: 2 };
-  const list = students.slice().sort((a, b) => order[a.subState] - order[b.subState]);
+  const list = students.filter(studentMatches).slice().sort((a, b) => order[a.subState] - order[b.subState]);
   listBox.innerHTML = list.length ? list.map(s => `
     <div class="student"><b>${esc(s.child)}</b> <span class="muted">«${esc(s.groupName)}»</span><br>
       ${esc(subLabel(s))}
@@ -767,7 +809,7 @@ function waExamBooking(id) {
     (x.status === "accepted" ? "أكدت الحجز، في انتظاركم في الموعد 🌙" :
      x.status === "done" ? "الحصة تمت، بالتوفيق في الامتحان 🎓" :
      "هأكد لحضرتك الموعد هنا على واتساب 🌙");
-  window.open("https://wa.me/" + waPhone(x.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
+  waPreview(x.parentPhone,x.student,text);
 }
 
 function findStudent(id) { return students.find(s => String(s.id) === String(id)); }
@@ -776,19 +818,22 @@ async function saveStudent(id, patch) {
   if (!d.ok) alert(d.error || "حصل خطأ");
   loadStudents();
 }
-function quickStatus(id, status) { saveStudent(id, { status }); }
-function gradeStudent(id) {
-  const s = findStudent(id);
-  const grade = prompt("درجة " + (s ? s.child : "الطالب") + " (مثال: 18 من 20)", s ? (s.grade || "") : "");
-  if (grade == null) return;
-  saveStudent(id, { grade: grade.trim() });
-}
-function noteStudent(id) {
-  const s = findStudent(id);
-  const note = prompt("ملاحظة لولي أمر " + (s ? s.child : ""), s ? (s.note || "") : "");
-  if (note == null) return;
-  saveStudent(id, { note: note.trim() });
-}
+async function quickStatus(id,status){const date=document.getElementById("att-date").value;lastAttendanceUndo=[{id,status:attendanceOn(id,date)}];document.getElementById("undo-att").disabled=false;const d=await api("teacher_attendance_bulk",{...creds,date,items:[{id,status}]});if(!d.ok)alert(d.error||"حصل خطأ");loadStudents();}
+async function markAllPresent(){const date=document.getElementById("att-date").value,list=students.filter(s=>(s.groupName||"المجموعة الأولى")===activeGroup);lastAttendanceUndo=list.map(s=>({id:s.id,status:attendanceOn(s.id,date)}));document.getElementById("undo-att").disabled=false;const d=await api("teacher_attendance_bulk",{...creds,date,items:list.map(s=>({id:s.id,status:"حاضر"}))});alert(d.ok?d.message+" — عدّل الغايبين بس":d.error);loadStudents();}
+async function undoAttendance(){if(!lastAttendanceUndo)return;const date=document.getElementById("att-date").value,d=await api("teacher_attendance_bulk",{...creds,date,items:lastAttendanceUndo});lastAttendanceUndo=null;document.getElementById("undo-att").disabled=true;if(!d.ok)alert(d.error);loadStudents();}
+function openRecord(id,type){const s=findStudent(id),box=document.getElementById("record-form");box.style.display="block";const today=new Date().toISOString().slice(0,10);
+ if(type==="grade")box.innerHTML=`<b>📝 سجّل درجة ${esc(s.child)}</b><input id="rf-exam" placeholder="اسم الامتحان" /><div class="row"><input id="rf-score" type="number" min="0" placeholder="الدرجة" /><input id="rf-max" type="number" min="1" placeholder="من كام؟ المقام" /><input id="rf-date" type="date" value="${today}" /></div><button onclick="saveRecord('${id}','grade')">💾 احفظ الدرجة</button>`;
+ else if(type==="payment")box.innerHTML=`<b>💵 سجّل دفع ${esc(s.child)}</b><div class="row"><input id="rf-amount" type="number" min="1" value="${s.subAmount||""}" placeholder="المبلغ بالجنيه" /><select id="rf-method"><option>كاش</option><option>محفظة</option><option>إنستاباي</option></select><input id="rf-date" type="date" value="${today}" /></div><label><input id="rf-confirm" type="checkbox" style="width:auto" /> راجعت المبلغ ومتأكد من تسجيل الدفع</label><button onclick="saveRecord('${id}','payment')">🧾 أكد وسجّل الدفع بإيصال</button>`;
+ else box.innerHTML=`<b>${type==="homework"?"📚 سجّل واجب":"✉️ اكتب ملاحظة"} ${esc(s.child)}</b><textarea id="rf-value" style="width:100%;box-sizing:border-box" placeholder="${type==="homework"?"الواجب المطلوب":"الملاحظة لولي الأمر"}"></textarea><div class="row"><input id="rf-date" type="date" value="${today}" />${type==="homework"?'<label>ميعاد التسليم<input id="rf-due" type="date" /></label>':""}</div><button onclick="saveRecord('${id}','${type}')">💾 احفظ</button>`;
+ box.innerHTML+=`<button class="secondary" onclick="document.getElementById('record-form').style.display='none'">إلغاء</button><p id="rf-msg" class="muted"></p>`;box.scrollIntoView({behavior:"smooth",block:"center"});}
+async function saveRecord(id,type){let d;if(type==="grade")d=await api("teacher_record_save",{...creds,id,type,exam:g("rf-exam"),score:g("rf-score"),max:g("rf-max"),date:document.getElementById("rf-date").value});
+ else if(type==="payment"){if(!document.getElementById("rf-confirm").checked){document.getElementById("rf-msg").textContent="علّم على تأكيد مراجعة المبلغ الأول";return;}d=await api("teacher_payment_add",{...creds,id,amount:g("rf-amount"),method:document.getElementById("rf-method").value,date:document.getElementById("rf-date").value,confirm:true});}
+ else d=await api("teacher_record_save",{...creds,id,type,value:g("rf-value"),date:document.getElementById("rf-date").value,due:document.getElementById("rf-due")?.value||""});
+ document.getElementById("rf-msg").textContent=d.ok?d.message:"⚠ "+(d.error||"حصل خطأ");if(d.ok){document.getElementById("record-form").style.display="none";loadStudents();}}
+function gradeStudent(id){openRecord(id,"grade");}
+function noteStudent(id){openRecord(id,"note");}
+function homeworkStudent(id){openRecord(id,"homework");}
+function paymentStudent(id){openRecord(id,"payment");}
 function editStudent(id) {
   const s = findStudent(id); if (!s) return;
   document.getElementById("e-id").value = s.id;
@@ -823,33 +868,32 @@ async function saveStudentEdit() {
 }
 async function deleteStudent(id) {
   const s = findStudent(id);
-  if (!confirm("حذف " + (s ? s.child : "الطالب") + " من المجموعة؟")) return;
+  if (!confirm("متأكد إنك عايز تحذف " + (s ? s.child : "الطالب") + " نهائياً من المجموعة؟")) return;
   const d = await api("teacher_student_delete", { ...creds, id });
   if (!d.ok) alert(d.error || "حصل خطأ");
   loadStudents();
 }
-function waStudent(id) {
-  const s = findStudent(id); if (!s || !s.parentPhone) return;
-  const kind = prompt("تبعت إيه على واتساب؟ اكتب: درجة / حضور / شهادة", "درجة");
-  if (kind == null) return;
-  let text;
-  if (/شهاد/.test(kind)) {
-    text = "🏆 شهادة تقدير\nالطالب/ة " + s.child + " من مجموعة «" + (s.groupName || activeGroup) + "»" +
-      (s.grade ? " حقق درجة " + s.grade : " متميز") + " عند أستاذ " + teacherName + ". ألف مبروك وبالتوفيق دايماً 🌟";
-  } else if (/حضور|غياب/.test(kind)) {
-    text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". " + s.child +
-      (s.status === "غايب" ? " غاب عن درس النهاردة في مجموعة «" + (s.groupName || activeGroup) + "»، حبيت أبلغ حضرتك." :
-       " حضر درس النهاردة في مجموعة «" + (s.groupName || activeGroup) + "» ✅") +
-      "\nحالة الاشتراك: " + subLabel(s);
-  } else {
-    text = "السلام عليكم، مع حضرتك أستاذ " + teacherName + ". درجة " + s.child +
-      (s.grade ? " في آخر تقييم: " + s.grade : " هتوصلكم بعد التقييم") +
-      (s.note ? "\nملاحظة: " + s.note : "") +
-      "\nحالة الاشتراك: " + subLabel(s);
-  }
-  window.open("https://wa.me/" + waPhone(s.parentPhone) + "?text=" + encodeURIComponent(text), "_blank");
-}
+function waPreview(phone,name,text){const box=document.getElementById("wa-preview");box.style.display="block";box.innerHTML=`<b>💬 معاينة واتساب قبل الإرسال</b><p>المستلم: ولي أمر <b>${esc(name||"")}</b> · ${esc(phone)}</p><textarea id="wa-text" style="width:100%;min-height:130px;box-sizing:border-box">${esc(text)}</textarea><button class="wa" onclick="window.open('https://wa.me/${waPhone(phone)}?text='+encodeURIComponent(document.getElementById('wa-text').value),'_blank')">✅ ابعت واتساب دلوقتي</button><button class="secondary" onclick="document.getElementById('wa-preview').style.display='none'">إلغاء</button>`;box.scrollIntoView({behavior:"smooth",block:"center"});}
+function waStudent(id){const s=findStudent(id);if(!s||!s.parentPhone)return;const text="السلام عليكم، مع حضرتك أستاذ "+teacherName+".\nمتابعة "+s.child+" في مجموعة «"+(s.groupName||activeGroup)+"»:\nالحضور: "+(s.status||"لسه ما اتعلّمش")+(s.grade?"\nالدرجة: "+s.grade:"")+(s.note?"\nملاحظة: "+s.note:"")+"\nالاشتراك: "+subLabel(s);waPreview(s.parentPhone,s.child,text);}
 
+
+function paymentsLedgerHtml(){return `<p class="muted">دخل الشهر المسجل بإيصالات: <b>${extra.monthCollected||0} ج</b></p>`+((extra.payments||[]).slice(0,30).map(x=>{const st=findStudent(x.studentId);return `<div class="student">🧾 ${esc(x.receipt)} · ${esc(st?st.child:"طالب")} · <b>${x.amount} ج</b> · ${esc(x.date)} · ${esc(x.method)}</div>`}).join("")||'<p class="muted">لسه مفيش مدفوعات مسجلة بإيصال.</p>');}
+
+function organizeTeacherSettings(){const pane=document.getElementById("pane-settings");if(!pane||pane.dataset.organized)return;pane.dataset.organized="1";const nodes=[...pane.childNodes].filter(n=>n.nodeType===1&&n.id!=="settings-fold-note");const groups=[[],[],[]];let gi=0;nodes.forEach(n=>{if(n.tagName==="HR"){gi=Math.min(2,gi+1);return;}groups[gi].push(n);});const titles=["👤 بياناتي وموقعي","👥 مجموعاتي ومواعيدها","➕ إدخال طالب كامل"];groups.forEach((g,i)=>{if(g.length)pane.appendChild(provFold(titles[i],g,i===0));});}
+function groupTodayInfo(gr){const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],today=days[new Date().getDay()];const text=((gr.days||"")+" "+(gr.schedule||""));const isToday=text.includes(today)||(today==="الثلاثاء"&&/التلات/.test(text));let mins=9999;if(gr.time){const p=gr.time.split(":");mins=Number(p[0])*60+Number(p[1]||0);}return{isToday,mins,today};}
+function renderToday(){const box=document.getElementById("today-box");if(!box)return;const list=groupsDetailed.map(gr=>({...gr,...groupTodayInfo(gr)})).filter(x=>x.isToday).sort((a,b)=>a.mins-b.mins);const now=new Date().getHours()*60+new Date().getMinutes();const next=list.find(x=>x.mins>=now)||list[0];
+ box.innerHTML=`<b>📅 حصص النهاردة</b>`+(list.length?list.map(gr=>`<div class="student"><b>${esc(gr.name)}</b> · ${gr.time?esc(gr.time):"الوقت مش مكتوب"} · ${gr.count} طالب ${next&&gr.name===next.name?"· ⭐ الحصة الجاية":""}<button class="secondary" onclick="activeGroup='${esc(gr.name).replace(/'/g,"\\'")}';mainTab('groups');renderGroups()">افتح الحصة وعلّم الحضور</button></div>`).join(""):'<p class="muted">مفيش حصص متسجلة النهاردة. اكتب أيام ووقت كل مجموعة من الإعدادات عشان تظهر هنا بالترتيب.</p>');
+ const today=new Date().toISOString().slice(0,10),log=(extra.recentLog||[]).filter(x=>x.date===today),absent=students.filter(s=>attendanceOn(s.id,today)==="غايب"),unpaid=students.filter(s=>!s.subPaid),paid=(extra.payments||[]).filter(x=>x.date===today).reduce((a,x)=>a+x.amount,0);
+ document.getElementById("day-summary").innerHTML=`<div class="student"><b>🌙 ملخص اليوم</b><br>حضور اتعلّم: ${log.filter(x=>x.type==="attendance").length} · غايبين: ${absent.length}${absent.length?" ("+absent.map(s=>esc(s.child)).join("، ")+")":""}<br>تنبيهات لسه: ${visibleAlerts().length} · طلبات انضمام مستنية: ${(extra.joinRequests||[]).filter(x=>x.status==="pending").length} · رسائل جديدة: ${(extra.parentMsgs||[]).filter(x=>x.status==="new").length}<br>فلوس اتجمعت النهاردة: ${paid} ج · طلاب لسه ما دفعوش: ${unpaid.length}</div>`;}
+function renderInbox(){const box=document.getElementById("inbox-box");if(!box)return;const joins=(extra.joinRequests||[]).filter(x=>x.status==="pending"),msgs=(extra.parentMsgs||[]).filter(x=>x.status!=="done");
+ box.innerHTML=`<b>📥 طلبات ورسائل أولياء الأمور</b>`+(joins.map(x=>`<div class="student">🎓 طلب انضمام <b>${esc(x.child)}</b> · ${esc(x.parentPhone)} · مجموعة ${esc(x.groupName||"مش محددة")}<br>${esc(x.note||"")}<div class="row"><button onclick="joinDecide('${x.id}',true)">✅ اقبل وضيفه للمجموعة</button><button class="secondary" onclick="joinDecide('${x.id}',false)">ارفض الطلب</button></div></div>`).join("")||'<p class="muted">مفيش طلبات انضمام مستنية.</p>')+msgs.map(x=>`<div class="student">✉️ <b>${esc(x.child||"ولي أمر")}</b> · ${esc(x.parentPhone)}<br>${esc(x.text)}<input id="msg-reply-${x.id}" placeholder="ردك على ولي الأمر" value="${esc(x.reply||"")}" /><div class="row"><button class="secondary" onclick="parentMsgDone('${x.id}')">✅ احفظ الرد وعلّمها اتعملت</button>${x.parentPhone?`<button class="wa" onclick="waPreview('${x.parentPhone}','${esc(x.child)}',document.getElementById('msg-reply-${x.id}').value)">💬 عاين وابعت واتساب</button>`:""}</div></div>`).join("");}
+async function joinDecide(id,approve){const d=await api("teacher_join_decide",{...creds,id,approve});alert(d.ok?d.message:d.error);loadStudents();}
+async function parentMsgDone(id){const d=await api("teacher_parent_msg_update",{...creds,id,status:"done",reply:g("msg-reply-"+id)});alert(d.ok?d.message:d.error);loadStudents();}
+async function publicJoin(){const q=new URLSearchParams(location.search);const d=await api("parent_teacher_join",{teacherId:q.get("teacher")||"",teacherPhone:q.get("phone")||"",child:g("pj-child"),parentPhone:g("pj-parent"),groupName:document.getElementById("pj-group").value,note:g("pj-note")});document.getElementById("pj-msg").textContent=d.ok?d.message:"⚠ "+d.error;}
+async function publicMsg(){const q=new URLSearchParams(location.search);const d=await api("parent_teacher_msg",{teacherId:q.get("teacher")||"",teacherPhone:q.get("phone")||"",child:g("pj-child"),parentPhone:g("pj-parent"),text:g("pj-note")});document.getElementById("pj-msg").textContent=d.ok?d.message:"⚠ "+d.error;}
+async function initPublicTeacher(){const q=new URLSearchParams(location.search);if(!q.get("teacher")&&!q.get("phone"))return;const d=await api("teacher_public",{teacherId:q.get("teacher")||"",teacherPhone:q.get("phone")||""});if(!d.ok)return;document.getElementById("public-join-card").style.display="block";document.getElementById("public-teacher-title").textContent="🎓 الانضمام لمجموعات أستاذ "+d.teacher.name+" — "+(d.teacher.subject||"");document.getElementById("pj-group").innerHTML=(d.teacher.groups||[]).map(x=>`<option>${esc(x)}</option>`).join("");}
+document.addEventListener("DOMContentLoaded",()=>{initPublicTeacher();document.querySelectorAll("#pane-settings input,#pane-settings select,#pane-settings textarea").forEach(el=>el.addEventListener("input",()=>{settingsDirty=true;}));});
+window.addEventListener("beforeunload",e=>{if(settingsDirty){e.preventDefault();e.returnValue="";}});
 /* ===== فاتورة قبل التنفيذ + أقسام قابلة للطي + QR (مشترك) ===== */
 const PROV_KIND = "exam", PROV_RELOAD = "loadExamTeacher";
 const PROV_INVOICE_LABEL = { needs_invoice: "🧾 مستني فاتورتك", sent: "🧾 الفاتورة اتبعتت ومستنية موافقة العميل",
@@ -955,12 +999,12 @@ function provFold(title, nodes, open) {
 function provQrCard() {
   const main = document.getElementById("main-card");
   if (!main || document.getElementById("prov-qr-card")) return;
-  const link = new URL("index.html", location.href).href;
+  const link = new URL("teacher.html?teacher="+encodeURIComponent(teacherId||"")+"&phone="+encodeURIComponent(teacherPhone||creds?.phone||""), location.href).href;
   const card = document.createElement("div");
   card.id = "prov-qr-card";
-  card.innerHTML = `<b>🔳 رابط وQR المنصة</b>
-    <p class="muted">اطبع الكود وحطه عندك، العميل يمسحه يوصل للمنصة على طول.</p>
-    <button type="button" class="secondary" onclick="window.open(new URL('index.html', location.href).href,'_blank')">👀 شوف المنصة زي ولي الأمر</button>
+  card.innerHTML = `<b>صفحة المدرس لولي الأمر</b>
+    <p class="muted">اطبع الكود وحطه عندك، ولي الأمر يمسحه يطلب انضمام ابنه لمجموعاتك أو يبعتلك رسالة.</p>
+    <button type="button" class="secondary" onclick="window.open(new URL('teacher.html?teacher='+encodeURIComponent(teacherId||'')+'&phone='+encodeURIComponent(teacherPhone||''), location.href).href,'_blank')">👀 شوف صفحتك زي ولي الأمر</button>
     <div id="prov-qr-box" style="width:200px;height:200px;margin:12px auto;">⏳</div>
     <div style="font-size:.78rem;word-break:break-all;text-align:center;">${link}</div>
     <div class="row" style="justify-content:center;margin-top:8px;">
@@ -968,7 +1012,7 @@ function provQrCard() {
       <button type="button" class="secondary" onclick="provQrDownload()">⬇ تنزيل صورة QR</button>
       <button type="button" class="secondary" onclick="provQrPrint()">🖨️ طباعة الكود</button>
     </div>`;
-  main.appendChild(provFold("🔳 رابط وQR المنصة", [card], false));
+  main.appendChild(provFold("🔳 رابط وQR صفحة المدرس", [card], false));
   const draw = () => { const b = document.getElementById("prov-qr-box");
     if (b && window.QRCode) { b.innerHTML = ""; new QRCode(b, { text: link, width: 200, height: 200 }); } };
   if (window.QRCode) draw();

@@ -641,7 +641,39 @@ tbody tr:hover{background:#fffaf0}
 #race-stage:fullscreen #race-canvas,#race-stage.race-fallback-full #race-canvas{touch-action:none!important}
 .race-dir-row{direction:ltr}
 </style>
-</head>
+<style id="abukabir-contrast-fix">
+/* تباين واضح: برتقالي/كحلي أصلي، لا أبيض على فاتح ولا كحلي على كحلي */
+:root{--brand:#f59e0b!important;--brand-dark:#9a4a00!important;--navy:#0f2a4a!important;--navy-2:#163a63!important;--ink:#101c2a!important;--muted:#3f5268!important;--border:#b8c6d6!important;--line:#b8c6d6!important;--card:#ffffff!important;--surface:#ffffff!important;--surface2:#e8eff7!important;--ok:#067647!important}
+body{color:#101c2a!important}
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.student,.job,.banner,.fold-sec,.stu-row,.shop-order,.driver-card,.offer-card,.dispatch-card,.adreq-card,.sponsor-card,.lessons-box,.preview-box,.qr-box,.notice-box,.stat-box,.dstat,.table-wrap,.modal-box,.dialog{background:#fff!important;color:#101c2a!important;border-color:#9fb3c8!important}
+.card *, .panel *, .box *, .student *, .job *, .fold-sec *{text-shadow:none!important}
+.muted,.stu-meta,.hint,.help,.small,.sub,.desc{color:#3f5268!important;opacity:1!important}
+h1,h2,h3,h4,b,strong,label,.section-title,.fold-head{color:#0f2a4a}
+header,body>h1,.news-ticker-bar,.earn-strip,th,.tab.active,.tab-btn.active,.chip.sel,.sort-pill.active{background:#0f2a4a!important;color:#fff!important}
+header *,body>h1 *,th *,.tab.active *,.tab-btn.active *{color:#fff!important}
+body>h1 .muted,header .muted{color:#dceaff!important}
+button:not([class]),.btn,.btn-primary,.brand-badge{background:#f59e0b!important;color:#201203!important;border:2px solid #9a4a00!important;font-weight:900!important}
+.btn-secondary,.secondary,.btn-ghost,.tab:not(.active),.tab-btn:not(.active),.chip:not(.sel),.sort-pill:not(.active){background:#fff!important;color:#0f2a4a!important;border:2px solid #7d97b1!important;font-weight:900!important}
+.btn-ok,.offer-accept{background:#067647!important;color:#fff!important;border-color:#054f31!important}
+.btn-warn,.danger,.btn-danger{background:#b42318!important;color:#fff!important;border-color:#7a271a!important}
+.btn-info{background:#175cd3!important;color:#fff!important;border-color:#0b3b8f!important}
+.wa{background:#087f3f!important;color:#fff!important;border-color:#055c2d!important}
+button:disabled{opacity:.72!important;filter:grayscale(.25)}
+input,select,textarea{background:#fff!important;color:#101c2a!important;border:2px solid #7d97b1!important}
+input::placeholder,textarea::placeholder{color:#526b84!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{border-color:#9a4a00!important;box-shadow:0 0 0 4px rgba(245,158,11,.35)!important;outline:2px solid #0f2a4a!important}
+a{color:#8a3d00!important;text-decoration:underline;text-underline-offset:2px}
+header a,body>h1 a{color:#ffd27a!important}
+table{background:#fff!important;color:#101c2a!important}td{background:#fff!important;color:#101c2a!important;border-color:#b8c6d6!important}tbody tr:nth-child(even) td{background:#f2f6fb!important}tbody tr:hover td{background:#fff3d6!important}
+.badge,.pill,.t-chip,.ad-tag,.status-pill-btn{border:1.5px solid currentColor!important;font-weight:900!important}
+.pill-ok,.b-active{background:#d3f8df!important;color:#054f31!important}.pill-warn,.b-review{background:#fef0c7!important;color:#7a2e0e!important}.pill-bad,.b-frozen{background:#fee4e2!important;color:#912018!important}
+.alert{background:#fffaeb!important;color:#7a2e0e!important;border:2px solid #dc6803!important}.alert *{color:#7a2e0e!important}.alert button{background:#fff!important;color:#7a2e0e!important;border-color:#dc6803!important}
+.inv-box{background:#fff8e6!important;color:#101c2a!important;border-color:#9a4a00!important}
+[style*="background:#0f172a"],[style*="background: #0f172a"],[style*="background:#1e293b"],[style*="background: #1e293b"],[style*="background:#334155"],[style*="background: #334155"],[style*="background:var(--navy)"],[style*="background: var(--navy)"]{color:#fff!important}
+[style*="background:#0f172a"] *,[style*="background: #0f172a"] *,[style*="background:#1e293b"] *,[style*="background: #1e293b"] *,[style*="background:#334155"] *,[style*="background: #334155"] *,[style*="background:var(--navy)"] *,[style*="background: var(--navy)"] *{color:#fff!important}
+[style*="color:#f87171"],[style*="color: #f87171"]{color:#b42318!important}[style*="color:#f59e0b"],[style*="color: #f59e0b"],[style*="color:var(--brand)"]{color:#8a3d00!important}
+:focus-visible{outline:3px solid #175cd3!important;outline-offset:2px}
+</style></head>
 <body>
 
 <header>
@@ -1061,10 +1093,17 @@ tbody tr:hover{background:#fffaf0}
       <div id="night-body" style="display:none;">
         <p class="muted" style="margin:4px 0;">بالليل الدواء الطارئ ما يستناش: شوف صيدلية الليلة المناوبة، صوّر الروشتة أو اكتب الدواء، ويوصلك لحد الباب برسم توصيل ليلي معروف قبل ما تأكد.</p>
         <div id="night-list"><div class="muted">افتح الكارت عشان تشوف صيدلية الليلة.</div></div>
-        <div id="night-order-form">
+        <div id="night-order-form" style="display:none;">
           <div class="section-title" style="font-size:.95rem;margin-top:12px;"><span>💊 اطلب دواءك لحد الباب</span></div>
           <select id="night-pharmacy" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;"></select>
-          <input id="night-note" placeholder="اسم الدواء أو ملاحظة للصيدلية (مثال: خافض حرارة أطفال)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="night-stock-search" placeholder="🔎 ابحث عن دواء في مخزون صيدليات الليلة" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" oninput="renderNightStock()" /><div id="night-stock-results"></div>
+          <input id="night-customer-name" placeholder="اسمك" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="night-medicine" placeholder="اسم الدواء" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><input id="night-strength" placeholder="التركيز (مثال 500 مجم)" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;" /><input id="night-form" placeholder="الشكل (أقراص/شراب/حقن)" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;" /><input id="night-qty" type="number" min="1" max="50" value="1" aria-label="الكمية" style="width:80px;padding:10px;border:1px solid var(--border);border-radius:10px;" /></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><input id="night-age" placeholder="سن المريض" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;" /><input id="night-callback" type="tel" placeholder="رقم للرجوع ليك" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;" /></div>
+          <input id="night-allergy" placeholder="حساسية معروفة (لو مفيش اكتب لا يوجد)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="night-other-meds" placeholder="أدوية تانية بياخدها المريض" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
+          <input id="night-note" placeholder="ملاحظة إضافية للصيدلية" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
           <label class="muted" style="display:block;margin:6px 0 2px;">📸 صورة الروشتة (اختياري لو كتبت الدواء)</label>
           <input id="night-photo" type="file" accept="image/*" capture="environment" style="width:100%;margin:4px 0;" />
           <input id="night-address" placeholder="عنوان التوصيل بالتفصيل (الحي والشارع وعلامة مميزة)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;margin:4px 0;box-sizing:border-box;" />
@@ -1073,7 +1112,7 @@ tbody tr:hover{background:#fffaf0}
             <option value="مستعجل">🚨 مستعجل — أولوية فورية</option>
           </select>
           <div id="night-fee" style="font-weight:800;margin:6px 0;"></div>
-          <button class="btn-primary" style="width:100%;" onclick="submitNightOrder()">🌙 ابعت طلب الدواء</button>
+          <div id="night-preview"></div><button class="btn-secondary" style="width:100%;" onclick="previewNightOrder()">👁️ عاين الطلب قبل الإرسال</button><button class="btn-primary" style="width:100%;" onclick="submitNightOrder()">🌙 أكد وابعت طلب الدواء</button>
           <p id="night-msg" class="muted"></p>
         </div>
         <div id="night-my-orders"></div>
@@ -3694,7 +3733,7 @@ function custInvoiceHtml(kind, x, providerPhone, providerName) {
   }
   if (providerPhone) {
     const lines = inv && inv.lines
-      ? "\n" + inv.lines.map(l => "• " + l.name + " × " + l.qty + " = " + l.lineTotal + " ج").join("\n") +
+      ? "\n" + inv.lines.map(l => "• " + (l.alternative?"بديل: ":"")+l.name+(l.original?" (بديل عن "+l.original+")":"") + " × " + l.qty + " = " + l.lineTotal + " ج").join("\n") +
         "\n💰 الإجمالي: " + inv.total + " ج" : "";
     const text = "أهلاً " + (providerName || "") + " 👋\nطلب " + x.id + lines +
       "\nحالة الفاتورة على المنصة: " + (CUST_INVOICE_LABEL[st] || st);
@@ -3930,7 +3969,7 @@ async function loadExamMyBookings() {
         <b>${esc(x.student)}</b> — ${esc(x.subject)} ${esc(x.gradeLevel)} مع أستاذ ${esc(x.teacherName)}<br>
         <span class="muted">${esc(x.label)} · السعر ${x.price} جنيه${x.preferredTime ? " · الوقت المطلوب: " + esc(x.preferredTime) : ""}</span>
         ${custInvoiceHtml("exam", x, x.teacherPhone, x.teacherName)}
-        ${(x.status === "new" || x.status === "accepted")
+        ${(["new","reviewing","clarify","invoice_sent","accepted"].includes(x.status))
           ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="cancelExamBooking('${x.id}')">إلغاء الحجز</button>` : ""}
       </div>`).join("");
   } catch (e) {}
@@ -3954,7 +3993,7 @@ async function cancelExamBooking(id) {
 }
 
 /* 🌙 صيدلية ليل البلد — تحميل كسول عند فتح الكارت فقط */
-let nightData = { tonight: [], deliveryFee: 25, urgentExtra: 10, ordersOpen: true }, nightLoaded = false;
+let nightData = { tonight: [], deliveryFee: 25, urgentExtra: 10, ordersOpen: true, etaMinutes:45, stock:[] }, nightLoaded = false;
 function toggleNightCard(head) {
   toggleCard("night-body", head);
   if (document.getElementById("night-body").style.display !== "none" && svcOn("night_pharmacy") && !nightLoaded) {
@@ -3972,7 +4011,7 @@ function renderNightFee() {
   const urgent = document.getElementById("night-urgency").value === "مستعجل";
   const fee = (Number(nightData.deliveryFee) || 0) + (urgent ? (Number(nightData.urgentExtra) || 0) : 0);
   document.getElementById("night-fee").textContent = nightData.ordersOpen
-    ? "🛵 رسم التوصيل الليلي: " + fee + " جنيه (سعر الدواء نفسه من الصيدلية عند الاستلام)"
+    ? "🛵 رسم التوصيل الليلي: " + fee + " جنيه · الوقت المتوقع حوالي " + (nightData.etaMinutes||45) + " دقيقة · سعر الدواء هيوصلك في فاتورة مفصلة توافق عليها قبل التحضير"
     : "⏳ طلبات الدواء الليلي مقفولة دلوقتي — تقدر تتصل بصيدلية الليلة أو تروح لها";
 }
 function renderNightPharmacy() {
@@ -3983,7 +4022,7 @@ function renderNightPharmacy() {
         <b>🌙 ${esc(p.name)}</b> ${p.isNow ? '<span style="color:var(--ok);font-weight:900;">🟢 مناوبة دلوقتي</span>' : '<span class="muted">مناوبة الليلة</span>'}<br>
         <span class="muted">📍 ${esc(p.area || "أبو كبير")} · 🕙 من ${nightHourLabel(p.fromHour)} لحد ${nightHourLabel(p.toHour)}</span>
         <div style="display:flex;gap:6px;margin-top:8px;">
-          ${p.phone ? `<a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" href="tel:${esc(p.phone)}">📞 اتصال</a>` : ""}
+          ${p.phone ? `<a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" href="tel:${esc(p.phone)}">📞 اتصال</a><a class="btn-secondary" style="flex:1;text-align:center;text-decoration:none;" target="_blank" href="https://wa.me/2${esc(p.phone)}">💬 واتساب</a>` : ""}
           <button class="btn-secondary" style="flex:1;" data-place="${esc(p.name + " " + (p.area || ""))}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني ليها</button>
         </div>
       </div>`).join("");
@@ -3991,6 +4030,8 @@ function renderNightPharmacy() {
     list.innerHTML = '<div class="muted" style="margin:8px 0;">لسه مفيش صيدلية مناوبة معلنة الليلة في الجدول.' +
       (nightData.next ? " أقرب مناوبة جاية: <b>" + esc(nightData.next.names.join(" و")) + "</b> يوم " + esc(nightData.next.date) + " 🌙" : " أول ما الإدارة تنزل جدول المناوبة هتظهر هنا 🌙") + "</div>";
   }
+  if(nightData.tonight.length){list.innerHTML+=`<div class="muted">🛟 البديل لو المناوبة ما ردتش: ${nightData.backup?esc(nightData.backup.name):"اتصل بصيدلية الليلة أو كلّم المنصة"}${nightData.next?" · الليلة الجاية: "+esc(nightData.next.names.join(" و"))+" يوم "+esc(nightData.next.date):""} · رسم التوصيل ${nightData.deliveryFee} ج · متوقع حوالي ${nightData.etaMinutes||45} دقيقة</div>`;}
+  renderNightStock();
   const sel = document.getElementById("night-pharmacy");
   sel.innerHTML = nightData.tonight.length
     ? nightData.tonight.map(p => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.area || "")}${p.isNow ? " 🟢" : ""}</option>`).join("")
@@ -4010,7 +4051,7 @@ async function loadNightPharmacy() {
       document.getElementById("night-order-form").style.display = "none";
       return;
     }
-    nightData = { tonight: d.tonight || [], next: d.next || null,
+    nightData = { tonight: d.tonight || [], backup:d.backup||null, next: d.next || null, stock:d.stock||[], etaMinutes:d.etaMinutes||45,
       deliveryFee: d.deliveryFee, urgentExtra: d.urgentExtra, ordersOpen: d.ordersOpen !== false };
     renderNightPharmacy();
     loadNightMyOrders();
@@ -4025,7 +4066,9 @@ async function loadNightMyOrders() {
     box.innerHTML = "<b>💊 طلبات الدواء بتاعتي</b>" + d.orders.map(x => `
       <div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0;">
         <b>${esc(x.pharmacyName)}</b> — ${esc(x.note || "روشتة بالصورة")}<br>
-        <span class="muted">${esc(x.label)} · رسم التوصيل ${x.deliveryFee} جنيه${x.urgency === "مستعجل" ? " · 🚨 مستعجل" : ""}</span>
+        <span class="muted">${esc(x.label)} · رسم التوصيل ${x.deliveryFee} جنيه${x.urgency === "مستعجل" ? " · 🚨 مستعجل" : ""}${x.etaText?" · الوصول: "+esc(x.etaText):""}${x.courierName?" · المندوب: "+esc(x.courierName):""}${x.proof?" · إثبات التسليم: "+esc(x.proof):""}${x.cashCollected?" · الكاش اتحصل":""}</span>
+        ${x.rejectReason?`<div style="color:#991b1b;font-weight:900;">سبب الاعتذار: ${esc(x.rejectReason)}</div>`:""}
+        ${x.status==="clarify"?`<div style="color:#92400e;font-weight:900;">❓ الصيدلية محتاجة توضيح: ${esc(x.clarifyNote||"")}</div><input id="night-reply-${x.id}" placeholder="اكتب التوضيح هنا" style="width:100%;padding:10px;box-sizing:border-box;" /><button class="btn-primary" style="width:100%;" onclick="replyNightOrder('${x.id}')">ابعت التوضيح للصيدلية</button>`:""}
         ${custInvoiceHtml("night", x, x.pharmacyPhone, x.pharmacyName)}
         ${(x.status === "new" || x.status === "accepted")
           ? `<button class="btn-secondary" style="width:100%;margin-top:6px;" onclick="cancelNightOrder('${x.id}')">إلغاء الطلب</button>` : ""}
@@ -4045,6 +4088,9 @@ async function nightPhotoData() {
     return data;
   } catch (e) { return ""; }
 }
+function renderNightStock(){const box=document.getElementById("night-stock-results");if(!box)return;const q=(document.getElementById("night-stock-search")?.value||"").trim();if(!q){box.innerHTML=(nightData.stock||[]).length?`<div class="muted">مخزون ظاهر: ${(nightData.stock||[]).filter(x=>x.available).length} دواء متوفر عند صيدليات الليلة — ابحث بالاسم.</div>`:"";return;}const list=(nightData.stock||[]).filter(x=>(x.name+" "+x.strength+" "+x.form).includes(q));box.innerHTML=list.length?list.map(x=>{const ph=(nightData.tonight||[]).find(p=>p.id===x.pharmacyId);return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin:4px 0;"><b>${esc(x.name)}</b> ${esc(x.strength||"")} ${esc(x.form||"")} — ${x.available?"✅ متوفر":"❌ غير متوفر"} عند ${esc(ph?ph.name:"صيدلية الليلة")}</div>`}).join(""):'<div class="muted">مش ظاهر في مخزون الليلة، ابعت الطلب والصيدلية تراجع التوفر والبدائل.</div>';}
+function previewNightOrder(){const ph=(nightData.tonight||[]).find(p=>p.id===document.getElementById("night-pharmacy").value);document.getElementById("night-preview").innerHTML=`<div style="border:2px solid #f59e0b;border-radius:12px;padding:10px;margin:8px 0;"><b>👁️ معاينة طلبك</b><br>الصيدلية: ${esc(ph?ph.name:"")}<br>الدواء: ${esc(document.getElementById("night-medicine").value||"روشتة بالصورة")} ${esc(document.getElementById("night-strength").value)} ${esc(document.getElementById("night-form").value)} × ${esc(document.getElementById("night-qty").value)}<br>العنوان: ${esc(document.getElementById("night-address").value)}<br>رسم التوصيل والوقت المتوقع باينين فوق، وسعر الدواء هيوصلك فاتورة مفصلة توافق عليها قبل التحضير.</div>`;}
+async function replyNightOrder(id){const d=await apiPost("night_order_reply",{phone:lsPhone(),id,text:document.getElementById("night-reply-"+id).value.trim()});document.getElementById("night-msg").textContent=d.ok?d.message:"⚠ "+d.error;if(d.ok)loadNightMyOrders();}
 async function submitNightOrder() {
   const msg = document.getElementById("night-msg");
   const pharmacyId = document.getElementById("night-pharmacy").value;
@@ -4054,7 +4100,9 @@ async function submitNightOrder() {
   if (!phone) { msg.textContent = "⚠ محتاجين رقم موبايل صحيح"; return; }
   msg.textContent = "بنبعت طلبك للصيدلية...";
   const photo = await nightPhotoData();
-  const d = await apiPost("night_order_add", { phone: phone, pharmacyId: pharmacyId,
+  const d = await apiPost("night_order_add", { phone: phone, pharmacyId: pharmacyId, customerName:document.getElementById("night-customer-name").value.trim(),
+    medicine:document.getElementById("night-medicine").value.trim(), strength:document.getElementById("night-strength").value.trim(), form:document.getElementById("night-form").value.trim(), qty:Number(document.getElementById("night-qty").value)||1,
+    patientAge:document.getElementById("night-age").value.trim(), allergy:document.getElementById("night-allergy").value.trim(), otherMeds:document.getElementById("night-other-meds").value.trim(), callbackPhone:document.getElementById("night-callback").value.trim()||phone,
     note: document.getElementById("night-note").value.trim(), photo: photo,
     address: document.getElementById("night-address").value.trim(),
     urgency: document.getElementById("night-urgency").value });
@@ -6148,5 +6196,5 @@ function luxGoSearch(){
   if(d){d.value=q;if(typeof renderDirectory==="function")renderDirectory();}
 }
 </script>
-</body>
+<script>window.addEventListener("load",()=>{if(location.hash==="#night-pharmacy-card"){const c=document.getElementById("night-pharmacy-card");if(c){c.scrollIntoView();const h=c.querySelector(".section-title");if(h&&document.getElementById("night-body").style.display==="none")toggleNightCard(h);}}});</script></body>
 </html>

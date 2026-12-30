@@ -372,7 +372,39 @@ tbody tr:hover{background:#fffaf0}
 .t-violet{background:#ece7fb}.t-cyan{background:#e0f4f7}.t-orange{background:#fdeadb}.t-slate{background:#e8edf3}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style id="abukabir-contrast-fix">
+/* تباين واضح: برتقالي/كحلي أصلي، لا أبيض على فاتح ولا كحلي على كحلي */
+:root{--brand:#f59e0b!important;--brand-dark:#9a4a00!important;--navy:#0f2a4a!important;--navy-2:#163a63!important;--ink:#101c2a!important;--muted:#3f5268!important;--border:#b8c6d6!important;--line:#b8c6d6!important;--card:#ffffff!important;--surface:#ffffff!important;--surface2:#e8eff7!important;--ok:#067647!important}
+body{color:#101c2a!important}
+.card,.panel,.box,.lock-box,.stat-card,.kpi,.student,.job,.banner,.fold-sec,.stu-row,.shop-order,.driver-card,.offer-card,.dispatch-card,.adreq-card,.sponsor-card,.lessons-box,.preview-box,.qr-box,.notice-box,.stat-box,.dstat,.table-wrap,.modal-box,.dialog{background:#fff!important;color:#101c2a!important;border-color:#9fb3c8!important}
+.card *, .panel *, .box *, .student *, .job *, .fold-sec *{text-shadow:none!important}
+.muted,.stu-meta,.hint,.help,.small,.sub,.desc{color:#3f5268!important;opacity:1!important}
+h1,h2,h3,h4,b,strong,label,.section-title,.fold-head{color:#0f2a4a}
+header,body>h1,.news-ticker-bar,.earn-strip,th,.tab.active,.tab-btn.active,.chip.sel,.sort-pill.active{background:#0f2a4a!important;color:#fff!important}
+header *,body>h1 *,th *,.tab.active *,.tab-btn.active *{color:#fff!important}
+body>h1 .muted,header .muted{color:#dceaff!important}
+button:not([class]),.btn,.btn-primary,.brand-badge{background:#f59e0b!important;color:#201203!important;border:2px solid #9a4a00!important;font-weight:900!important}
+.btn-secondary,.secondary,.btn-ghost,.tab:not(.active),.tab-btn:not(.active),.chip:not(.sel),.sort-pill:not(.active){background:#fff!important;color:#0f2a4a!important;border:2px solid #7d97b1!important;font-weight:900!important}
+.btn-ok,.offer-accept{background:#067647!important;color:#fff!important;border-color:#054f31!important}
+.btn-warn,.danger,.btn-danger{background:#b42318!important;color:#fff!important;border-color:#7a271a!important}
+.btn-info{background:#175cd3!important;color:#fff!important;border-color:#0b3b8f!important}
+.wa{background:#087f3f!important;color:#fff!important;border-color:#055c2d!important}
+button:disabled{opacity:.72!important;filter:grayscale(.25)}
+input,select,textarea{background:#fff!important;color:#101c2a!important;border:2px solid #7d97b1!important}
+input::placeholder,textarea::placeholder{color:#526b84!important;opacity:1!important}
+input:focus,select:focus,textarea:focus{border-color:#9a4a00!important;box-shadow:0 0 0 4px rgba(245,158,11,.35)!important;outline:2px solid #0f2a4a!important}
+a{color:#8a3d00!important;text-decoration:underline;text-underline-offset:2px}
+header a,body>h1 a{color:#ffd27a!important}
+table{background:#fff!important;color:#101c2a!important}td{background:#fff!important;color:#101c2a!important;border-color:#b8c6d6!important}tbody tr:nth-child(even) td{background:#f2f6fb!important}tbody tr:hover td{background:#fff3d6!important}
+.badge,.pill,.t-chip,.ad-tag,.status-pill-btn{border:1.5px solid currentColor!important;font-weight:900!important}
+.pill-ok,.b-active{background:#d3f8df!important;color:#054f31!important}.pill-warn,.b-review{background:#fef0c7!important;color:#7a2e0e!important}.pill-bad,.b-frozen{background:#fee4e2!important;color:#912018!important}
+.alert{background:#fffaeb!important;color:#7a2e0e!important;border:2px solid #dc6803!important}.alert *{color:#7a2e0e!important}.alert button{background:#fff!important;color:#7a2e0e!important;border-color:#dc6803!important}
+.inv-box{background:#fff8e6!important;color:#101c2a!important;border-color:#9a4a00!important}
+[style*="background:#0f172a"],[style*="background: #0f172a"],[style*="background:#1e293b"],[style*="background: #1e293b"],[style*="background:#334155"],[style*="background: #334155"],[style*="background:var(--navy)"],[style*="background: var(--navy)"]{color:#fff!important}
+[style*="background:#0f172a"] *,[style*="background: #0f172a"] *,[style*="background:#1e293b"] *,[style*="background: #1e293b"] *,[style*="background:#334155"] *,[style*="background: #334155"] *,[style*="background:var(--navy)"] *,[style*="background: var(--navy)"] *{color:#fff!important}
+[style*="color:#f87171"],[style*="color: #f87171"]{color:#b42318!important}[style*="color:#f59e0b"],[style*="color: #f59e0b"],[style*="color:var(--brand)"]{color:#8a3d00!important}
+:focus-visible{outline:3px solid #175cd3!important;outline-offset:2px}
+</style></head>
 <body>
 
 <div class="news-ticker-bar">

@@ -373,9 +373,11 @@
   header { padding: 8px 12px !important; gap: 8px !important; }
   .brand-title { font-size: .95rem !important; flex-shrink: 0; }
   .hdr-ticker { flex: 1; min-width: 0; overflow: hidden; direction: rtl; -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
-  .hdr-ticker-track { display: inline-flex; align-items: center; white-space: nowrap; width: max-content; animation: abkTick 30s linear infinite; will-change: transform; }
+  .hdr-ticker-track { display: inline-flex; align-items: center; white-space: nowrap; width: max-content; animation: abkNewsTicker 30s linear infinite; will-change: transform; }
+  .hdr-ticker-track .ticker-set { display: inline-flex; align-items: center; flex: 0 0 auto; white-space: nowrap; }
   .hdr-ticker-track .t-chip { margin: 0 5px; }
-  @keyframes abkTick { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  /* اسم فريد: طبقة الحركة العامة تستخدم abkTick لنبضة العدّاد، وتكرار الاسم كان يلغي حركة الشريط */
+  @keyframes abkNewsTicker { from { transform: translateX(0); } to { transform: translateX(var(--ticker-distance, 50%)); } }
   .btn-hdr { font-size: 1.3rem !important; padding: 5px 10px !important; }
   .vcard.locked { opacity: .3; filter: grayscale(1); pointer-events: none; }
   .presence { text-align: center; font-weight: 800; font-size: .92rem; margin: 8px 0; color: #065f46; }
@@ -715,7 +717,9 @@ header{position:sticky!important;top:0;z-index:900}
 .review-stars{display:flex;gap:5px;margin:8px 0}
 .review-stars button{font-size:1.55rem;background:#fff!important;border:2px solid #f2c14e!important;border-radius:12px;padding:5px 10px;color:#94a3b8!important}
 .review-stars button.on{color:#d97706!important;background:#fffbeb!important}
-@media(prefers-reduced-motion:reduce){#app-splash,.splash-load i,#street-inline.open,.hdr-ticker-track{animation:none!important;transition:none!important}}
+@media(hover:hover){.hdr-ticker:hover .hdr-ticker-track{animation-play-state:paused}}
+.hdr-ticker:active .hdr-ticker-track,.hdr-ticker:focus-within .hdr-ticker-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#app-splash,.splash-load i,#street-inline.open,.hdr-ticker-track{animation:none!important;transition:none!important}.hdr-ticker{overflow-x:auto;scrollbar-width:none}.hdr-ticker::-webkit-scrollbar{display:none}.hdr-ticker-track{transform:none!important}}
 </style>
 </head>
 <body>
@@ -2189,12 +2193,61 @@ function askTownListen() {
   rec.onend = () => btn.classList.remove("listening");
   try { rec.start(); } catch (e) { btn.classList.remove("listening"); status.textContent = "المايك مش جاهز — اكتب طلبك هنا."; inp.focus(); }
 }
-/* شريط الأخبار المتحرك */
+/* شريط الأخبار المتحرك: سرعة ثابتة بالبكسل، ونسخ كفاية لملء الشاشة مهما كان طول الرسائل */
+let __tickerHtml = "";
+let __tickerResizeTimer = 0;
+function __tickerPhase(wrap) {
+  try {
+    const anim = wrap.getAnimations().find(a => a.animationName === "abkNewsTicker");
+    const dur = anim && anim.effect ? Number(anim.effect.getTiming().duration) : 0;
+    return anim && dur > 0 ? (Number(anim.currentTime || 0) % dur) / dur : 0;
+  } catch (e) { return 0; }
+}
+function __layoutTicker(phase) {
+  const wrap = document.getElementById("client-news-ticker");
+  if (!wrap || !__tickerHtml) return;
+  const viewport = wrap.parentElement;
+  let set = wrap.querySelector(".ticker-set");
+  if (!set) return;
+  const segment = Math.ceil(set.getBoundingClientRect().width);
+  const viewWidth = Math.ceil(viewport ? viewport.clientWidth : 0);
+  if (!segment || !viewWidth) return;
+  /* اللفة تنتهي بعد عرض مجموعة واحدة بالضبط؛ النسخ الإضافية تمنع أي فراغ على الشاشات الواسعة */
+  const copies = Math.max(2, Math.ceil((viewWidth + segment) / segment));
+  if (wrap.querySelectorAll(".ticker-set").length !== copies) {
+    wrap.innerHTML = Array.from({ length: copies }, (_, i) =>
+      `<span class="ticker-set"${i ? ' aria-hidden="true"' : ""}>${__tickerHtml}</span>`).join("");
+    set = wrap.querySelector(".ticker-set");
+  }
+  const distance = Math.ceil(set.getBoundingClientRect().width);
+  const speed = 52; /* بكسل/ثانية: مقروءة وثابتة بصرف النظر عن عدد الرسائل أو طولها */
+  const duration = distance / speed;
+  wrap.style.setProperty("--ticker-distance", distance + "px");
+  wrap.style.animationDuration = duration + "s";
+  if (phase) requestAnimationFrame(() => {
+    try {
+      const anim = wrap.getAnimations().find(a => a.animationName === "abkNewsTicker");
+      if (anim) anim.currentTime = phase * duration * 1000;
+    } catch (e) {}
+  });
+}
 function setTicker(html) {
   const wrap = document.getElementById("client-news-ticker");
-  wrap.innerHTML = html + html;   /* نسختين عشان اللفة تبقى سلسة من غير قفزة */
-  const len = wrap.textContent.length / 2;
-  wrap.style.animationDuration = Math.max(16, Math.round(len * 0.3)) + "s";
+  if (!wrap || html === __tickerHtml) return; /* تحديث بنفس الرسائل لا يعيد تشغيل الحركة ولا يقفز */
+  const phase = __tickerPhase(wrap);
+  __tickerHtml = html;
+  wrap.innerHTML = `<span class="ticker-set">${html}</span><span class="ticker-set" aria-hidden="true">${html}</span>`;
+  requestAnimationFrame(() => __layoutTicker(phase));
+  if (!wrap.dataset.tickerResizeReady) {
+    wrap.dataset.tickerResizeReady = "1";
+    const relayout = () => {
+      clearTimeout(__tickerResizeTimer);
+      __tickerResizeTimer = setTimeout(() => __layoutTicker(__tickerPhase(wrap)), 120);
+    };
+    if ("ResizeObserver" in window && wrap.parentElement) new ResizeObserver(relayout).observe(wrap.parentElement);
+    window.addEventListener("orientationchange", relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout).catch(() => {});
+  }
 }
 async function loadNewsTicker() {
   let items = loadStore(STORAGE_KEYS.newsTicker, DEFAULT_NEWS);

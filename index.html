@@ -673,8 +673,64 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
 [style*="background:#0f172a"] *,[style*="background: #0f172a"] *,[style*="background:#1e293b"] *,[style*="background: #1e293b"] *,[style*="background:#334155"] *,[style*="background: #334155"] *,[style*="background:var(--navy)"] *,[style*="background: var(--navy)"] *{color:#fff!important}
 [style*="color:#f87171"],[style*="color: #f87171"]{color:#b42318!important}[style*="color:#f59e0b"],[style*="color: #f59e0b"],[style*="color:var(--brand)"]{color:#8a3d00!important}
 :focus-visible{outline:3px solid #175cd3!important;outline-offset:2px}
-</style></head>
+</style>
+<style id="abk-two-phases-css">
+header{position:sticky!important;top:0;z-index:900}
+#app-splash{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;color:#fff;text-align:center;cursor:pointer;background:radial-gradient(circle at 18% 12%,rgba(245,158,11,.55),transparent 34%),radial-gradient(circle at 88% 82%,rgba(245,158,11,.32),transparent 30%),linear-gradient(155deg,#081a30 0%,#0f2a4a 52%,#1d4a7a 100%);transition:opacity .32s cubic-bezier(.22,1,.36,1),visibility .32s}
+#app-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{max-width:560px;width:100%}
+.splash-pin{font-size:4.4rem;line-height:1;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.splash-kicker{display:inline-block;margin:14px 0 8px;padding:6px 14px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;font-weight:900;color:#ffe1a3}
+#app-splash h1{font-size:clamp(2.5rem,11vw,4.6rem);line-height:1.12;margin:0;color:#fff!important;font-weight:1000}
+#app-splash h1 span{color:#fbbf24}
+#app-splash p{font-size:1.05rem;line-height:1.9;color:#e6f0fb;margin:14px auto;max-width:480px}
+.splash-services{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.splash-services span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;font-weight:900}
+.splash-load{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;max-width:330px;margin:20px auto 8px}
+.splash-load i{display:block;height:100%;width:42%;background:#f59e0b;border-radius:999px;animation:splashLoad 1.05s cubic-bezier(.65,0,.35,1) infinite alternate}
+@keyframes splashLoad{from{transform:translateX(120%)}to{transform:translateX(-260%)}}
+.splash-skip{font-size:.82rem;color:#c9dcf2;font-weight:800}
+#street-inline{display:none;background:#fffbeb;border:2px solid #f59e0b;border-radius:18px;padding:14px;margin:0 0 14px}
+#street-inline.open{display:block;animation:streetIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes streetIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#street-inline h3{margin:0 0 8px;color:#0f2a4a}
+#street-inline input{width:100%;box-sizing:border-box;padding:14px;font-size:1.05rem;border-radius:13px;margin:6px 0}
+.street-inline-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:9px}
+#fav-drivers-panel{display:none;background:#eff6ff;border:2px solid #60a5fa;border-radius:18px;padding:14px;margin:0 0 14px}
+#fav-drivers-panel.open{display:block}
+.fav-driver-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #bfdbfe;border-radius:14px;padding:10px;margin:8px 0}
+.fav-driver-row button{margin-inline-start:auto}
+.shop-search-results{display:grid;gap:9px;margin:10px 0}
+.shop-search-hit{background:#fff;border:1.5px solid #f2c14e;border-radius:16px;padding:11px;display:flex;gap:10px;align-items:center}
+.shop-search-hit img{width:58px;height:58px;object-fit:cover;border-radius:12px}
+.fav-heart{background:#fff!important;color:#b42318!important;border:2px solid #fda4af!important;border-radius:999px;padding:7px 11px;font-weight:900}
+.fav-heart.on{background:#fff1f2!important}
+.order-timeline{display:flex;gap:4px;margin:10px 0}
+.order-timeline span{flex:1;text-align:center;font-size:.72rem;font-weight:900;color:#64748b;padding-top:8px;border-top:5px solid #dbe4ef}
+.order-timeline span.done{color:#065f46;border-color:#10b981}
+.order-timeline span.now{color:#92400e;border-color:#f59e0b}
+.so-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.so-choice button{padding:12px;border-radius:13px;font-weight:900}
+.so-choice button.on{background:#f59e0b!important;color:#201203!important;border-color:#9a4a00!important}
+.review-stars{display:flex;gap:5px;margin:8px 0}
+.review-stars button{font-size:1.55rem;background:#fff!important;border:2px solid #f2c14e!important;border-radius:12px;padding:5px 10px;color:#94a3b8!important}
+.review-stars button.on{color:#d97706!important;background:#fffbeb!important}
+@media(prefers-reduced-motion:reduce){#app-splash,.splash-load i,#street-inline.open,.hdr-ticker-track{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
+<div id="app-splash" role="button" aria-label="تخطي شاشة فتح أبوكبير أسهل بكتير" onclick="hideAppSplash()">
+  <div class="splash-inner">
+    <div class="splash-pin">📍🛺</div>
+    <div class="splash-kicker">منصة بلدك كلها في مكان واحد</div>
+    <h1>أبوكبير <span>أسهل بكتير</span></h1>
+    <p>مشوارك ودليلك ومحلات بلدك ومدرسينها وخدماتها — اطلب وانت مطمن، والبلد بلدنا والتطبيق معمول لخدمتنا.</p>
+    <div class="splash-services"><span>🛺 مشاوير</span><span>🏪 محلات</span><span>🎓 مدرسين</span><span>📻 راديو البلد</span><span>🌙 خدمات الليل</span></div>
+    <div class="splash-load"><i></i></div>
+    <div class="splash-skip">بنجهز المنصة… اضغط في أي مكان للتخطي</div>
+  </div>
+</div>
+<script>function hideAppSplash(){var sp=document.getElementById("app-splash");if(!sp)return;sp.classList.add("hide");setTimeout(function(){sp.remove()},420)}setTimeout(hideAppSplash,3200);</script>
 
 <header>
   <div class="brand-title"><span>🛺 أبوكبير</span></div>
@@ -704,18 +760,19 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
 
     <div class="card">
       
-      <div class="lux-hero">
-        <span class="lux-hero-kicker">منصة بلدك كلها في مكان واحد</span>
-        <div class="lux-hero-title">أبو كبير <span class="lux-acc">أسهل</span></div>
-        <p class="lux-hero-sub">مشوارك ودليلك ومدرسين بلدك وخدماتها — اطلب وانت مطمن، والبلد بلدنا والتطبيق معمول لخدمتنا.</p>
-        <div class="lux-search">
-          <span class="lux-search-ic">🔎</span>
-          <input type="text" id="lux-search" placeholder="دوّر على محل أو خدمة في البلد…" onkeydown="if(event.key==='Enter')luxGoSearch()" />
-          <button type="button" onclick="luxGoSearch()">دوّر</button>
+      <button type="button" class="btn-primary" id="street-now-btn" style="width:100%;margin-bottom:12px;font-size:1.08rem;padding:16px;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
+      <div id="street-inline" aria-live="polite">
+        <h3>🛺 رايح فين؟</h3>
+        <div class="muted">اكتب المكان أو سجّله فويس، ودوس اطلب دلوقتي. مكانك بيتحدد من GPS في الخلفية.</div>
+        <input id="street-dest" type="text" placeholder="المكان اللي رايح ليه" onkeydown="if(event.key==='Enter')streetSubmit()" />
+        <input id="street-phone" type="tel" placeholder="موبايلك" style="display:none;" />
+        <div id="street-status" class="muted" style="font-weight:800;min-height:1.6em;"></div>
+        <div class="street-inline-actions">
+          <button type="button" class="btn-secondary" id="street-voice-btn" onclick="streetVoice()">🎤 سجّل فويس</button>
+          <button type="button" class="btn-primary" id="street-submit-btn" onclick="streetSubmit()">🚀 اطلب دلوقتي</button>
         </div>
       </div>
-      <div class="ride-head"><div><h3>محتاج مشوار؟</h3><p>اطلب أقرب توكتوك فاضي دلوقتي، أو اختار وسيلتك على مهلك.</p></div><div class="ride-ic">🛺</div></div>
-      <button type="button" class="btn-primary" id="street-now-btn" style="width:100%;margin-bottom:12px;font-size:1.08rem;padding:16px;" onclick="streetNow()">🚶 أنا في الشارع — هات أقرب توكتوك فاضي دلوقتي</button>
+      <div id="fav-drivers-panel" aria-live="polite"></div>
       <div class="lessons-box">
         <div>
           <div style="font-weight:800;font-size:.92rem;">🎒 توصيل الأولاد للدروس</div>
@@ -844,20 +901,6 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
   </section>
 
 
-    <div id="street-focus" role="dialog" aria-modal="true" aria-labelledby="street-focus-title">
-      <div class="street-focus-box">
-        <button type="button" class="btn-secondary" onclick="closeStreetFocus()">← رجوع</button>
-        <h2 id="street-focus-title">🛺 رايح فين؟</h2>
-        <p class="muted">اكتب المكان أو سجّله فويس، ودوس اطلب دلوقتي. هنبعت طلب واحد بس لأقرب سواقين، وتقدر تقبل أو تفاوض على السعر.</p>
-        <input id="street-dest" type="text" placeholder="المكان اللي رايح ليه" onkeydown="if(event.key==='Enter')streetSubmit()" />
-        <input id="street-phone" type="tel" placeholder="موبايلك" style="display:none;" />
-        <div id="street-status" class="muted" style="font-weight:800;min-height:1.6em;"></div>
-        <div class="street-focus-actions">
-          <button type="button" class="btn-secondary" id="street-voice-btn" onclick="streetVoice()">🎤 سجّل رايح فين فويس</button>
-          <button type="button" class="btn-primary" id="street-submit-btn" onclick="streetSubmit()">🚀 اطلب دلوقتي</button>
-        </div>
-      </div>
-    </div>
   <section id="tab-trip" class="tab-panel">
     <div id="trip-ad-slot"></div>
 
@@ -1160,8 +1203,10 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
   <section id="tab-city" class="tab-panel">
     <div class="dir-hero" id="directory-card">
       <b>🏪 دليل أنشطة أبوكبير</b>
-      <input type="text" id="dir-search" placeholder="ابحث عن مطعم، صيدلية، سنتر تعليمي، عيادة..." oninput="renderDirectory()" />
+      <input type="text" id="dir-search" placeholder="ابحث عن محل أو خدمة أو صنف زي «وافل»..." oninput="onDirectorySearch()" />
       </div>
+      <div id="shop-item-results"></div>
+      <div id="shop-favorites-box"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
         <button type="button" class="btn-secondary" id="dir-open-btn" onclick="toggleOpenNow()">🟢 المفتوح دلوقتي بس</button>
         <button type="button" class="btn-secondary" onclick="surpriseShop()">🎲 اختار لي محل على ذوقك</button>
@@ -1373,6 +1418,21 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
     <button type="button" class="btn-voice" id="so-voice-btn" onclick="toggleShopVoice()" style="margin-bottom:10px;">🎤 أو سجّل طلبك بصوتك</button>
     <div id="so-items-wrap"></div>
     <div id="so-voice-status" style="font-size:.78rem;color:#065f46;font-weight:700;margin:-4px 0 8px;"></div>
+    <div id="so-shop-state" style="display:none;background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a5f;border-radius:12px;padding:9px 12px;font-weight:800;margin:8px 0;"></div>
+    <div id="so-fulfillment-box">
+      <label>تستلم طلبك إزاي؟</label>
+      <div class="so-choice">
+        <button type="button" class="btn-secondary on" id="so-ful-delivery" onclick="setShopFulfillment('delivery')">🛵 توصيل لحد عندي</button>
+        <button type="button" class="btn-secondary" id="so-ful-pickup" onclick="setShopFulfillment('pickup')">🏪 استلام من المحل</button>
+      </div>
+      <label>المعاد</label>
+      <div class="so-choice">
+        <button type="button" class="btn-secondary on" id="so-when-now" onclick="setShopWhen('now')">⚡ دلوقتي</button>
+        <button type="button" class="btn-secondary" id="so-when-later" onclick="setShopWhen('later')">🗓️ طلب لبعدين</button>
+      </div>
+      <input type="datetime-local" id="so-scheduled" style="display:none;" />
+      <div class="muted" id="so-schedule-hint">الطلب لبعدين من بعد نص ساعة ولحد أسبوع، والمحل هيشوفه قبل معاده.</div>
+    </div>
     <label>اسمك</label>
     <input type="text" id="so-name" placeholder="اسمك" />
     <label>موبايلك</label>
@@ -3060,10 +3120,8 @@ async function submitOrderOnce() {
   /* 2) الوجهة: لو فاضية بنشغّل التنبيه الصوتي، ولو العميل تخطّاه الطلب يروح مباشر لسواق */
   const hasDest = !!(dropTxt || dropoffVoiceData || dropGPS);
   if (!hasDest && !destSkipped) {
-    document.getElementById("dest-prompt").style.display = "block";
-    document.getElementById("dest-prompt").scrollIntoView({ behavior: "smooth", block: "center" });
     fb.textContent = "";
-    playPrompt("dest", "لو قلت رايح فين هيجيلك عروض كتير");
+    showFavoriteDriversForDirect();
     return;
   }
   const mode = hasDest ? "bidding" : "direct";
@@ -3075,7 +3133,7 @@ async function submitOrderOnce() {
   fb.style.color = "#0369a1";
   fb.textContent = mode === "direct" ? "جاري إرسال طلبك لأقرب سواق متاح..." : "جاري فتح الطلب واستقبال عروض الأسعار من سائقي " + selectedVehicle + "...";
 
-  const pickupLabel = getPlaceLabel("pickup"), dropLabel = hasDest ? getPlaceLabel("dropoff") : "يتحدد مع السائق";
+  const pickupLabel = getPlaceLabel("pickup"), dropLabel = hasDest ? getPlaceLabel("dropoff") : "يتفق مع السائق";
   const price = getCalcPrice();
   const payload = {
     clientName: cName, phone, vehicle: selectedVehicle, mode,
@@ -3630,33 +3688,44 @@ function viewMenuPhoto(url, name) {
   document.getElementById("mp-img").src = url;
   ov.style.display = "flex";
 }
+function hideAppSplash() {
+  const sp = document.getElementById("app-splash");
+  if (!sp || sp.classList.contains("hide")) return;
+  sp.classList.add("hide");
+  setTimeout(() => sp.remove(), 420);
+}
+window.addEventListener("load", () => setTimeout(hideAppSplash, 1250));
+setTimeout(hideAppSplash, 3200);
+let streetMode = false;
 function streetNow() {
-  const box = document.getElementById("street-focus");
+  streetMode = true;
+  const tok = document.getElementById("vbtn-toktok");
+  if (tok && selectedVehicle !== "توكتوك") selectVehicle(tok);
+  const box = document.getElementById("street-inline");
   const dest = document.getElementById("street-dest");
   const phone = document.getElementById("street-phone");
   const status = document.getElementById("street-status");
   if (!box) return;
+  document.getElementById("fav-drivers-panel").classList.remove("open");
   dest.value = document.getElementById("dropoff-input").value || "";
   const savedPhone = document.getElementById("phone-input").value || "";
   phone.value = savedPhone;
   phone.style.display = savedPhone ? "none" : "block";
-  status.textContent = "📍 بنحدد مكانك...";
+  status.textContent = "📍 بنحدد مكانك في الخلفية...";
   box.classList.add("open");
-  document.body.style.overflow = "hidden";
-  setTimeout(() => dest.focus(), 50);
+  setTimeout(() => dest.focus({ preventScroll: true }), 80);
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(pos => {
       pickupGPS = { lat: pos.coords.latitude.toFixed(5), lng: pos.coords.longitude.toFixed(5) };
       document.getElementById("pickup-input").value = "أنا في الشارع — موقعي الحالي";
       renderFieldStatus("pickup"); syncOrderMarkers();
-      status.textContent = dropoffVoiceData ? "🎤 سجلت رايح فين — دوس اطلب دلوقتي" : "📍 حددنا مكانك — اكتب أو سجّل رايح فين";
+      status.textContent = dropoffVoiceData ? "🎤 سجلت رايح فين — دوس اطلب دلوقتي" : "📍 حددنا مكانك — اكتب أو سجّل رايح فين، أو سيبها فاضية واختار سواقك المفضل";
     }, () => { status.textContent = "⚠ اسمح بالموقع أو اكتب رايح فين وهنطلب من مكانك المكتوب في الصفحة"; }, { timeout: 8000 });
-  } else status.textContent = "اكتب أو سجّل رايح فين";
+  } else status.textContent = "اكتب أو سجّل رايح فين، أو سيبها فاضية واختار سواقك المفضل";
 }
 function closeStreetFocus() {
-  const box = document.getElementById("street-focus");
+  const box = document.getElementById("street-inline");
   if (box) box.classList.remove("open");
-  document.body.style.overflow = "";
 }
 function streetVoice() {
   const status = document.getElementById("street-status");
@@ -3667,22 +3736,49 @@ function streetVoice() {
   recordFieldVoice("dropoff");
   const iv = setInterval(() => {
     if (!voiceCtl) {
-      clearInterval(iv); btn.textContent = "🎤 سجّل رايح فين فويس";
+      clearInterval(iv); btn.textContent = "🎤 سجّل فويس";
       status.textContent = dropoffVoiceData ? "🎤 سجلت رايح فين — دوس اطلب دلوقتي" : "التسجيل ما وصلش، اكتب المكان أو جرّب تاني";
     }
   }, 300);
+}
+function favoriteDriverChoices() {
+  const active = getActiveDrivers().filter(d => d.vehicle === selectedVehicle && (d.status || "نشط") === "نشط");
+  const favs = favList().map(x => x.toLowerCase());
+  const mine = active.filter(d => favs.includes(String(d.user).toLowerCase()));
+  if (mine.length) return { list: mine, favorite: true };
+  const certified = active.filter(d => d.trusted);
+  return { list: topDrivers(certified.length ? certified : active), favorite: false };
+}
+function showFavoriteDriversForDirect() {
+  const panel = document.getElementById("fav-drivers-panel");
+  const choice = favoriteDriverChoices();
+  panel.innerHTML = `<h3 style="margin:0 0 6px;color:#0f2a4a;">⭐ ${choice.favorite ? "اختار سواقك المفضل" : "أقرب سواقين معتمدين متاحين"}</h3>
+    <div class="muted">مش لازم تحدد الوجهة دلوقتي — اختار السواق، والطلب هيتبعت له مباشرة والوجهة «يتفق مع السائق».</div>` +
+    (choice.list.length ? choice.list.map(d => `<div class="fav-driver-row">
+      <div><b>${esc(d.name)}</b><div class="muted">⭐ ${esc(d.rating || "—")} • ${esc(d.trips || 0)} رحلة${d.trusted ? " • ✔ أسطى معتمد" : ""}</div></div>
+      <button type="button" class="btn-primary" data-user="${esc(d.user)}" onclick="chooseDirectDriver(this.dataset.user)">🛺 اطلب منه</button>
+    </div>`).join("") : `<div class="muted" style="padding:10px 0;">مفيش سواقين ظاهرين دلوقتي — اكتب رايح فين وابعت الطلب، وهيوصل أول سواق يفتح.</div>`);
+  panel.classList.add("open");
+  panel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function chooseDirectDriver(user) {
+  pickDriver(user);
+  destSkipped = true;
+  document.getElementById("dropoff-input").value = "";
+  document.getElementById("fav-drivers-panel").classList.remove("open");
+  submitOrder();
 }
 function streetSubmit() {
   const dest = document.getElementById("street-dest").value.trim();
   const phoneEl = document.getElementById("street-phone");
   const status = document.getElementById("street-status");
-  if (!dest && !dropoffVoiceData) { status.textContent = "⚠ اكتب رايح فين أو سجّله فويس الأول"; return; }
   if (phoneEl.value.trim()) document.getElementById("phone-input").value = phoneEl.value.trim();
   if (!document.getElementById("phone-input").value.trim()) { phoneEl.style.display = "block"; status.textContent = "⚠ اكتب موبايلك عشان السواق يكلمك"; phoneEl.focus(); return; }
-  document.getElementById("dropoff-input").value = dest;
-  destSkipped = false; hideDestPrompt();
   const tok = document.getElementById("vbtn-toktok");
   if (tok && selectedVehicle !== "توكتوك") selectVehicle(tok);
+  if (!dest && !dropoffVoiceData) { showFavoriteDriversForDirect(); return; }
+  document.getElementById("dropoff-input").value = dest;
+  destSkipped = false; hideDestPrompt();
   closeStreetFocus();
   submitOrder();
 }
@@ -3768,6 +3864,20 @@ async function decideInvoice(kind, id, action) {
   else if (kind === "night") loadNightMyOrders();
   else if (kind === "exam") loadExamMyBookings();
 }
+function shopOrderTimeline(o) {
+  const steps = o.fulfillment === "pickup"
+    ? [["new","استلم"],["accepted","اتأكد"],["preparing","بيتحضر"],["delivered","استلمته"]]
+    : [["new","استلم"],["accepted","اتأكد"],["preparing","بيتحضر"],["out_for_delivery","خرج"],["delivered","اتسلم"]];
+  const idx = steps.findIndex(x => x[0] === o.status);
+  if (o.status === "cancelled") return `<div style="color:#991b1b;font-weight:900;">❌ اتلغى${o.cancelReason ? " — " + esc(o.cancelReason) : ""}</div>`;
+  return `<div class="order-timeline">${steps.map((x,i) =>
+    `<span class="${i < idx ? "done" : i === idx ? "now" : ""}">${i < idx ? "✅ " : ""}${x[1]}</span>`).join("")}</div>`;
+}
+function fmtShopWhen(ms) {
+  if (!ms) return "";
+  const d = new Date(ms);
+  return d.toLocaleString("ar-EG", { weekday: "short", day: "numeric", month: "numeric", hour: "numeric", minute: "2-digit" });
+}
 async function loadMyShopOrders() {
   if (!svcOn("directory_shops") || document.hidden) return;
   const phone = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || "";
@@ -3779,11 +3889,74 @@ async function loadMyShopOrders() {
     document.getElementById("my-shop-orders").innerHTML = d.orders.map(o =>
       `<div style="border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;">
         <b>${esc(o.shop)}</b> — طلب ${esc(o.id)}<br>${esc(o.label)}
+        ${shopOrderTimeline(o)}
+        <div class="muted">${o.fulfillment === "pickup" ? "🏪 استلام من المحل" : "🛵 توصيل"}${o.scheduledForMs ? " • 🗓️ معادك " + esc(fmtShopWhen(o.scheduledForMs)) : o.etaMs && !["delivered","cancelled"].includes(o.status) ? " • ⏱ المتوقع حوالي " + esc(fmtShopWhen(o.etaMs)) : ""}</div>
+        ${o.delayReason ? `<div style="color:#92400e;font-weight:900;">⏳ سبب التأخير: ${esc(o.delayReason)}</div>` : ""}
         ${o.total ? `<br>الإجمالي: ${esc(o.total)} ج عند الاستلام` : ""}
         ${o.courier ? `<br>🛵 المندوب: ${esc(o.courier)}` : ""}
         ${custInvoiceHtml("shop", o, o.shopWhatsapp || o.shopPhone, o.shop)}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;">
+          ${o.canReorder ? `<button type="button" class="btn-primary" onclick="reorderShopOrder('${esc(o.id)}')">🔁 اطلب تاني</button>` : ""}
+          ${o.status === "delivered" && !o.reviewed ? `<button type="button" class="btn-secondary" onclick="toggleShopReview('${esc(o.id)}')">⭐ قيّم ورشّح المحل</button>` : ""}
+          ${o.reviewed ? `<span class="pill pill-ok">⭐ قيّمت الطلب ده</span>` : ""}
+        </div>
+        <div id="shop-review-${esc(o.id)}" style="display:none;margin-top:9px;">
+          <b>تقييم موثق من طلبك المكتمل</b>
+          <div class="review-stars" data-rating="5">${[1,2,3,4,5].map(n =>
+            `<button type="button" class="${n<=5?"on":""}" onclick="setShopReviewStars(this,${n})" aria-label="${n} نجوم">★</button>`).join("")}</div>
+          <label style="display:block;margin:6px 0;"><input type="checkbox" id="review-rec-${esc(o.id)}" checked style="width:auto;" /> 👍 أرشّح المحل لأهل البلد</label>
+          <textarea id="review-text-${esc(o.id)}" rows="2" maxlength="500" placeholder="إيه اللي عجبك أو محتاج يتحسن؟"></textarea>
+          <button type="button" class="btn-primary" style="width:100%;margin-top:7px;" onclick="submitShopReview('${esc(o.id)}')">⭐ انشر التقييم الموثق</button>
+        </div>
       </div>`).join("");
   } catch (e) {}
+}
+function toggleShopReview(id) {
+  const box = document.getElementById("shop-review-" + id);
+  if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+}
+function setShopReviewStars(btn, n) {
+  const wrap = btn.parentElement; wrap.dataset.rating = n;
+  [...wrap.children].forEach((b,i) => b.classList.toggle("on", i < n));
+}
+async function submitShopReview(id) {
+  const phone = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || "";
+  const wrap = document.querySelector("#shop-review-" + CSS.escape(id) + " .review-stars");
+  try {
+    const d = await apiPost("shop_review_submit", { phone, orderId: id,
+      rating: Number(wrap && wrap.dataset.rating) || 5,
+      recommend: document.getElementById("review-rec-" + id).checked,
+      text: document.getElementById("review-text-" + id).value.trim(),
+      customerName: document.getElementById("name-input").value.trim() });
+    alert(d.ok ? d.message : (d.error || "تعذر نشر التقييم"));
+    if (d.ok) loadMyShopOrders();
+  } catch (e) { alert(netMsg(e)); }
+}
+async function reorderShopOrder(id) {
+  const phone = (document.getElementById("client-phone") || {}).value || (document.getElementById("phone-input") || {}).value || "";
+  try {
+    const d = await apiPost("shop_reorder_preview", { phone, orderId: id });
+    if (!d.ok) { alert(d.error || "تعذر إعادة الطلب"); return; }
+    openShopOrder(d.placeId, d.shopName, { cat: d.shopCat || "" });
+    const wait = setInterval(() => {
+      if (!shopMenu) return;
+      clearInterval(wait);
+      shopCart = {}; window.__cartExtras = {}; window.__cartSizes = {};
+      (d.lines || []).forEach(l => {
+        const key = l.itemId + "|" + (l.size || "") + "|" + [...(l.extras || [])].sort().join(",");
+        shopCart[key] = { itemId: l.itemId, size: l.size || "", extras: l.extras || [], qty: l.qty };
+        if (l.size) window.__cartSizes[l.itemId] = l.size;
+        if ((l.extras || []).length) window.__cartExtras[l.itemId] = [...l.extras];
+      });
+      renderShopMenu();
+      const msg = document.getElementById("so-msg");
+      msg.style.color = "#92400e";
+      msg.textContent = "🔁 " + d.message +
+        ((d.unavailable || []).length ? " مش متاح دلوقتي: " + d.unavailable.join("، ") + "." : "") +
+        ((d.changed || []).length ? " أسعار اتغيرت: " + d.changed.map(x => x.name + " من " + x.oldPrice + " لـ " + x.newPrice + " ج").join("، ") + "." : "");
+    }, 250);
+    setTimeout(() => clearInterval(wait), 8000);
+  } catch (e) { alert(netMsg(e)); }
 }
 visibleInterval(() => { if (document.getElementById("tab-pay").classList.contains("active")) loadMyShopOrders(); }, 60000);
 async function loadRadio() {
@@ -5520,7 +5693,11 @@ function cleanPlaceText(v) {
 }
 function dirStatusHtml(d) {
   if (!d || !d.hasShop) return "";
-  return d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>' : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>';
+  const base = d.shopBusy ? '<span style="color:#92400e;">⏳ مشغول مؤقتاً — يقدر يستقبل طلب لبعدين</span>'
+    : d.shopAccepting ? '<span style="color:#16a34a;">🟢 مفتوح وبيستقبل طلبات</span>'
+    : '<span style="color:#b91c1c;">🔴 مقفول أو موقف الطلبات</span>';
+  return base + (d.prepMinutes ? ` <span style="color:#475569;">• التحضير حوالي ${esc(d.prepMinutes)} دقيقة</span>` : "") +
+    (d.shopRatingCount ? ` <span style="color:#92400e;">• ⭐ ${esc(d.shopRating)} (${esc(d.shopRatingCount)} تقييم موثق)</span>` : "");
 }
 function dirDescHtml(v) {
   const t = String(v || "").trim();
@@ -5535,7 +5712,8 @@ function dirCard(d) {
       ${(dirStatusHtml(d) || d.shopHours) ? `<div style="font-size:.8rem;margin-top:3px;font-weight:800;">${dirStatusHtml(d)}${d.shopHours ? ' <span style="color:#64748b;">🕐 ' + esc(d.shopHours) + "</span>" : ""}</div>` : ""}
       <div class="dir-actions">
         ${(() => { const B = dirButtons(d); return `
-        ${B.order && d.shopAccepting && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-cat="${esc(d.cat || "")}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {cat:this.dataset.cat, photo:this.dataset.photo})">${activityOrderLabel(d.cat, d.hasMenu)}</button>` : ""}
+        ${d.placeId ? `<button type="button" class="fav-heart ${isShopFavorite("shop",d.placeId,"") ? "on" : ""}" data-pid="${esc(d.placeId)}" onclick="toggleShopFavorite('shop',this.dataset.pid,'',this)">${isShopFavorite("shop",d.placeId,"") ? "❤️ في المفضلة" : "🤍 المفضلة"}</button>` : ""}
+        ${B.order && (d.shopAccepting || (d.shopBusy && d.scheduleEnabled)) && d.placeId ? `<button type="button" class="btn-shop-order" data-pid="${esc(d.placeId)}" data-name="${esc(d.name)}" data-cat="${esc(d.cat || "")}" data-photo="${esc(d.menuPhoto || "")}" onclick="openShopOrder(this.dataset.pid, this.dataset.name, {cat:this.dataset.cat, photo:this.dataset.photo})">${activityOrderLabel(d.cat, d.hasMenu)}</button>` : ""}
         ${B.call && safeTel(d.phone) ? `<a class="btn-secondary" href="tel:${safeTel(d.phone)}">📞 اتصال</a>` : ''}
         ${B.whatsapp && d.whatsapp ? `<a class="btn-secondary" href="${adWaUrl(d.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>` : ''}
         ${B.go ? `<button type="button" class="btn-secondary" data-place="${esc(d.place)}" onclick="goToPlace(this.dataset.place)">🛺 وصّلني للمكان</button>` : ""}
@@ -5552,6 +5730,7 @@ async function loadDirectory(reset) {
     const d = await apiCached("directory_list", { q, cat: window.__dirCat || "", page: reset ? 0 : dirPage + 1 }, 60);
     if (!d.ok) throw new Error(d.error);
     window.__dirLoaded = true;
+    loadShopFavorites();
     dirPage = d.page; dirItems = reset ? d.items : dirItems.concat(d.items);
     const chips = document.getElementById("dir-chips"), scroll = chips.scrollLeft;
     chips.innerHTML = ["", ...(d.cats || [])].map(c => `<button type="button" class="btn-secondary" style="flex:0 0 auto;width:auto;border-radius:999px;${c === (window.__dirCat || "") ? "background:#f59e0b;color:#0f172a;" : ""}" data-c="${esc(c)}" onclick="window.__dirCat=this.dataset.c;renderDirectory()">${catIcon(c)} ${esc(c || "الكل")}</button>`).join("");
@@ -5594,6 +5773,97 @@ let shopVoiceData = "", shopVoiceCtl = null;
 let shopMenu = null, shopCart = {};   /* shopCart: "itemId|size|extra1,extra2" -> {itemId, size, extras, qty} */
 let shopMenuCat = "__all", shopMenuQuery = "";
 function fmtMoney(n) { const x = Math.round((Number(n) || 0) * 100) / 100; return (x % 1 ? x.toFixed(2) : String(x)) + " ج"; }
+let shopFulfillment = "delivery", shopWhen = "now", shopFavorites = [];
+function customerPhoneForShop() {
+  return normalizeDigits((document.getElementById("so-phone") || {}).value || "") ||
+    normalizeDigits((document.getElementById("client-phone") || {}).value || "") ||
+    normalizeDigits((document.getElementById("phone-input") || {}).value || "");
+}
+function isShopFavorite(type, placeId, itemId) {
+  return shopFavorites.some(f => f.type === type && f.placeId === placeId && (f.itemId || "") === (itemId || ""));
+}
+async function loadShopFavorites() {
+  const phone = customerPhoneForShop();
+  const box = document.getElementById("shop-favorites-box");
+  if (!box) return;
+  if (!phone) { box.innerHTML = ""; return; }
+  try {
+    const d = await apiPost("shop_favorites_list", { phone });
+    shopFavorites = d.ok ? (d.favorites || []) : [];
+    box.innerHTML = shopFavorites.length ? `<div style="background:#fff1f2;border:1.5px solid #fda4af;border-radius:16px;padding:11px;margin:10px 0;">
+      <b>❤️ مفضلتك</b><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">${shopFavorites.map(f =>
+        `<button type="button" class="btn-secondary" data-pid="${esc(f.placeId)}" data-name="${esc(f.shopName)}" data-cat="${esc(f.shopCat || "")}" onclick="openShopOrder(this.dataset.pid,this.dataset.name,{cat:this.dataset.cat})">${f.type === "item" ? "🍽️ " + esc(f.itemName) + " — " : "🏪 "}${esc(f.shopName)}${f.price != null ? " • " + fmtMoney(f.price) : ""}${f.available === false ? " (خلصان)" : ""}</button>`).join("")}</div></div>` : "";
+  } catch (e) {}
+}
+async function toggleShopFavorite(type, placeId, itemId, btn) {
+  const phone = customerPhoneForShop() || normalizeDigits(prompt("اكتب رقم موبايلك عشان نحفظ مفضلتك") || "");
+  if (!/^01[0125][0-9]{8}$/.test(phone)) { alert("اكتب رقم موبايل صحيح عشان نحفظ المفضلة"); return; }
+  try {
+    const d = await apiPost("shop_favorite_toggle", { phone, type, placeId, itemId });
+    if (!d.ok) { alert(d.error || "تعذر حفظ المفضلة"); return; }
+    await loadShopFavorites();
+    if (btn) { btn.classList.toggle("on", d.favorite); btn.textContent = type === "item" ? (d.favorite ? "❤️" : "🤍") : (d.favorite ? "❤️ في المفضلة" : "🤍 المفضلة"); }
+    if (document.getElementById("tab-city").classList.contains("active")) loadDirectory(true);
+  } catch (e) { alert(netMsg(e)); }
+}
+let shopSearchTimer = null;
+function onDirectorySearch() {
+  renderDirectory();
+  clearTimeout(shopSearchTimer);
+  shopSearchTimer = setTimeout(searchShopItems, 350);
+}
+async function searchShopItems() {
+  const q = (document.getElementById("dir-search").value || "").trim();
+  const box = document.getElementById("shop-item-results");
+  if (!box) return;
+  if (q.length < 2) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="muted" style="padding:8px;">⏳ بندور على «${esc(q)}» في منيوهات المحلات المفتوحة...</div>`;
+  try {
+    const d = await apiPost("shop_item_search", { q });
+    const items = d.ok ? (d.items || []) : [];
+    box.innerHTML = items.length ? `<b>🍽️ أصناف مطابقة في محلات بتستقبل طلبات</b><div class="shop-search-results">${items.map(x =>
+      `<div class="shop-search-hit">
+        ${/^https:\/\//.test(x.photoUrl || "") ? `<img src="${esc(x.photoUrl)}" alt="" loading="lazy" onerror="this.remove()" />` : `<div style="font-size:2rem;">🍽️</div>`}
+        <div style="flex:1;"><b>${esc(x.itemName)}</b> — ${fmtMoney(x.price)}<div class="muted">🏪 ${esc(x.shopName)} • 📍 ${esc(x.place)} • ⏱ التحضير حوالي ${esc(x.prepMinutes)} دقيقة${x.shopRatingCount ? " • ⭐ " + esc(x.shopRating) : ""}</div></div>
+        <button type="button" class="fav-heart ${isShopFavorite("item",x.placeId,x.itemId) ? "on" : ""}" data-pid="${esc(x.placeId)}" data-item="${esc(x.itemId)}" onclick="toggleShopFavorite('item',this.dataset.pid,this.dataset.item,this)">${isShopFavorite("item",x.placeId,x.itemId) ? "❤️" : "🤍"}</button>
+        <button type="button" class="btn-primary" data-pid="${esc(x.placeId)}" data-name="${esc(x.shopName)}" data-cat="${esc(x.shopCat || "")}" onclick="openShopOrder(this.dataset.pid,this.dataset.name,{cat:this.dataset.cat})">شوف المنيو واطلب</button>
+      </div>`).join("")}</div>`
+      : `<div class="muted" style="padding:8px;">مفيش صنف بالاسم ده في منيو محل بيستقبل طلبات دلوقتي.</div>`;
+  } catch (e) { box.innerHTML = ""; }
+}
+function setShopFulfillment(v) {
+  shopFulfillment = v === "pickup" ? "pickup" : "delivery";
+  document.getElementById("so-ful-delivery").classList.toggle("on", shopFulfillment === "delivery");
+  document.getElementById("so-ful-pickup").classList.toggle("on", shopFulfillment === "pickup");
+  document.getElementById("so-address-label").textContent = shopFulfillment === "pickup" ? "ملاحظة للاستلام (اختياري)" : "عنوان التوصيل";
+  document.getElementById("so-address").placeholder = shopFulfillment === "pickup" ? "مثال: هستلم بنفسي بعد ما تجهز" : "الحي / الشارع / علامة مميزة";
+  renderCartSummary();
+}
+function setShopWhen(v) {
+  shopWhen = v === "later" ? "later" : "now";
+  document.getElementById("so-when-now").classList.toggle("on", shopWhen === "now");
+  document.getElementById("so-when-later").classList.toggle("on", shopWhen === "later");
+  const inp = document.getElementById("so-scheduled");
+  inp.style.display = shopWhen === "later" ? "block" : "none";
+  if (shopWhen === "later" && !inp.value) {
+    const d = new Date(Date.now() + 60 * 60000);
+    inp.value = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,16);
+  }
+}
+function renderShopState() {
+  const box = document.getElementById("so-shop-state");
+  if (!box || !shopMenu) { if (box) box.style.display = "none"; return; }
+  const busy = shopMenu.shopBusyUntil && shopMenu.shopBusyUntil > Date.now();
+  const reviews = (shopMenu.reviews || []).slice(0,3);
+  box.style.display = "block";
+  box.innerHTML = `${busy ? "⏳ المحل مشغول مؤقتاً — اختار «طلب لبعدين» بعد ما يفتح الاستقبال." : "🟢 المحل بيستقبل طلبات."}
+    ⏱ التحضير المتوقع حوالي <b>${esc(shopMenu.prepMinutes || 20)} دقيقة</b>${shopMenu.rating && shopMenu.rating.count ? ` • ⭐ ${esc(shopMenu.rating.rating)} من ${esc(shopMenu.rating.count)} تقييم موثق` : ""}` +
+    (reviews.length ? `<div style="margin-top:7px;">${reviews.map(r =>
+      `<div>⭐ ${esc(r.rating)} — ${esc(r.customerName)}${r.recommend ? " 👍 بيرشحه" : ""}${r.text ? ": " + esc(r.text) : ""}${r.reply ? `<div class="muted">رد المحل: ${esc(r.reply)}</div>` : ""}</div>`).join("")}</div>` : "");
+  document.getElementById("so-ful-pickup").disabled = shopMenu.pickupEnabled === false;
+  document.getElementById("so-when-later").disabled = shopMenu.scheduleEnabled === false;
+  if (busy && shopMenu.scheduleEnabled !== false) setShopWhen("later");
+}
 function cartLines() {
   if (!shopMenu) return [];
   const byId = {};
@@ -5661,6 +5931,7 @@ function renderShopMenu() {
           ${it.desc ? `<div class="mi-desc">${esc(it.desc)}</div>` : ""}
           <div class="mi-price">${fmtMoney(size ? size.price : it.price)}</div>
         </div>
+        <button type="button" class="fav-heart ${isShopFavorite("item",shopOrderCtx.placeId,it.id) ? "on" : ""}" data-item="${esc(it.id)}" onclick="toggleShopFavorite('item',shopOrderCtx.placeId,this.dataset.item,this)" aria-label="مفضلة الصنف">${isShopFavorite("item",shopOrderCtx.placeId,it.id) ? "❤️" : "🤍"}</button>
         <div class="qty-ctl">
           <button type="button" class="qty-btn" ${q ? "" : "disabled"} onclick="changeCartQty('${esc(it.id)}',-1)" aria-label="تقليل">−</button>
           <span class="qty-num">${q}</span>
@@ -5683,6 +5954,7 @@ function renderShopMenu() {
     if (inp) { inp.focus(); try { inp.setSelectionRange(selStart, selStart); } catch (e) {} }
   }
   renderCartSummary();
+  renderShopState();
 }
 function toggleCartExtra(itemId, name) {
   window.__cartExtras = window.__cartExtras || {};
@@ -5715,13 +5987,13 @@ function renderCartSummary() {
     ? "حاجة تانية مش في المنيو؟ (اختياري)" : "طلبك (الأصناف والكميات)";
   if (!lines.length) { box.style.display = "none"; box.innerHTML = ""; return; }
   const subtotal = Math.round(lines.reduce((s, l) => s + l.lineTotal, 0) * 100) / 100;
-  const fee = Number(shopMenu.deliveryFee || 0);
+  const fee = shopFulfillment === "pickup" ? 0 : Number(shopMenu.deliveryFee || 0);
   box.className = "cart-summary";
   box.style.display = "block";
   box.innerHTML = `<div style="font-weight:900;">🛒 سلة طلبك</div>` +
     lines.map(l => `<div class="cs-line"><span>${esc(l.item.name)}${l.size ? " — " + esc(l.size.name) : ""}${l.extras.length ? " (+ " + l.extras.map(e => esc(e.name)).join("، ") + ")" : ""} × ${l.qty}</span><span>${fmtMoney(l.lineTotal)}</span></div>`).join("") +
     `<div class="cs-line"><span>المجموع</span><span>${fmtMoney(subtotal)}</span></div>` +
-    (fee ? `<div class="cs-line"><span>🛵 رسوم التوصيل</span><span>${fmtMoney(fee)}</span></div>` : "") +
+    (shopFulfillment === "pickup" ? `<div class="cs-line"><span>🏪 استلام من المحل</span><span>من غير رسوم</span></div>` : fee ? `<div class="cs-line"><span>🛵 رسوم التوصيل</span><span>${fmtMoney(fee)}</span></div>` : "") +
     `<div class="cs-total"><span>الإجمالي عند الاستلام</span><span>${fmtMoney(subtotal + fee)}</span></div>`;
 }
 async function loadShopMenu(pid) {
@@ -5742,6 +6014,10 @@ function openShopOrder(pid, name, opts) {
   shopOrderCtx = { placeId: pid, name: name || "", rideAlong: !!opts.rideAlong,
     linkedTripId: opts.linkedTripId || "", etaText: opts.etaText || "" };
   shopVoiceData = "";
+  shopFulfillment = "delivery"; shopWhen = "now";
+  setShopFulfillment("delivery"); setShopWhen("now");
+  document.getElementById("so-scheduled").value = "";
+  document.getElementById("so-fulfillment-box").style.display = "block";
   const prof = (() => { try { return loadStore(STORAGE_KEYS.clientProfile, {}) || {}; } catch (e) { return {}; } })();
   document.getElementById("so-title").textContent = (shopOrderCtx.rideAlong ? "🍔 اطلب وانت راكب من " : "🏪 اطلب من ") + shopOrderCtx.name;
   document.getElementById("so-ridealong-note").style.display = shopOrderCtx.rideAlong ? "block" : "none";
@@ -5824,6 +6100,8 @@ function openShopOrder(pid, name, opts) {
   }
   document.getElementById("shop-order-modal").classList.add("open");
   if (shopOrderCtx.activity) {
+    document.getElementById("so-fulfillment-box").style.display = "none";
+    document.getElementById("so-shop-state").style.display = "none";
     shopMenu = null; shopCart = {}; window.__cartExtras = {}; window.__cartSizes = {}; shopMenuCat = "__all"; shopMenuQuery = "";
     document.getElementById("so-menu-box").style.display = "none";
     document.getElementById("so-menu-box").innerHTML = "";
@@ -5868,13 +6146,20 @@ async function sendShopOrder() {
     msg.textContent = (shopMenu && shopMenu.hasMenu) ? "اختار صنف من المنيو بزر + أو اكتب طلبك" : "اكتب طلبك أو سجله بصوتك";
     return;
   }
-  if (!v("so-address")) { msg.textContent = "اكتب العنوان"; return; }
+  if (!shopOrderCtx.activity && shopFulfillment === "delivery" && !v("so-address")) { msg.textContent = "اكتب عنوان التوصيل أو اختار الاستلام من المحل"; return; }
+  let scheduledForMs = 0;
+  if (!shopOrderCtx.activity && shopWhen === "later") {
+    scheduledForMs = Date.parse(v("so-scheduled")) || 0;
+    if (!scheduledForMs || scheduledForMs < Date.now() + 25 * 60000) { msg.textContent = "اختار معاد بعد نص ساعة على الأقل"; return; }
+    if (scheduledForMs > Date.now() + 7 * 86400000) { msg.textContent = "الطلب لبعدين آخره أسبوع من دلوقتي"; return; }
+  }
   btn.disabled = true; msg.style.color = "var(--muted)"; msg.textContent = "⏳ جاري إرسال طلبك للمحل...";
   try {
     const data = await apiPost("shop_order", {
       placeId: shopOrderCtx.placeId, clientName: v("so-name"), phone,
       address: v("so-address"), items: v("so-items") || (actVals.length ? actVals.join(" | ") : ""), itemsAudio: shopVoiceData, cart,
-      note: [v("so-note"), ...actVals].join(" | "), rideAlong: shopOrderCtx.rideAlong,
+      note: [v("so-note"), ...actVals].join(" | "), fulfillment: shopOrderCtx.activity ? "delivery" : shopFulfillment,
+      scheduledForMs, rideAlong: shopOrderCtx.rideAlong,
       linkedTripId: shopOrderCtx.linkedTripId, etaText: shopOrderCtx.etaText,
       cid: getCid(), ref: refCode()
     });
@@ -5882,9 +6167,11 @@ async function sendShopOrder() {
     msg.style.color = "var(--ok)";
     msg.textContent = `✅ وصل طلبك لـ${data.shopName || shopOrderCtx.name} — رقم الطلب ${data.orderId}` +
       (data.total != null ? ` — الإجمالي النهائي ${fmtMoney(data.total)} عند الاستلام` : "") +
+      (data.scheduledForMs ? `. معادك ${fmtShopWhen(data.scheduledForMs)} والمحل هيشوف الطلب قبل معاده 🗓️` : "") +
+      (data.fulfillment === "pickup" ? `. الاستلام من المحل من غير رسوم توصيل 🏪` : "") +
       (data.invoiceStatus === "needs_invoice"
         ? `. المحل هيبعتلك فاتورة بالسعر في «طلباتي من المحلات» توافق عليها قبل التنفيذ 🧾`
-        : `. المحل هيجهزه ويتواصل معاك لو احتاج حاجة.`);
+        : `. التحضير المتوقع حوالي ${data.prepMinutes || 20} دقيقة، وتابع الحالة في «طلباتي من المحلات».`);
     btn.textContent = "✅ تم الإرسال";
     setTimeout(() => closeModal("shop-order-modal"), 2600);
   } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "⚠ " + netMsg(e); btn.disabled = false; }
@@ -6250,5 +6537,102 @@ function luxGoSearch(){
   if(d){d.value=q;if(typeof renderDirectory==="function")renderDirectory();}
 }
 </script>
-<script>window.addEventListener("load",()=>{if(location.hash==="#night-pharmacy-card"){const c=document.getElementById("night-pharmacy-card");if(c){c.scrollIntoView();const h=c.querySelector(".section-title");if(h&&document.getElementById("night-body").style.display==="none")toggleNightCard(h);}}});</script></body>
+<script>window.addEventListener("load",()=>{if(location.hash==="#night-pharmacy-card"){const c=document.getElementById("night-pharmacy-card");if(c){c.scrollIntoView();const h=c.querySelector(".section-title");if(h&&document.getElementById("night-body").style.display==="none")toggleNightCard(h);}}});</script><!-- ABK-MOTION-V1: lightweight vanilla motion layer. Concepts inspired by MIT/open UI libraries; no React/build/runtime dependency. -->
+<style id="abk-motion-style">
+:root{--abk-ease-out:cubic-bezier(.22,1,.36,1);--abk-ease-soft:cubic-bezier(.33,1,.68,1);--abk-ease-spring:cubic-bezier(.34,1.4,.64,1);--abk-fast:140ms;--abk-med:260ms;--abk-slow:420ms}
+button,.btn,.chip,.tab,.tab-btn,.nav-btn,.vcard,.menu-item,.driver-card{transition:transform var(--abk-fast) var(--abk-ease-out),box-shadow var(--abk-med) var(--abk-ease-soft),background-color var(--abk-med) var(--abk-ease-soft),border-color var(--abk-med) var(--abk-ease-soft),opacity var(--abk-fast) linear!important}
+button:active:not(:disabled),.btn:active,.chip:active,.tab:active,.tab-btn:active,.nav-btn:active,.vcard:active{transform:scale(.972)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(245,158,11,.55)!important;outline-offset:2px}
+.tab-panel.active{animation:abkPanelIn 300ms var(--abk-ease-out) both!important}
+@keyframes abkPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom-nav,.shop-tabs,.drv-tabs,.order-sticky{background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);box-shadow:0 10px 34px rgba(15,42,74,.16),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.nav-btn.active,.tab.active,.tab-btn.active,.chip.sel,.chip.active{box-shadow:0 6px 18px rgba(15,42,74,.2),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.abk-reveal{opacity:0;transform:translateY(10px)}
+.abk-reveal.abk-in{opacity:1;transform:none;transition:opacity var(--abk-slow) var(--abk-ease-out),transform var(--abk-slow) var(--abk-ease-out);transition-delay:var(--abk-delay,0ms)}
+.abk-number{display:inline-block;font-variant-numeric:tabular-nums;will-change:transform}
+.abk-pulse{animation:abkPulse 360ms var(--abk-ease-spring)}
+@keyframes abkPulse{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+.abk-tick{display:inline-block;animation:abkTick 220ms var(--abk-ease-out)}
+@keyframes abkTick{from{opacity:.55;transform:translateY(2px)}to{opacity:1;transform:none}}
+#menu-cat-chips button[data-cat]{touch-action:pan-y;cursor:grab}
+#menu-cat-chips button.abk-dragging{opacity:.55;transform:scale(.96);cursor:grabbing}
+#menu-cat-chips button.abk-drop{box-shadow:0 0 0 3px rgba(245,158,11,.75)!important}
+@media (hover:hover) and (pointer:fine){.card:hover,.stat-card:hover,.driver-card:hover,.menu-item:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,42,74,.14)!important}.btn-primary:hover,button.primary:hover{filter:brightness(1.04)}}
+@media (prefers-reduced-motion:reduce){.abk-reveal{opacity:1!important;transform:none!important}button:active,.btn:active,.chip:active,.tab:active,.tab-btn:active,.nav-btn:active,.vcard:active{transform:none!important}.tab-panel.active,.abk-pulse,.abk-tick{animation:none!important}}
+</style>
+<script id="abk-motion-script">
+(function(){
+"use strict";
+if(window.__abkMotionV1)return;window.__abkMotionV1=true;
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var saveData=!!(navigator.connection&&navigator.connection.saveData);
+function bezier(x1,y1,x2,y2){function A(a,b){return 1-3*b+3*a}function B(a,b){return 3*b-6*a}function C(a){return 3*a}function calc(t,a,b){return ((A(a,b)*t+B(a,b))*t+C(a))*t}function slope(t,a,b){return 3*A(a,b)*t*t+2*B(a,b)*t+C(a)}return function(x){if(x<=0)return 0;if(x>=1)return 1;var t=x;for(var i=0;i<5;i++){var e=calc(t,x1,x2)-x,s=slope(t,x1,x2);if(Math.abs(e)<1e-5||!s)break;t-=e/s}return calc(Math.max(0,Math.min(1,t)),y1,y2)}}
+var ease=bezier(.22,1,.36,1);
+function parseNum(s){s=String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/,/g,"");var m=s.match(/-?\d+(?:\.\d+)?/);return m?{v:parseFloat(m[0]),prefix:s.slice(0,m.index),suffix:s.slice(m.index+m[0].length),dec:(m[0].split(".")[1]||"").length}:null}
+function fmt(v,dec){return dec?v.toFixed(dec):String(Math.round(v))}
+var lastByKey={};
+function keyFor(el){if(el.id)return "#"+el.id;var lab=el.parentElement&&el.parentElement.querySelector(".stat-lbl,.stat-sub");return (el.className||"")+"|"+(lab?lab.textContent.trim():"")+"|"+Array.prototype.indexOf.call(document.querySelectorAll(".stat-val,.stat-num"),el)}
+function animateNumber(el){
+ if(!el||el.dataset.abkAnimating)return;var p=parseNum(el.textContent);if(!p)return;
+ var key=keyFor(el),prev=lastByKey[key];lastByKey[key]=p.v;
+ if(reduced||prev===undefined||prev===p.v||Math.abs(p.v-prev)<.001)return;
+ el.classList.add("abk-number");el.dataset.abkAnimating="1";var start=performance.now(),dur=460;
+ function frame(now){var t=Math.min(1,(now-start)/dur),v=prev+(p.v-prev)*ease(t);el.textContent=p.prefix+fmt(v,p.dec)+p.suffix;if(t<1)requestAnimationFrame(frame);else{el.textContent=p.prefix+fmt(p.v,p.dec)+p.suffix;delete el.dataset.abkAnimating}}
+ requestAnimationFrame(frame);
+}
+function pulse(el){if(!el||reduced)return;el.classList.remove("abk-pulse");void el.offsetWidth;el.classList.add("abk-pulse");setTimeout(function(){el.classList.remove("abk-pulse")},400)}
+function scanNumbers(root){(root||document).querySelectorAll(".stat-val,.stat-num,#st-orders").forEach(animateNumber);
+ var cart=document.querySelector("#so-cart-summary .cs-total span:last-child");if(cart){var p=parseNum(cart.textContent);if(p){var old=lastByKey.__cart;lastByKey.__cart=p.v;if(old!==undefined&&old!==p.v)pulse(cart.closest(".cs-total"))}}
+}
+var queued=false;
+function queueScan(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;scanNumbers(document);enhanceDrag()})}
+function reveal(){
+ if(reduced||saveData||!("IntersectionObserver" in window))return;
+ var els=[].slice.call(document.querySelectorAll(".card,.stat-card,.driver-card,.service-card,.town-service-card")).slice(0,36);
+ els.forEach(function(el,i){el.classList.add("abk-reveal");el.style.setProperty("--abk-delay",Math.min(i%6,5)*35+"ms")});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("abk-in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+ els.forEach(function(el){io.observe(el)});setTimeout(function(){els.forEach(function(el){el.classList.add("abk-in")})},1600);
+}
+function enhanceDrag(){
+ var box=document.getElementById("menu-cat-chips");if(!box||box.dataset.abkDrag)return;box.dataset.abkDrag="1";
+ box.title="اسحب تبويب القسم لترتيبه، أو استخدم زراري قدّم وأخّر";
+ var dragEl=null,timer=0,startX=0,startY=0,active=false,suppressUntil=0;
+ function chips(){return [].slice.call(box.querySelectorAll("button[data-cat]"))}
+ function clear(){chips().forEach(function(c){c.classList.remove("abk-dragging","abk-drop")});dragEl=null;active=false}
+ async function commit(target){
+  if(!dragEl||!target||dragEl===target)return clear();
+  var order=chips().map(function(c){return c.dataset.cat}),from=order.indexOf(dragEl.dataset.cat),to=order.indexOf(target.dataset.cat);
+  if(from<0||to<0)return clear();order.splice(to,0,order.splice(from,1)[0]);clear();
+  try{
+   if(typeof apiPost!=="function"||typeof merchantToken==="undefined"||!merchantToken)throw new Error("no-session");
+   var r=await apiPost("merchant_menu_category_update",{token:merchantToken,op:"reorder",order:order});
+   if(!r.ok)throw new Error(r.error||"reorder");
+   if(typeof loadMenu==="function")await loadMenu();
+  }catch(e){if(typeof loadMenu==="function")loadMenu()}
+ }
+ box.addEventListener("pointerdown",function(e){var b=e.target.closest("button[data-cat]");if(!b)return;dragEl=b;startX=e.clientX;startY=e.clientY;active=false;clearTimeout(timer);timer=setTimeout(function(){active=true;b.classList.add("abk-dragging");if(navigator.vibrate)navigator.vibrate(12)},320)});
+ box.addEventListener("pointermove",function(e){if(!dragEl)return;if(!active&&Math.hypot(e.clientX-startX,e.clientY-startY)>12){clearTimeout(timer);dragEl=null;return}if(!active)return;e.preventDefault();var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest? t.closest("#menu-cat-chips button[data-cat]"):null;chips().forEach(function(c){c.classList.toggle("abk-drop",c===b&&c!==dragEl)})},{passive:false});
+ box.addEventListener("pointerup",function(e){clearTimeout(timer);if(!active){dragEl=null;return}var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest? t.closest("#menu-cat-chips button[data-cat]"):null;e.preventDefault();suppressUntil=Date.now()+500;commit(b)});
+ box.addEventListener("pointercancel",function(){clearTimeout(timer);clear()});
+ box.addEventListener("click",function(e){if(active||Date.now()<suppressUntil){e.preventDefault();e.stopPropagation()}},true);
+}
+function init(){
+ reveal();scanNumbers(document);enhanceDrag();
+ if("MutationObserver" in window){
+  var mo=new MutationObserver(function(muts){
+   var relevant=false;
+   muts.forEach(function(m){var t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.closest&&t.closest(".stat-val,.stat-num,#st-orders,#so-cart-summary,#menu-cat-chips"))relevant=true;
+    if(t&&t.matches&&t.matches("[data-quiet-until]")&&!reduced){t.classList.remove("abk-tick");void t.offsetWidth;t.classList.add("abk-tick")}});
+   if(relevant)queueScan();
+  });
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.abkAnimateNumber=animateNumber;window.abkPulse=pulse;
+})();
+</script>
+<!-- /ABK-MOTION-V1 -->
+
+</body>
 </html>

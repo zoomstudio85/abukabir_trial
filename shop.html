@@ -376,6 +376,26 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
         <input type="text" id="shop-hours" placeholder="مثال: يومياً من ٩ صباحاً لـ ١٢ بالليل" style="margin:0;flex:1;" />
         <button type="button" class="btn-secondary" onclick="saveHours()">💾 حفظ</button>
       </div>
+      <div style="border-top:1.5px dashed var(--border);margin-top:14px;padding-top:12px;">
+        <div class="section-title"><span>⏱ تشغيل وقت الزحمة</span></div>
+        <div id="busy-state" style="font-weight:900;margin:7px 0;"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" onclick="setBusy(15)">⏳ مشغول ١٥ دقيقة</button>
+          <button type="button" class="btn-secondary" onclick="setBusy(30)">⏳ مشغول ٣٠ دقيقة</button>
+          <button type="button" class="btn-secondary" onclick="setBusy(60)">⏳ مشغول ساعة</button>
+          <button type="button" class="btn-secondary" onclick="setBusy(0)">✅ افتح الاستقبال دلوقتي</button>
+        </div>
+        <label>وقت التحضير المتوقع بالدقائق (بيظهر للعميل قبل الطلب)</label>
+        <div style="display:flex;gap:8px;">
+          <input type="number" id="shop-prep" min="5" max="180" step="5" style="margin:0;flex:1;" />
+          <button type="button" class="btn-secondary" onclick="savePrep()">💾 حفظ وقت التحضير</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="toggle-btn" id="toggle-pickup" onclick="toggleMerchant('pickupEnabled')">🏪 الاستلام من المحل</button>
+          <button type="button" class="toggle-btn" id="toggle-schedule" onclick="toggleMerchant('scheduleEnabled')">🗓️ الطلب لبعدين</button>
+        </div>
+        <div class="hint-line">المشغول بيوقف الطلب الفوري مؤقتاً ويرجع لوحده، والعميل يقدر يطلب لبعدين بعد ما تفتح.</div>
+      </div>
       <div id="update-msg" style="font-size:.82rem;font-weight:800;margin-top:8px;"></div>
     </div>
 
@@ -390,6 +410,14 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
         <div class="stat-box"><div class="stat-num">…</div><div class="stat-lbl">كام واحد شاف محلك وضغط عليه</div></div>
       </div>
       <div class="hint-line">الأرقام دي من طلبات المنصة بس. «كام واحد شاف محلك وضغط عليه» = مرات ظهور إعلانك ومرات الضغط عليه.</div>
+      <div id="seller-insights" style="margin-top:12px;line-height:1.9;"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span>⭐ تقييمات وترشيحات العملاء الموثقة</span><span class="pill pill-warn" id="reviews-summary"></span></div>
+      <div class="hint-line">التقييم بيظهر بس بعد طلب مكتمل، وردك بيظهر تحت كلام العميل.</div>
+      <div id="merchant-reviews"><div class="empty">جاري تحميل التقييمات...</div></div>
+      <button type="button" class="btn-secondary" style="width:100%;margin-top:8px;" onclick="loadMerchantReviews()">🔄 حدّث التقييمات</button>
     </div>
 
     <div class="card">
@@ -523,7 +551,7 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXQz5264SzQGfRI4IIza0tO-xxPKLML22e7AhIFBudVe3_abFpbLCjAgbj_tJTDeLE/exec";
 const SESSION_KEY = "abukabir_merchant_session_v1";
-let merchantToken = "", merchant = null, pollTimer = null, knownOrderIds = null, menuItems = [], couriers = [];
+let merchantToken = "", merchant = null, pollTimer = null, knownOrderIds = null, knownDueScheduledIds = new Set(), menuItems = [], couriers = [];
 function fmtMoney(n) { const x = Math.round((Number(n) || 0) * 100) / 100; return (x % 1 ? x.toFixed(2) : String(x)) + " ج"; }
 
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
@@ -547,7 +575,7 @@ async function apiPost(action, payload) {
 }
 
 const STATUS_LABEL = {
-  new: "🆕 جديد", preparing: "👨‍🍳 بيتحضر", out_for_delivery: "🛵 خرج مع المندوب",
+  new: "🆕 جديد", accepted: "✅ اتأكد", preparing: "👨‍🍳 بيتحضر", out_for_delivery: "🛵 خرج مع المندوب",
   delivered: "✅ اتسلم", cancelled: "✖ ملغي"
 };
 const INVOICE_LABEL = { needs_invoice: "🧾 مستني فاتورتك", sent: "🧾 الفاتورة اتبعتت ومستنية موافقة العميل",
@@ -638,7 +666,7 @@ function renderQuietStatus() {
     if (stop) stop.style.display = "none";
   }
 }
-const STATUS_PILL = { new: "pill-warn", preparing: "pill-info", out_for_delivery: "pill-info", delivered: "pill-ok", cancelled: "pill-bad" };
+const STATUS_PILL = { new: "pill-warn", accepted: "pill-info", preparing: "pill-info", out_for_delivery: "pill-info", delivered: "pill-ok", cancelled: "pill-bad" };
 
 async function merchantLogin() {
   const phone = normalizeDigits(document.getElementById("login-phone").value);
@@ -705,6 +733,18 @@ function renderMerchant() {
   a.textContent = merchant.accepting ? "✅ بيستقبل طلبات" : "⛔ موقف استقبال الطلبات";
   const h = document.getElementById("shop-hours");
   if (document.activeElement !== h) h.value = merchant.hours || "";
+  const prep = document.getElementById("shop-prep");
+  if (prep && document.activeElement !== prep) prep.value = merchant.prepMinutes || 20;
+  const busy = merchant.busyUntil && merchant.busyUntil > Date.now();
+  const bs = document.getElementById("busy-state");
+  if (bs) bs.innerHTML = busy
+    ? `⏳ المحل مشغول مؤقتاً — الاستقبال الفوري يرجع ${new Date(merchant.busyUntil).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}`
+    : "🟢 الاستقبال الفوري شغال";
+  const pk = document.getElementById("toggle-pickup"), sc = document.getElementById("toggle-schedule");
+  if (pk) { pk.className = "toggle-btn " + (merchant.pickupEnabled !== false ? "on" : "off");
+    pk.textContent = merchant.pickupEnabled !== false ? "✅ الاستلام من المحل شغال" : "⛔ الاستلام من المحل موقوف"; }
+  if (sc) { sc.className = "toggle-btn " + (merchant.scheduleEnabled !== false ? "on" : "off");
+    sc.textContent = merchant.scheduleEnabled !== false ? "✅ الطلب لبعدين شغال" : "⛔ الطلب لبعدين موقوف"; }
   renderCompleteAlert(); renderQuietStatus();
   clearInterval(quietTimer); quietTimer = setInterval(renderQuietStatus, 1000);
   const mp = safeUrl(merchant.menuPhoto);
@@ -773,6 +813,56 @@ async function saveHours() {
     merchant = data.merchant; renderMerchant();
     msg.style.color = "var(--ok)"; msg.textContent = "✅ اتحفظت المواعيد وهتظهر للعملاء.";
   } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "⚠ " + netMsg(e); }
+}
+
+async function setBusy(minutes) {
+  try {
+    const data = await apiPost("merchant_update", { token: merchantToken, busyMinutes: minutes });
+    if (!data.ok) throw new Error(data.error || "تعذر تحديث حالة المشغول");
+    merchant = data.merchant; renderMerchant();
+    document.getElementById("update-msg").textContent = minutes
+      ? "⏳ وقفنا الاستقبال الفوري مؤقتاً وهيرجع لوحده بعد " + minutes + " دقيقة."
+      : "✅ فتحنا الاستقبال الفوري دلوقتي.";
+  } catch (e) { alert(netMsg(e)); }
+}
+async function savePrep() {
+  const prep = Math.max(5, Math.min(180, Math.round(Number(document.getElementById("shop-prep").value) || 20)));
+  try {
+    const data = await apiPost("merchant_update", { token: merchantToken, prepMinutes: prep });
+    if (!data.ok) throw new Error(data.error || "تعذر حفظ وقت التحضير");
+    merchant = data.merchant; renderMerchant();
+    document.getElementById("update-msg").textContent = "✅ العميل هيشوف التحضير المتوقع حوالي " + prep + " دقيقة قبل الطلب.";
+  } catch (e) { alert(netMsg(e)); }
+}
+async function loadMerchantReviews() {
+  const box = document.getElementById("merchant-reviews");
+  if (!box || !merchantToken) return;
+  try {
+    const d = await apiPost("merchant_reviews", { token: merchantToken });
+    if (!d.ok) throw new Error(d.error || "تعذر تحميل التقييمات");
+    const sum = d.summary || {};
+    document.getElementById("reviews-summary").textContent = sum.count
+      ? "⭐ " + sum.rating + " • " + sum.count + " تقييم • " + sum.recommends + " ترشيح" : "لسه مفيش تقييمات";
+    box.innerHTML = (d.reviews || []).length ? d.reviews.map(r => `<div style="border:1px solid var(--border);border-radius:13px;padding:10px;margin:8px 0;">
+      <b>${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</b> ${esc(r.customerName)} ${r.recommend ? "👍 بيرشح محلك" : ""}
+      <span class="pill pill-ok">✔ طلب مكتمل</span>
+      ${r.text ? `<div style="margin:5px 0;">${esc(r.text)}</div>` : ""}
+      ${r.reply ? `<div class="hint-line">ردك: ${esc(r.reply)}</div>` : ""}
+      <div style="display:flex;gap:7px;margin-top:7px;">
+        <input id="review-reply-${esc(r.id)}" placeholder="ردك على العميل" value="${esc(r.reply || "")}" style="margin:0;flex:1;" />
+        <button type="button" class="btn-secondary" onclick="replyShopReview('${esc(r.id)}')">💬 انشر الرد</button>
+      </div></div>`).join("")
+      : `<div class="empty">لسه مفيش تقييمات موثقة — أول طلب مكتمل هيفتح باب الترشيحات ⭐</div>`;
+  } catch (e) { box.innerHTML = `<div class="empty">⚠ ${esc(netMsg(e))}</div>`; }
+}
+async function replyShopReview(id) {
+  const reply = document.getElementById("review-reply-" + id).value.trim();
+  if (!reply) { alert("اكتب ردك الأول"); return; }
+  try {
+    const d = await apiPost("merchant_review_reply", { token: merchantToken, reviewId: id, reply });
+    if (!d.ok) throw new Error(d.error || "تعذر نشر الرد");
+    alert(d.message); loadMerchantReviews();
+  } catch (e) { alert(netMsg(e)); }
 }
 
 /* ===== المنيو بالأسعار ===== */
@@ -1091,6 +1181,9 @@ async function loadOrders(first) {
     const orders = data.orders || [];
     const ids = new Set(orders.map(o => o.id));
     if (knownOrderIds && orders.some(o => o.status === "new" && !knownOrderIds.has(o.id))) beep();
+    const dueSoon = orders.filter(o => o.scheduledForMs && o.scheduledForMs <= Date.now() + 3600000 && ["new","accepted"].includes(o.status));
+    if (dueSoon.some(o => !knownDueScheduledIds.has(o.id))) beep();
+    dueSoon.forEach(o => knownDueScheduledIds.add(o.id));
     knownOrderIds = ids;
     const newCount = orders.filter(o => o.status === "new").length;
     const nc = document.getElementById("new-count");
@@ -1102,6 +1195,7 @@ async function loadOrders(first) {
       invoiceRenderPending = true; /* ما نعيدش رسم الطلبات وانت بتكتب الفاتورة */
     } else renderOrdersFromCache();
     loadCouriers();
+    loadMerchantReviews();
     const badge = document.getElementById("tab-new-badge");
     badge.style.display = newCount ? "inline-block" : "none";
     badge.textContent = newCount;
@@ -1238,6 +1332,8 @@ function orderCard(o) {
       <b>${esc(o.id)}</b>
       <span>
         ${o.rideAlong ? '<span class="pill pill-ok">🍔 اطلب وانت راكب</span>' : ""}
+        ${o.fulfillment === "pickup" ? '<span class="pill pill-info">🏪 استلام من المحل</span>' : '<span class="pill pill-info">🛵 توصيل</span>'}
+        ${o.scheduledForMs ? `<span class="pill ${o.scheduledForMs <= Date.now() + 3600000 ? "pill-warn" : "pill-info"}">🗓️ لبعدين: ${esc(new Date(o.scheduledForMs).toLocaleString("ar-EG",{weekday:"short",day:"numeric",month:"numeric",hour:"numeric",minute:"2-digit"}))}</span>` : ""}
         ${o.invoiceStatus ? `<span class="pill ${o.invoiceStatus === "approved" ? "pill-ok" : "pill-warn"}">${esc(INVOICE_LABEL[o.invoiceStatus] || "")}</span>` : ""}
         <span class="pill ${STATUS_PILL[o.status] || "pill-info"}">${esc(STATUS_LABEL[o.status] || o.status)}</span>
       </span>
@@ -1262,6 +1358,8 @@ function orderCard(o) {
       📍 ${esc(o.address)}<br>
       🕐 ${esc(o.date)}${o.etaText ? " • ⏱ " + esc(o.etaText) : ""}${o.linkedTripId ? " • 🛺 رحلة " + esc(o.linkedTripId) : ""}
       ${o.note ? "<br>📝 " + esc(o.note) : ""}
+      ${o.delayReason ? "<br>⏳ سبب التأخير للعميل: " + esc(o.delayReason) : ""}
+      ${o.cancelReason ? "<br>✖ سبب الإلغاء: " + esc(o.cancelReason) : ""}
       ${o.courierName ? "<br>👤 المندوب: " + esc(o.courierName) + " (فريق المحل)" : (o.deliveryOrderId ? "<br>🛵 طلب التوصيل: " + esc(o.deliveryOrderId) : "")}
       ${o.total !== "" && !(Array.isArray(o.cart) && o.cart.length) ? "<br>💰 قيمة الطلب: " + esc(o.total) + " ج" : ""}
     </div>
@@ -1270,8 +1368,10 @@ function orderCard(o) {
     </div>
     ${!closed && invoicePending(o) ? invoiceBuilderHtml(o) : ""}
     ${closed ? "" : `<div class="so-actions">
-      ${o.status === "new" && !invoicePending(o) ? `<button type="button" class="btn-status prep" onclick="setOrderStatus('${esc(o.id)}','preparing')">👨‍🍳 بدأ التحضير</button>` : ""}
-      ${!o.deliveryOrderId && !invoicePending(o) ? `
+      ${o.status === "new" && !invoicePending(o) ? `<button type="button" class="btn-status prep" onclick="setOrderStatus('${esc(o.id)}','accepted')">✅ أكد الطلب</button>` : ""}
+      ${["new","accepted"].includes(o.status) && !invoicePending(o) ? `<button type="button" class="btn-status prep" onclick="setOrderStatus('${esc(o.id)}','preparing')">👨‍🍳 بدأ التحضير</button>` : ""}
+      ${!closed ? `<button type="button" class="btn-secondary" onclick="setDelayReason('${esc(o.id)}')">⏳ قول للعميل سبب التأخير</button>` : ""}
+      ${o.fulfillment !== "pickup" && !o.deliveryOrderId && !invoicePending(o) ? `
         <select id="veh-${esc(o.id)}"><option value="موتوسيكل">🛵 مندوب من المنصة — موتوسيكل</option><option value="تروسيكل">🛵 مندوب من المنصة — تروسيكل</option>${couriers.filter(c => c.active).map(c => `<option value="own:${esc(c.id)}">👤 مندوبي: ${esc(c.name)}${c.activeOrders ? " (" + c.activeOrders + " طلب معاه)" : ""}</option>`).join("")}</select>
         <button type="button" class="btn-status dispatch" onclick="dispatchOrder('${esc(o.id)}')">🛵 إرسال مندوب</button>` : ""}
       ${!invoicePending(o) ? `<button type="button" class="btn-status done" onclick="setOrderStatus('${esc(o.id)}','delivered')">✅ اتسلم</button>` : ""}
@@ -1279,8 +1379,23 @@ function orderCard(o) {
     </div>`}
   </div>`;
 }
+async function setDelayReason(id) {
+  const reason = prompt("سبب التأخير اللي هيظهر للعميل؟ (مثال: الزحمة عالية، الطلب هياخد ١٥ دقيقة زيادة)");
+  if (!reason || !reason.trim()) return;
+  const o = shopOrdersCache.find(x => x.id === id);
+  try {
+    const data = await apiPost("merchant_order_status", { token: merchantToken, orderId: id,
+      status: o && o.status === "new" ? "accepted" : (o ? o.status : "accepted"), delayReason: reason.trim() });
+    if (!data.ok) throw new Error(data.error || "تعذر حفظ سبب التأخير");
+    loadOrders(false);
+  } catch (e) { alert(netMsg(e)); }
+}
 async function setOrderStatus(id, status) {
   const payload = { token: merchantToken, orderId: id, status };
+  if (status === "cancelled") {
+    payload.cancelReason = prompt("سبب إلغاء الطلب؟ هيظهر للعميل ويدخل إحصائياتك") || "";
+    if (!payload.cancelReason.trim()) return;
+  }
   try {
     const data = await apiPost("merchant_order_status", payload);
     if (!data.ok) throw new Error(data.error || "تعذر تحديث الحالة");
@@ -1331,6 +1446,15 @@ async function loadStats() {
     ];
     document.getElementById("stats-grid").innerHTML = cells.map(c =>
       `<div class="stat-box"><div class="stat-num">${esc(c[0])}</div><div class="stat-lbl">${esc(c[1])}</div></div>`).join("");
+    const hourLabel = h => h === 0 ? "١٢ بالليل" : h < 12 ? h + " صباحاً" : h === 12 ? "١٢ ظهراً" : (h - 12) + " مساءً";
+    document.getElementById("seller-insights").innerHTML =
+      `<b>📈 لوحة البائع الشهر ده</b><br>` +
+      `✅ نسبة قبول الطلبات: <b>${s.acceptanceRate == null ? "لسه مفيش طلبات محسومة" : esc(s.acceptanceRate) + "%"}</b> (${esc(s.accepted || 0)} مقبول من ${esc(s.decided || 0)})<br>` +
+      `🏆 أكثر الأصناف: ${(s.topItems || []).length ? s.topItems.map(x => esc(x.name) + " ×" + esc(x.qty)).join("، ") : "لسه مفيش مبيعات منيو"}<br>` +
+      `🕐 ذروة الطلبات: ${s.peakHour ? esc(hourLabel(s.peakHour.hour)) + " (" + esc(s.peakHour.count) + " طلب)" : "لسه بتتكون"}<br>` +
+      `🏪 استلام من المحل: ${esc(s.pickupMonth || 0)} • 🗓️ طلب لبعدين: ${esc(s.scheduledMonth || 0)} • ⭐ تقييم موثق: ${s.rating && s.rating.count ? esc(s.rating.rating) + " من " + esc(s.rating.count) : "لسه"}<br>` +
+      `✖ الملغي: ${esc(s.cancelled || 0)}${(s.cancelReasons || []).length ? " — أسبابه: " + s.cancelReasons.map(x => esc(x.reason) + " (" + esc(x.count) + ")").join("، ") : ""}` +
+      ((s.stale && s.stale.messages || []).length ? `<div style="background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:12px;padding:9px;margin-top:8px;">⚠ ${s.stale.messages.map(esc).join("<br>⚠ ")}</div>` : "");
   } catch (e) {}
 }
 function shopLink() {
@@ -1375,5 +1499,102 @@ function downloadShopQr() {
 }
 restoreSession();
 </script>
+<!-- ABK-MOTION-V1: lightweight vanilla motion layer. Concepts inspired by MIT/open UI libraries; no React/build/runtime dependency. -->
+<style id="abk-motion-style">
+:root{--abk-ease-out:cubic-bezier(.22,1,.36,1);--abk-ease-soft:cubic-bezier(.33,1,.68,1);--abk-ease-spring:cubic-bezier(.34,1.4,.64,1);--abk-fast:140ms;--abk-med:260ms;--abk-slow:420ms}
+button,.btn,.chip,.tab,.tab-btn,.nav-btn,.vcard,.menu-item,.driver-card{transition:transform var(--abk-fast) var(--abk-ease-out),box-shadow var(--abk-med) var(--abk-ease-soft),background-color var(--abk-med) var(--abk-ease-soft),border-color var(--abk-med) var(--abk-ease-soft),opacity var(--abk-fast) linear!important}
+button:active:not(:disabled),.btn:active,.chip:active,.tab:active,.tab-btn:active,.nav-btn:active,.vcard:active{transform:scale(.972)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(245,158,11,.55)!important;outline-offset:2px}
+.tab-panel.active{animation:abkPanelIn 300ms var(--abk-ease-out) both!important}
+@keyframes abkPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom-nav,.shop-tabs,.drv-tabs,.order-sticky{background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);box-shadow:0 10px 34px rgba(15,42,74,.16),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.nav-btn.active,.tab.active,.tab-btn.active,.chip.sel,.chip.active{box-shadow:0 6px 18px rgba(15,42,74,.2),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.abk-reveal{opacity:0;transform:translateY(10px)}
+.abk-reveal.abk-in{opacity:1;transform:none;transition:opacity var(--abk-slow) var(--abk-ease-out),transform var(--abk-slow) var(--abk-ease-out);transition-delay:var(--abk-delay,0ms)}
+.abk-number{display:inline-block;font-variant-numeric:tabular-nums;will-change:transform}
+.abk-pulse{animation:abkPulse 360ms var(--abk-ease-spring)}
+@keyframes abkPulse{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+.abk-tick{display:inline-block;animation:abkTick 220ms var(--abk-ease-out)}
+@keyframes abkTick{from{opacity:.55;transform:translateY(2px)}to{opacity:1;transform:none}}
+#menu-cat-chips button[data-cat]{touch-action:pan-y;cursor:grab}
+#menu-cat-chips button.abk-dragging{opacity:.55;transform:scale(.96);cursor:grabbing}
+#menu-cat-chips button.abk-drop{box-shadow:0 0 0 3px rgba(245,158,11,.75)!important}
+@media (hover:hover) and (pointer:fine){.card:hover,.stat-card:hover,.driver-card:hover,.menu-item:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,42,74,.14)!important}.btn-primary:hover,button.primary:hover{filter:brightness(1.04)}}
+@media (prefers-reduced-motion:reduce){.abk-reveal{opacity:1!important;transform:none!important}button:active,.btn:active,.chip:active,.tab:active,.tab-btn:active,.nav-btn:active,.vcard:active{transform:none!important}.tab-panel.active,.abk-pulse,.abk-tick{animation:none!important}}
+</style>
+<script id="abk-motion-script">
+(function(){
+"use strict";
+if(window.__abkMotionV1)return;window.__abkMotionV1=true;
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var saveData=!!(navigator.connection&&navigator.connection.saveData);
+function bezier(x1,y1,x2,y2){function A(a,b){return 1-3*b+3*a}function B(a,b){return 3*b-6*a}function C(a){return 3*a}function calc(t,a,b){return ((A(a,b)*t+B(a,b))*t+C(a))*t}function slope(t,a,b){return 3*A(a,b)*t*t+2*B(a,b)*t+C(a)}return function(x){if(x<=0)return 0;if(x>=1)return 1;var t=x;for(var i=0;i<5;i++){var e=calc(t,x1,x2)-x,s=slope(t,x1,x2);if(Math.abs(e)<1e-5||!s)break;t-=e/s}return calc(Math.max(0,Math.min(1,t)),y1,y2)}}
+var ease=bezier(.22,1,.36,1);
+function parseNum(s){s=String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/,/g,"");var m=s.match(/-?\d+(?:\.\d+)?/);return m?{v:parseFloat(m[0]),prefix:s.slice(0,m.index),suffix:s.slice(m.index+m[0].length),dec:(m[0].split(".")[1]||"").length}:null}
+function fmt(v,dec){return dec?v.toFixed(dec):String(Math.round(v))}
+var lastByKey={};
+function keyFor(el){if(el.id)return "#"+el.id;var lab=el.parentElement&&el.parentElement.querySelector(".stat-lbl,.stat-sub");return (el.className||"")+"|"+(lab?lab.textContent.trim():"")+"|"+Array.prototype.indexOf.call(document.querySelectorAll(".stat-val,.stat-num"),el)}
+function animateNumber(el){
+ if(!el||el.dataset.abkAnimating)return;var p=parseNum(el.textContent);if(!p)return;
+ var key=keyFor(el),prev=lastByKey[key];lastByKey[key]=p.v;
+ if(reduced||prev===undefined||prev===p.v||Math.abs(p.v-prev)<.001)return;
+ el.classList.add("abk-number");el.dataset.abkAnimating="1";var start=performance.now(),dur=460;
+ function frame(now){var t=Math.min(1,(now-start)/dur),v=prev+(p.v-prev)*ease(t);el.textContent=p.prefix+fmt(v,p.dec)+p.suffix;if(t<1)requestAnimationFrame(frame);else{el.textContent=p.prefix+fmt(p.v,p.dec)+p.suffix;delete el.dataset.abkAnimating}}
+ requestAnimationFrame(frame);
+}
+function pulse(el){if(!el||reduced)return;el.classList.remove("abk-pulse");void el.offsetWidth;el.classList.add("abk-pulse");setTimeout(function(){el.classList.remove("abk-pulse")},400)}
+function scanNumbers(root){(root||document).querySelectorAll(".stat-val,.stat-num,#st-orders").forEach(animateNumber);
+ var cart=document.querySelector("#so-cart-summary .cs-total span:last-child");if(cart){var p=parseNum(cart.textContent);if(p){var old=lastByKey.__cart;lastByKey.__cart=p.v;if(old!==undefined&&old!==p.v)pulse(cart.closest(".cs-total"))}}
+}
+var queued=false;
+function queueScan(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;scanNumbers(document);enhanceDrag()})}
+function reveal(){
+ if(reduced||saveData||!("IntersectionObserver" in window))return;
+ var els=[].slice.call(document.querySelectorAll(".card,.stat-card,.driver-card,.service-card,.town-service-card")).slice(0,36);
+ els.forEach(function(el,i){el.classList.add("abk-reveal");el.style.setProperty("--abk-delay",Math.min(i%6,5)*35+"ms")});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("abk-in");io.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+ els.forEach(function(el){io.observe(el)});setTimeout(function(){els.forEach(function(el){el.classList.add("abk-in")})},1600);
+}
+function enhanceDrag(){
+ var box=document.getElementById("menu-cat-chips");if(!box||box.dataset.abkDrag)return;box.dataset.abkDrag="1";
+ box.title="اسحب تبويب القسم لترتيبه، أو استخدم زراري قدّم وأخّر";
+ var dragEl=null,timer=0,startX=0,startY=0,active=false,suppressUntil=0;
+ function chips(){return [].slice.call(box.querySelectorAll("button[data-cat]"))}
+ function clear(){chips().forEach(function(c){c.classList.remove("abk-dragging","abk-drop")});dragEl=null;active=false}
+ async function commit(target){
+  if(!dragEl||!target||dragEl===target)return clear();
+  var order=chips().map(function(c){return c.dataset.cat}),from=order.indexOf(dragEl.dataset.cat),to=order.indexOf(target.dataset.cat);
+  if(from<0||to<0)return clear();order.splice(to,0,order.splice(from,1)[0]);clear();
+  try{
+   if(typeof apiPost!=="function"||typeof merchantToken==="undefined"||!merchantToken)throw new Error("no-session");
+   var r=await apiPost("merchant_menu_category_update",{token:merchantToken,op:"reorder",order:order});
+   if(!r.ok)throw new Error(r.error||"reorder");
+   if(typeof loadMenu==="function")await loadMenu();
+  }catch(e){if(typeof loadMenu==="function")loadMenu()}
+ }
+ box.addEventListener("pointerdown",function(e){var b=e.target.closest("button[data-cat]");if(!b)return;dragEl=b;startX=e.clientX;startY=e.clientY;active=false;clearTimeout(timer);timer=setTimeout(function(){active=true;b.classList.add("abk-dragging");if(navigator.vibrate)navigator.vibrate(12)},320)});
+ box.addEventListener("pointermove",function(e){if(!dragEl)return;if(!active&&Math.hypot(e.clientX-startX,e.clientY-startY)>12){clearTimeout(timer);dragEl=null;return}if(!active)return;e.preventDefault();var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest? t.closest("#menu-cat-chips button[data-cat]"):null;chips().forEach(function(c){c.classList.toggle("abk-drop",c===b&&c!==dragEl)})},{passive:false});
+ box.addEventListener("pointerup",function(e){clearTimeout(timer);if(!active){dragEl=null;return}var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest? t.closest("#menu-cat-chips button[data-cat]"):null;e.preventDefault();suppressUntil=Date.now()+500;commit(b)});
+ box.addEventListener("pointercancel",function(){clearTimeout(timer);clear()});
+ box.addEventListener("click",function(e){if(active||Date.now()<suppressUntil){e.preventDefault();e.stopPropagation()}},true);
+}
+function init(){
+ reveal();scanNumbers(document);enhanceDrag();
+ if("MutationObserver" in window){
+  var mo=new MutationObserver(function(muts){
+   var relevant=false;
+   muts.forEach(function(m){var t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.closest&&t.closest(".stat-val,.stat-num,#st-orders,#so-cart-summary,#menu-cat-chips"))relevant=true;
+    if(t&&t.matches&&t.matches("[data-quiet-until]")&&!reduced){t.classList.remove("abk-tick");void t.offsetWidth;t.classList.add("abk-tick")}});
+   if(relevant)queueScan();
+  });
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.abkAnimateNumber=animateNumber;window.abkPulse=pulse;
+})();
+</script>
+<!-- /ABK-MOTION-V1 -->
+
 </body>
 </html>

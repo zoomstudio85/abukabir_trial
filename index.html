@@ -721,6 +721,63 @@ header{position:sticky!important;top:0;z-index:900}
 .hdr-ticker:active .hdr-ticker-track,.hdr-ticker:focus-within .hdr-ticker-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#app-splash,.splash-load i,#street-inline.open,.hdr-ticker-track{animation:none!important;transition:none!important}.hdr-ticker{overflow-x:auto;scrollbar-width:none}.hdr-ticker::-webkit-scrollbar{display:none}.hdr-ticker-track{transform:none!important}}
 </style>
+
+<style id="abk-design-system-v2">
+/* Abukabir design-system pass: hierarchy, touch, states, accessibility.
+   Ideas adapted from public UI/UX guidance; no third-party code copied. */
+:root{--abk-space-1:4px;--abk-space-2:8px;--abk-space-3:12px;--abk-space-4:16px;--abk-space-5:24px;--abk-radius:16px;--abk-shadow:0 1px 2px rgba(15,42,74,.07),0 8px 24px rgba(15,42,74,.07);--abk-ease:cubic-bezier(.22,1,.36,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{line-height:1.65;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{line-height:1.35;text-wrap:balance}
+h1{letter-spacing:-.01em} h2{font-size:clamp(1.2rem,4.6vw,1.55rem)} h3{font-size:clamp(1.02rem,3.8vw,1.2rem)}
+p,li,td,th,.card,.panel,.box{overflow-wrap:anywhere}
+.card,.panel,.box,.stat-card,.kpi,.fold-sec,.modal-box,.dialog{border-radius:var(--abk-radius)!important;box-shadow:var(--abk-shadow)}
+.card,.panel,.box{padding:clamp(14px,3.6vw,20px)}
+button,.btn,a.btn,input[type="button"],input[type="submit"]{min-height:44px;touch-action:manipulation}
+button,.btn{padding-inline:14px}
+.chip,.pill,.badge,.t-chip,.sort-pill,.status-pill-btn{min-height:32px;display:inline-flex;align-items:center;gap:5px;line-height:1.35}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{min-height:48px;font-size:1rem!important;line-height:1.5}
+textarea{min-height:96px;resize:vertical}
+label{line-height:1.55}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#b42318!important;box-shadow:0 0 0 4px rgba(180,35,24,.16)!important}
+button:active,.btn:active{transform:translateY(1px) scale(.99)}
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed!important;box-shadow:none!important}
+:focus-visible{outline:3px solid #175cd3!important;outline-offset:3px!important}
+img{max-width:100%;height:auto}
+.kpi,.stat-card,.stat-box,.dstat,.price,.total,.amount,.vc-price{font-variant-numeric:tabular-nums}
+.muted,.hint,.help,.small,.sub,.desc{line-height:1.7}
+.empty,.empty-state,.no-data,.loading,.loading-state,.error,.error-state{border-radius:14px;padding:18px 14px;text-align:center;line-height:1.8}
+.empty,.empty-state,.no-data{background:#f2f6fb!important;color:#344b63!important;border:1.5px dashed #9fb3c8}
+.loading,.loading-state{background:#fff8e6!important;color:#7a2e0e!important;border:1.5px solid #f2c14e}
+.error,.error-state{background:#fff1f0!important;color:#7a271a!important;border:1.5px solid #fda29b}
+.skeleton{position:relative;overflow:hidden;background:#e8eff7!important;color:transparent!important;min-height:18px;border-radius:10px}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 50%,transparent 80%);animation:abkSkeleton 1.25s var(--abk-ease) infinite}
+@keyframes abkSkeleton{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.pill-ok::before,.b-active::before{content:"✓";font-weight:1000}
+.pill-warn::before,.b-review::before{content:"!";font-weight:1000}
+.pill-bad::before,.b-frozen::before{content:"×";font-weight:1000}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;z-index:2;line-height:1.45}
+th,td{padding:10px 9px!important;vertical-align:middle}
+.modal,.modal-overlay,.dialog-overlay{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.modal-box,.dialog{max-height:min(92dvh,900px);overflow:auto;overscroll-behavior:contain}
+.bottom-nav,.tab-bar,.tabs-bottom{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:560px){
+  .card,.panel,.box{margin-bottom:14px}
+  th,td{padding:9px 7px!important}
+  .row,.actions,.btn-row{gap:8px}
+}
+@media(hover:hover) and (pointer:fine){
+  button:not(:disabled):hover,.btn:hover{filter:brightness(1.03)}
+  .card{transition:box-shadow .2s var(--abk-ease),transform .2s var(--abk-ease)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .skeleton::after{animation:none!important}
+  button:active,.btn:active{transform:none}
+}
+</style>
 </head>
 <body>
 <div id="app-splash" role="button" aria-label="تخطي شاشة فتح أبوكبير أسهل بكتير" onclick="hideAppSplash()">
@@ -1073,10 +1130,11 @@ header{position:sticky!important;top:0;z-index:900}
 
     <div class="card" id="race-card" style="border:2px solid #f59e0b;">
       <div class="section-title" onclick="toggleRaceCard(this)" style="cursor:pointer;"><span>🛺 سباق توكتوك البلد</span><span data-arrow> ◀</span></div>
-      <p class="muted" style="margin:4px 0;">لعبة سباق في شوارع البلد بمعالمها: الجامع والمزلقان والسوق والمدارس والمحطة والكوبري. عدّي الأحياء، اجمع عملات وعملاء، واتصدر جدول أبطال الأسبوع. <b>نسخة معالم البلد الجديدة</b></p>
+      <p class="muted" style="margin:4px 0;">لعبة سباق على خريطة أبو كبير الحقيقية من OpenStreetMap: شارع البحر والمزلقان والسوق والطريق الدائري وحي المدارس. عدّي الأحياء، اجمع عملات وعملاء، واتصدر جدول أبطال الأسبوع. <b>نسخة خريطة البلد الحقيقية</b></p>
       <div id="race-body-wrap" style="display:none;">
         <div id="race-hud" style="font-weight:900;text-align:center;margin:6px 0;">دوس «ابدأ السباق» وعدّي أحياء البلد 🛺</div>
         <div id="race-stage"><canvas id="race-canvas" width="360" height="480" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:14px;border:2px solid #1d4e79;background:#334155;"></canvas>
+        <div id="race-map-note" style="max-width:420px;margin:4px auto 0;text-align:center;font-size:.72rem;color:var(--muted);">🗺️ خريطة أبو كبير الحقيقية · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
         <div class="race-dir-row" style="display:flex;gap:8px;max-width:420px;margin:8px auto 0;">
           <button class="btn-secondary" style="flex:1;font-size:1.15rem;padding:12px;" onclick="raceMove(-1)" aria-label="شمال">◀</button>
           <button class="btn-secondary" style="flex:1;font-size:1.15rem;padding:12px;" onclick="raceMove(1)" aria-label="يمين">▶</button>
@@ -4825,18 +4883,31 @@ async function submitGuess() {
    ولا طلب سيرفر أثناء اللعب: نتيجة واحدة تتبعت عند النهاية */
 /* RACE-CORE-START */
 const RACE_W = 360, RACE_H = 480, RACE_LANES = [90, 180, 270], RACE_PLAYER_Y = 392;
+const RACE_DEFAULT_POINTS = [{lat:30.7242,lng:31.6728},{lat:30.72703,lng:31.66855},
+  {lat:30.7252,lng:31.6709},{lat:30.7215,lng:31.6785},{lat:30.7295,lng:31.6750}];
+function raceNormPoints(c, stages) {
+  const arr = (c && Array.isArray(c.stagePoints)) ? c.stagePoints : [];
+  return stages.map(function (name, i) {
+    const p = arr[i] || {}, lat = Number(p.lat), lng = Number(p.lng);
+    const ok = isFinite(lat) && isFinite(lng) && lat >= 22 && lat <= 32 && lng >= 25 && lng <= 37;
+    const d = RACE_DEFAULT_POINTS[Math.min(i, RACE_DEFAULT_POINTS.length - 1)];
+    return { name: name, lat: ok ? lat : d.lat, lng: ok ? lng : d.lng };
+  });
+}
 function raceScoreCalc(distance, coins, customers, stage) {
   return Math.floor(distance / 10) + coins * 50 + customers * 150 + Math.max(0, stage - 1) * 200;
 }
 function raceNewState(controls) {
   const c = controls || {};
-  return { controls: { stages: (c.stages && c.stages.length ? c.stages : ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"]),
+  const stageNames = (c.stages && c.stages.length ? c.stages : ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"]);
+  return { controls: { stages: stageNames, stagePoints: raceNormPoints(c, stageNames),
       speed: Math.max(1, Math.min(10, Number(c.speed) || 4)),
       stageLength: Math.max(200, Math.min(5000, Number(c.stageLength) || 500)),
       sponsor: c.sponsor || "", prize: c.prize || "", points: Number(c.points) || 0 },
     lane: 1, x: RACE_LANES[1], distance: 0, coins: 0, customers: 0, stage: 1,
     hearts: 3, durationMs: 0, entities: [], roadOffset: 0, signOffset: 0,
     spawnObstacle: 0.7, spawnCoin: 0.4, spawnCustomer: 2.5, invincible: 0, sceneryOffset: 0,
+    mapPx: 0, mapBase: null, mapFrom: null, mapTo: null, mapBlend: 1, mapStage: 1,
     stageBanner: 2.2, over: false, hitFlash: 0 };
 }
 function raceSpawn(s, kind, rand) {
@@ -4869,6 +4940,9 @@ function raceStep(s, dt, dir, rand) {
   s.roadOffset = (s.roadOffset + pxPerSec * dt) % 72;
   s.signOffset = (s.signOffset + pxPerSec * dt) % 300;
   s.sceneryOffset = ((s.sceneryOffset || 0) + pxPerSec * dt) % 720;
+  const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  s.mapPx = (s.mapPx || 0) + pxPerSec * dt * (reduced ? 0.18 : 0.55);
+  if (s.mapBlend < 1) s.mapBlend = Math.min(1, s.mapBlend + dt / 2.2);
   if (s.invincible > 0) s.invincible -= dt;
   if (s.hitFlash > 0) s.hitFlash -= dt;
   if (s.stageBanner > 0) s.stageBanner -= dt;
@@ -4900,7 +4974,7 @@ function raceStep(s, dt, dir, rand) {
 }
 /* RACE-CORE-END */
 
-let raceData = { controls: { stages: ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"], speed: 4, stageLength: 500, sponsor: "", prize: "", points: 0 },
+let raceData = { controls: { stages: ["شارع البحر", "المزلقان", "السوق", "الطريق الدائري", "حي المدارس"], stagePoints: RACE_DEFAULT_POINTS, speed: 4, stageLength: 500, sponsor: "", prize: "", points: 0 },
   board: [], prevChampion: null, myBest: null, weekKey: "" };
 let raceLoaded = false, raceOpen = false, raceState = null, raceRunning = false,
   racePaused = false, raceRaf = 0, raceLastTs = 0, raceSubmitted = false, raceHudAt = 0,
@@ -4915,7 +4989,7 @@ function toggleRaceCard(head) {
   body.style.display = raceOpen ? "block" : "none";
   const arrow = head && head.querySelector("[data-arrow]");
   if (arrow) arrow.textContent = raceOpen ? " ▼" : " ◀";
-  if (raceOpen) { loadRace(); raceDraw(); }
+  if (raceOpen) { loadRace(); raceMapEnsure(); raceDraw(); }
   else racePause(true);
 }
 async function loadRace() {
@@ -4934,6 +5008,7 @@ async function loadRace() {
     raceData = { controls: d.controls || raceData.controls, board: d.board || [],
       prevChampion: d.prevChampion || null, myBest: d.myBest || null, weekKey: d.weekKey || "" };
     renderRaceInfo();
+    raceMapEnsure();
     if (!raceRunning) raceDraw();
   } catch (e) { raceLoaded = false; }
 }
@@ -4973,6 +5048,104 @@ function raceHud(force) {
     " · 🏘️ " + (st.controls.stages[st.stage - 1] || "") + " (" + st.stage + "/" + st.controls.stages.length + ") · " +
     "❤️".repeat(Math.max(0, st.hearts));
   if (text !== raceHudText) { raceHudText = text; raceHudEl.textContent = text; }
+}
+
+/* 🗺️ خريطة OpenStreetMap الحقيقية تحت التوكتوك — بلاطات تُطلب أول مرة يُفتح كارت
+   اللعبة فقط (لا تحميل قبل الفتح)، وتتخزن في ذاكرة الصفحة. لو البلاطات فشلت
+   (نت مقطوع/محجوب) اللعبة تكمل على شوارع المعالم المرسومة من غير ما تقف. */
+const RACE_MAP_ZOOM = 16;
+let raceTiles = new Map(), raceMapReady = false, raceMapFailed = false, raceMapErrors = 0;
+function raceWorldPx(lat, lng) {
+  const scale = 256 * Math.pow(2, RACE_MAP_ZOOM);
+  const sin = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+  return { x: (lng + 180) / 360 * scale,
+    y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale };
+}
+function raceMapCenter(s) {
+  const pts = s.controls.stagePoints || RACE_DEFAULT_POINTS;
+  const pt = pts[Math.min(s.stage - 1, pts.length - 1)] || pts[0];
+  const target = raceWorldPx(pt.lat, pt.lng);
+  if (!s.mapBase) { s.mapBase = target; s.mapStage = s.stage; }
+  if (s.mapStage !== s.stage) { /* انتقال سلس لنقطة المرحلة الجديدة بلا قفزة */
+    s.mapFrom = { x: s.mapBase.x, y: s.mapBase.y }; s.mapTo = target;
+    s.mapBlend = 0; s.mapStage = s.stage;
+  }
+  if (s.mapFrom && s.mapTo && s.mapBlend < 1) {
+    const k = s.mapBlend * s.mapBlend * (3 - 2 * s.mapBlend);
+    s.mapBase = { x: s.mapFrom.x + (s.mapTo.x - s.mapFrom.x) * k,
+      y: s.mapFrom.y + (s.mapTo.y - s.mapFrom.y) * k };
+  } else if (s.mapTo) s.mapBase = s.mapTo;
+  return { x: s.mapBase.x + (s.x - RACE_W / 2) * 0.3,
+    y: s.mapBase.y - (s.mapPx || 0) - 40 };
+}
+function raceMapNote() {
+  const el = document.getElementById("race-map-note"); if (!el) return;
+  el.innerHTML = raceMapFailed
+    ? "🗺️ الخريطة مش واصلة دلوقتي — اللعبة شغالة على شوارع البلد المرسومة"
+    : '🗺️ خريطة أبو كبير الحقيقية · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+}
+function raceMapEnsure(state) {
+  if (!raceOpen || raceMapFailed) return;
+  const s = state || raceState || raceNewState(raceData.controls);
+  const c = raceMapCenter(s);
+  const x0 = Math.floor((c.x - RACE_W / 2) / 256), x1 = Math.floor((c.x + RACE_W / 2) / 256);
+  const y0 = Math.floor((c.y - RACE_H / 2) / 256), y1 = Math.floor((c.y + RACE_H / 2) / 256);
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+    const key = RACE_MAP_ZOOM + "/" + tx + "/" + ty;
+    if (raceTiles.has(key)) continue;
+    const img = new Image();
+    img.crossOrigin = "anonymous"; img.referrerPolicy = "strict-origin-when-cross-origin";
+    img.onload = () => { raceMapReady = true; raceMapFailed = false; raceMapNote(); if (raceOpen && !raceRunning) raceDraw(); };
+    img.onerror = () => { raceTiles.delete(key); raceMapErrors++;
+      if (!raceMapReady && raceMapErrors >= 6) { raceMapFailed = true; raceMapNote(); if (raceOpen) raceDraw(); } };
+    img.src = "https://tile.openstreetmap.org/" + key + ".png";
+    raceTiles.set(key, img);
+  }
+  while (raceTiles.size > 90) raceTiles.delete(raceTiles.keys().next().value);
+}
+function raceMapDraw(ctx, s) {
+  if (raceMapFailed) return false;
+  raceMapEnsure(s);
+  if (!raceMapReady) return false;
+  const c = raceMapCenter(s);
+  const left = c.x - RACE_W / 2, top = c.y - RACE_H / 2;
+  ctx.fillStyle = "#e9e4d8"; ctx.fillRect(0, 0, RACE_W, RACE_H);
+  let drew = 0;
+  const x0 = Math.floor(left / 256), x1 = Math.floor((left + RACE_W) / 256);
+  const y0 = Math.floor(top / 256), y1 = Math.floor((top + RACE_H) / 256);
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+    const img = raceTiles.get(RACE_MAP_ZOOM + "/" + tx + "/" + ty);
+    if (img && img.complete && img.naturalWidth) {
+      ctx.drawImage(img, Math.round(tx * 256 - left), Math.round(ty * 256 - top)); drew++;
+    }
+  }
+  if (!drew) return false;
+  /* تظليل خفيف وحارات لعب واضحة فوق الخريطة من غير ما نخفي شوارع البلد */
+  ctx.fillStyle = "rgba(255,247,230,.16)"; ctx.fillRect(0, 0, RACE_W, RACE_H);
+  ctx.strokeStyle = "rgba(29,78,121,.4)"; ctx.lineWidth = 3; ctx.setLineDash([16, 14]);
+  ctx.lineDashOffset = -(s.mapPx || 0) % 30;
+  [135, 225].forEach(lx => { ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, RACE_H); ctx.stroke(); });
+  ctx.setLineDash([]);
+  /* لافتات راعٍ على جانبي الطريق */
+  const sign = s.controls.sponsor || "أبوكبير أسهل بكتير";
+  for (let k = 0; k < 3; k++) {
+    const y = ((k * 300 - (s.signOffset || 0)) % 900 + 900) % 900 - 130;
+    const sx = k % 2 ? RACE_W - 56 : 4;
+    ctx.fillStyle = "rgba(29,78,121,.94)"; ctx.beginPath(); ctx.roundRect(sx, y, 52, 58, 8); ctx.fill();
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textAlign = "center"; ctx.fillStyle = "#fbbf24"; ctx.font = "bold 9px sans-serif";
+    ctx.fillText(s.controls.sponsor ? "برعاية" : "البلد", sx + 26, y + 16);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif";
+    const words = sign.split(/\s+/); let line = "", lines = [];
+    words.forEach(w => { if ((line + " " + w).trim().length > 9 && line) { lines.push(line); line = w; } else line = (line + " " + w).trim(); });
+    if (line) lines.push(line);
+    lines.slice(0, 3).forEach((ln, j) => ctx.fillText(ln, sx + 26, y + 32 + j * 12));
+  }
+  /* نسبة المصدر ظاهرة على الخريطة نفسها */
+  ctx.fillStyle = "rgba(255,255,255,.88)"; ctx.fillRect(RACE_W - 158, RACE_H - 18, 158, 18);
+  ctx.fillStyle = "#334155"; ctx.font = "10px sans-serif"; ctx.textAlign = "right";
+  ctx.fillText("© OpenStreetMap contributors", RACE_W - 5, RACE_H - 5);
+  return true;
 }
 /* خلفية معالم البلد تُرسم مرة واحدة في لوحة جانبية، وبعدها تتحرك كصورة واحدة.
    كده المعالم كبيرة وواضحة من غير عشرات النصوص والأشكال في كل إطار. */
@@ -5030,10 +5203,12 @@ function raceDraw() {
   const ctx = raceCtx; if (!ctx) return;
   const s = raceState || raceNewState(raceData.controls);
   const c = s.controls;
-  const tile = raceSceneryCanvas(c.sponsor);
-  const off = Math.floor((s.sceneryOffset || 0) % 720);
-  ctx.drawImage(tile, 0, off - 720);
-  ctx.drawImage(tile, 0, off);
+  if (!raceMapDraw(ctx, s)) {
+    const tile = raceSceneryCanvas(c.sponsor);
+    const off = Math.floor((s.sceneryOffset || 0) % 720);
+    ctx.drawImage(tile, 0, off - 720);
+    ctx.drawImage(tile, 0, off);
+  }
   /* الكيانات */
   for (const e of s.entities) {
     if (e.kind === "coin") {
@@ -5096,7 +5271,7 @@ function raceDraw() {
     ctx.fillStyle = "#fff"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center";
     ctx.fillText("🛺 سباق توكتوك البلد", RACE_W / 2, 205);
     ctx.fillStyle = "#fbbf24"; ctx.font = "bold 14px sans-serif";
-    ctx.fillText("معالم البلد الجديدة", RACE_W / 2, 230);
+    ctx.fillText("على خريطة أبو كبير الحقيقية 🗺️", RACE_W / 2, 230);
     ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif";
     ctx.fillText("يمين وشمال باللمس أو الأسهم", RACE_W / 2, 258);
     ctx.fillText("اجمع 🪙 و🧍 وعدّي العربيات والمطبات", RACE_W / 2, 282);
@@ -5122,6 +5297,7 @@ function raceLoop(ts) {
 function raceStart() {
   if (!svcOn("race_game")) return;
   raceState = raceNewState(raceData.controls);
+  raceMapEnsure(raceState);
   raceRunning = true; racePaused = false; raceSubmitted = false; raceLastTs = 0; raceLastDraw = 0; raceHudAt = 0; raceHud(true);
   document.getElementById("race-msg").textContent = "";
   document.getElementById("race-start-btn").textContent = "🔄 جولة جديدة";
@@ -6687,5 +6863,45 @@ window.abkAnimateNumber=animateNumber;window.abkPulse=pulse;
 </script>
 <!-- /ABK-MOTION-V1 -->
 
+
+
+<script id="abk-design-accessibility">
+(function(){
+  "use strict";
+  var labels={"×":"إغلاق","✕":"إغلاق","✖":"إغلاق","←":"رجوع","→":"التالي","‹":"السابق","›":"التالي","☰":"القائمة","🔍":"بحث","🎤":"إدخال صوتي","📍":"الموقع","❤️":"المفضلة","🤍":"إضافة للمفضلة","⭐":"تقييم","★":"تقييم","＋":"إضافة","+":"إضافة","−":"إنقاص","-":"إنقاص","🗑":"حذف","🗑️":"حذف","✏️":"تعديل","📞":"اتصال","💬":"محادثة"};
+  function clean(s){return (s||"").replace(/\s+/g," ").trim()}
+  function enhance(root){
+    var scope=root&&root.querySelectorAll?root:document; function all(sel){var a=Array.prototype.slice.call(scope.querySelectorAll(sel)); if(scope.matches&&scope.matches(sel))a.unshift(scope); return a}
+    all("button,a").forEach(function(el){
+      if(el.getAttribute("aria-label"))return;
+      var t=clean(el.textContent), title=clean(el.getAttribute("title"));
+      if(title&&(!t||labels[t]))el.setAttribute("aria-label",title);
+      else if(labels[t])el.setAttribute("aria-label",labels[t]);
+    });
+    all("input,select,textarea").forEach(function(el){
+      if(el.getAttribute("aria-label")||el.id&&document.querySelector('label[for="'+CSS.escape(el.id)+'"]'))return;
+      var hint=clean(el.getAttribute("placeholder")||el.getAttribute("title"));
+      if(hint)el.setAttribute("aria-label",hint);
+    });
+    all("img:not([alt])").forEach(function(img){img.alt=""});
+    all(".toast,.snackbar,[id*='toast'],[class*='toast']").forEach(function(el){
+      if(!el.getAttribute("role"))el.setAttribute("role","status");
+      if(!el.getAttribute("aria-live"))el.setAttribute("aria-live","polite");
+    });
+    all(".modal-box,.dialog").forEach(function(el){
+      if(!el.getAttribute("role"))el.setAttribute("role","dialog");
+      if(!el.getAttribute("aria-modal"))el.setAttribute("aria-modal","true");
+    });
+  }
+  function run(){enhance(document)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+  var pending=[];
+  new MutationObserver(function(records){
+    records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1)pending.push(n)})});
+    if(!pending.length)return;
+    requestAnimationFrame(function(){var nodes=pending.splice(0);nodes.forEach(function(n){enhance(n)})});
+  }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

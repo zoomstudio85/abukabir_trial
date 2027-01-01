@@ -328,7 +328,64 @@ table{background:#fff!important;color:#101c2a!important}td{background:#fff!impor
 [style*="background:#0f172a"] *,[style*="background: #0f172a"] *,[style*="background:#1e293b"] *,[style*="background: #1e293b"] *,[style*="background:#334155"] *,[style*="background: #334155"] *,[style*="background:var(--navy)"] *,[style*="background: var(--navy)"] *{color:#fff!important}
 [style*="color:#f87171"],[style*="color: #f87171"]{color:#b42318!important}[style*="color:#f59e0b"],[style*="color: #f59e0b"],[style*="color:var(--brand)"]{color:#8a3d00!important}
 :focus-visible{outline:3px solid #175cd3!important;outline-offset:2px}
-</style></head>
+</style>
+<style id="abk-design-system-v2">
+/* Abukabir design-system pass: hierarchy, touch, states, accessibility.
+   Ideas adapted from public UI/UX guidance; no third-party code copied. */
+:root{--abk-space-1:4px;--abk-space-2:8px;--abk-space-3:12px;--abk-space-4:16px;--abk-space-5:24px;--abk-radius:16px;--abk-shadow:0 1px 2px rgba(15,42,74,.07),0 8px 24px rgba(15,42,74,.07);--abk-ease:cubic-bezier(.22,1,.36,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{line-height:1.65;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{line-height:1.35;text-wrap:balance}
+h1{letter-spacing:-.01em} h2{font-size:clamp(1.2rem,4.6vw,1.55rem)} h3{font-size:clamp(1.02rem,3.8vw,1.2rem)}
+p,li,td,th,.card,.panel,.box{overflow-wrap:anywhere}
+.card,.panel,.box,.stat-card,.kpi,.fold-sec,.modal-box,.dialog{border-radius:var(--abk-radius)!important;box-shadow:var(--abk-shadow)}
+.card,.panel,.box{padding:clamp(14px,3.6vw,20px)}
+button,.btn,a.btn,input[type="button"],input[type="submit"]{min-height:44px;touch-action:manipulation}
+button,.btn{padding-inline:14px}
+.chip,.pill,.badge,.t-chip,.sort-pill,.status-pill-btn{min-height:32px;display:inline-flex;align-items:center;gap:5px;line-height:1.35}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{min-height:48px;font-size:1rem!important;line-height:1.5}
+textarea{min-height:96px;resize:vertical}
+label{line-height:1.55}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#b42318!important;box-shadow:0 0 0 4px rgba(180,35,24,.16)!important}
+button:active,.btn:active{transform:translateY(1px) scale(.99)}
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed!important;box-shadow:none!important}
+:focus-visible{outline:3px solid #175cd3!important;outline-offset:3px!important}
+img{max-width:100%;height:auto}
+.kpi,.stat-card,.stat-box,.dstat,.price,.total,.amount,.vc-price{font-variant-numeric:tabular-nums}
+.muted,.hint,.help,.small,.sub,.desc{line-height:1.7}
+.empty,.empty-state,.no-data,.loading,.loading-state,.error,.error-state{border-radius:14px;padding:18px 14px;text-align:center;line-height:1.8}
+.empty,.empty-state,.no-data{background:#f2f6fb!important;color:#344b63!important;border:1.5px dashed #9fb3c8}
+.loading,.loading-state{background:#fff8e6!important;color:#7a2e0e!important;border:1.5px solid #f2c14e}
+.error,.error-state{background:#fff1f0!important;color:#7a271a!important;border:1.5px solid #fda29b}
+.skeleton{position:relative;overflow:hidden;background:#e8eff7!important;color:transparent!important;min-height:18px;border-radius:10px}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 50%,transparent 80%);animation:abkSkeleton 1.25s var(--abk-ease) infinite}
+@keyframes abkSkeleton{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.pill-ok::before,.b-active::before{content:"✓";font-weight:1000}
+.pill-warn::before,.b-review::before{content:"!";font-weight:1000}
+.pill-bad::before,.b-frozen::before{content:"×";font-weight:1000}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;z-index:2;line-height:1.45}
+th,td{padding:10px 9px!important;vertical-align:middle}
+.modal,.modal-overlay,.dialog-overlay{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.modal-box,.dialog{max-height:min(92dvh,900px);overflow:auto;overscroll-behavior:contain}
+.bottom-nav,.tab-bar,.tabs-bottom{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:560px){
+  .card,.panel,.box{margin-bottom:14px}
+  th,td{padding:9px 7px!important}
+  .row,.actions,.btn-row{gap:8px}
+}
+@media(hover:hover) and (pointer:fine){
+  button:not(:disabled):hover,.btn:hover{filter:brightness(1.03)}
+  .card{transition:box-shadow .2s var(--abk-ease),transform .2s var(--abk-ease)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .skeleton::after{animation:none!important}
+  button:active,.btn:active{transform:none}
+}
+</style>
+</head>
 <body>
 
 <header>
@@ -1596,5 +1653,44 @@ window.abkAnimateNumber=animateNumber;window.abkPulse=pulse;
 </script>
 <!-- /ABK-MOTION-V1 -->
 
+
+<script id="abk-design-accessibility">
+(function(){
+  "use strict";
+  var labels={"×":"إغلاق","✕":"إغلاق","✖":"إغلاق","←":"رجوع","→":"التالي","‹":"السابق","›":"التالي","☰":"القائمة","🔍":"بحث","🎤":"إدخال صوتي","📍":"الموقع","❤️":"المفضلة","🤍":"إضافة للمفضلة","⭐":"تقييم","★":"تقييم","＋":"إضافة","+":"إضافة","−":"إنقاص","-":"إنقاص","🗑":"حذف","🗑️":"حذف","✏️":"تعديل","📞":"اتصال","💬":"محادثة"};
+  function clean(s){return (s||"").replace(/\s+/g," ").trim()}
+  function enhance(root){
+    var scope=root&&root.querySelectorAll?root:document; function all(sel){var a=Array.prototype.slice.call(scope.querySelectorAll(sel)); if(scope.matches&&scope.matches(sel))a.unshift(scope); return a}
+    all("button,a").forEach(function(el){
+      if(el.getAttribute("aria-label"))return;
+      var t=clean(el.textContent), title=clean(el.getAttribute("title"));
+      if(title&&(!t||labels[t]))el.setAttribute("aria-label",title);
+      else if(labels[t])el.setAttribute("aria-label",labels[t]);
+    });
+    all("input,select,textarea").forEach(function(el){
+      if(el.getAttribute("aria-label")||el.id&&document.querySelector('label[for="'+CSS.escape(el.id)+'"]'))return;
+      var hint=clean(el.getAttribute("placeholder")||el.getAttribute("title"));
+      if(hint)el.setAttribute("aria-label",hint);
+    });
+    all("img:not([alt])").forEach(function(img){img.alt=""});
+    all(".toast,.snackbar,[id*='toast'],[class*='toast']").forEach(function(el){
+      if(!el.getAttribute("role"))el.setAttribute("role","status");
+      if(!el.getAttribute("aria-live"))el.setAttribute("aria-live","polite");
+    });
+    all(".modal-box,.dialog").forEach(function(el){
+      if(!el.getAttribute("role"))el.setAttribute("role","dialog");
+      if(!el.getAttribute("aria-modal"))el.setAttribute("aria-modal","true");
+    });
+  }
+  function run(){enhance(document)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+  var pending=[];
+  new MutationObserver(function(records){
+    records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1)pending.push(n)})});
+    if(!pending.length)return;
+    requestAnimationFrame(function(){var nodes=pending.splice(0);nodes.forEach(function(n){enhance(n)})});
+  }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

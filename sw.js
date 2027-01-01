@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abukabir-pwa-v13';
+const CACHE_NAME = 'abukabir-pwa-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
